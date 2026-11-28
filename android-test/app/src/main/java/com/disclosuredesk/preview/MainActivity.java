@@ -759,7 +759,7 @@ public final class MainActivity extends Activity {
         if(!snapshotFiles.contains(name))return null;
         String mime="text/plain";
         if(name.endsWith(".html"))mime="text/html";
-        else if(name.endsWith(".js"))mime="application/javascript";
+        else if(name.endsWith(".js")||name.endsWith(".mjs"))mime="application/javascript";
         else if(name.endsWith(".css"))mime="text/css";
         else if(name.endsWith(".json"))mime="application/json";
         else if(name.endsWith(".svg"))mime="image/svg+xml";

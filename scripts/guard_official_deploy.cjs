@@ -48,3 +48,7 @@ if (netlify && [branch, process.env.HEAD].includes('feature/share-identifiable-p
 if (netlify && [branch, process.env.HEAD].includes('feature/seo-keyword-launch-20261128')) {
   throw new Error('SEO keyword launch candidate is restricted to isolated testing.');
 }
+
+if(netlify&&[branch,process.env.HEAD].includes('feature/baass-document-reader-20261128')){
+ throw new Error('BAASS document reader candidate is restricted to isolated testing.');
+}

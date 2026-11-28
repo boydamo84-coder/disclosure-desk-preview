@@ -121,6 +121,7 @@
     const actions = element('div', null, 'actions');
     const original = link('Open original ' + record.kind.toLowerCase(), safeOriginal(record.source), 'action');
     actions.append(original);
+    if (!offline && record.identifier === "DOW-UAP-D172") actions.append(link("Search document", "/baass-ten-month-report", "action"));
     if (offline) {
       card.append(actions);
     } else {

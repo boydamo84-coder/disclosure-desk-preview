@@ -1,5 +1,11 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 28 November 2026 · BAASS searchable document reader — NO DEPLOY
+
+- Owner requested DOW-UAP-D172 / BAASS Ten Month Report (PURSUE 08) searchable reader, Archive New releases shortcut and branded sharing. Branch `feature/baass-document-reader-20261128` based on production `f841c8e`. [Dedicated handover](docs/BAASS_DOCUMENT_READER_HANDOVER_2026-11-28.md).
+- Government PDF host returned 403; an independent archived 538-page, 65,880,859-byte copy matched its published SHA-256. Copy-restricted PDF, so no report copy, OCR corpus, snippets or full text is published; client reader accepts user's saved PDF, searches existing text privately, renders original pages, and navigates matching pages. Optional direct official-source fetch; clear fallback instructions. 46 matching pages for radar across 538, eight without readable text. Verified actual archived copy locally; not directly authenticated from official origin.
+- Dedicated canonical page, branded share links including optional keyword and PDF page in URL fragment, 25 sitemap routes, strict 167-file production bundle with licensed PDF.js distribution. Chromium synthetic and real-file acceptance passed; Android .mjs MIME compatibility in source only, device acceptance and deployment pending. No changes to database, community publishing, ballots, ads, account state or live providers.
+
 ## 28 November 2026 · Search discovery / keyword launch candidate — NO DEPLOY
 
 - Owner approved applying the 400-keyword OpenSEO research to existing public pages, US audience first and UK second. Production baseline `534f99cd` (identifiable social previews), branch `feature/seo-keyword-launch-20261128`. OpenSEO project has 400 saved phrases; 301 have US volume estimates and 99 exploratory. Prior budget use: 224 credits, 276 remain. No new paid SEO requests in implementation.

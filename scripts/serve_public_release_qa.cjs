@@ -7,7 +7,7 @@ global.fetch=async()=>new Response('Remote lookups disabled in loopback QA',{sta
 const root=path.resolve('.release-staging/public-site');
 const manifest=JSON.parse(fs.readFileSync(path.join(root,'release-manifest.json'),'utf8'));
 const allowed=new Set(manifest.files.map(entry=>entry.path));
-const mime={txt:'text/plain; charset=utf-8',xml:'application/xml',ico:'image/x-icon',html:'text/html; charset=utf-8',css:'text/css',js:'application/javascript',json:'application/json',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',pdf:'application/pdf',mp4:'video/mp4',webmanifest:'application/manifest+json'};
+const mime={txt:'text/plain; charset=utf-8',xml:'application/xml',ico:'image/x-icon',html:'text/html; charset=utf-8',css:'text/css',js:'application/javascript',mjs:'application/javascript',json:'application/json',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',pdf:'application/pdf',mp4:'video/mp4',webmanifest:'application/manifest+json'};
 http.createServer(async(req,res)=>{
  try{
   const pathname=new URL(req.url,'http://127.0.0.1').pathname;

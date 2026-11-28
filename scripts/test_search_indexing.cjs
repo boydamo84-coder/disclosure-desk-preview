@@ -6,7 +6,7 @@ const origin='https://uapdisclosuredesk.com';
 const discovery=require('./build_public_discovery.cjs');
 const publicRoutes=[
  ['/','index.html'],['/research-edition','research-edition.html'],
- ['/sources','sources.html'],['/investigations','investigations.html'],['/research-collaborations','research-collaborations.html'],['/pursue','pursue.html'],['/foia-tracker','foia-tracker.html'],['/rendlesham-forest-1980','rendlesham-forest-1980.html'],['/roswell-1947','roswell-1947.html'],['/who-is-who','who-is-who.html'],['/guide','guide.html'],
+ ['/sources','sources.html'],['/investigations','investigations.html'],['/research-collaborations','research-collaborations.html'],['/pursue','pursue.html'],['/baass-ten-month-report','baass-ten-month-report.html'],['/foia-tracker','foia-tracker.html'],['/rendlesham-forest-1980','rendlesham-forest-1980.html'],['/roswell-1947','roswell-1947.html'],['/who-is-who','who-is-who.html'],['/guide','guide.html'],
  ['/community-rules','community-rules.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/site-updates','site-updates.html'],['/first-investigation','first-investigation.html'], ['/world-uap-programmes','world-uap-programmes.html'],
  ...Object.keys(discovery.pages).map(slug=>['/'+slug,slug+'.html'])
 ];
