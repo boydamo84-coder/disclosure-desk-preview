@@ -1,9 +1,9 @@
 # Disclosure Desk — MASTER HANDOVER
 
-## 28 November 2026 · M117 direct releases / W.NE loading feedback — private candidate
+## 28 November 2026 · M117 direct releases / W.NE loading feedback — verified private build
 
 - Owner approved isolated M117 based on M116 (fast News and custom navigation). Phone recording shows rapid page switching but temporary W.NE save warning during startup. Read-only opening state and neutral warning added; existing confirmed-save requirement and true save-failure protection remain unchanged. Source-linked BAASS card and share-original-PDF actions carried across from live website; no embedded report or PDF.js dependency.
-- Candidate 0.16.19-preview / 53, separate .beta.m117; strict 163 files, 25 public canonical destinations. Browser acceptance with delayed actual writer fixture plus failure guard and source navigation/share passed locally. See [M117 dedicated handover](docs/play-store/M117_SOURCE_LINKS_AND_WNE_LOADING.md). No website deploy, Play upload, live provider or community publishing changes; physical acceptance and CI artifact pending.
+- Candidate 0.16.19-preview / 53, separate .beta.m117; strict 163 files, 25 public canonical destinations. Browser acceptance with delayed actual writer fixture plus failure guard and source navigation/share passed locally. See [M117 dedicated handover](docs/play-store/M117_SOURCE_LINKS_AND_WNE_LOADING.md). No website deploy, Play upload, live provider or community publishing changes; physical acceptance pending. Exact build 46195839367 succeeded; [private beta ZIP](https://github.com/boydamo84-coder/disclosure-desk-preview/actions/runs/46195839367/artifacts/15284105867) and unsigned Play outputs verified. See the dedicated handover for digests and tests.
 
 ## 28 November 2026 · M107 Android navigation candidate — NO WEB DEPLOY / NO PLAY SUBMISSION
 
