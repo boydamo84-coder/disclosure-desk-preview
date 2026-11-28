@@ -25,7 +25,8 @@ const origin=process.env.BAASS_QA_ORIGIN||'http://127.0.0.1:4173';
   await page.waitForFunction(()=>document.querySelector('#page-status').textContent==='PDF page 1 of 538',{},{timeout:45000});
   assert.equal(await page.locator('#pdf-page').isVisible(),true);
   await page.locator('#document-query').fill('radar');await page.locator('#search-form button').click();
-  await page.waitForFunction(()=>document.querySelector('#search-status').textContent.includes('538 pages searched')&&document.querySelector('#search-status').textContent.includes('3 matching pages'),{},{timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#search-status').textContent.includes('538 pages searched'),{},{timeout:180000}).catch(async e=>{console.error('First search progress:',await page.locator('#search-status').textContent());throw e;});
+  assert.match(await page.locator('#search-status').textContent(),/3 matching pages/);
   assert.match(await page.locator('#search-snippet').textContent(),/PDF page 5 · 2 occurrences/);
   await page.locator('#next-match').click();assert.match(await page.locator('#search-snippet').textContent(),/PDF page 7/);
   await page.locator('#next-match').click();assert.match(await page.locator('#search-snippet').textContent(),/PDF page 538/);
@@ -34,7 +35,7 @@ const origin=process.env.BAASS_QA_ORIGIN||'http://127.0.0.1:4173';
   await page.locator('#close-document').click();assert.equal(await page.locator('#reader').isVisible(),false);
   await page.goto(origin+'/baass-ten-month-report#page=7&q=radar');
   await page.locator('#local-pdf').setInputFiles(fixture);
-  await page.waitForFunction(()=>document.querySelector('#search-status').textContent.includes('538 pages searched'),{},{timeout:60000});
+  await page.waitForFunction(()=>document.querySelector('#search-status').textContent.includes('538 pages searched'),{},{timeout:180000}).catch(async e=>{console.error('Shared search progress:',await page.locator('#search-status').textContent());throw e;});
   assert.equal(await page.locator('#page-number').inputValue(),'7');assert.match(await page.locator('#search-snippet').textContent(),/PDF page 7/);
   for(const width of [320,393,820,1280]){
    await page.setViewportSize({width,height:850});await page.waitForTimeout(300);

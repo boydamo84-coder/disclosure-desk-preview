@@ -104,19 +104,23 @@ async function search(q,preferredPage=0) {
   if(!q){searchRunning=false;$('stop-search').hidden=true;status('search-status','Enter a keyword or phrase.');nav();return;}
   searchRunning=true;$('stop-search').hidden=false;status('search-status','Searching document text…');nav();
   const re=pattern(q);
-  for(let n=1;n<=current.numPages;n++){
+  // Bounded batches reduce worker round-trips while keeping memory and cancellation predictable.
+  const batchSize=6;
+  for(let first=1;first<=current.numPages;first+=batchSize){
     if(generation!==searchGeneration||current!==doc)return;
-    let text='';
-    try{text=await getText(n,current);}catch{}
+    const stop=Math.min(current.numPages,first+batchSize-1);
+    const texts=await Promise.all(Array.from({length:stop-first+1},(_,i)=>getText(first+i,current).catch(()=>'')));
     if(generation!==searchGeneration||current!==doc)return;
-    scanned=n;if(!text)missing++;
-    const hits=[...text.matchAll(re)];
-    if(hits.length){
-      const h=hits[0],start=h.index,end=start+h[0].length;
-      matches.push({page:n,count:hits.length,...(textAllowed?{before:(start>95?'…':'')+text.slice(Math.max(0,start-95),start),hit:h[0],after:text.slice(end,end+95)+(text.length>end+95?'…':'')}: {})});
-      if(preferredPage===n)showMatch(matches.length-1); else if(!preferredPage&&matchIndex<0)showMatch(0);
+    for(let i=0;i<texts.length;i++){
+      const n=first+i,text=texts[i];scanned=n;if(!text)missing++;
+      const hits=[...text.matchAll(re)];
+      if(hits.length){
+        const h=hits[0],start=h.index,end=start+h[0].length;
+        matches.push({page:n,count:hits.length,...(textAllowed?{before:(start>95?'…':'')+text.slice(Math.max(0,start-95),start),hit:h[0],after:text.slice(end,end+95)+(text.length>end+95?'…':'')}: {})});
+        if(preferredPage===n)showMatch(matches.length-1); else if(!preferredPage&&matchIndex<0)showMatch(0);
+      }
     }
-    if(n%8===0||n===current.numPages){searchSummary();await new Promise(r=>setTimeout(r,0));}
+    searchSummary();await new Promise(r=>setTimeout(r,0));
   }
   if(generation===searchGeneration){searchRunning=false;$('stop-search').hidden=true;searchSummary();}
 }

@@ -30,7 +30,7 @@ jobs:
           if NETLIFY=true BRANCH=feature/baass-document-reader-20261128 node scripts/guard_official_deploy.cjs; then exit 1; fi
       - name: Private synthetic document only — search, paging, sharing and responsive layout
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 pdf-lib@1.17.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1 pdf-lib@1.17.1
           node scripts/serve_public_release_qa.cjs >/tmp/dd-baass-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
