@@ -42,7 +42,7 @@ const source = 'https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP
       await page.setViewportSize({width,height:850});
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'Overflow at '+width);
     }
-    const manifest = await (await context.request.get(origin+'/release-manifest.json')).json();
+    const manifest = JSON.parse(require('node:fs').readFileSync('.release-staging/public-site/release-manifest.json','utf8'));
     assert.ok(!manifest.files.some(x=>/pdfjs|baass-reader|baass-report\.pdf/.test(x.path)));
     console.log('PASS native source and clipboard sharing, Archive/PURSUE/record links, safe legacy page, no empty reader or PDF assets, responsive source details.');
   } finally { await browser.close(); }
