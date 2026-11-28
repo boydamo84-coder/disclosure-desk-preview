@@ -21,6 +21,9 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   },readRows);
   await ctx.route('**/*',route=>{
    const u=new URL(route.request().url());
+   // The Android bundle now renders immediately. Keep this fixed-clock
+   // synthetic pagination catalogue isolated from today's actual bundled feed.
+   if(u.origin===base&&u.pathname==='/data/news-alerts.json')return route.fulfill({json:[]});
    if(u.origin===base)return route.continue();
    if(u.hostname==='raw.githubusercontent.com'&&u.pathname.endsWith('/data/news-alerts.json'))return route.fulfill({json:rows,headers:{'access-control-allow-origin':'*'}});
    if(u.hostname==='unpkg.com'&&u.pathname==='/leaflet@1.9.4/dist/leaflet.js'&&fs.existsSync('node_modules/leaflet/dist/leaflet.js'))return route.fulfill({path:'node_modules/leaflet/dist/leaflet.js',contentType:'application/javascript'});
