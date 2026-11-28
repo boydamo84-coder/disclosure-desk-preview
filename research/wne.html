@@ -1389,6 +1389,14 @@ function dirty(){if(blocked||phoneLocked){if(phoneLocked)toast('Phone is editing
 async function saveNow(reason='autosave'){if(blocked)return false;clearTimeout(saveTimer);syncEditor();if(saving){await saving;return gen===savedGen?true:saveNow(reason)}if(gen===savedGen){status('Saved to cloud',false,true);return true}const submittedGen=gen;const snapshot=structuredClone(data);const oldRev=revision;status('Saving…');saving=(async()=>{try{const x=await api('/api/manuscript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:oldRev,remote_seq:remoteSeq,reason,manuscript:snapshot})});revision=x.revision;remoteSeq=x.remote_seq;savedGen=submittedGen;if(gen===savedGen){clearDraft();status('Saved to cloud',false,true)}else{draftStore();status('Unsaved…')}return true}catch(e){blocked=true;$('editor').contentEditable='false';status('SAVE FAILED — EXPORT!',true);window.WNEDialogs.notice(e.message+'\nYour current text remains in this tab. Use File → Emergency Copy. Do not close W.NE yet.');return false}finally{saving=null}})();const ok=await saving;if(ok&&gen>savedGen)setTimeout(()=>saveNow(),100);return ok}
 // v0.9.64: guarded save bridge for controls declared outside this editor closure.
 // Only allow navigation after the editor confirms it has persisted the current revision.
+// M117: read-only readiness; the save bridge remains the sole navigation authority.
+let wneOpeningDocument=true;
+window.wneNavigationReadiness=()=>wneOpeningDocument?'opening':(!data||blocked||phoneLocked?'unavailable':'ready');
+function finishWneOpening(){
+ wneOpeningDocument=false;
+ window.dispatchEvent(new Event('dd-wne-opening-finished'));
+ try{if(window.parent!==window)window.parent.dispatchEvent(new window.parent.Event('dd-wne-opening-finished'))}catch(_){}
+}
 window.wneSaveBeforeNavigation = async function(reason='before navigation'){
  if(blocked || phoneLocked || !data) return false;
  const ok=await saveNow(reason);
@@ -2074,7 +2082,7 @@ let key=OLDKEYS.find(k=>{try{return !!localStorage.getItem(k)}catch(e){return fa
  }
 }
 }
-boot();
+void boot().finally(finishWneOpening);
 })();
 </script><script>
 /* Read-only status indicator; never touches editor selection or manuscript. */

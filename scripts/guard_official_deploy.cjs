@@ -90,3 +90,7 @@ if (netlify && [branch, process.env.HEAD].includes('android/m115-navigation-stab
 if (netlify && [branch, process.env.HEAD].includes('android/m116-fast-news')) {
   throw new Error('M116 Android News candidate must never deploy a website.');
 }
+
+if (netlify && [branch, process.env.HEAD].includes('android/m117-source-links')) {
+  throw new Error('M117 Android candidate must never deploy a website.');
+}

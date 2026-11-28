@@ -10,7 +10,7 @@ assert.equal(manifest.type,'Disclosure Desk embedded Android development snapsho
 assert.deepEqual(manifest.files,publicManifest.files.map(x=>x.path));
 assert.equal(manifest.totalBytes,publicManifest.totalBytes);
 for(const rel of [
- 'index.html','research-collaborations.html','pursue.html','foia-tracker.html','discussion-hosts.html','data/pursue-index.json','data/foia/27-f-0917-decision-extract.pdf','guide.html','assets/community-polish.css','assets/community-votes.js',
+ 'index.html','research-collaborations.html','pursue.html','baass-ten-month-report.html','assets/baass-source-link.js','research/research-site-nav.js','foia-tracker.html','discussion-hosts.html','data/pursue-index.json','data/foia/27-f-0917-decision-extract.pdf','guide.html','assets/community-polish.css','assets/community-votes.js',
  'assets/confirmation-dialog.js','assets/community-discussions.js',
  'assets/inline-news-comments.js','assets/case-discussions.js','assets/unified-action-rails.js',
  'research/wne.html','assets/research-hub.js','who-is-who.html',
@@ -49,9 +49,9 @@ assert.match(main,/"https"\.equals\(url\.getScheme\(\)\)/,'Only HTTPS origin int
 assert.match(main,/"uapdisclosuredesk\.com"\.equals\(url\.getHost\(\)\)/);
 assert.match(main,/DD_FIREBASE_APP_ID/,'Firebase groundwork preserved');
 assert.match(main,/PLAY_BILLING_APPROVED = false/,'Unverified paid purchase is disabled');
-assert.match(gradle,/applicationIdSuffix = "\.beta\.m116"/,'Private beta does not overwrite production app');
+assert.match(gradle,/applicationIdSuffix = "\.beta\.m117"/,'Private beta does not overwrite production app');
 assert.match(gradle,/targetSdk = 36/);
-assert.match(gradle,/versionCode = 52/);
+assert.match(gradle,/versionCode = 53/);
 assert(!manifest.files.some(p=>p.startsWith('.github/')||p.startsWith('supabase/')||p.startsWith('scripts/')||p.includes('SECRET')),
  'No source jobs, SQL or internal config distributed in APK');
 // M115 native shutdown contract: callbacks invalidated, dead WebView detached

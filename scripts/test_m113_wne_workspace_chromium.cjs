@@ -50,7 +50,9 @@ const fakeJs='(()=>{'+
   for(const [width,height] of [[320,780],[393,852]]){
    const ctx=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block',userAgent:'Mozilla/5.0 Android DisclosureDeskAndroid'});
    const fixture={...documentData,chapters:[{...documentData.chapters[0],html:documentData.chapters[0].html+comparison('Final')},documentData.chapters[1]]};
-   const workspaceJs=fakeJs.replace(JSON.stringify(documentData),JSON.stringify(fixture));
+   const workspaceJs=fakeJs.replace(JSON.stringify(documentData),JSON.stringify(fixture))
+    .replace('const db={auth:', 'const openGate=location.pathname.endsWith("/wne.html")?new Promise(resolve=>{window.__m117ReleaseOpen=resolve}):Promise.resolve();const db={auth:')
+    .replace('single:async()=>{const item=find()[0];', 'single:async()=>{if(table==="research_documents")await openGate;const item=find()[0];');
    await ctx.route('**/*',route=>{
     const url=new URL(route.request().url());
     if(url.hostname==='cdn.jsdelivr.net'&&url.pathname.includes('/@supabase/'))return route.fulfill({status:200,contentType:'application/javascript',body:workspaceJs});
@@ -63,7 +65,23 @@ const fakeJs='(()=>{'+
    await page.goto(BASE+'/research/research-workspace.html?id='+SOURCE,{waitUntil:'domcontentloaded'});
    const dock=page.locator('#ddResearchSiteDock'),writer=page.frameLocator('#writer');
    await dock.waitFor();
+   await page.waitForFunction(()=>document.getElementById('writer')?.contentWindow?.wneNavigationReadiness?.()==='opening',{},{timeout:15000});
+   assert.equal(await page.evaluate(()=>ddResearchNavigateTo('originalResearchPage')),false,'Never leave before the selected document has opened');
+   const navStatus=dock.locator('.dd-site-dock-status');
+   assert.match(await navStatus.textContent(),/still opening your document/);
+   assert.equal(await navStatus.getAttribute('data-error'),'no');
+   assert.match(page.url(),/research-workspace/);
+   await page.evaluate(()=>document.getElementById('writer').contentWindow.__m117ReleaseOpen());
+   await page.waitForFunction(()=>document.getElementById('writer').contentWindow.wneNavigationReadiness()==='ready',{},{timeout:15000});
+   assert.equal(await navStatus.textContent(),'','Stale opening message clears on boot completion');
    await writer.locator('#editor[contenteditable="true"]').waitFor({timeout:15000});
+   // A failed save after startup must still block navigation and display its real warning.
+   await page.evaluate(()=>{const f=document.getElementById('writer').contentWindow;f.__m117OriginalSave=f.wneSaveBeforeNavigation;f.wneSaveBeforeNavigation=async()=>false});
+   assert.equal(await page.evaluate(()=>ddResearchNavigateTo('originalResearchPage')),false);
+   assert.match(await navStatus.textContent(),/Save was not confirmed/);
+   assert.equal(await navStatus.getAttribute('data-error'),'yes');
+   await page.evaluate(()=>{const f=document.getElementById('writer').contentWindow;f.wneSaveBeforeNavigation=f.__m117OriginalSave;window.dispatchEvent(new Event('dd-wne-opening-finished'))});
+   assert.match(await navStatus.textContent(),/Save was not confirmed/,'Opening-complete event cannot clear actual save warning');
    const visibleClear=()=>page.evaluate(()=>{
     const iframe=document.getElementById('writer'),nav=document.getElementById('ddResearchSiteDock');
     return !nav.classList.contains('is-hidden')&&iframe.getBoundingClientRect().bottom<=nav.getBoundingClientRect().top+1;

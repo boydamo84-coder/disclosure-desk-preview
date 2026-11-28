@@ -36,6 +36,12 @@ function say(message,error=false){
  if(status){status.textContent=message;status.dataset.error=error?'yes':'no'}
  else if(error){if(window.WNEDialogs?.notice)void window.WNEDialogs.notice(message,{title:'Navigation unavailable'});else window.alert(message)}
 }
+const openingMessage='W.NE is still opening your document. Please try again in a moment.';
+function editorWindow(){return workspace?document.getElementById('writer')?.contentWindow:window;}
+window.addEventListener('dd-wne-opening-finished',()=>{
+ // Only clear this cosmetic loading message, never a real save failure.
+ if(status?.textContent===openingMessage) say('');
+});
 async function verifySaved(tab){
  if(workspace){
   // A new account without a selected document must be able to open Home
@@ -48,7 +54,12 @@ async function verifySaved(tab){
  if(workspace||editor){
   let save;
   try{
-   save=workspace?document.getElementById('writer')?.contentWindow?.wneSaveBeforeNavigation:window.wneSaveBeforeNavigation;
+   const frame=editorWindow();
+   if(frame?.wneNavigationReadiness?.()==='opening'){
+    say(openingMessage);
+    return false;
+   }
+   save=frame?.wneSaveBeforeNavigation;
   }catch(e){
    say('Cannot access the editor to verify the save. Stay in W.NE and make an emergency copy.',true);
    return false;

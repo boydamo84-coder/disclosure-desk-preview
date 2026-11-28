@@ -121,6 +121,19 @@
     const actions = element('div', null, 'actions');
     const original = link('Open original ' + record.kind.toLowerCase(), safeOriginal(record.source), 'action');
     actions.append(original);
+    if (!offline && record.identifier === "DOW-UAP-D172") {
+      original.target = '_self';
+      original.rel = 'noopener noreferrer';
+      card.setAttribute('data-baass-release', '');
+      const share = element('button', 'Share PDF link');
+      share.type = 'button';
+      share.setAttribute('data-baass-share', '');
+      actions.append(share, link('Source details', '/baass-ten-month-report'));
+      const status = element('p', null, 'record-meta');
+      status.setAttribute('data-baass-status', '');
+      status.setAttribute('role', 'status');
+      card.append(status);
+    }
     if (offline) {
       card.append(actions);
     } else {
