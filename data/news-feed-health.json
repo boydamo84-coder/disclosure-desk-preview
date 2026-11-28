@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-11-28T13:01:14.697888+00:00",
+  "checkedAt": "2026-11-28T20:53:56.983290+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 52,
-      "latestArticleAt": "2026-11-28T11:00:33+00:00"
+      "items": 50,
+      "latestArticleAt": "2026-11-28T18:04:00+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 8,
+      "items": 6,
       "latestArticleAt": "2026-11-27T15:28:30+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 14,
-      "latestArticleAt": "2026-11-27T22:40:00+00:00"
+      "items": 18,
+      "latestArticleAt": "2026-11-28T15:30:00+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
@@ -28,7 +28,7 @@
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 9,
+      "items": 8,
       "latestArticleAt": "2026-11-27T14:15:00+00:00"
     },
     {
@@ -57,9 +57,9 @@
     },
     {
       "source": "Search: UFO UAP Australia New Zealand when:7d",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-11-27T18:06:43+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
@@ -80,9 +80,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP France GEIPAN when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: France",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Germany",
@@ -103,9 +104,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Japan when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Japan",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Canada",
@@ -114,9 +116,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Australia when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Australia",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: United Kingdom",
@@ -131,9 +134,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: OVNI UFO Argentina when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Argentina",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Chile",
@@ -148,14 +152,16 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: OVNI UFO Spain when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Spain",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Italy when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Italy",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: India",
@@ -198,5 +204,5 @@
       "latestArticleAt": null
     }
   ],
-  "storiesPublished": 442
+  "storiesPublished": 447
 }
