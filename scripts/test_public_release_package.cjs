@@ -11,7 +11,7 @@ const themeEnabled=themeHtml.includes('id="ddHomeThemeHero" data-media-ready="tr
 const themeAssets=['nightfall','eclipse'].flatMap(n=>['mp4','jpg'].map(e=>'data/'+n+'.'+e));
 assert.deepEqual(paths.filter(p=>themeAssets.includes(p)).sort(),themeEnabled?themeAssets.sort():[],'Theme assets must match the explicit activation gate');
 assert.ok(!names.has('data/orbital.mp4')&&!names.has('data/orbital.jpg'),'Uncleared Orbital must not ship');
-assert.equal(paths.length,(process.env.CONTEXT==='production'?163:164)+(themeEnabled?4:0),'Unexpected public file count');
+assert.equal(paths.length,(process.env.CONTEXT==='production'?159:160)+(themeEnabled?4:0),'Unexpected public file count');
 for(const f of m.files){
  const bytes=fs.readFileSync(path.join(out,f.path));
  assert.equal(bytes.length,f.bytes,f.path);

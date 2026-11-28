@@ -1,12 +1,12 @@
-name: BAASS searchable document reader QA (NO deploy)
+name: BAASS direct-source link QA (NO deploy)
 on:
   push:
-    branches: [feature/baass-document-reader-20261128]
+    branches: [fix/baass-source-links-20261128]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  private-reader:
+  direct-source:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     env:
@@ -27,10 +27,10 @@ jobs:
           node scripts/test_m70_release_guard.cjs --bundle
           node scripts/test_published_html_syntax.cjs
           node scripts/test_share_previews.cjs
-          if NETLIFY=true BRANCH=feature/baass-document-reader-20261128 node scripts/guard_official_deploy.cjs; then exit 1; fi
-      - name: Private synthetic document only — search, paging, sharing and responsive layout
+          if NETLIFY=true BRANCH=fix/baass-source-links-20261128 node scripts/guard_official_deploy.cjs; then exit 1; fi
+      - name: Verify source links, sharing and responsive layout
         run: |
-          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1 pdf-lib@1.17.1
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.62.1
           node scripts/serve_public_release_qa.cjs >/tmp/dd-baass-http.log 2>&1 &
           server=$!
           trap 'kill "$server" || true' EXIT
@@ -38,4 +38,4 @@ jobs:
             if curl -fsS --max-time 2 http://127.0.0.1:4173/baass-ten-month-report -o /dev/null; then break; fi
             sleep 1
           done
-          node scripts/test_baass_reader_chromium.cjs
+          node scripts/test_baass_source_links_chromium.cjs

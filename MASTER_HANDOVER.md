@@ -1,6 +1,12 @@
 # Disclosure Desk — MASTER HANDOVER
 
-## 28 November 2026 · BAASS searchable document reader — NO DEPLOY
+## 28 November 2026 · BAASS direct-source simplification — QA candidate
+
+- Owner identified that a shared reader opened empty without the PDF. Archive New releases, PURSUE featured release and D172 record now link directly to the official PDF, with native sharing or copy of the actual source URL and a clearly labelled independent alternative.
+- Existing `/baass-ten-month-report` remains a lightweight source reference for old links; valid legacy page numbers transfer to the PDF fragment (viewer support varies). Removed the custom reader, local PDF chooser and PDF.js dependencies from the current public package. No third-party PDF is hosted.
+- Production baseline `becb7bafe4ae77628fae86e68651ebfe3436958c` and previous release acceptance [#27](https://github.com/boydamo84-coder/disclosure-desk-preview/issues/27). Source-link QA branch guarded against automatic publishing. No Android APK release, unrelated features, or paid storage added. Government automated source fetch remained blocked; external PDF source availability is not controlled by Disclosure Desk.
+
+## 28 November 2026 · BAASS searchable document reader — historical (superseded)
 
 - Owner requested DOW-UAP-D172 / BAASS Ten Month Report (PURSUE 08) searchable reader, Archive New releases shortcut and branded sharing. Branch `feature/baass-document-reader-20261128` based on production `f841c8e`. [Dedicated handover](docs/BAASS_DOCUMENT_READER_HANDOVER_2026-11-28.md).
 - Government PDF host returned 403; an independent archived 538-page, 65,880,859-byte copy matched its published SHA-256. Copy-restricted PDF, so no report copy, OCR corpus, snippets or full text is published; client reader accepts user's saved PDF, searches existing text privately, renders original pages, and navigates matching pages. Optional direct official-source fetch; clear fallback instructions. 46 matching pages for radar across 538, eight without readable text. Verified actual archived copy locally; not directly authenticated from official origin.

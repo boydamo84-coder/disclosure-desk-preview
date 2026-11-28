@@ -1,5 +1,5 @@
 # BAASS document reader — 28 November 2026
-Status: isolated feature candidate; no Netlify or Play deployment. Production baseline `f841c8e06184da97e782d919830c356e9818748c`.
+Historical implementation: deployed in release #27, superseded by direct-source link simplification. No Play deployment. Production baseline `f841c8e06184da97e782d919830c356e9818748c`.
 
 ## Source and rights boundary
 
