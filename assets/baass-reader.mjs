@@ -124,7 +124,10 @@ async function search(q,preferredPage=0) {
   }
   if(generation===searchGeneration){searchRunning=false;$('stop-search').hidden=true;searchSummary();}
 }
-$('search-form').onsubmit=e=>{e.preventDefault();search($('document-query').value);};
+const findQuery=()=>search($('document-query').value);
+$('find-query').addEventListener('click',findQuery);
+$('search-form').onsubmit=e=>{e.preventDefault();findQuery();};
+$('document-query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();findQuery();}});
 $('stop-search').onclick=()=>{searchGeneration++;searchRunning=false;$('stop-search').hidden=true;searchSummary();status('search-status',$('search-status').textContent+' · stopped early');};
 $('prev-match').onclick=()=>showMatch(matchIndex-1);$('next-match').onclick=()=>showMatch(matchIndex+1);
 $('prev-page').onclick=()=>render(page-1);$('next-page').onclick=()=>render(page+1);
@@ -156,7 +159,8 @@ async function loadBytes(bytes,token,origin) {
   textAllowed=permissions===null||Array.isArray(permissions)&&permissions.includes(pdfjs.PermissionFlag.COPY);
   doc=loaded;$('page-text-details').hidden=!textAllowed;$('reader').hidden=false;$('cancel-load').hidden=true;$('load-source').disabled=false;
   status('load-status',origin+' · '+doc.numPages+' PDF pages. '+(archiveMatch?'Checksum matches the independent archived copy; government copy not independently authenticated.':'Page count checked; file not independently authenticated.')+' '+(textAllowed?'':'Text copying restricted: find matching pages only.')+'');
-  const deep=readLink();$('document-query').value=deep.q;await render(deep.page);
+  const deep=readLink();$('document-query').value=deep.q;
+  $('reader').scrollIntoView({block:'start',behavior:'instant'});await render(deep.page);
   if(deep.q&&token===loadGeneration)search(deep.q,deep.page);
 }
 function error(token,e,remote=false){
