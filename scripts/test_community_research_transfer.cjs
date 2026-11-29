@@ -50,7 +50,7 @@ const server=http.createServer((req,res)=>{
     assert.equal(await page.evaluate(()=>window.DD_COMMUNITY_FEATURES.researchPublishing),false);
     assert.equal(await page.evaluate(()=>typeof window.DDCommunityResearch),'undefined');
     assert.equal(new URL(page.url()).searchParams.has('dd_publication'),false);
-    assert.ok(!requests.some(url=>/\/rest\/v1\/.*dd_cr_/.test(url)));
+    assert.ok(!requests.some(url=>/\/rest\/v1\/.*dd_cr2_/.test(url)));
     console.log('PASS disabled Community Research deep link and no publication API requests at '+width+'px');
     await page.goto(base+'/index.html?dd_tab=originalResearchPage');
     await page.evaluate(row=>{
@@ -142,7 +142,7 @@ const server=http.createServer((req,res)=>{
       const reply=(data,status=200)=>new Response(data===null?null:JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
       if(!session||session.user.is_anonymous||headers.get('Authorization')!=='Bearer '+session.access_token)return reply({code:'42501'},403);
       const actor=session.user.id;
-      if(url.pathname==='/rest/v1/rpc/dd_cr_my_publications'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_my_publications'&&method==='POST'){
        if(json?.p_expected_account!==actor)return reply({code:'42501'},403);
        let mine=window.DDNativeAuthorRows.filter(x=>x.owner===actor).sort((a,b)=>b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));
        if(json.p_before_created&&json.p_before_id)mine=mine.filter(x=>x.created_at<json.p_before_created||(x.created_at===json.p_before_created&&x.id<json.p_before_id));
@@ -150,7 +150,7 @@ const server=http.createServer((req,res)=>{
        if(window.DDNativeHoldAuthor){await new Promise(resolve=>{window.DDNativeReleaseAuthor=resolve});}
        return reply(snapshot);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_withdraw'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_withdraw'&&method==='POST'){
        const chosen=window.DDNativeAuthorRows.find(x=>x.id===json?.p_id&&x.owner===actor);
        if(!chosen)return reply({code:'42501'},403);
        const rootId=chosen.revision_of||chosen.id;
@@ -160,7 +160,7 @@ const server=http.createServer((req,res)=>{
        window.DDNativeWithdrawWrites.push({actor,id:chosen.id,affected:chain.length});
        return reply(chain.length);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_emergency_target'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_emergency_target'&&method==='POST'){
        if(actor!==reviewOwner||json?.p_expected_account!==actor)return reply({code:'42501'},403);
        window.DDNativeEmergencyReads++;
        const target=window.DDNativeEmergency;
@@ -170,7 +170,7 @@ const server=http.createServer((req,res)=>{
        if(window.DDNativeHoldLookup)await new Promise(resolve=>{window.DDNativeReleaseLookup=resolve});
        return reply(snapshot);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_emergency_hide'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_emergency_hide'&&method==='POST'){
        const target=window.DDNativeEmergency;
        if(actor!==reviewOwner||json?.p_expected_account!==actor||target?.id!==json.p_id||target.status!=='published'||json.p_expected_round!==target.review_round||json.p_reason?.trim().length<8)return reply({code:'42501'},403);
        target.status='flagged';
@@ -179,25 +179,25 @@ const server=http.createServer((req,res)=>{
        window.DDNativeEmergencyWrites.push({id:target.id,actor,round:json.p_expected_round,reason:json.p_reason});
        return reply(true);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_comment_target'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_comment_target'&&method==='POST'){
        if(actor!==reviewOwner||json?.p_expected_account!==actor)return reply({code:'42501'},403);
        const c=window.DDNativeComments.find(x=>x.id===json.p_id&&x.status==='visible');
        if(!c)return reply(null);
        const {id,report_id,author_label,body_text,created_at}=c;
        return reply({id,report_id,author_label,body_text,created_at,title:window.DDNativeRows.find(x=>x.id===report_id)?.title});
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_comment_remove'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_comment_remove'&&method==='POST'){
        const c=window.DDNativeComments.find(x=>x.id===json.p_id&&x.report_id===json.p_report_id&&x.status==='visible');
        if(actor!==reviewOwner||json?.p_expected_account!==actor||!c||json.p_reason?.trim().length<8)return reply({code:'42501'},403);
        c.status='removed';window.DDNativeCommentRemovals.push({id:c.id,parent:c.report_id});return reply(true);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_moderation_queue'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_moderation_queue'&&method==='POST'){
        if(actor!==reviewOwner)return reply({code:'42501'},403);
        const snapshot=JSON.parse(JSON.stringify(window.DDNativeQueue));
        if(window.DDNativeHoldQueue){await new Promise(resolve=>{window.DDNativeReleaseQueue=resolve});}
        return reply(snapshot);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_review'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_review'&&method==='POST'){
        if(actor!==reviewOwner||!['restore','reject'].includes(json?.p_action)||!json?.p_reason)return reply({code:'42501'},403);
        const current=window.DDNativeQueue.find(item=>item.id===json.p_id);
        if(window.DDNativeAdvanceRoundOnReview&&current){current.review_round++;window.DDNativeAdvanceRoundOnReview=false;}
@@ -209,7 +209,7 @@ const server=http.createServer((req,res)=>{
       const target=json?.report_id||json?.p_id||url.searchParams.get('report_id')?.replace(/^eq\./,'');
       window.DDNativeWrites.push({method,path:url.pathname,actor,target});
       if(!window.DDNativeRows.some(r=>r.id===target&&r.status==='published'))return reply({code:'42501'},403);
-      if(url.pathname==='/rest/v1/dd_cr_reactions'){
+      if(url.pathname==='/rest/v1/dd_cr2_reactions'){
        const found=window.DDNativeReactions.find(r=>r.report_id===target&&r.member_id===actor);
        if(method==='POST'){
         if(found)return reply({code:'23505'},409);
@@ -219,12 +219,12 @@ const server=http.createServer((req,res)=>{
        else return reply({code:'unexpected'},400);
        return reply(null,204);
       }
-      if(url.pathname==='/rest/v1/dd_cr_comments'&&method==='POST'){
+      if(url.pathname==='/rest/v1/dd_cr2_comments'&&method==='POST'){
        if(window.DDNativeLimitCode){const code=window.DDNativeLimitCode;window.DDNativeLimitCode=null;return reply({code},code==='PT429'?429:409);}
        window.DDNativeComments.push({id:crypto.randomUUID(),report_id:target,status:'visible',author_label:'Fixture signed member',body_text:json.body_text,created_at:'2026-01-02T00:00:00Z',member_id:actor});
        return reply(null,204);
       }
-      if(url.pathname==='/rest/v1/rpc/dd_cr_flag'&&method==='POST'){
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_flag'&&method==='POST'){
        if(window.DDNativeFlags.some(r=>r.target===target&&r.actor===actor))return reply({accepted:false,hidden:false});
        window.DDNativeFlags.push({target,actor});
        return reply({accepted:true,hidden:false});
@@ -233,7 +233,7 @@ const server=http.createServer((req,res)=>{
      };
      window.supabase={createClient:()=>({
       from(name){
-       const tables={dd_cr_submissions:window.DDNativeRows,dd_cr_reactions:window.DDNativeReactions,dd_cr_comments:window.DDNativeComments};
+       const tables={dd_cr2_submissions:window.DDNativeRows,dd_cr2_reactions:window.DDNativeReactions,dd_cr2_comments:window.DDNativeComments};
        const profileTables=['research_documents','investigation_boards','dd_witness_reports','dd_public_names','research_document_trash','dd_public_witness_reports'];
        if(!tables[name]&&!profileTables.includes(name))throw Error('Unexpected table');
        let data=(tables[name]||[]).slice(),count=false;

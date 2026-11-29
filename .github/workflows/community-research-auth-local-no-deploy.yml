@@ -94,6 +94,14 @@ jobs:
           # GitHub-hosted Linux KVM only. No physical device, production app or remote backend.
           test -c /dev/kvm
           sudo chmod 666 /dev/kvm
+          # Latest emulator links PulseAudio even with -no-audio on the hosted runner.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0
+          qemu="$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+          ldd "$qemu" | tee "$RUNNER_TEMP/dd-cr-emulator-libs.log"
+          if grep -q 'not found' "$RUNNER_TEMP/dd-cr-emulator-libs.log"; then
+            echo "Missing emulator system dependency"; exit 1
+          fi
           emulator="$ANDROID_HOME/emulator/emulator"
           "$emulator" -version
           "$emulator" -accel-check

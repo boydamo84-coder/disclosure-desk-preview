@@ -56,7 +56,7 @@ function setRoute(id){
 }
 async function fetchPublic(id,full=false){
  if(!uuid.test(String(id||'')))return null;
- const query=db()?.from('dd_cr_submissions');
+ const query=db()?.from('dd_cr2_submissions');
  if(!query)throw Error('Research service unavailable');
  const {data,error}=await query.select(fields+(full?',body_text,references_text':'')).eq('id',id).eq('status','published').maybeSingle();
  if(error)throw Error('Research service unavailable');
@@ -97,9 +97,9 @@ async function memberRequest(token,method,path,payload){
  }finally{clearTimeout(timer);}
 }
 async function setReaction(token,id,value,stillBound){
- const filter='dd_cr_reactions?report_id=eq.'+id;
+ const filter='dd_cr2_reactions?report_id=eq.'+id;
  if(value===0)return memberRequest(token,'DELETE',filter);
- const result=await memberRequest(token,'POST','dd_cr_reactions?select=report_id,reaction',{report_id:id,reaction:value});
+ const result=await memberRequest(token,'POST','dd_cr2_reactions?select=report_id,reaction',{report_id:id,reaction:value});
  if(!result.ok&&result.code==='23505'){
   if(!stillBound())throw Error('Account changed during reaction');
   return memberRequest(token,'PATCH',filter,{reaction:value});
@@ -178,8 +178,8 @@ function mountFeedback(article,id,current){
    // No awaited work between the final identity check and issuing the request.
    sent=true;
    const result=kind==='reaction'?await setReaction(verified.token,id,value,()=>active()&&authEpoch===intended.gen)
-    :kind==='comment'?await memberRequest(verified.token,'POST','dd_cr_comments?select=id,author_label,body_text,status',{report_id:id,body_text:value})
-    :await memberRequest(verified.token,'POST','rpc/dd_cr_flag',{p_id:id,p_reason:value});
+    :kind==='comment'?await memberRequest(verified.token,'POST','dd_cr2_comments?select=id,author_label,body_text,status',{report_id:id,body_text:value})
+    :await memberRequest(verified.token,'POST','rpc/dd_cr2_flag',{p_id:id,p_reason:value});
    if(!active()||authEpoch!==intended.gen)return;
    if(!result.ok){
     actionStatus.textContent=result.code==='PT429'?'Safety limit reached. Please try again later.':result.code==='PT409'?'This comment was already posted recently. Please avoid duplicates.':'Action rejected. Check your membership or try again later.';return;
@@ -202,7 +202,7 @@ function mountFeedback(article,id,current){
   }finally{actionBusy=false;updateActions();}
  }
  const count=async reaction=>{
-  const {count,error}=await db().from('dd_cr_reactions')
+  const {count,error}=await db().from('dd_cr2_reactions')
    .select('reaction',{count:'exact',head:true}).eq('report_id',id).eq('reaction',reaction);
   if(error||!Number.isSafeInteger(count)||count<0)throw Error('Feedback unavailable');
   return count;
@@ -214,7 +214,7 @@ function mountFeedback(article,id,current){
   try{
    if(!await stillPublic())return;
    const [likes,dislikes,response]=await Promise.all([count(1),count(-1),
-    db().from('dd_cr_comments').select('id,author_label,body_text,created_at,status')
+    db().from('dd_cr2_comments').select('id,author_label,body_text,created_at,status')
      .eq('report_id',id).eq('status','visible').order('created_at',{ascending:true}).order('id',{ascending:true}).range(offset,offset+19)
    ]);
    if(response.error||!Array.isArray(response.data))throw Error('Feedback unavailable');
@@ -273,7 +273,7 @@ async function list(append=false){
  if(!append){offset=0;results.replaceChildren()}
  say('Loading published research…');
  try{
-  let query=db()?.from('dd_cr_submissions');
+  let query=db()?.from('dd_cr2_submissions');
   if(!query)throw Error('Research service unavailable');
   query=query.select(fields).eq('status','published').order('created_at',{ascending:false}).order('id',{ascending:false});
   const q=$('ddCRSearch').value.trim().replace(/[%_\\]/g,' ').trim(),category=$('ddCRCategory').value;
@@ -348,7 +348,7 @@ function mountModeration(){
    revision_of:row.revision_of,review_round:row.review_round,flag_count:row.flag_count,flag_reasons:row.flag_reasons.slice(),emergency_reason:row.emergency_reason};
  }
  async function readQueue(identity){
-  const result=await memberRequest(identity.token,'POST','rpc/dd_cr_moderation_queue',{});
+  const result=await memberRequest(identity.token,'POST','rpc/dd_cr2_moderation_queue',{});
   if(!result.ok||!Array.isArray(result.data)||result.data.length>30)throw Error('Owner queue unavailable');
   const items=result.data.map(project);
   if(new Set(items.map(x=>x.id)).size!==items.length)throw Error('Invalid moderation queue');
@@ -384,7 +384,7 @@ function mountModeration(){
  }
  lookupInput.addEventListener('input',()=>{++lookupRev;subject.replaceChildren();emergencyNotice.textContent='Find the exact published version before placing a hold.';});
  async function readTarget(identity,id,isComment=false){
-  const r=await memberRequest(identity.token,'POST',isComment?'rpc/dd_cr_comment_target':'rpc/dd_cr_emergency_target',{p_id:id,p_expected_account:identity.id});
+  const r=await memberRequest(identity.token,'POST',isComment?'rpc/dd_cr2_comment_target':'rpc/dd_cr2_emergency_target',{p_id:id,p_expected_account:identity.id});
   if(!r.ok)throw Error('Owner lookup denied');
   const item=r.data;
   if(item===null)return null;
@@ -438,7 +438,7 @@ function mountModeration(){
      const verified=await verifiedMember();if(!current())return;
      if(!same(verified,expected)){close();return;}
      sent=true;
-     const result=await memberRequest(verified.token,'POST',isComment?'rpc/dd_cr_comment_remove':'rpc/dd_cr_emergency_hide',isComment?{p_id:item.id,p_report_id:item.report_id,p_expected_account:verified.id,p_reason:explanation}:{p_id:item.id,p_expected_account:verified.id,p_expected_round:item.review_round,p_reason:explanation});
+     const result=await memberRequest(verified.token,'POST',isComment?'rpc/dd_cr2_comment_remove':'rpc/dd_cr2_emergency_hide',isComment?{p_id:item.id,p_report_id:item.report_id,p_expected_account:verified.id,p_reason:explanation}:{p_id:item.id,p_expected_account:verified.id,p_expected_round:item.review_round,p_reason:explanation});
      if(!current())return;
      const after=await verifiedMember();if(!current())return;
      if(!same(after,expected)){close();return;}
@@ -490,7 +490,7 @@ function mountModeration(){
     const verified=await verifiedMember();if(!active(ticket))return;
     if(!same(verified,identity)){close();return;}
     sent=true;
-    const result=await memberRequest(verified.token,'POST','rpc/dd_cr_review',{p_id:item.id,p_action:action,p_reason:reason,p_expected_round:item.review_round});
+    const result=await memberRequest(verified.token,'POST','rpc/dd_cr2_review',{p_id:item.id,p_action:action,p_reason:reason,p_expected_round:item.review_round});
     if(!active(ticket))return;
     const after=await verifiedMember();if(!active(ticket))return;
     if(!same(after,identity)){close();return;}
@@ -549,7 +549,7 @@ function mountAuthor(){
    revision_of:row.revision_of,created_at:row.created_at,has_active_successor:row.has_active_successor};
  }
  async function readMine(identity,cursor){
-  const result=await memberRequest(identity.token,'POST','rpc/dd_cr_my_publications',{
+  const result=await memberRequest(identity.token,'POST','rpc/dd_cr2_my_publications',{
    p_expected_account:identity.id,p_before_created:cursor?.created_at??null,p_before_id:cursor?.id??null});
   if(!result.ok||!Array.isArray(result.data)||result.data.length>21)throw Error('Author list unavailable');
   const items=result.data.map(project);
@@ -654,7 +654,7 @@ function mountAuthor(){
     try{
      const verified=await currentItem(item,identity,cursor,ticket);if(!verified||!active(ticket))return;
      sent=true;
-     const result=await memberRequest(verified.token,'POST','rpc/dd_cr_withdraw',{p_id:item.id,p_reason:explanation});
+     const result=await memberRequest(verified.token,'POST','rpc/dd_cr2_withdraw',{p_id:item.id,p_reason:explanation});
      if(!active(ticket))return;
      const after=await verifiedMember();if(!active(ticket))return;
      if(!same(after,identity)){close();return;}

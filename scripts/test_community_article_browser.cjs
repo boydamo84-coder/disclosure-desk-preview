@@ -13,7 +13,7 @@ const id='7d4e05c0-6329-4ee0-b62f-307cae42740f',pub='2a2299cb-a794-4060-a0df-3cb
    await page.route('**/*',async route=>{
     const req=route.request(),url=new URL(req.url());
     if(url.origin==='http://127.0.0.1:8766'&&url.pathname==='/')return route.fulfill({contentType:'text/html',body:'<!doctype html><html><body><div id="wne-file-menu"></div><div id="reader"></div></body></html>'});
-    if(url.origin==='http://127.0.0.1:8766'&&url.pathname==='/rest/v1/dd_cr_submissions'){
+    if(url.origin==='http://127.0.0.1:8766'&&url.pathname==='/rest/v1/dd_cr2_submissions'){
      const body=req.postDataJSON();submitted++;
      assert.equal(body.expected_account,id);assert.equal(body.consent,true);assert.equal(body.title,'Fixture research');assert.ok(body.body_text.startsWith(prefix));assert.ok(!body.body_text.includes('private sentinel'));assert.ok(!body.body_text.includes('onerror'));assert.ok(!body.body_text.includes('BAD_SCRIPT'));assert.ok(!body.body_text.includes('PRIVATE_IMAGE'));assert.ok(body.body_text.includes('table'));assert.ok(body.body_text.includes('strong'));assert.ok(body.body_text.includes('Evidence'));
      assert.ok(req.headers().authorization==='Bearer fixture-only');

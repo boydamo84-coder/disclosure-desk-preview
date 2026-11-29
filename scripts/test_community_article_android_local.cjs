@@ -46,7 +46,7 @@ async function api(path,{token,method='GET',body}={}){
   res.setHeader('Cache-Control','no-store');
   if(req.method==='GET'&&url==='/'){res.setHeader('Content-Type','text/html');return res.end(html);}
   if(req.method==='GET'&&staticFiles[url]){res.setHeader('Content-Type','application/javascript');return res.end(fs.readFileSync(staticFiles[url]));}
-  if(!((req.method==='GET'&&url==='/auth/v1/user')||(req.method==='POST'&&url==='/rest/v1/dd_cr_submissions?select=id,status,version_no'))||req.headers.authorization!=='Bearer '+token||req.headers.apikey!==key)return res.writeHead(403).end();
+  if(!((req.method==='GET'&&url==='/auth/v1/user')||(req.method==='POST'&&url==='/rest/v1/dd_cr2_submissions?select=id,status,version_no'))||req.headers.authorization!=='Bearer '+token||req.headers.apikey!==key)return res.writeHead(403).end();
   try{
    let payload;
    if(req.method==='POST'){
@@ -88,7 +88,7 @@ async function api(path,{token,method='GET',body}={}){
   await page.getByRole('heading',{name:'Published',exact:true}).waitFor({timeout:20000});
   assert.equal(proxyError,null);assert.equal(writes,1);
   const link=await page.getByRole('link',{name:'View published article'}).getAttribute('href');
-  const rows=await api('/rest/v1/dd_cr_submissions?select=id,title,status,body_text,references_text,author_label&title=eq.'+encodeURIComponent(androidTitle));
+  const rows=await api('/rest/v1/dd_cr2_submissions?select=id,title,status,body_text,references_text,author_label&title=eq.'+encodeURIComponent(androidTitle));
   assert.equal(rows.length,1);assert.equal(rows[0].status,'published');assert.equal(rows[0].author_label,'FixtureAndroid');
   assert.ok(rows[0].body_text.includes('evidence')&&rows[0].body_text.includes('table')&&!rows[0].body_text.includes('SENTINEL'));
   assert.equal(rows[0].references_text,'Example source | https://example.org/report');

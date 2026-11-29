@@ -18,10 +18,10 @@ assert.ok(typeof key==='string'&&key.length>20,'Local guest key missing');
 const emailName=label=>label+'-'+randomUUID()+'@example.com';
 async function call(path,{token,method='GET',body,headers={}}={}){
  // Strict loopback integration-test routes. Never accept an arbitrary service URL.
- const restRead=method==='GET'&&path.startsWith('/rest/v1/dd_cr_submissions?');
- const draftTest=method==='POST'&&['/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr_withdraw','/rest/v1/rpc/dd_cr_flag','/rest/v1/rpc/dd_cr_review','/rest/v1/rpc/dd_cr_moderation_queue','/rest/v1/rpc/dd_cr_emergency_target','/rest/v1/rpc/dd_cr_emergency_hide','/rest/v1/rpc/dd_cr_my_publications','/rest/v1/rpc/dd_cr_comment_target','/rest/v1/rpc/dd_cr_comment_remove'].includes(path);
+ const restRead=method==='GET'&&path.startsWith('/rest/v1/dd_cr2_submissions?');
+ const draftTest=method==='POST'&&['/rest/v1/dd_cr2_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr2_withdraw','/rest/v1/rpc/dd_cr2_flag','/rest/v1/rpc/dd_cr2_review','/rest/v1/rpc/dd_cr2_moderation_queue','/rest/v1/rpc/dd_cr2_emergency_target','/rest/v1/rpc/dd_cr2_emergency_hide','/rest/v1/rpc/dd_cr2_my_publications','/rest/v1/rpc/dd_cr2_comment_target','/rest/v1/rpc/dd_cr2_comment_remove'].includes(path);
  const engagementTest=['GET','HEAD','POST','PATCH','DELETE'].includes(method)&&
-  (path.startsWith('/rest/v1/dd_cr_reactions?')||path.startsWith('/rest/v1/dd_cr_comments?'));
+  (path.startsWith('/rest/v1/dd_cr2_reactions?')||path.startsWith('/rest/v1/dd_cr2_comments?'));
  assert.ok(path.startsWith('/auth/v1/')||restRead||draftTest||engagementTest,'Unexpected local fixture route');
  const auth=token||(!key.startsWith('sb_')?key:null);
  let res;
@@ -50,7 +50,7 @@ function sql(input){
  if(r.status!==0)throw Error('Disposable local SQL fixture failed: '+String(r.stderr||r.error||'').slice(0,1200));
 }
 async function read(token,fields='id,title,status',headers={}){
- return call('/rest/v1/dd_cr_submissions?select='+encodeURIComponent(fields)+'&order=title.asc',{token,headers});
+ return call('/rest/v1/dd_cr2_submissions?select='+encodeURIComponent(fields)+'&order=title.asc',{token,headers});
 }
 function rows(response,expected,label){
  assert.ok(response.ok,label+' read failed: '+response.status);
@@ -67,17 +67,24 @@ function rows(response,expected,label){
  alter table public.dd_public_names enable row level security;
  revoke all on public.dd_public_names from public,anon,authenticated;
  insert into public.dd_public_names values ('${owner.id}','FixtureAuthor',true),('${reader.id}','FixtureReader',true),('${privateMember.id}','FixturePrivate',false);
+ create schema dd_cr_private;
+ create table dd_cr_private.pilot_members(user_id uuid primary key);
+ create table public.dd_cr_comments(id uuid primary key,paper_id uuid not null,body text not null);
+ insert into public.dd_cr_comments values('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222','Legacy fictional pilot');
+ create function public.dd_cr_pilot_status() returns text language sql as $$select 'legacy'::text$$;
  `+fs.readFileSync('docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql','utf8'));
+ sql("do $$ begin if (select body from public.dd_cr_comments) <> 'Legacy fictional pilot' or public.dd_cr_pilot_status() <> 'legacy' then raise exception 'Legacy fixture changed'; end if; end $$;");
+ console.log('PASS separate article namespace and unchanged legacy fixture');
  // The local SQL admin seeds only synthetic test rows under the fixture identity.
  // The actual API below authenticates with real Auth-issued JWTs, not fixture claims.
  sql(`begin;
- update dd_cr_private.publication_settings set enabled=true;
+ update dd_cr2_private.publication_settings set enabled=true;
  select set_config('request.jwt.claims',jsonb_build_object('sub','${owner.id}','role','authenticated','is_anonymous',false)::text,true);
  set local role authenticated;
- insert into public.dd_cr_submissions(title,abstract,category,body_text,consent)
+ insert into public.dd_cr2_submissions(title,abstract,category,body_text,consent)
  values ('Fixture published','Summary','Case analysis','Fictional text',true),('Fixture withdrawn','Summary','Case analysis','Fictional text',true);
  reset role;
- update public.dd_cr_submissions set status='withdrawn' where title='Fixture withdrawn';
+ update public.dd_cr2_submissions set status='withdrawn' where title='Fixture withdrawn';
  commit;
  notify pgrst,'reload schema';
  `);
@@ -99,7 +106,7 @@ function rows(response,expected,label){
   for(const field of ['author_id','request_token','expected_account']){
    assert.equal((await read(token,field)).ok,false,'Private column must be denied: '+field);
   }
-  assert.equal((await read(token,'id',{'Accept-Profile':'dd_cr_private'})).ok,false,'Private schema must remain outside the API');
+  assert.equal((await read(token,'id',{'Accept-Profile':'dd_cr2_private'})).ok,false,'Private schema must remain outside the API');
  }
  console.log('PASS genuine local Auth users, guest/member/author/anonymous visibility, invalid credentials, private column and schema denial');
  // Use the actual six-field W.NE projection, but only with fictional text and
@@ -113,7 +120,7 @@ function rows(response,expected,label){
  assert.deepEqual(Object.keys(reviewed),['title','abstract','category','body_text','references_text','consent']);
  assert.ok(!JSON.stringify(reviewed).includes('EXCLUDED_PRIVATE'));
  const testAttempt={...reviewed,request_token:randomUUID(),expected_account:owner.id};
- const submit=(actor,body)=>call('/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no',{
+ const submit=(actor,body)=>call('/rest/v1/dd_cr2_submissions?select=id,title,status,author_label,version_no',{
   token:actor?.token,method:'POST',body,headers:{Prefer:'return=representation'}
  });
  const denied=async(actor,body,label)=>{
@@ -149,7 +156,7 @@ function rows(response,expected,label){
  assert.ok(list.ok&&Array.isArray(list.data),'Post-submission read failed');
  assert.equal(list.data.filter(x=>x.title===reviewed.title).length,1);
  assert.equal(list.data.filter(x=>x.title===raced.title).length,1);
- const withdraw=actor=>call('/rest/v1/rpc/dd_cr_withdraw',{token:actor?.token,method:'POST',body:{p_id:report.id,p_reason:'Fictional acceptance test withdrawal'}});
+ const withdraw=actor=>call('/rest/v1/rpc/dd_cr2_withdraw',{token:actor?.token,method:'POST',body:{p_id:report.id,p_reason:'Fictional acceptance test withdrawal'}});
  assert.equal((await withdraw(null)).ok,false,'Guest withdrawal denied');
  assert.equal((await withdraw(reader)).ok,false,'Other member withdrawal denied');
  const removed=await withdraw(owner);
@@ -236,13 +243,13 @@ function rows(response,expected,label){
  // fixture requests only; no production member-action client is installed.
  const sharedId=race.find(x=>x.ok).data[0].id;
  assert.ok(idPattern.test(sharedId),'Invalid local shared report ID');
- const reactionPath='/rest/v1/dd_cr_reactions?report_id=eq.'+sharedId+'&select=report_id,reaction';
- const commentPath='/rest/v1/dd_cr_comments?report_id=eq.'+sharedId+'&select=id,author_label,body_text,status';
+ const reactionPath='/rest/v1/dd_cr2_reactions?report_id=eq.'+sharedId+'&select=report_id,reaction';
+ const commentPath='/rest/v1/dd_cr2_comments?report_id=eq.'+sharedId+'&select=id,author_label,body_text,status';
  // Use minimal mutation responses: a public re-read proves the visible result
  // without requiring privileges on internal/defaulted columns to return rows.
- const addReaction=(actor,reaction)=>call('/rest/v1/dd_cr_reactions?select=report_id,reaction',{token:actor?.token,method:'POST',headers:{Prefer:'return=minimal'},body:{report_id:sharedId,reaction}});
+ const addReaction=(actor,reaction)=>call('/rest/v1/dd_cr2_reactions?select=report_id,reaction',{token:actor?.token,method:'POST',headers:{Prefer:'return=minimal'},body:{report_id:sharedId,reaction}});
  const reactionRead=()=>call(reactionPath);
- const addComment=(actor,body)=>call('/rest/v1/dd_cr_comments?select=id,author_label,body_text,status',{token:actor?.token,method:'POST',headers:{Prefer:'return=minimal'},body:{report_id:sharedId,...body}});
+ const addComment=(actor,body)=>call('/rest/v1/dd_cr2_comments?select=id,author_label,body_text,status',{token:actor?.token,method:'POST',headers:{Prefer:'return=minimal'},body:{report_id:sharedId,...body}});
  const okEngagement=(result,label)=>assert.ok(result.ok,label+' (HTTP '+result.status+'; '+String(result.data?.code||'')+' '+String(result.data?.message||'').slice(0,180)+')');
  for(const actor of [null,anonymous]){
   assert.equal((await addReaction(actor,1)).ok,false,'Guest/anonymous reaction denied');
@@ -261,18 +268,18 @@ function rows(response,expected,label){
  assert.deepEqual(reactions.data.map(x=>x.reaction).sort(),[-1,1]);
  const count=await call(reactionPath+'&reaction=eq.1',{method:'HEAD',headers:{Prefer:'count=exact'}});
  assert.ok(count.ok&&count.contentRange?.endsWith('/1'),'Public exact like total must be one');
- assert.equal((await call('/rest/v1/dd_cr_reactions?select=member_id&report_id=eq.'+sharedId)).ok,false,'Private voter identity denied');
+ assert.equal((await call('/rest/v1/dd_cr2_reactions?select=member_id&report_id=eq.'+sharedId)).ok,false,'Private voter identity denied');
  const comment=await addComment(reader,{body_text:'Fictional visible comment <b>literal</b>'});
  okEngagement(comment,'Valid member comment must succeed');
  const comments=await call(commentPath);
  assert.ok(comments.ok&&comments.data?.length===1);
  assert.equal(comments.data[0].author_label,'FixtureReader');
  assert.equal(comments.data[0].body_text,'Fictional visible comment <b>literal</b>');
- assert.equal((await call('/rest/v1/dd_cr_comments?select=member_id&report_id=eq.'+sharedId)).ok,false,'Private commenter identity denied');
+ assert.equal((await call('/rest/v1/dd_cr2_comments?select=member_id&report_id=eq.'+sharedId)).ok,false,'Private commenter identity denied');
  const cleared=await call(reactionPath,{token:reader.token,method:'DELETE',headers:{Prefer:'return=minimal'}});
  okEngagement(cleared,'Genuine member reaction clear must succeed');
  assert.deepEqual((await reactionRead()).data.map(x=>x.reaction),[1]);
- const removal=await call('/rest/v1/rpc/dd_cr_withdraw',{token:owner.token,method:'POST',body:{p_id:sharedId,p_reason:'Fictional engagement visibility test'}});
+ const removal=await call('/rest/v1/rpc/dd_cr2_withdraw',{token:owner.token,method:'POST',body:{p_id:sharedId,p_reason:'Fictional engagement visibility test'}});
  assert.ok(removal.ok&&removal.data===1,'Owner withdrawal must hide engagement target');
  assert.deepEqual((await reactionRead()).data,[]);
  assert.deepEqual((await call(commentPath)).data,[]);
@@ -281,7 +288,7 @@ function rows(response,expected,label){
  console.log('PASS genuine local reaction/member uniqueness/change/clear, public total, comment identity, private member columns and hidden-report engagement denial');
  // Real Auth threshold acceptance against the existing draft moderation functions.
  const flagId=fromBrowser[0].id;
- const flag=(actor)=>call('/rest/v1/rpc/dd_cr_flag',{token:actor?.token,method:'POST',body:{p_id:flagId,p_reason:'Fictional moderation concern'}});
+ const flag=(actor)=>call('/rest/v1/rpc/dd_cr2_flag',{token:actor?.token,method:'POST',body:{p_id:flagId,p_reason:'Fictional moderation concern'}});
  for(const forbidden of [null,anonymous,reader])assert.equal((await flag(forbidden)).ok,false,'Guest, anonymous and self-flag denied');
  const additional=[];
  for(let i=0;i<3;i++)additional.push(await identity('flagger'+i));
@@ -299,14 +306,14 @@ function rows(response,expected,label){
  }
  const moderation=await identity('moderator');
  sql("insert into public.dd_forum_owner_admins values ('"+moderation.id+"')");
- const queue=actor=>call('/rest/v1/rpc/dd_cr_moderation_queue',{token:actor?.token,method:'POST',body:{}});
+ const queue=actor=>call('/rest/v1/rpc/dd_cr2_moderation_queue',{token:actor?.token,method:'POST',body:{}});
  for(const actor of [null,anonymous,owner,reader])assert.equal((await queue(actor)).ok,false,'Guest/anonymous/non-owner queue denied');
  const queued=await queue(moderation);okEngagement(queued,'Genuine moderator queue');
  assert.ok(Array.isArray(queued.data)&&queued.data.some(row=>row.id===flagId&&row.flag_count===5));
  const queuedCase=queued.data.find(row=>row.id===flagId);
  assert.deepEqual(Object.keys(queuedCase).sort(),['id','author_label','title','abstract','category','body_text','references_text','version_no','revision_of','created_at','review_round','flag_count','flag_reasons','emergency_reason'].sort(),'Explicit moderation projection only');
  assert.equal(queuedCase.flag_reasons.length,5);assert.equal(queuedCase.review_round,1);
- const restore=(actor,round=queuedCase.review_round)=>call('/rest/v1/rpc/dd_cr_review',{token:actor?.token,method:'POST',body:{p_id:flagId,p_action:'restore',p_reason:'Fictional review completed',p_expected_round:round}});
+ const restore=(actor,round=queuedCase.review_round)=>call('/rest/v1/rpc/dd_cr2_review',{token:actor?.token,method:'POST',body:{p_id:flagId,p_action:'restore',p_reason:'Fictional review completed',p_expected_round:round}});
  assert.equal((await restore(owner)).ok,false,'Non-moderator restore denied');
  console.log('CHECK genuine simultaneous moderation decisions');
  const simultaneous=await Promise.all([restore(moderation),restore(moderation)]);
@@ -322,7 +329,7 @@ function rows(response,expected,label){
  const reflaggedCase=reflagged.data.find(x=>x.id===flagId);
  assert.equal(reflaggedCase.review_round,2);
  assert.deepEqual(reflaggedCase.flag_reasons,queuedCase.flag_reasons,'Identical reasons may recur in a different round');
- const reject=(actor,round=reflaggedCase.review_round)=>call('/rest/v1/rpc/dd_cr_review',{token:actor?.token,method:'POST',body:{p_id:flagId,p_action:'reject',p_reason:'Fictional rejection after fresh review',p_expected_round:round}});
+ const reject=(actor,round=reflaggedCase.review_round)=>call('/rest/v1/rpc/dd_cr2_review',{token:actor?.token,method:'POST',body:{p_id:flagId,p_action:'reject',p_reason:'Fictional rejection after fresh review',p_expected_round:round}});
  assert.equal((await restore(moderation,1)).ok,false,'Old restore cannot change re-flagged report');
  assert.equal((await reject(moderation,1)).ok,false,'Old rejection cannot change re-flagged report');
  assert.equal((await reject(moderation,null)).ok,false,'Missing round denied');
@@ -338,7 +345,7 @@ function rows(response,expected,label){
  console.log('PASS genuine local five distinct flags, duplicate/self denial, private moderator queue, restoration and fresh flag round');
 
  // Genuine isolated author-list and existing revision/withdrawal API acceptance.
- const mine=(actor,expected=actor?.id,cursor=null)=>call('/rest/v1/rpc/dd_cr_my_publications',{
+ const mine=(actor,expected=actor?.id,cursor=null)=>call('/rest/v1/rpc/dd_cr2_my_publications',{
   token:actor?.token,method:'POST',body:{p_expected_account:expected??null,p_before_created:cursor?.created_at??null,p_before_id:cursor?.id??null}
  });
  const mineKeys=['id','title','author_label','category','status','version_no','revision_of','created_at','has_active_successor'].sort();
@@ -368,7 +375,7 @@ function rows(response,expected,label){
  const cursor=withRevision.data[0],older=await mine(owner,owner.id,cursor);
  okEngagement(older,'Keyset author list cursor');
  assert.deepEqual(older.data.map(x=>x.id),withRevision.data.slice(1).map(x=>x.id),'Cursor excludes only the preceding page boundary');
- const withdrawChain=actor=>call('/rest/v1/rpc/dd_cr_withdraw',{token:actor?.token,method:'POST',body:{p_id:revision.id,p_reason:'Fictional version chain withdrawal'}});
+ const withdrawChain=actor=>call('/rest/v1/rpc/dd_cr2_withdraw',{token:actor?.token,method:'POST',body:{p_id:revision.id,p_reason:'Fictional version chain withdrawal'}});
  assert.equal((await withdrawChain(reader)).ok,false,'Another account cannot withdraw the chain');
  const withdrawn=await withdrawChain(owner);okEngagement(withdrawn,'Genuine author chain withdrawal');assert.equal(withdrawn.data,2);
  const publicAfter=await read();assert.ok(!publicAfter.data.some(x=>[parent.id,revision.id].includes(x.id)));
@@ -392,8 +399,8 @@ function rows(response,expected,label){
  console.log('PASS genuine formatted submission, server grammar/URL rejection and exact public snapshot');
  // Real Auth emergency moderation on a zero-flag research version.
  sql("insert into public.dd_forum_owner_admins values ('"+moderation.id+"')");
- const target=(actor,account=actor?.id)=>call('/rest/v1/rpc/dd_cr_emergency_target',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id}});
- const hide=(actor,round=1,reason='Fictional emergency privacy review',account=actor?.id)=>call('/rest/v1/rpc/dd_cr_emergency_hide',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id,p_expected_round:round,p_reason:reason}});
+ const target=(actor,account=actor?.id)=>call('/rest/v1/rpc/dd_cr2_emergency_target',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id}});
+ const hide=(actor,round=1,reason='Fictional emergency privacy review',account=actor?.id)=>call('/rest/v1/rpc/dd_cr2_emergency_hide',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id,p_expected_round:round,p_reason:reason}});
  for(const actor of [null,anonymous,reader,richMember]){assert.equal((await target(actor)).ok,false);assert.equal((await hide(actor)).ok,false);}
  assert.equal((await target(moderation,reader.id)).ok,false);
  const preview=await target(moderation);okEngagement(preview,'Owner target lookup');
@@ -407,7 +414,7 @@ function rows(response,expected,label){
  assert.equal((await target(moderation)).data,null);
  const held=(await queue(moderation)).data.find(x=>x.id===richId);assert.equal(held.flag_count,0);
  assert.equal(held.emergency_reason,'Fictional emergency privacy review');assert.deepEqual(held.flag_reasons,[]);
- const emergencyRestore=await call('/rest/v1/rpc/dd_cr_review',{token:moderation.token,method:'POST',body:{p_id:richId,p_action:'restore',p_reason:'Fictional review resolved',p_expected_round:1}});
+ const emergencyRestore=await call('/rest/v1/rpc/dd_cr2_review',{token:moderation.token,method:'POST',body:{p_id:richId,p_action:'restore',p_reason:'Fictional review resolved',p_expected_round:1}});
  okEngagement(emergencyRestore,'Restore emergency hold');assert.equal((await target(moderation)).data.review_round,2);
  assert.equal((await hide(moderation,1)).ok,false,'Old hold cannot hide restored version');
  assert.ok((await read()).data.some(x=>x.id===richId));
@@ -416,7 +423,7 @@ function rows(response,expected,label){
  console.log('PASS genuine Auth emergency exact target, account/round/reason gates, concurrent hold once, zero-flag visibility, restore and owner revocation');
 
  // Concurrent genuine Auth engagement safety and exact owner comment removal.
- const commentsPath='/rest/v1/dd_cr_comments?select=id,report_id,author_label,body_text,created_at,status';
+ const commentsPath='/rest/v1/dd_cr2_comments?select=id,report_id,author_label,body_text,created_at,status';
  const postComment=(actor,body)=>call(commentsPath,{token:actor.token,method:'POST',body:{report_id:richId,body_text:body},headers:{Prefer:'return=representation'}});
  const firstComment=await postComment(richMember,'Fictional comment one');okEngagement(firstComment,'First comment');
  assert.equal((await postComment(richMember,'  FICTIONAL   COMMENT ONE  ')).status,409);
@@ -424,7 +431,7 @@ function rows(response,expected,label){
  assert.equal(burst.filter(x=>x.ok).length,4);assert.equal(burst.filter(x=>x.status===429).length,1);
  assert.equal((await postComment(moderation,'No public username fixture')).status,403,'Moderator without public username cannot comment');
  const independent=await postComment(reader,'Independent fictional member comment');okEngagement(independent,'Independent comment');
- const limitedReactionPath='/rest/v1/dd_cr_reactions?report_id=eq.'+richId;
+ const limitedReactionPath='/rest/v1/dd_cr2_reactions?report_id=eq.'+richId;
  const react=(method,reaction)=>call(limitedReactionPath,{token:richMember.token,method,body:method==='POST'?{report_id:richId,reaction}:method==='PATCH'?{reaction}:undefined});
  okEngagement(await react('POST',1),'First reaction');
  for(let i=0;i<11;i++)okEngagement(await react('PATCH',i%2?1:-1),'Allowed reaction change');
@@ -433,8 +440,8 @@ function rows(response,expected,label){
  assert.equal((await react('POST',1)).status,429);
  const commentId=firstComment.data[0].id;
  sql("insert into public.dd_forum_owner_admins values ('"+moderation.id+"')");
- const commentTarget=(actor,expected=actor?.id)=>call('/rest/v1/rpc/dd_cr_comment_target',{token:actor?.token,method:'POST',body:{p_id:commentId,p_expected_account:expected||moderation.id}});
- const removeComment=(actor,parent=richId,expected=actor?.id,reason='Fictional privacy concern')=>call('/rest/v1/rpc/dd_cr_comment_remove',{token:actor?.token,method:'POST',body:{p_id:commentId,p_report_id:parent,p_expected_account:expected||moderation.id,p_reason:reason}});
+ const commentTarget=(actor,expected=actor?.id)=>call('/rest/v1/rpc/dd_cr2_comment_target',{token:actor?.token,method:'POST',body:{p_id:commentId,p_expected_account:expected||moderation.id}});
+ const removeComment=(actor,parent=richId,expected=actor?.id,reason='Fictional privacy concern')=>call('/rest/v1/rpc/dd_cr2_comment_remove',{token:actor?.token,method:'POST',body:{p_id:commentId,p_report_id:parent,p_expected_account:expected||moderation.id,p_reason:reason}});
  for(const actor of [null,anonymous,reader,richMember]){assert.equal((await commentTarget(actor)).ok,false);assert.equal((await removeComment(actor)).ok,false)}
  assert.equal((await commentTarget(moderation,reader.id)).ok,false);
  const ct=await commentTarget(moderation);okEngagement(ct,'Exact comment lookup');

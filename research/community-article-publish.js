@@ -95,7 +95,7 @@
       if(pending(actor.id)!==request_token)throw Error('Unable to protect this submission from accidental retry.');
       const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
       sent=true;let response;
-      try{response=await fetch(new URL('/rest/v1/dd_cr_submissions?select=id,status,version_no',origin),{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',signal:controller.signal,headers:{apikey:cfg.publishableKey,Authorization:'Bearer '+current.token,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({...exact,request_token,expected_account:actor.id})});}
+      try{response=await fetch(new URL('/rest/v1/dd_cr2_submissions?select=id,status,version_no',origin),{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',signal:controller.signal,headers:{apikey:cfg.publishableKey,Authorization:'Bearer '+current.token,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({...exact,request_token,expected_account:actor.id})});}
       finally{clearTimeout(timer);}
       if(response.status>=500||response.status===408||response.status===409)throw Error('Unconfirmed result');
       if(!response.ok){localStorage.removeItem(dayKey(actor.id));sent=false;throw Error('Submission rejected by the server. Check your public username, content or daily limit.');}
