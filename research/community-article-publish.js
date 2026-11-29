@@ -51,7 +51,7 @@
     const status=el('p');status.setAttribute('role','status');
     const preview=el('section');preview.hidden=true;preview.style.cssText='border:1px solid #977f55;border-radius:8px;margin:12px 0;padding:10px;max-height:42vh;overflow:auto';
     const consent=el('input');consent.type='checkbox';
-    const agree=el('label');agree.style.cssText='display:block;margin:12px 0';agree.hidden=true;agree.append(consent,document.createTextNode(' I confirm this exact preview is public, my username will be shown, I own or have permission to publish the content, and it contains no confidential or unnecessary personal information.'));
+    const agree=el('label');agree.style.cssText='display:block;margin:12px 0';agree.hidden=true;agree.append(consent,document.createTextNode(' I confirm this exact preview is public, my username will be shown, I own or have permission to publish the content, it contains no confidential or unnecessary personal information, and I accept the Community Rules and Terms of Service.'));
     let reviewed=null,busy=false;
     const close=action('Close',()=>dialog.close());
     const publish=action('Publish to Community',()=>void submit());publish.disabled=true;
@@ -77,7 +77,8 @@
     const fields=[title,abstract,category,refs,...choices.map(c=>c.checked)];
     for(const f of fields)f.addEventListener('input',()=>{reviewed=null;preview.hidden=true;agree.hidden=true;consent.checked=false;publish.disabled=true;status.textContent='Generate a fresh preview after editing.';});
     consent.onchange=()=>{publish.disabled=!reviewed||!consent.checked||busy;};
-    dialog.append(review,status,preview,agree,publish,close);
+    const policy=el('p');for(const [name,path] of [['Community Rules','/community-rules'],['Terms of Service','/terms'],['Privacy Policy','/privacy']]){const link=el('a',name);link.href=path;link.target='_blank';link.rel='noopener noreferrer';policy.append(link,document.createTextNode(' · '));}
+    dialog.append(review,status,preview,policy,agree,publish,close);
     // Only an opaque attempt marker is persisted; no draft or Auth credentials are stored.
     if(pending(actor.id)){status.textContent='A prior submission has an unconfirmed result. Check My Published Research in your profile before submitting again.';publish.disabled=true;review.disabled=true;
       const acknowledge=action('I checked My Published Research; clear pending marker',()=>{if(confirm('Confirm you checked your published research. Clearing this marker does not retract or retry a submission.')){localStorage.removeItem(dayKey(actor.id));acknowledge.remove();review.disabled=false;status.textContent='Generate a fresh preview.';}});

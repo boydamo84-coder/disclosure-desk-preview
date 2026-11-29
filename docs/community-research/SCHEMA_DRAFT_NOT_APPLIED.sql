@@ -36,6 +36,7 @@ create table public.dd_cr2_comments (
  member_id uuid not null default auth.uid(),
  author_label text not null check(char_length(btrim(author_label)) between 1 and 80),
  body_text text not null check(char_length(btrim(body_text)) between 1 and 2000),
+ rules_accepted boolean not null default false check(rules_accepted),
  created_at timestamptz not null default now(),
  status text not null default 'visible' check(status in ('visible','removed')),
  removed_at timestamptz,
@@ -55,7 +56,7 @@ grant insert(title,abstract,category,body_text,references_text,consent,revision_
 grant select(report_id,reaction) on public.dd_cr2_reactions to anon,authenticated;
 grant insert(report_id,reaction),update(reaction),delete on public.dd_cr2_reactions to authenticated;
 grant select(id,report_id,author_label,body_text,created_at,status) on public.dd_cr2_comments to anon,authenticated;
-grant insert(report_id,body_text) on public.dd_cr2_comments to authenticated;
+grant insert(report_id,body_text,rules_accepted) on public.dd_cr2_comments to authenticated;
 create policy dd_cr2_public_read on public.dd_cr2_submissions for select to anon,authenticated using(status='published');
 create policy dd_cr2_author_read on public.dd_cr2_submissions for select to authenticated using(author_id=(select auth.uid()) and coalesce((select auth.jwt()->>'is_anonymous'),'true')='false');
 -- Initial insert policy is replaced below by the checked revision trigger.
@@ -508,3 +509,139 @@ grant execute on function public.dd_cr2_my_publications(uuid,timestamptz,uuid) t
 -- profile verification/anti-brigading, pagination, UI wiring and genuine account tests.
 -- Do not expose this draft on a live project until those gates pass.
 commit;
+
+-- Member safety: private account-scoped block list and separate owner report queue.
+-- Neither changes the five-distinct-member publication flag rule.
+create table dd_cr2_private.member_blocks (
+ id uuid primary key default gen_random_uuid(),
+ blocker uuid not null,
+ blocked uuid not null,
+ label text not null check(char_length(label) between 1 and 80),
+ created_at timestamptz not null default clock_timestamp(),
+ unique(blocker,blocked), check(blocker<>blocked)
+);
+create index dd_cr2_blocks_reverse on dd_cr2_private.member_blocks(blocked,blocker);
+alter table dd_cr2_private.member_blocks enable row level security;
+revoke all on dd_cr2_private.member_blocks from public,anon,authenticated;
+create table dd_cr2_private.safety_reports (
+ id uuid primary key default gen_random_uuid(),
+ reporter uuid not null, subject_member uuid not null,
+ kind text not null check(kind in ('article_author','comment','comment_author')),
+ target_id uuid not null,
+ report_id uuid not null references public.dd_cr2_submissions(id),
+ label text not null,
+ reason text not null check(char_length(btrim(reason)) between 1 and 1000),
+ created_at timestamptz not null default clock_timestamp(),
+ resolved_at timestamptz, resolved_by uuid,
+ resolution text check(resolution is null or char_length(btrim(resolution)) between 8 and 1000)
+);
+create index dd_cr2_safety_reporter_time on dd_cr2_private.safety_reports(reporter,created_at);
+create unique index dd_cr2_safety_open_unique on dd_cr2_private.safety_reports(reporter,kind,target_id) where resolved_at is null;
+create index dd_cr2_safety_open_time on dd_cr2_private.safety_reports(created_at,id) where resolved_at is null;
+alter table dd_cr2_private.safety_reports enable row level security;
+revoke all on dd_cr2_private.safety_reports from public,anon,authenticated;
+create function dd_cr2_private.block_visible(p_author uuid)
+returns boolean language sql stable security definer set search_path='' as $$
+ select not exists(select 1 from dd_cr2_private.member_blocks b
+ where (b.blocker=(select auth.uid()) and b.blocked=p_author)
+ or (b.blocked=(select auth.uid()) and b.blocker=p_author))
+$$;
+revoke all on function dd_cr2_private.block_visible(uuid) from public,anon,authenticated;
+grant execute on function dd_cr2_private.block_visible(uuid) to authenticated;
+-- Public guest access still works; authenticated views suppress content in both directions.
+drop policy dd_cr2_public_read on public.dd_cr2_submissions;
+create policy dd_cr2_public_guest on public.dd_cr2_submissions for select to anon using(status='published');
+create policy dd_cr2_public_member on public.dd_cr2_submissions for select to authenticated using(status='published' and dd_cr2_private.block_visible(author_id));
+drop policy dd_cr2_comment_read on public.dd_cr2_comments;
+create policy dd_cr2_comment_guest on public.dd_cr2_comments for select to anon
+ using(status='visible' and exists(select 1 from public.dd_cr2_submissions s where s.id=report_id and s.status='published'));
+create policy dd_cr2_comment_member on public.dd_cr2_comments for select to authenticated
+ using(status='visible' and dd_cr2_private.block_visible(member_id) and exists(select 1 from public.dd_cr2_submissions s where s.id=report_id and s.status='published'));
+-- Resolve only a visible published article or comment. No API returns the account UUID.
+create function dd_cr2_private.safety_target(p_kind text,p_id uuid)
+returns table(subject_member uuid,report_id uuid,label text) language sql stable security definer set search_path='' as $$
+ select p.author_id,p.id,p.author_label from public.dd_cr2_submissions p
+ where p_kind='article_author' and p.id=p_id and p.status='published' and dd_cr2_private.block_visible(p.author_id)
+ union all
+ select c.member_id,c.report_id,c.author_label from public.dd_cr2_comments c join public.dd_cr2_submissions p on p.id=c.report_id
+ where p_kind in ('comment','comment_author') and c.id=p_id and c.status='visible' and p.status='published'
+ and dd_cr2_private.block_visible(c.member_id) and dd_cr2_private.block_visible(p.author_id)
+$$;
+revoke all on function dd_cr2_private.safety_target(text,uuid) from public,anon,authenticated;
+create function dd_cr2_private.block_member(p_kind text,p_id uuid,p_expected_account uuid)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.member(); target record;
+begin
+ if actor is distinct from p_expected_account or p_kind not in ('article_author','comment_author') then raise exception 'Block access required' using errcode='42501'; end if;
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,93275));
+ select * into target from dd_cr2_private.safety_target(p_kind,p_id);
+ if not found or target.subject_member=actor then raise exception 'Member unavailable' using errcode='42501'; end if;
+ if (select count(*) from dd_cr2_private.member_blocks where blocker=actor)>=200 then raise exception 'Block limit reached' using errcode='PT429'; end if;
+ insert into dd_cr2_private.member_blocks(blocker,blocked,label) values(actor,target.subject_member,target.label) on conflict do nothing;
+ return true;
+end $$;
+create function dd_cr2_private.my_blocks(p_expected_account uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.member();
+begin
+ if actor is distinct from p_expected_account then raise exception 'Block access required' using errcode='42501'; end if;
+ return (select coalesce(jsonb_agg(to_jsonb(b) order by b.created_at desc,b.id),'[]'::jsonb) from
+ (select id,label,created_at from dd_cr2_private.member_blocks where blocker=actor order by created_at desc,id limit 200) b);
+end $$;
+create function dd_cr2_private.unblock(p_id uuid,p_expected_account uuid)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.member(); changed integer;
+begin
+ if actor is distinct from p_expected_account then raise exception 'Block access required' using errcode='42501'; end if;
+ delete from dd_cr2_private.member_blocks where id=p_id and blocker=actor;
+ get diagnostics changed=row_count;
+ return changed=1;
+end $$;
+create function dd_cr2_private.report_safety(p_kind text,p_id uuid,p_reason text,p_expected_account uuid)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.member(); target record; changed integer;
+begin
+ if actor is distinct from p_expected_account or p_kind not in ('article_author','comment','comment_author') then raise exception 'Report access required' using errcode='42501'; end if;
+ if p_reason is null or char_length(btrim(p_reason)) not between 1 and 1000 then raise exception 'Reason required' using errcode='22023'; end if;
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,93276));
+ select * into target from dd_cr2_private.safety_target(p_kind,p_id);
+ if not found or target.subject_member=actor then raise exception 'Target unavailable' using errcode='42501'; end if;
+ if exists(select 1 from dd_cr2_private.safety_reports where reporter=actor and kind=p_kind and target_id=p_id and resolved_at is null) then return false; end if;
+ if (select count(*) from dd_cr2_private.safety_reports where reporter=actor and created_at>now()-interval '24 hours')>=10 then raise exception 'Daily report limit reached' using errcode='PT429'; end if;
+ insert into dd_cr2_private.safety_reports(reporter,subject_member,kind,target_id,report_id,label,reason) values(actor,target.subject_member,p_kind,p_id,target.report_id,target.label,btrim(p_reason));
+ get diagnostics changed=row_count;
+ return changed=1;
+end $$;
+create function dd_cr2_private.safety_queue(p_expected_account uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.owner();
+begin
+ if actor is distinct from p_expected_account then raise exception 'Owner access required' using errcode='42501'; end if;
+ return (select coalesce(jsonb_agg(to_jsonb(s) order by s.created_at,s.id),'[]'::jsonb) from
+ (select id,kind,target_id,report_id,label,reason,created_at from dd_cr2_private.safety_reports where resolved_at is null order by created_at,id limit 30) s);
+end $$;
+create function dd_cr2_private.close_safety_report(p_id uuid,p_reason text,p_expected_account uuid)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr2_private.owner(); changed integer;
+begin
+ if actor is distinct from p_expected_account then raise exception 'Owner access required' using errcode='42501'; end if;
+ if p_reason is null or char_length(btrim(p_reason)) not between 8 and 1000 then raise exception 'Review decision required' using errcode='22023'; end if;
+ update dd_cr2_private.safety_reports set resolved_at=clock_timestamp(),resolved_by=actor,resolution=btrim(p_reason) where id=p_id and resolved_at is null;
+ get diagnostics changed=row_count;return changed=1;
+end $$;
+create function public.dd_cr2_block_member(p_kind text,p_id uuid,p_expected_account uuid)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr2_private.block_member(p_kind,p_id,p_expected_account)$$;
+create function public.dd_cr2_my_blocks(p_expected_account uuid)
+returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr2_private.my_blocks(p_expected_account)$$;
+create function public.dd_cr2_unblock(p_id uuid,p_expected_account uuid)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr2_private.unblock(p_id,p_expected_account)$$;
+create function public.dd_cr2_report_safety(p_kind text,p_id uuid,p_reason text,p_expected_account uuid)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr2_private.report_safety(p_kind,p_id,p_reason,p_expected_account)$$;
+create function public.dd_cr2_safety_queue(p_expected_account uuid)
+returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr2_private.safety_queue(p_expected_account)$$;
+create function public.dd_cr2_close_safety_report(p_id uuid,p_reason text,p_expected_account uuid)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr2_private.close_safety_report(p_id,p_reason,p_expected_account)$$;
+revoke all on function dd_cr2_private.block_member(text,uuid,uuid),dd_cr2_private.my_blocks(uuid),dd_cr2_private.unblock(uuid,uuid),dd_cr2_private.report_safety(text,uuid,text,uuid),dd_cr2_private.safety_queue(uuid),dd_cr2_private.close_safety_report(uuid,text,uuid) from public,anon,authenticated;
+grant execute on function dd_cr2_private.block_member(text,uuid,uuid),dd_cr2_private.my_blocks(uuid),dd_cr2_private.unblock(uuid,uuid),dd_cr2_private.report_safety(text,uuid,text,uuid),dd_cr2_private.safety_queue(uuid),dd_cr2_private.close_safety_report(uuid,text,uuid) to authenticated;
+revoke all on function public.dd_cr2_block_member(text,uuid,uuid),public.dd_cr2_my_blocks(uuid),public.dd_cr2_unblock(uuid,uuid),public.dd_cr2_report_safety(text,uuid,text,uuid),public.dd_cr2_safety_queue(uuid),public.dd_cr2_close_safety_report(uuid,text,uuid) from public,anon,authenticated;
+grant execute on function public.dd_cr2_block_member(text,uuid,uuid),public.dd_cr2_my_blocks(uuid),public.dd_cr2_unblock(uuid,uuid),public.dd_cr2_report_safety(text,uuid,text,uuid),public.dd_cr2_safety_queue(uuid),public.dd_cr2_close_safety_report(uuid,text,uuid) to authenticated;

@@ -126,7 +126,7 @@ const server=http.createServer((req,res)=>{
       flag_reasons:['Fictional reason 1','Fictional reason 2','Fictional reason 3','Fictional reason 4','Fictional reason 5'],author_id:'PRIVATE OWNER ID'};
      window.DDNativeQueue=[pending,{...pending,id:'00000000-0000-4000-8000-000000000022',title:'Second hidden research'}];
      window.DDNativeReviewWrites=[];window.DDNativeEmergencyWrites=[];window.DDNativeEmergencyReads=0;window.DDNativeCommentRemovals=[];
-     window.DDNativeAuthorRows=[];window.DDNativeWithdrawWrites=[];
+     window.DDNativeAuthorRows=[];window.DDNativeWithdrawWrites=[];window.DDSafetyReports=[];window.DDSafetyBlocks=[];
      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.DDNativeRevisionClipboard=text;}}});
      const listeners=[];
      window.DDNativeSetIdentity=(id,anonymous=false,emit=true)=>{
@@ -142,6 +142,24 @@ const server=http.createServer((req,res)=>{
       const reply=(data,status=200)=>new Response(data===null?null:JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
       if(!session||session.user.is_anonymous||headers.get('Authorization')!=='Bearer '+session.access_token)return reply({code:'42501'},403);
       const actor=session.user.id;
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_report_safety'&&method==='POST'){
+       if(json?.p_expected_account!==actor||!json.p_reason)return reply({code:'42501'},403);
+       const duplicate=window.DDSafetyReports.some(x=>x.actor===actor&&x.kind===json.p_kind&&x.target_id===json.p_id);
+       if(duplicate)return reply(false);
+       window.DDSafetyReports.push({actor,kind:json.p_kind,target_id:json.p_id,reason:json.p_reason});return reply(true);
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_block_member'&&method==='POST'){
+       if(json?.p_expected_account!==actor)return reply({code:'42501'},403);
+       window.DDSafetyBlocks.push({actor,id:'00000000-0000-4000-8000-000000000077',label:'Fictional blocked member'});return reply(true);
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_my_blocks'&&method==='POST'){
+       if(json?.p_expected_account!==actor)return reply({code:'42501'},403);
+       return reply(window.DDSafetyBlocks.filter(x=>x.actor===actor).map(({actor,...rest})=>rest));
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr2_unblock'&&method==='POST'){
+       if(json?.p_expected_account!==actor)return reply({code:'42501'},403);
+       const old=window.DDSafetyBlocks.length;window.DDSafetyBlocks=window.DDSafetyBlocks.filter(x=>x.actor!==actor||x.id!==json.p_id);return reply(old>window.DDSafetyBlocks.length);
+      }
       if(url.pathname==='/rest/v1/rpc/dd_cr2_my_publications'&&method==='POST'){
        if(json?.p_expected_account!==actor)return reply({code:'42501'},403);
        let mine=window.DDNativeAuthorRows.filter(x=>x.owner===actor).sort((a,b)=>b.created_at.localeCompare(a.created_at)||b.id.localeCompare(a.id));
@@ -289,6 +307,27 @@ const server=http.createServer((req,res)=>{
     await feedback.getByText('Sign in with a member account',{exact:false}).waitFor();
     assert.equal(await feedback.getByRole('button',{name:'Like',exact:true}).isVisible(),false);
     await native.evaluate(id=>window.DDNativeSetIdentity(id,false),memberB);
+    await feedback.getByRole('button',{name:'Like',exact:true}).waitFor();
+    await feedback.getByText('Author safety',{exact:true}).click();
+    const memberSafety=feedback.locator('details').filter({hasText:'Author safety'});
+    const privateReason=memberSafety.getByLabel('Private safety report reason');
+    await privateReason.fill('Fictional member safety concern');
+    await memberSafety.getByRole('button',{name:'Report author',exact:true}).click();
+    await memberSafety.getByText('Private report sent to the site owner.',{exact:true}).waitFor();
+    assert.equal(await native.evaluate(()=>window.DDSafetyReports.length),1);
+    await privateReason.fill('Duplicate fictional concern');
+    await memberSafety.getByRole('button',{name:'Report author',exact:true}).click();
+    await memberSafety.getByText('You already have an open report for this target.',{exact:true}).waitFor();
+    assert.equal(await memberSafety.getByRole('button',{name:'Block member',exact:true}).isEnabled(),false);
+    await memberSafety.getByText('Author safety',{exact:true}).click();
+    await native.evaluate(id=>window.DDSafetyBlocks.push({actor:id,id:'00000000-0000-4000-8000-000000000077',label:'Fictional blocked member'}),memberB);
+    await pane.getByText('Blocked members',{exact:true}).click();
+    const blocks=pane.locator('details').filter({hasText:'Blocked members'});
+    await blocks.getByText('Fictional blocked member',{exact:true}).waitFor();
+    await blocks.getByRole('button',{name:'Unblock member'}).click();
+    await blocks.getByText('No blocked members.',{exact:true}).waitFor();
+    await blocks.getByText('Blocked members',{exact:true}).click();
+    console.log('PASS private member report, duplicate handling and blocked-member management at '+width+'px');
     const like=feedback.getByRole('button',{name:'Like',exact:true});
     await like.waitFor();await like.click();
     await feedback.getByText('3 likes · 1 dislike',{exact:true}).waitFor();
@@ -299,7 +338,8 @@ const server=http.createServer((req,res)=>{
     const comment=feedback.getByLabel('Your public comment');
     const post=feedback.getByRole('button',{name:'Post comment'});
     assert.equal(await post.isEnabled(),false);
-    await comment.fill('Fictional member feedback');await post.click();
+    await comment.fill('Fictional member feedback');assert.equal(await post.isEnabled(),false);
+    await feedback.getByLabel('I accept the Community Rules and Terms for my public comment.').check();await post.click();
     await feedback.getByText('Comment submitted.',{exact:true}).waitFor();
     await feedback.getByText('20 visible comments shown.',{exact:true}).waitFor();
     assert.equal(await native.evaluate(()=>window.DDNativeComments.filter(x=>x.body_text==='Fictional member feedback').length),1);

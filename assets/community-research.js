@@ -107,6 +107,116 @@ async function setReaction(token,id,value,stillBound){
  return result;
 }
 
+// Only exact visible targets may be reported or blocked. Capture the account
+// at opening, reverify before sending and discard UI on account/route change.
+function memberSafetyBox(kind,id,active,onBlock){
+ const root=el('details',undefined,'dd-cr-comment');
+ const summary=el('summary',kind==='article_author'?'Author safety':'Comment and member safety');
+ const body=el('div'),note=el('p','Sign in to report or block this member.','muted small');
+ note.setAttribute('role','status');root.append(summary,note,body);
+ let generation=0;
+ const clear=()=>{++generation;body.replaceChildren();};
+ root.addEventListener('toggle',async()=>{
+  clear();if(!root.open||!active())return;
+  const ticket=generation,valid=()=>ticket===generation&&root.open&&root.isConnected&&active();
+  let identity;
+  try{identity=await verifiedMember()}catch{}
+  if(!valid())return;
+  if(!identity){note.textContent='Sign in with a member account to use these controls.';return;}
+  note.textContent='Reports go privately to the site owner. Blocking hides each member’s research and comments from the other while signed in; it does not remove public content.';
+  const reason=el('textarea');reason.className='field';reason.rows=2;reason.maxLength=1000;
+  reason.setAttribute('aria-label','Private safety report reason');
+  const explanation=el('p','Describe the safety or community-rules concern. Do not include sensitive personal information.','muted small');
+  const actions=el('div',undefined,'dd-cr-actions');
+  const consent=el('input');consent.type='checkbox';
+  const label=el('label');label.append(consent,document.createTextNode(' Block this member on my account'));
+  let busy=false,uncertain=false;
+  const reportMember=button(kind==='article_author'?'Report author':'Report commenter',()=>void send(kind,false));
+  const reportComment=kind==='comment_author'?button('Report comment in app',()=>void send('comment',false)):null;
+  const block=button('Block member',()=>void send(kind,true));
+  const update=()=>{reportMember.disabled=busy||uncertain||!reason.value.trim();if(reportComment)reportComment.disabled=reportMember.disabled;block.disabled=busy||uncertain||!consent.checked;};
+  reason.addEventListener('input',update);consent.addEventListener('change',update);
+  actions.append(reportMember);if(reportComment)actions.append(reportComment);
+  body.append(explanation,reason,actions,label,block);update();
+  async function send(targetKind,blocking){
+   if(!valid()||busy||uncertain)return;
+   const value=reason.value.trim();
+   if(blocking?!consent.checked:!value||value.length>1000)return;
+   busy=true;update();note.textContent='Checking the account and target…';let sent=false;
+   try{
+    const current=await verifiedMember();if(!valid())return;
+    if(!current||current.id!==identity.id||current.gen!==identity.gen){clear();note.textContent='Account changed. Nothing was sent.';return;}
+    sent=true;
+    const result=await memberRequest(current.token,'POST',blocking?'rpc/dd_cr2_block_member':'rpc/dd_cr2_report_safety',{p_kind:targetKind,p_id:id,p_expected_account:identity.id,...(!blocking?{p_reason:value}:{})});
+    if(!valid()||identity.gen!==authEpoch)return;
+    if(!result.ok){note.textContent=result.code==='PT429'?'Safety limit reached. Please try again later.':'Action unavailable. You cannot report or block yourself, or a hidden target.';return;}
+    if(typeof result.data!=='boolean')throw Error('Unconfirmed result');
+    if(blocking&&result.data===true){clear();note.textContent='Member blocked.';onBlock();return;}
+    if(blocking)throw Error('Unconfirmed block');
+    reason.value='';note.textContent=result.data?'Private report sent to the site owner.':'You already have an open report for this target.';
+   }catch{if(valid()){uncertain=sent;note.textContent=sent?'Outcome uncertain. Reopen this panel before retrying.':'Unable to check your account. Nothing was sent.';}}
+   finally{busy=false;update();}
+  }
+ });
+ return root;
+}
+// Private lists are fetched only on explicit opening. Their rows never contain
+// another member's account UUID. Clear them on close, sign-out or navigation.
+function safetyList(owner,active,afterChange){
+ const root=el('details',undefined,'dd-profile-card');
+ const summary=el('summary',owner?'Member and comment reports':'Blocked members');
+ const note=el('p',owner?'Private owner queue. Review the target before recording a decision.':'Manage blocks for your signed-in account.','muted small');
+ note.setAttribute('role','status');const list=el('div');
+ const reload=button('Refresh '+(owner?'reports':'blocks'),()=>void load());
+ root.append(summary,note,reload,list);
+ let generation=0;
+ const valid=t=>t===generation&&root.open&&root.isConnected&&active();
+ const clear=()=>{++generation;list.replaceChildren();reload.disabled=false;note.textContent='Open to check access.';};
+ root.addEventListener('toggle',()=>{if(root.open&&active())void load();else clear();});
+ async function load(){
+  const t=++generation;list.replaceChildren();reload.disabled=true;note.textContent='Checking access…';
+  if(!valid(t)){reload.disabled=false;return;}
+  try{
+   const identity=await verifiedMember();if(!valid(t))return;
+   if(!identity){note.textContent='Sign in with an authorised member account.';return;}
+   const response=await memberRequest(identity.token,'POST',owner?'rpc/dd_cr2_safety_queue':'rpc/dd_cr2_my_blocks',{p_expected_account:identity.id});
+   if(!valid(t)||identity.gen!==authEpoch)return;
+   if(!response.ok||!Array.isArray(response.data)||response.data.length>(owner?30:200))throw Error('Unavailable');
+   for(const item of response.data){
+    if(!uuid.test(String(item.id||''))||typeof item.label!=='string'||!item.label.trim()||item.label.length>80)throw Error('Invalid row');
+    if(owner&&(!['article_author','comment','comment_author'].includes(item.kind)||!uuid.test(item.target_id||'')||!uuid.test(item.report_id||'')||typeof item.reason!=='string'||item.reason.length>1000))throw Error('Invalid report');
+   }
+   for(const item of response.data){
+    const row=el('div',undefined,'dd-cr-comment');row.append(el('p',item.label,'muted small'));
+    let reason;
+    if(owner){
+     row.append(el('p',({article_author:'Author report',comment:'Comment report',comment_author:'Commenter report'})[item.kind]),el('p',item.reason,'dd-cr-text'),el('p','Target: '+(item.kind==='article_author'?'':'comment:')+item.target_id,'muted small'),el('p','Publication: '+item.report_id,'muted small'),el('p','Use the emergency takedown lookup above to inspect or act on this exact target before closing the report.','muted small'));
+     reason=el('textarea');reason.className='field';reason.maxLength=1000;reason.rows=2;reason.setAttribute('aria-label','Moderation decision and reason');row.append(reason);
+    }
+    const b=button(owner?'Record decision and close report':'Unblock member',async()=>{
+     const value=reason?.value.trim();
+     if(!valid(t)||b.disabled||(owner&&(!value||value.length<8||value.length>1000)))return;
+     b.disabled=true;reload.disabled=true;note.textContent='Checking account…';let sent=false;
+     try{
+      const fresh=await verifiedMember();if(!valid(t))return;
+      if(!fresh||fresh.id!==identity.id||fresh.gen!==identity.gen){clear();return;}
+      sent=true;
+      const result=await memberRequest(fresh.token,'POST',owner?'rpc/dd_cr2_close_safety_report':'rpc/dd_cr2_unblock',{p_id:item.id,p_expected_account:identity.id,...(owner?{p_reason:value}:{})});
+      if(!valid(t)||identity.gen!==authEpoch)return;
+      if(!result.ok||result.data!==true)throw Error('Unconfirmed');
+      afterChange?.();await load();
+     }catch{if(valid(t)){clear();note.textContent=sent?'Outcome not confirmed. Refresh the list to check.':'Could not check access. Nothing was sent.';}}
+    });
+    if(owner){b.disabled=true;reason.addEventListener('input',()=>{b.disabled=reason.value.trim().length<8;});}
+    row.append(b);list.append(row);
+   }
+   note.textContent=response.data.length?response.data.length+(owner?' open report(s).':' blocked member(s).'):(owner?'No open member or comment reports.':'No blocked members.');
+  }catch{if(valid(t)){list.replaceChildren();note.textContent=owner?'Owner reports unavailable.':'Block list unavailable.';}}
+  finally{if(valid(t))reload.disabled=false;}
+ }
+ return {root,clear,close:()=>{root.open=false;clear();}};
+}
+
 function mountFeedback(article,id,current){
  const panel=el('section',undefined,'dd-cr-feedback');
  panel.setAttribute('aria-label','Reader feedback');
@@ -130,22 +240,27 @@ function mountFeedback(article,id,current){
  };
  const comment=el('textarea');comment.rows=3;comment.maxLength=2000;
  const reason=el('textarea');reason.rows=2;reason.maxLength=1000;
+ const rulesConsent=el('input');rulesConsent.type='checkbox';
+ const rulesLabel=el('label');rulesLabel.append(rulesConsent,document.createTextNode(' I accept the Community Rules and Terms for my public comment.'));
+ const ruleLinks=el('p',undefined,'muted small');
+ for(const [label,path] of [['Community Rules','/community-rules'],['Terms of Service','/terms']]){const link=el('a',label);link.href=path;link.target='_blank';link.rel='noopener noreferrer';ruleLinks.append(link,document.createTextNode(' · '));}
  const post=button('Post comment',()=>void act('comment',comment.value.trim()));
  const report=button('Report research',()=>void act('flag',reason.value.trim()));
  const limitHint=el('p','Member safety limits: 5 comments per 10 minutes, 20 per 24 hours; up to 12 reaction writes per minute and 60 per 24-hour window. Clearing a reaction is allowed.','muted small');
  const feedbackHint=el('p','Report this version for a moderation reason, not simply because you disagree. Five distinct member reports hide it pending review.','muted small');
- memberBox.append(reactionBar,limitHint,labeled('Your public comment',comment),post,feedbackHint,labeled('Reason for reporting this research',reason),report);
+ memberBox.append(reactionBar,limitHint,labeled('Your public comment',comment),ruleLinks,rulesLabel,post,feedbackHint,labeled('Reason for reporting this research',reason),report);
  panel.append(memberNotice,memberBox,actionStatus);
  const updateActions=()=>{
   const disabled=!member||busy||actionBusy||actionBlocked;
   for(const b of [like,dislike,clear])b.disabled=disabled;
-  comment.disabled=disabled;reason.disabled=disabled;
-  post.disabled=disabled||!comment.value.trim()||comment.value.trim().length>2000;
+  comment.disabled=disabled;reason.disabled=disabled;rulesConsent.disabled=disabled;
+  post.disabled=disabled||!rulesConsent.checked||!comment.value.trim()||comment.value.trim().length>2000;
   report.disabled=disabled||!reason.value.trim()||reason.value.trim().length>1000;
  };
- comment.addEventListener('input',updateActions);reason.addEventListener('input',updateActions);
+ comment.addEventListener('input',updateActions);reason.addEventListener('input',updateActions);rulesConsent.addEventListener('change',updateActions);
  updateActions();
  const active=()=>current===epoch&&article.isConnected&&!page.hidden;
+ if(engagementEnabled)panel.append(memberSafetyBox('article_author',id,active,()=>void refresh()));
  const stillPublic=async()=>{
   if(!active())return false;
   const row=await fetchPublic(id);
@@ -163,7 +278,7 @@ function mountFeedback(article,id,current){
  };
  async function act(kind,value){
   if(!engagementEnabled||!active()||!member||actionBusy||actionBlocked)return;
-  if(kind==='comment'&&(typeof value!=='string'||!value||value.length>2000))return;
+  if(kind==='comment'&&(!rulesConsent.checked||typeof value!=='string'||!value||value.length>2000))return;
   if(kind==='flag'&&(typeof value!=='string'||!value||value.length>1000))return;
   if(kind==='reaction'&&![1,-1,0].includes(value))return;
   const intended=member;actionBusy=true;updateActions();actionStatus.textContent='Checking account and publication…';
@@ -178,7 +293,7 @@ function mountFeedback(article,id,current){
    // No awaited work between the final identity check and issuing the request.
    sent=true;
    const result=kind==='reaction'?await setReaction(verified.token,id,value,()=>active()&&authEpoch===intended.gen)
-    :kind==='comment'?await memberRequest(verified.token,'POST','dd_cr2_comments?select=id,author_label,body_text,status',{report_id:id,body_text:value})
+    :kind==='comment'?await memberRequest(verified.token,'POST','dd_cr2_comments?select=id,author_label,body_text,status',{report_id:id,body_text:value,rules_accepted:true})
     :await memberRequest(verified.token,'POST','rpc/dd_cr2_flag',{p_id:id,p_reason:value});
    if(!active()||authEpoch!==intended.gen)return;
    if(!result.ok){
@@ -229,6 +344,7 @@ function mountFeedback(article,id,current){
     comment.append(el('p',row.author_label,'muted small'),el('div',row.body_text,'dd-cr-text'));
     const reportComment=el('a','Report comment','outline');reportComment.href='mailto:support@uapdisclosuredesk.com?subject='+encodeURIComponent('Community Research comment report')+'&body='+encodeURIComponent('Comment: comment:'+row.id+'\nPublication: https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+id+'\n\nPlease explain the concern without including sensitive personal information.');
     comment.append(reportComment);
+    if(engagementEnabled)comment.append(memberSafetyBox('comment_author',row.id,active,()=>void refresh()));
     commentList.append(comment);
    }
    offset+=response.data.length;next.hidden=response.data.length<20;
@@ -318,11 +434,12 @@ function mountModeration(){
  emergency.append(el('h4','Emergency takedown'),el('p','For an urgent safety, privacy or copyright concern, hide a specific version from public reads without waiting for five member reports. The version remains in private review. Other versions and copies already downloaded are not recalled. Paste a comment:ID from a comment report to remove only that comment.','muted small'),lookupInput,emergencyLookup,emergencyNotice,subject);
  root.append(title,intro,reload,notice,emergency,queue);anchor.after(root);
  let rev=0,busy=false,emergencyIdentity=null,lookupRev=0;
+ const memberReports=safetyList(true,()=>visible()&&!emergency.hidden);memberReports.root.hidden=true;emergency.after(memberReports.root);
  const visible=()=>root.open&&root.isConnected&&!admin.hidden&&!profile.hidden&&!profile.classList.contains('hidden');
  const active=ticket=>ticket===rev&&visible();
  const say=s=>{notice.textContent=s};
  const clear=(message='Open to check owner access.')=>{
-  ++rev;busy=false;queue.replaceChildren();clearEmergency();reload.disabled=false;say(message);
+  ++rev;busy=false;queue.replaceChildren();memberReports.close();memberReports.root.hidden=true;clearEmergency();reload.disabled=false;say(message);
  };
  const close=()=>{root.open=false;clear('Owner review closed. Reopen to check access.');};
  // Closing the panel, leaving Profile, logging out and loss of the parent
@@ -357,7 +474,7 @@ function mountModeration(){
  const same=(x,y)=>x&&y&&x.id===y.id&&x.gen===y.gen;
  async function load(success=''){
   if(!visible()||busy)return;
-  const ticket=++rev;busy=true;queue.replaceChildren();clearEmergency();reload.disabled=true;say('Checking site-owner access…');
+  const ticket=++rev;busy=true;queue.replaceChildren();memberReports.close();memberReports.root.hidden=true;clearEmergency();reload.disabled=true;say('Checking site-owner access…');
   try{
    const identity=await verifiedMember();if(!active(ticket))return;
    if(!identity){say('Sign in with the authorised site-owner account.');return;}
@@ -365,7 +482,7 @@ function mountModeration(){
    const confirmed=await verifiedMember();if(!active(ticket))return;
    if(!same(identity,confirmed)){clear('Account changed. Reopen owner review.');return;}
    for(const item of items)queue.append(caseCard(item,{id:identity.id,gen:identity.gen},ticket));
-   emergencyIdentity={id:identity.id,gen:identity.gen};emergency.hidden=false;
+   emergencyIdentity={id:identity.id,gen:identity.gen};emergency.hidden=false;memberReports.root.hidden=false;
    say((success?success+' ':'')+(items.length?items.length+' pending research version(s) shown.':'No research awaiting review.'));
   }catch{if(active(ticket)){queue.replaceChildren();say('Owner review unavailable. Only the authorised site owner may load this queue.');}}
   finally{if(active(ticket)){busy=false;reload.disabled=false;queue.querySelectorAll('select,textarea,input').forEach(n=>{n.disabled=false});queue.querySelectorAll('button').forEach(n=>{n.disabled=true});}}
@@ -696,16 +813,18 @@ function mountPdfPilot(){
 
 nav.hidden=false;
 const moderation=mountModeration(),authorTools=mountAuthor(),pdfPilot=mountPdfPilot();
+const blocks=engagementEnabled?safetyList(false,()=>!page.hidden,()=>void refresh()):null;
+if(blocks)status.before(blocks.root);
 if(engagementEnabled||moderation||authorTools||pdfPilot){
  let currentActor,known=false;
  db()?.auth?.onAuthStateChange?.((_event,session)=>{
   const actor=session?.user?.id?session.user.id+'|'+String(session.user.is_anonymous):null;
   if(!known){known=true;currentActor=actor;return;}
   if(actor===currentActor)return;
-  currentActor=actor;++authEpoch;moderation?.clear();authorTools?.clear();pdfPilot?.clear();
+  currentActor=actor;++authEpoch;moderation?.clear();authorTools?.clear();pdfPilot?.clear();blocks?.close();
   // Avoid auth calls inside the SDK's auth-state callback. Re-rendering also
   // discards any old account's unsent text.
-  if(!page.hidden&&viewId())setTimeout(()=>void refresh(),0);
+  if(!page.hidden){++epoch;results.replaceChildren();setTimeout(()=>void refresh(),0);}
  });
 }
 $('ddCRWrite').onclick=()=>ddOnPublicTabClick('researchStudio');
@@ -713,7 +832,7 @@ $('ddCRSearchGo').onclick=()=>void list();
 $('ddCRSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();void list()}});
 $('ddCRCategory').onchange=()=>void list();
 more.onclick=()=>void list(true);back.onclick=()=>setRoute(null);
-window.addEventListener('dd-public-section-change',e=>{if(e.detail.section==='communityResearchPage')void refresh();else ++epoch});
+window.addEventListener('dd-public-section-change',e=>{if(e.detail.section==='communityResearchPage')void refresh();else {++epoch;blocks?.close();}});
 window.DDCommunityResearch=Object.freeze({refresh});
 if(!page.hidden)void refresh();
 })();
