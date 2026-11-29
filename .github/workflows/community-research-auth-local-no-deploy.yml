@@ -114,8 +114,18 @@ jobs:
             df -h "$HOME"
           fi
           test "$(df -Pk "$HOME" | awk 'NR==2 {print $4}')" -ge 5242880
-          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64" --device pixel_6
-          "$emulator" -list-avds
+          # Align current and legacy Android tool configuration paths. The hosted
+          # avdmanager previously created a device outside the emulator's search path.
+          export ANDROID_SDK_HOME="$RUNNER_TEMP/dd-cr-android"
+          export ANDROID_USER_HOME="$ANDROID_SDK_HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64" --device pixel_6 --path "$ANDROID_AVD_HOME/dd_isolated_qa.avd"
+          test -s "$ANDROID_AVD_HOME/dd_isolated_qa.ini"
+          test -s "$ANDROID_AVD_HOME/dd_isolated_qa.avd/config.ini"
+          "$emulator" -list-avds | tee "$RUNNER_TEMP/dd-cr-avds.txt"
+          grep -Fx dd_isolated_qa "$RUNNER_TEMP/dd-cr-avds.txt"
           adb start-server
           "$emulator" -avd dd_isolated_qa -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -cores 2 -memory 2048 > "$RUNNER_TEMP/dd-cr-emulator.log" 2>&1 &
           emu=$!
