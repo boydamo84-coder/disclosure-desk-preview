@@ -19,7 +19,7 @@ const emailName=label=>label+'-'+randomUUID()+'@example.com';
 async function call(path,{token,method='GET',body,headers={}}={}){
  // Strict loopback integration-test routes. Never accept an arbitrary service URL.
  const restRead=method==='GET'&&path.startsWith('/rest/v1/dd_cr_submissions?');
- const draftTest=method==='POST'&&['/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr_withdraw','/rest/v1/rpc/dd_cr_flag','/rest/v1/rpc/dd_cr_review','/rest/v1/rpc/dd_cr_moderation_queue','/rest/v1/rpc/dd_cr_emergency_target','/rest/v1/rpc/dd_cr_emergency_hide','/rest/v1/rpc/dd_cr_my_publications'].includes(path);
+ const draftTest=method==='POST'&&['/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr_withdraw','/rest/v1/rpc/dd_cr_flag','/rest/v1/rpc/dd_cr_review','/rest/v1/rpc/dd_cr_moderation_queue','/rest/v1/rpc/dd_cr_emergency_target','/rest/v1/rpc/dd_cr_emergency_hide','/rest/v1/rpc/dd_cr_my_publications','/rest/v1/rpc/dd_cr_comment_target','/rest/v1/rpc/dd_cr_comment_remove'].includes(path);
  const engagementTest=['GET','HEAD','POST','PATCH','DELETE'].includes(method)&&
   (path.startsWith('/rest/v1/dd_cr_reactions?')||path.startsWith('/rest/v1/dd_cr_comments?'));
  assert.ok(path.startsWith('/auth/v1/')||restRead||draftTest||engagementTest,'Unexpected local fixture route');
@@ -415,5 +415,40 @@ function rows(response,expected,label){
  assert.equal((await target(moderation)).ok,false);assert.equal((await hide(moderation,2)).ok,false);
  console.log('PASS genuine Auth emergency exact target, account/round/reason gates, concurrent hold once, zero-flag visibility, restore and owner revocation');
 
+ // Concurrent genuine Auth engagement safety and exact owner comment removal.
+ const commentsPath='/rest/v1/dd_cr_comments?select=id,report_id,author_label,body_text,created_at,status';
+ const postComment=(actor,body)=>call(commentsPath,{token:actor.token,method:'POST',body:{report_id:richId,body_text:body},headers:{Prefer:'return=representation'}});
+ const firstComment=await postComment(richMember,'Fictional comment one');okEngagement(firstComment,'First comment');
+ assert.equal((await postComment(richMember,'  FICTIONAL   COMMENT ONE  ')).status,409);
+ const burst=await Promise.all(Array.from({length:5},(_,i)=>postComment(richMember,'Fictional independent comment '+i)));
+ assert.equal(burst.filter(x=>x.ok).length,4);assert.equal(burst.filter(x=>x.status===429).length,1);
+ const independent=await postComment(moderation,'Independent fictional member comment');okEngagement(independent,'Independent comment');
+ const limitedReactionPath='/rest/v1/dd_cr_reactions?report_id=eq.'+richId;
+ const react=(method,reaction)=>call(limitedReactionPath,{token:richMember.token,method,body:method==='POST'?{report_id:richId,reaction}:method==='PATCH'?{reaction}:undefined});
+ okEngagement(await react('POST',1),'First reaction');
+ for(let i=0;i<11;i++)okEngagement(await react('PATCH',i%2?1:-1),'Allowed reaction change');
+ assert.equal((await react('PATCH',1)).status,429);
+ okEngagement(await react('DELETE'),'Clear remains available at cap');
+ assert.equal((await react('POST',1)).status,429);
+ const commentId=firstComment.data[0].id;
+ sql("insert into public.dd_forum_owner_admins values ('"+moderation.id+"')");
+ const commentTarget=(actor,expected=actor?.id)=>call('/rest/v1/rpc/dd_cr_comment_target',{token:actor?.token,method:'POST',body:{p_id:commentId,p_expected_account:expected||moderation.id}});
+ const removeComment=(actor,parent=richId,expected=actor?.id,reason='Fictional privacy concern')=>call('/rest/v1/rpc/dd_cr_comment_remove',{token:actor?.token,method:'POST',body:{p_id:commentId,p_report_id:parent,p_expected_account:expected||moderation.id,p_reason:reason}});
+ for(const actor of [null,anonymous,reader,richMember]){assert.equal((await commentTarget(actor)).ok,false);assert.equal((await removeComment(actor)).ok,false)}
+ assert.equal((await commentTarget(moderation,reader.id)).ok,false);
+ const ct=await commentTarget(moderation);okEngagement(ct,'Exact comment lookup');
+ assert.deepEqual(Object.keys(ct.data).sort(),['id','report_id','title','author_label','body_text','created_at'].sort());
+ assert.equal(ct.data.id,commentId);assert.equal(ct.data.report_id,richId);
+ for(const attempt of [()=>removeComment(moderation,randomUUID()),()=>removeComment(moderation,richId,reader.id),()=>removeComment(moderation,richId,moderation.id,'short')])assert.equal((await attempt()).ok,false);
+ const removals=await Promise.all([removeComment(moderation),removeComment(moderation)]);
+ assert.equal(removals.filter(x=>x.ok&&x.data===true).length,1);
+ assert.equal((await commentTarget(moderation)).data,null);
+ const stillVisible=await call(commentsPath+'&report_id=eq.'+richId);
+ okEngagement(stillVisible,'Public remaining comments');
+ assert.equal(stillVisible.data.length,5);assert.ok(!stillVisible.data.some(x=>x.id===commentId));assert.ok(stillVisible.data.some(x=>x.id===independent.data[0].id));
+ assert.ok((await read()).data.some(x=>x.id===richId));
+ sql("delete from public.dd_forum_owner_admins where user_id='"+moderation.id+"'");
+ assert.equal((await commentTarget(moderation)).ok,false);
+ console.log('PASS genuine concurrent comment burst and duplicate limits, per-account reaction quota and clear, exact owner-only audited comment removal with article intact');
 
 })().catch(e=>{console.error(e.message);process.exitCode=1});

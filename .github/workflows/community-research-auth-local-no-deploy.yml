@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/community-research-auth-local-no-deploy.yml'
       - 'scripts/test_community_research_auth_local.cjs'
+      - 'scripts/test_community_article_android_local.cjs'
+      - 'docs/community-research/android-local-qa/**'
       - 'docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql'
       - 'research/community-publication-preview.js'
       - 'assets/community-article.js'
@@ -15,7 +17,7 @@ permissions:
 jobs:
   local-auth:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -61,6 +63,41 @@ jobs:
         run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
       - name: Verify genuine local Auth, draft submission boundaries and W.NE preview UI
         run: node scripts/test_community_research_auth_local.cjs "$RUNNER_TEMP/dd-cr-local-status.json"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build disposable Android WebView QA harness (not the release APK)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "emulator" "system-images;android-35;google_apis;x86_64"
+          gradle --no-daemon -p docs/community-research/android-local-qa :app:assembleDebug
+      - name: Verify actual Android WebView publication against disposable Auth/API
+        shell: bash
+        run: |
+          set -euo pipefail
+          # GitHub-hosted Linux KVM only. No physical device, production app or remote backend.
+          test -c /dev/kvm
+          sudo chmod 666 /dev/kvm
+          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64"
+          "$ANDROID_HOME/emulator/emulator" -avd dd_isolated_qa -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > "$RUNNER_TEMP/dd-cr-emulator.log" 2>&1 &
+          emu=$!
+          trap 'adb emu kill || true; kill "$emu" || true' EXIT
+          timeout 180 adb wait-for-device
+          for i in $(seq 1 150); do
+            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then break; fi
+            sleep 2
+          done
+          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          node scripts/test_community_article_android_local.cjs "$RUNNER_TEMP/dd-cr-local-status.json"
       - name: Stop disposable local services
         if: always()
         shell: bash

@@ -271,6 +271,64 @@ const submit=(title='Test research')=>q("insert into public.dd_cr_submissions(ti
  await q('delete from public.dd_forum_owner_admins where user_id=$1',[moderator]);
  await claim('authenticated',moderator);await assert.rejects(target(),/Moderator access/);await assert.rejects(hold(2),/Moderator access/);
  console.log('PASS emergency hold owner-only permissions, exact account/round, zero flags, public read/engagement denial, private audit, fresh round and owner revocation');
+ // Engagement abuse controls: isolate a fresh fictional member and visible version.
+ const limited='d63ad9e2-dbc4-4d5a-904b-dc6a92d3ca5c';
+ await db.exec('reset role');
+ await q("insert into public.dd_public_names values($1,'RateTestMember',true)",[limited]);
+ const visibleId=firstPage.find(x=>x.status==='published'&&x.id!==emergencyId).id;
+ await claim('authenticated',limited);
+ const writeComment=body=>q("insert into public.dd_cr_comments(report_id,body_text) values($1,$2) returning id",[visibleId,body]);
+ const putReaction=()=>q("insert into public.dd_cr_reactions(report_id,reaction) values ($1,1)",[visibleId]);
+ const patchReaction=()=>q("update public.dd_cr_reactions set reaction=-reaction where report_id=$1",[visibleId]);
+ const clearReaction=()=>q("delete from public.dd_cr_reactions where report_id=$1",[visibleId]);
+ await assert.rejects(writeComment('   \n  '),/Invalid comment text/);
+ const firstComment=(await writeComment('Fictional  comment')).rows[0].id;
+ await assert.rejects(writeComment('  FICTIONAL\ncomment '),/Repeated comment/);
+ for(let i=0;i<4;i++)await writeComment('Distinct burst fixture '+i);
+ await assert.rejects(writeComment('Sixth burst'),/Comment limit reached/);
+ // Backdate only the disposable fixture as database owner, then test the rolling day.
+ await db.exec('reset role');await q("update public.dd_cr_comments set created_at=clock_timestamp()-interval '11 minutes' where member_id=$1",[limited]);
+ for(let batch=0;batch<3;batch++){
+  await claim('authenticated',limited);
+  for(let i=0;i<5;i++)await writeComment('Rolling day fixture '+batch+'-'+i);
+  await db.exec('reset role');await q("update public.dd_cr_comments set created_at=clock_timestamp()-interval '11 minutes' where member_id=$1",[limited]);
+ }
+ await claim('authenticated',limited);await assert.rejects(writeComment('Twenty first daily'),/Comment limit reached/);
+ await db.exec('reset role');await q("update public.dd_cr_comments set created_at=clock_timestamp()-interval '25 hours' where member_id=$1",[limited]);
+ await claim('authenticated',limited);await writeComment('New rolling day allowed');
+ await putReaction();
+ for(let i=0;i<11;i++)await patchReaction();
+ await assert.rejects(patchReaction(),/Reaction limit reached/);
+ await clearReaction();await assert.rejects(putReaction(),/Reaction limit reached/);
+ // Reset burst only by backdating the private quota fixture, preserve day count.
+ for(let batch=0;batch<4;batch++){
+  await db.exec('reset role');await q("update dd_cr_private.reaction_quota set burst_started=clock_timestamp()-interval '2 minutes' where member_id=$1",[limited]);
+  await claim('authenticated',limited);
+  if(batch===0){await putReaction();for(let i=0;i<11;i++)await patchReaction();}
+  else for(let i=0;i<12;i++)await patchReaction();
+ }
+ await db.exec('reset role');await q("update dd_cr_private.reaction_quota set burst_started=clock_timestamp()-interval '2 minutes' where member_id=$1",[limited]);
+ await claim('authenticated',limited);await assert.rejects(patchReaction(),/Reaction limit reached/);
+ await assert.rejects(q('select * from dd_cr_private.reaction_quota'),/permission denied/);
+ await clearReaction();
+ await db.exec('reset role');await q("update dd_cr_private.reaction_quota set window_started=clock_timestamp()-interval '25 hours' where member_id=$1",[limited]);
+ await claim('authenticated',limited);await putReaction();
+ // Target only a comment; ordinary members (including its author) cannot use the owner RPC.
+ const cTarget=async(account=moderator)=>(await q('select public.dd_cr_comment_target($1,$2) result',[firstComment,account])).rows[0].result;
+ const cRemove=async(report=visibleId,account=moderator,reason='Fictional comment removal')=>(await q('select public.dd_cr_comment_remove($1,$2,$3,$4) result',[firstComment,report,account,reason])).rows[0].result;
+ await assert.rejects(cTarget(limited),/Moderator access/);await assert.rejects(cRemove(visibleId,limited),/Moderator access/);
+ await claim('anon');await assert.rejects(cTarget(),/permission denied/);await assert.rejects(cRemove(),/permission denied/);
+ await db.exec('reset role');await q('insert into public.dd_forum_owner_admins values($1)',[moderator]);
+ await claim('authenticated',moderator,true);await assert.rejects(cTarget(),/Member access/);
+ await claim('authenticated',moderator);const cp=await cTarget();
+ assert.deepEqual(Object.keys(cp).sort(),['id','report_id','title','author_label','body_text','created_at'].sort());assert.equal(cp.report_id,visibleId);
+ await assert.rejects(cRemove(emergencyId),/Comment is not available/);await assert.rejects(cRemove(visibleId,reader),/Account confirmation/);
+ await assert.rejects(cRemove(visibleId,moderator,'short'),/Comment moderation reason/);
+ assert.equal(await cRemove(),true);assert.equal(await cTarget(),null);await assert.rejects(cRemove(),/Comment is not available/);
+ await claim('anon');assert.ok((await read()).rows.some(x=>x.id===visibleId));assert.equal((await q("select id from public.dd_cr_comments where id=$1",[firstComment])).rows.length,0);
+ assert.ok((await q("select id from public.dd_cr_comments where report_id=$1",[visibleId])).rows.length>0);
+ await db.exec('reset role');assert.equal((await q("select count(*)::int count from dd_cr_private.audit where action='comment_remove' and comment_id=$1",[firstComment])).rows[0].count,1);
+ console.log('PASS comment duplicate/burst/day limits, reaction burst/day limits, clear even at limit, private counters, owner-only targeted comment removal/audit and unaffected article');
  console.log('PASS private author projection, own statuses, revision links, bounded keyset pagination and denied cross-account/guest access');
  console.log('PASS private read-only exact-copy receipt reconciliation, current visibility, account isolation and no public API wrapper');
  console.log('PASS request-token uniqueness, account binding, private tokens and no replay after withdrawal');

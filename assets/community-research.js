@@ -132,8 +132,9 @@ function mountFeedback(article,id,current){
  const reason=el('textarea');reason.rows=2;reason.maxLength=1000;
  const post=button('Post comment',()=>void act('comment',comment.value.trim()));
  const report=button('Report research',()=>void act('flag',reason.value.trim()));
+ const limitHint=el('p','Member safety limits: 5 comments per 10 minutes, 20 per 24 hours; up to 12 reaction writes per minute and 60 per 24-hour window. Clearing a reaction is allowed.','muted small');
  const feedbackHint=el('p','Report this version for a moderation reason, not simply because you disagree. Five distinct member reports hide it pending review.','muted small');
- memberBox.append(reactionBar,labeled('Your public comment',comment),post,feedbackHint,labeled('Reason for reporting this research',reason),report);
+ memberBox.append(reactionBar,limitHint,labeled('Your public comment',comment),post,feedbackHint,labeled('Reason for reporting this research',reason),report);
  panel.append(memberNotice,memberBox,actionStatus);
  const updateActions=()=>{
   const disabled=!member||busy||actionBusy||actionBlocked;
@@ -180,7 +181,9 @@ function mountFeedback(article,id,current){
     :kind==='comment'?await memberRequest(verified.token,'POST','dd_cr_comments?select=id,author_label,body_text,status',{report_id:id,body_text:value})
     :await memberRequest(verified.token,'POST','rpc/dd_cr_flag',{p_id:id,p_reason:value});
    if(!active()||authEpoch!==intended.gen)return;
-   if(!result.ok){actionStatus.textContent='Action rejected. Check your membership or try again later.';return;}
+   if(!result.ok){
+    actionStatus.textContent=result.code==='PT429'?'Safety limit reached. Please try again later.':result.code==='PT409'?'This comment was already posted recently. Please avoid duplicates.':'Action rejected. Check your membership or try again later.';return;
+   }
    if(kind==='flag'){
     if(typeof result.data?.accepted!=='boolean'||typeof result.data?.hidden!=='boolean')throw Error('Unknown report outcome');
     reason.value='';
@@ -224,6 +227,8 @@ function mountFeedback(article,id,current){
     seen.add(row.id);
     const comment=el('div',undefined,'dd-cr-comment');
     comment.append(el('p',row.author_label,'muted small'),el('div',row.body_text,'dd-cr-text'));
+    const reportComment=el('a','Report comment','outline');reportComment.href='mailto:support@uapdisclosuredesk.com?subject='+encodeURIComponent('Community Research comment report')+'&body='+encodeURIComponent('Comment: comment:'+row.id+'\nPublication: https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+id+'\n\nPlease explain the concern without including sensitive personal information.');
+    comment.append(reportComment);
     commentList.append(comment);
    }
    offset+=response.data.length;next.hidden=response.data.length<20;
@@ -308,9 +313,9 @@ function mountModeration(){
  const reload=button('Refresh research review',()=>void load());
  const emergency=el('section',undefined,'dd-profile-card');emergency.hidden=true;
  const lookupInput=el('input');lookupInput.type='text';lookupInput.maxLength=512;lookupInput.className='field';lookupInput.setAttribute('aria-label','Publication ID or Disclosure Desk share link');
- const emergencyNotice=el('p','Find a published version by its exact article ID or share link.','muted small');emergencyNotice.setAttribute('role','status');
+ const emergencyNotice=el('p','Find a version by its article ID/share link, or paste comment: followed by the comment ID.','muted small');emergencyNotice.setAttribute('role','status');
  const subject=el('div'),emergencyLookup=button('Find published version',()=>void lookup());
- emergency.append(el('h4','Emergency takedown'),el('p','For an urgent safety, privacy or copyright concern, hide a specific version from public reads without waiting for five member reports. The version remains in private review. Other versions and copies already downloaded are not recalled.','muted small'),lookupInput,emergencyLookup,emergencyNotice,subject);
+ emergency.append(el('h4','Emergency takedown'),el('p','For an urgent safety, privacy or copyright concern, hide a specific version from public reads without waiting for five member reports. The version remains in private review. Other versions and copies already downloaded are not recalled. Paste a comment:ID from a comment report to remove only that comment.','muted small'),lookupInput,emergencyLookup,emergencyNotice,subject);
  root.append(title,intro,reload,notice,emergency,queue);anchor.after(root);
  let rev=0,busy=false,emergencyIdentity=null,lookupRev=0;
  const visible=()=>root.open&&root.isConnected&&!admin.hidden&&!profile.hidden&&!profile.classList.contains('hidden');
@@ -368,20 +373,26 @@ function mountModeration(){
  // Never fetch an arbitrary pasted URL. Only parse a canonical publication ID.
  function targetId(value){
   const input=value.trim();if(uuid.test(input))return input.toLowerCase();
+  if(input.startsWith('comment:')&&uuid.test(input.slice(8)))return input.slice(8).toLowerCase();
   try{const u=new URL(input),id=u.searchParams.get('dd_publication');
    if(u.origin==='https://uapdisclosuredesk.com'&&u.pathname==='/'&&!u.username&&!u.password&&!u.hash&&u.searchParams.get('dd_tab')==='communityResearchPage'&&u.searchParams.getAll('dd_publication').length===1&&uuid.test(id||''))return id.toLowerCase();
   }catch{}return null;
  }
  function clearEmergency(){
   ++lookupRev;emergency.hidden=true;emergencyIdentity=null;lookupInput.value='';lookupInput.disabled=false;emergencyLookup.disabled=false;
-  subject.replaceChildren();emergencyNotice.textContent='Find a published version by its exact article ID or share link.';
+  subject.replaceChildren();emergencyNotice.textContent='Find a version by its article ID/share link, or paste comment: followed by the comment ID.';
  }
  lookupInput.addEventListener('input',()=>{++lookupRev;subject.replaceChildren();emergencyNotice.textContent='Find the exact published version before placing a hold.';});
- async function readTarget(identity,id){
-  const r=await memberRequest(identity.token,'POST','rpc/dd_cr_emergency_target',{p_id:id,p_expected_account:identity.id});
+ async function readTarget(identity,id,isComment=false){
+  const r=await memberRequest(identity.token,'POST',isComment?'rpc/dd_cr_comment_target':'rpc/dd_cr_emergency_target',{p_id:id,p_expected_account:identity.id});
   if(!r.ok)throw Error('Owner lookup denied');
   const item=r.data;
   if(item===null)return null;
+  if(isComment){
+   if(!item||item.id!==id||!uuid.test(String(item.report_id||''))||!valid(item.title)||!item.title.trim()||item.title.length>320||
+    !valid(item.author_label)||!item.author_label.trim()||item.author_label.length>160||!valid(item.body_text)||!item.body_text.trim()||item.body_text.length>4000||!valid(item.created_at))throw Error('Invalid comment target');
+   return {id:item.id,report_id:item.report_id,title:item.title,author_label:item.author_label,body_text:item.body_text,created_at:item.created_at};
+  }
   if(!item||item.id!==id||!Number.isInteger(item.version_no)||item.version_no<1||item.version_no>100||!Number.isSafeInteger(item.review_round)||item.review_round<1||
    !valid(item.title)||!item.title.trim()||item.title.length>320||!valid(item.author_label)||!item.author_label.trim()||item.author_label.length>160||
    !valid(item.abstract)||item.abstract.length>3000||!valid(item.category)||item.category.length>100||!valid(item.created_at))throw Error('Invalid emergency target');
@@ -394,7 +405,7 @@ function mountModeration(){
  }
  async function lookup(){
   if(busy||!visible()||!emergencyIdentity)return;
-  const id=targetId(lookupInput.value),ticket=rev,searchTicket=++lookupRev,expected=emergencyIdentity;
+  const id=targetId(lookupInput.value),isComment=lookupInput.value.trim().startsWith('comment:'),ticket=rev,searchTicket=++lookupRev,expected=emergencyIdentity;
   subject.replaceChildren();
   if(!id){emergencyNotice.textContent='Enter a valid publication ID or official Disclosure Desk article link.';return;}
   const current=()=>active(ticket)&&searchTicket===lookupRev;
@@ -402,17 +413,17 @@ function mountModeration(){
   try{
    const identity=await verifiedMember();if(!current())return;
    if(!same(identity,expected)){close();return;}
-   const item=await readTarget(identity,id);if(!current())return;
+   const item=await readTarget(identity,id,isComment);if(!current())return;
    const verified=await verifiedMember();if(!current())return;
    if(!same(verified,expected)){close();return;}
-   if(!item){emergencyNotice.textContent='No eligible published version found. For your own research, use author withdrawal.';return;}
-   emergencyNotice.textContent='Confirm the exact published version below.';
-   const reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.className='field';reason.setAttribute('aria-label','Emergency hold reason');
-   const box=el('input');box.type='checkbox';const label=el('label');label.append(box,document.createTextNode(' I confirm this exact version requires an emergency hold.'));
-   const action=button('Hide version immediately',()=>void hide());
-   const release=el('a','Open public version','outline');release.href='https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+item.id;release.target='_blank';release.rel='noopener noreferrer';
-   subject.append(el('h4',item.title),el('p',item.author_label+' · v'+item.version_no+' · '+item.category,'muted small'),el('p',item.id,'muted small'),el('p',item.abstract),release,el('p','Reason (8–1000 characters; private owner review)','muted small'),reason,label,el('div'),action);
-   const can=()=>reason.value.trim().length>=8&&reason.value.trim().length<=1000&&box.checked&&targetId(lookupInput.value)===item.id;
+   if(!item){emergencyNotice.textContent=isComment?'No eligible comment found. It may already be removed.':'No eligible published version found. For your own research, use author withdrawal.';return;}
+   emergencyNotice.textContent=isComment?'Confirm the exact comment below.':'Confirm the exact published version below.';
+   const reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.className='field';reason.setAttribute('aria-label',isComment?'Comment moderation reason':'Emergency hold reason');
+   const box=el('input');box.type='checkbox';const label=el('label');label.append(box,document.createTextNode(isComment?' I confirm this exact comment requires removal.':' I confirm this exact version requires an emergency hold.'));
+   const action=button(isComment?'Remove comment only':'Hide version immediately',()=>void hide());
+   const release=el('a','Open public version','outline');release.href='https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+(isComment?item.report_id:item.id);release.target='_blank';release.rel='noopener noreferrer';
+   subject.append(el('h4',item.title),el('p',isComment?item.author_label+' · Comment':item.author_label+' · v'+item.version_no+' · '+item.category,'muted small'),el('p',item.id,'muted small'),el('p',isComment?item.body_text:item.abstract),release,el('p','Reason (8–1000 characters; private owner review)','muted small'),reason,label,el('div'),action);
+   const can=()=>reason.value.trim().length>=8&&reason.value.trim().length<=1000&&box.checked&&targetId(lookupInput.value)===item.id&&lookupInput.value.trim().startsWith('comment:')===isComment;
    const update=()=>action.disabled=busy||!can();action.disabled=true;
    reason.addEventListener('input',()=>{box.checked=false;update()});box.addEventListener('input',update);
    async function hide(){
@@ -422,18 +433,18 @@ function mountModeration(){
     try{
      const before=await verifiedMember();if(!current())return;
      if(!same(before,expected)){close();return;}
-     const exact=await readTarget(before,item.id);if(!current())return;
-     if(!exact||JSON.stringify(exact)!==JSON.stringify(item)){subject.replaceChildren();emergencyNotice.textContent='Version changed or is no longer public. Find it again before acting.';return;}
+     const exact=await readTarget(before,item.id,isComment);if(!current())return;
+     if(!exact||JSON.stringify(exact)!==JSON.stringify(item)){subject.replaceChildren();emergencyNotice.textContent=isComment?'Comment changed or is already removed. Look it up again.':'Version changed or is no longer public. Find it again before acting.';return;}
      const verified=await verifiedMember();if(!current())return;
      if(!same(verified,expected)){close();return;}
      sent=true;
-     const result=await memberRequest(verified.token,'POST','rpc/dd_cr_emergency_hide',{p_id:item.id,p_expected_account:verified.id,p_expected_round:item.review_round,p_reason:explanation});
+     const result=await memberRequest(verified.token,'POST',isComment?'rpc/dd_cr_comment_remove':'rpc/dd_cr_emergency_hide',isComment?{p_id:item.id,p_report_id:item.report_id,p_expected_account:verified.id,p_reason:explanation}:{p_id:item.id,p_expected_account:verified.id,p_expected_round:item.review_round,p_reason:explanation});
      if(!current())return;
      const after=await verifiedMember();if(!current())return;
      if(!same(after,expected)){close();return;}
-     if(!result.ok||result.data!==true){subject.replaceChildren();emergencyNotice.textContent='Hold not confirmed. Refresh the review queue before trying again.';return;}
-     busy=false;await load('Version hidden from public reads for emergency review.');
-    }catch{if(current()){subject.replaceChildren();emergencyNotice.textContent=sent?'Hold outcome uncertain. Refresh the queue before taking further action.':'Could not verify owner or version. No hold was sent.';}}
+     if(!result.ok||result.data!==true){subject.replaceChildren();emergencyNotice.textContent=isComment?'Removal not confirmed. Find the comment again before trying.':'Hold not confirmed. Refresh the review queue before trying again.';return;}
+     busy=false;await load(isComment?'Comment removed from public reads. The article remains unchanged.':'Version hidden from public reads for emergency review.');
+    }catch{if(current()){subject.replaceChildren();emergencyNotice.textContent=isComment?(sent?'Removal outcome uncertain. Find the comment again before taking further action.':'Could not verify owner or comment. Nothing sent.'):(sent?'Hold outcome uncertain. Refresh the queue before taking further action.':'Could not verify owner or version. No hold was sent.');}}
     finally{if(current()){busy=false;lockEmergency(false);reason.disabled=box.disabled=false;update();}}
    }
   }catch{if(current()){subject.replaceChildren();emergencyNotice.textContent='Owner lookup unavailable. Refresh owner review.';}}

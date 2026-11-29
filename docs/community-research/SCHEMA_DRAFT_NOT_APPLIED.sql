@@ -37,9 +37,12 @@ create table public.dd_cr_comments (
  author_label text not null check(char_length(btrim(author_label)) between 1 and 80),
  body_text text not null check(char_length(btrim(body_text)) between 1 and 2000),
  created_at timestamptz not null default now(),
- status text not null default 'visible' check(status in ('visible','removed'))
+ status text not null default 'visible' check(status in ('visible','removed')),
+ removed_at timestamptz,
+ check((status='visible' and removed_at is null) or (status='removed' and removed_at is not null))
 );
 create index dd_cr_comments_report_idx on public.dd_cr_comments(report_id,created_at);
+create index dd_cr_comments_member_time on public.dd_cr_comments(member_id,created_at desc);
 alter table public.dd_cr_submissions enable row level security;
 alter table public.dd_cr_reactions enable row level security;
 alter table public.dd_cr_comments enable row level security;
@@ -88,6 +91,7 @@ create table dd_cr_private.audit (
  actor uuid not null,
  report_id uuid not null references public.dd_cr_submissions(id),
  action text not null,
+ comment_id uuid references public.dd_cr_comments(id),
  review_round integer check(review_round>0),
  reason text not null default '',
  occurred_at timestamptz not null default clock_timestamp()
@@ -143,13 +147,65 @@ begin
  end if;
  return label;
 end $$;
+-- One bounded counter row per member. No IP address or per-reaction history.
+-- 60 successful set/change calls in an anchored 24-hour window, 12 per minute.
+-- Clearing an existing reaction is always allowed, but re-inserting costs quota.
+create table dd_cr_private.reaction_quota (
+ member_id uuid primary key,
+ window_started timestamptz not null,
+ changes integer not null check(changes between 1 and 60),
+ burst_started timestamptz not null,
+ burst_changes integer not null check(burst_changes between 1 and 12)
+);
+alter table dd_cr_private.reaction_quota enable row level security;
+revoke all on dd_cr_private.reaction_quota from public,anon,authenticated;
+create function dd_cr_private.before_reaction()
+returns trigger language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.member(); t timestamptz:=clock_timestamp(); changed integer;
+begin
+ if new.member_id<>actor or (TG_OP='UPDATE' and (old.member_id<>actor or new.report_id<>old.report_id)) then
+  raise exception 'Invalid reaction identity' using errcode='42501';
+ end if;
+ -- Serialize first, then calculate time; concurrent calls cannot reset a counter.
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,93275));
+ t:=clock_timestamp();
+ insert into dd_cr_private.reaction_quota as q(member_id,window_started,changes,burst_started,burst_changes)
+ values(actor,t,1,t,1)
+ on conflict(member_id) do update set
+  window_started=case when q.window_started<=t-interval '24 hours' then t else q.window_started end,
+  changes=case when q.window_started<=t-interval '24 hours' then 1 else q.changes+1 end,
+  burst_started=case when q.burst_started<=t-interval '1 minute' then t else q.burst_started end,
+  burst_changes=case when q.burst_started<=t-interval '1 minute' then 1 else q.burst_changes+1 end
+ where (q.changes<60 or q.window_started<=t-interval '24 hours')
+  and (q.burst_changes<12 or q.burst_started<=t-interval '1 minute');
+ get diagnostics changed=row_count;
+ if changed<>1 then raise exception 'Reaction limit reached. Try again later.' using errcode='PT429'; end if;
+ return new;
+end $$;
+create trigger dd_cr_check_reaction before insert or update on public.dd_cr_reactions
+ for each row execute function dd_cr_private.before_reaction();
 create function dd_cr_private.before_comment()
 returns trigger language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.member(); t timestamptz;
 begin
- if new.member_id<>dd_cr_private.member() then
-  raise exception 'Invalid comment identity' using errcode='42501';
+ if new.member_id<>actor then raise exception 'Invalid comment identity' using errcode='42501'; end if;
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,93274));
+ t:=clock_timestamp();
+ new.body_text:=btrim(new.body_text);
+ if new.body_text is null or new.body_text!~'[^[:space:]]' or char_length(new.body_text)>2000
+  or new.body_text~'[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]' then
+  raise exception 'Invalid comment text' using errcode='22023';
+ end if;
+ if exists(select 1 from public.dd_cr_comments where member_id=actor and report_id=new.report_id
+  and created_at>t-interval '10 minutes' and lower(btrim(regexp_replace(body_text,'[[:space:]]+',' ','g')))=lower(btrim(regexp_replace(new.body_text,'[[:space:]]+',' ','g')))) then
+  raise exception 'Repeated comment. Try again later.' using errcode='PT409';
+ end if;
+ if (select count(*) from public.dd_cr_comments where member_id=actor and created_at>t-interval '10 minutes')>=5
+ or (select count(*) from public.dd_cr_comments where member_id=actor and created_at>t-interval '24 hours')>=20 then
+  raise exception 'Comment limit reached. Try again later.' using errcode='PT429';
  end if;
  new.author_label:=dd_cr_private.public_label();
+ new.created_at:=t;
  return new;
 end $$;
 create trigger dd_cr_check_comment before insert on public.dd_cr_comments
@@ -296,6 +352,30 @@ begin
  insert into dd_cr_private.audit(actor,report_id,action,review_round,reason) values(actor,p_id,'emergency_hide',item.flag_round,btrim(p_reason));
  return true;
 end $$;
+-- Exact comment review; no commenter account ID or private notebook content is projected.
+create function dd_cr_private.comment_target(p_id uuid,p_expected_account uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.owner();
+begin
+ if p_expected_account is distinct from actor then raise exception 'Account confirmation required' using errcode='42501'; end if;
+ return (select jsonb_build_object('id',c.id,'report_id',c.report_id,'title',p.title,'author_label',c.author_label,
+  'body_text',c.body_text,'created_at',c.created_at)
+  from public.dd_cr_comments c join public.dd_cr_submissions p on p.id=c.report_id
+  where c.id=p_id and c.status='visible');
+end $$;
+create function dd_cr_private.comment_remove(p_id uuid,p_report_id uuid,p_expected_account uuid,p_reason text)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.owner(); item public.dd_cr_comments%rowtype;
+begin
+ if p_expected_account is distinct from actor then raise exception 'Account confirmation required' using errcode='42501'; end if;
+ if p_reason is null or char_length(btrim(p_reason)) not between 8 and 1000 then raise exception 'Comment moderation reason required' using errcode='22023'; end if;
+ select * into item from public.dd_cr_comments where id=p_id and report_id=p_report_id for update;
+ perform dd_cr_private.owner();
+ if item.id is null or item.status<>'visible' then raise exception 'Comment is not available' using errcode='42501'; end if;
+ update public.dd_cr_comments set status='removed',removed_at=clock_timestamp() where id=item.id;
+ insert into dd_cr_private.audit(actor,report_id,comment_id,action,reason) values(actor,item.report_id,item.id,'comment_remove',btrim(p_reason));
+ return true;
+end $$;
 create function dd_cr_private.review(p_id uuid,p_action text,p_reason text,p_expected_round integer)
 returns boolean language plpgsql security definer set search_path='' as $$
 declare actor uuid:=dd_cr_private.owner(); item public.dd_cr_submissions%rowtype; next_state text;
@@ -379,6 +459,10 @@ create function public.dd_cr_emergency_target(p_id uuid,p_expected_account uuid)
 returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr_private.emergency_target(p_id,p_expected_account)$$;
 create function public.dd_cr_emergency_hide(p_id uuid,p_expected_account uuid,p_expected_round integer,p_reason text)
 returns boolean language sql security invoker set search_path='' as $$select dd_cr_private.emergency_hide(p_id,p_expected_account,p_expected_round,p_reason)$$;
+create function public.dd_cr_comment_target(p_id uuid,p_expected_account uuid)
+returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr_private.comment_target(p_id,p_expected_account)$$;
+create function public.dd_cr_comment_remove(p_id uuid,p_report_id uuid,p_expected_account uuid,p_reason text)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr_private.comment_remove(p_id,p_report_id,p_expected_account,p_reason)$$;
 create function public.dd_cr_moderation_queue()
 returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr_private.queue()$$;
 -- Author-only metadata projection. Public reads intentionally do not expose
@@ -412,11 +496,15 @@ grant execute on function dd_cr_private.emergency_target(uuid,uuid),dd_cr_privat
 revoke all on function public.dd_cr_emergency_target(uuid,uuid),public.dd_cr_emergency_hide(uuid,uuid,integer,text) from public,anon,authenticated;
 grant execute on function public.dd_cr_emergency_target(uuid,uuid),public.dd_cr_emergency_hide(uuid,uuid,integer,text) to authenticated;
 
+grant execute on function dd_cr_private.comment_target(uuid,uuid),dd_cr_private.comment_remove(uuid,uuid,uuid,text) to authenticated;
+revoke all on function public.dd_cr_comment_target(uuid,uuid),public.dd_cr_comment_remove(uuid,uuid,uuid,text) from public,anon,authenticated;
+grant execute on function public.dd_cr_comment_target(uuid,uuid),public.dd_cr_comment_remove(uuid,uuid,uuid,text) to authenticated;
+
 grant execute on function dd_cr_private.my_publications(uuid,timestamptz,uuid) to authenticated;
 revoke all on function public.dd_cr_my_publications(uuid,timestamptz,uuid) from public,anon,authenticated;
 grant execute on function public.dd_cr_my_publications(uuid,timestamptz,uuid) to authenticated;
 
--- Remaining gates: username snapshot consent/privacy lifecycle, comment/reaction rate limits,
+-- Remaining gates: username snapshot consent/privacy lifecycle, retention and operational policy,
 -- profile verification/anti-brigading, pagination, UI wiring and genuine account tests.
 -- Do not expose this draft on a live project until those gates pass.
 commit;

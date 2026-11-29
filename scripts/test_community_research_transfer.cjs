@@ -125,7 +125,7 @@ const server=http.createServer((req,res)=>{
       version_no:2,created_at:'2026-11-26T00:00:00Z',revision_of:null,review_round:1,flag_count:5,emergency_reason:null,
       flag_reasons:['Fictional reason 1','Fictional reason 2','Fictional reason 3','Fictional reason 4','Fictional reason 5'],author_id:'PRIVATE OWNER ID'};
      window.DDNativeQueue=[pending,{...pending,id:'00000000-0000-4000-8000-000000000022',title:'Second hidden research'}];
-     window.DDNativeReviewWrites=[];window.DDNativeEmergencyWrites=[];window.DDNativeEmergencyReads=0;
+     window.DDNativeReviewWrites=[];window.DDNativeEmergencyWrites=[];window.DDNativeEmergencyReads=0;window.DDNativeCommentRemovals=[];
      window.DDNativeAuthorRows=[];window.DDNativeWithdrawWrites=[];
      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.DDNativeRevisionClipboard=text;}}});
      const listeners=[];
@@ -179,6 +179,18 @@ const server=http.createServer((req,res)=>{
        window.DDNativeEmergencyWrites.push({id:target.id,actor,round:json.p_expected_round,reason:json.p_reason});
        return reply(true);
       }
+      if(url.pathname==='/rest/v1/rpc/dd_cr_comment_target'&&method==='POST'){
+       if(actor!==reviewOwner||json?.p_expected_account!==actor)return reply({code:'42501'},403);
+       const c=window.DDNativeComments.find(x=>x.id===json.p_id&&x.status==='visible');
+       if(!c)return reply(null);
+       const {id,report_id,author_label,body_text,created_at}=c;
+       return reply({id,report_id,author_label,body_text,created_at,title:window.DDNativeRows.find(x=>x.id===report_id)?.title});
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr_comment_remove'&&method==='POST'){
+       const c=window.DDNativeComments.find(x=>x.id===json.p_id&&x.report_id===json.p_report_id&&x.status==='visible');
+       if(actor!==reviewOwner||json?.p_expected_account!==actor||!c||json.p_reason?.trim().length<8)return reply({code:'42501'},403);
+       c.status='removed';window.DDNativeCommentRemovals.push({id:c.id,parent:c.report_id});return reply(true);
+      }
       if(url.pathname==='/rest/v1/rpc/dd_cr_moderation_queue'&&method==='POST'){
        if(actor!==reviewOwner)return reply({code:'42501'},403);
        const snapshot=JSON.parse(JSON.stringify(window.DDNativeQueue));
@@ -208,6 +220,7 @@ const server=http.createServer((req,res)=>{
        return reply(null,204);
       }
       if(url.pathname==='/rest/v1/dd_cr_comments'&&method==='POST'){
+       if(window.DDNativeLimitCode){const code=window.DDNativeLimitCode;window.DDNativeLimitCode=null;return reply({code},code==='PT429'?429:409);}
        window.DDNativeComments.push({id:crypto.randomUUID(),report_id:target,status:'visible',author_label:'Fixture signed member',body_text:json.body_text,created_at:'2026-01-02T00:00:00Z',member_id:actor});
        return reply(null,204);
       }
@@ -254,6 +267,10 @@ const server=http.createServer((req,res)=>{
     await feedback.getByText('20 visible comments shown.',{exact:true}).waitFor();
     assert.equal(await feedback.getByText('<img src=x onerror=alert(1)>',{exact:true}).count(),1);
     assert.equal(await feedback.locator('img').count(),0);
+    const commentReport=decodeURIComponent(await feedback.getByRole('link',{name:'Report comment'}).first().getAttribute('href'));
+    assert.match(commentReport,/^mailto:support@uapdisclosuredesk.com\?/);
+    assert.ok(commentReport.includes('comment:00000000-0000-4000-8000-000000000100'));
+    assert.ok(commentReport.includes(expected));assert.ok(!commentReport.includes('onerror'));
     assert.equal(await feedback.getByText('REMOVED COMMENT',{exact:true}).count(),0);
     assert.equal(await feedback.getByText('PRIVATE MEMBER ID',{exact:true}).count(),0);
     await feedback.getByRole('button',{name:'Load more comments'}).click();
@@ -286,6 +303,11 @@ const server=http.createServer((req,res)=>{
     await feedback.getByText('Comment submitted.',{exact:true}).waitFor();
     await feedback.getByText('20 visible comments shown.',{exact:true}).waitFor();
     assert.equal(await native.evaluate(()=>window.DDNativeComments.filter(x=>x.body_text==='Fictional member feedback').length),1);
+    for(const [code,words] of [['PT429','Safety limit reached. Please try again later.'],['PT409','This comment was already posted recently. Please avoid duplicates.']]){
+     await native.evaluate(code=>window.DDNativeLimitCode=code,code);
+     await comment.fill('Fictional rejected comment');await post.click();
+     await feedback.getByText(words,{exact:true}).waitFor();
+    }
     const report=feedback.getByRole('button',{name:'Report research'});
     const reason=feedback.getByLabel('Reason for reporting this research');
     await reason.fill('Fictional moderation concern');await report.click();
@@ -433,6 +455,22 @@ const server=http.createServer((req,res)=>{
     assert.equal(await held.getByText('Sensitive fictional concern.',{exact:true}).count(),1);
     assert.equal(await held.getByText('0 report reasons',{exact:true}).count(),1);
     assert.deepEqual(await native.evaluate(()=>window.DDNativeEmergencyWrites.map(x=>[x.id,x.round])),[[urgentId,2]]);
+    const commentTargetId='00000000-0000-4000-8000-000000000097',commentParent='00000000-0000-4000-8000-000000000096';
+    await native.evaluate(({commentParent,commentTargetId,row})=>{
+     window.DDNativeRows.push({...row,id:commentParent,status:'published',title:'Separate fictional article'});
+     window.DDNativeComments.push({id:commentTargetId,report_id:commentParent,status:'visible',author_label:'Fixture member',body_text:'Fictional comment requiring removal',created_at:'2026-11-29T00:00:00Z'});
+    },{commentParent,commentTargetId,row});
+    await input.fill('comment:'+commentTargetId);await find.click();
+    await mod.getByText('Fictional comment requiring removal',{exact:true}).waitFor();
+    const remove=mod.getByRole('button',{name:'Remove comment only'});
+    const removalReason=mod.getByLabel('Comment moderation reason');
+    const removalConfirm=mod.getByLabel('I confirm this exact comment requires removal.');
+    assert.equal(await remove.isEnabled(),false);await removalReason.fill('Fictional privacy concern');
+    assert.equal(await remove.isEnabled(),false);await removalConfirm.check();await remove.click();
+    await mod.getByText('Comment removed from public reads. The article remains unchanged.',{exact:false}).waitFor();
+    assert.deepEqual(await native.evaluate(()=>window.DDNativeCommentRemovals),[{id:commentTargetId,parent:commentParent}]);
+    assert.equal(await native.evaluate(id=>window.DDNativeRows.find(x=>x.id===id).status,commentParent),'published');
+    console.log('PASS targeted comment report, duplicate/rate-limit feedback and owner removal at '+width+'px');
     await native.evaluate(()=>window.navigateTo('originalResearchPage'));
     assert.equal(await mod.locator('[data-review-id]').count(),0);
     console.log('PASS emergency owner lookup, exact version confirmation, zero flags, stale/account denial and late response clearing at '+width+'px');
