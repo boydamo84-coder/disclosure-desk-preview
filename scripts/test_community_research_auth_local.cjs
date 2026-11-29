@@ -422,7 +422,8 @@ function rows(response,expected,label){
  assert.equal((await postComment(richMember,'  FICTIONAL   COMMENT ONE  ')).status,409);
  const burst=await Promise.all(Array.from({length:5},(_,i)=>postComment(richMember,'Fictional independent comment '+i)));
  assert.equal(burst.filter(x=>x.ok).length,4);assert.equal(burst.filter(x=>x.status===429).length,1);
- const independent=await postComment(moderation,'Independent fictional member comment');okEngagement(independent,'Independent comment');
+ assert.equal((await postComment(moderation,'No public username fixture')).status,403,'Moderator without public username cannot comment');
+ const independent=await postComment(reader,'Independent fictional member comment');okEngagement(independent,'Independent comment');
  const limitedReactionPath='/rest/v1/dd_cr_reactions?report_id=eq.'+richId;
  const react=(method,reaction)=>call(limitedReactionPath,{token:richMember.token,method,body:method==='POST'?{report_id:richId,reaction}:method==='PATCH'?{reaction}:undefined});
  okEngagement(await react('POST',1),'First reaction');
