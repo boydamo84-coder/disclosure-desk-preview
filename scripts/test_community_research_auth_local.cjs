@@ -19,7 +19,7 @@ const emailName=label=>label+'-'+randomUUID()+'@example.com';
 async function call(path,{token,method='GET',body,headers={}}={}){
  // Strict loopback integration-test routes. Never accept an arbitrary service URL.
  const restRead=method==='GET'&&path.startsWith('/rest/v1/dd_cr_submissions?');
- const draftTest=method==='POST'&&['/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr_withdraw','/rest/v1/rpc/dd_cr_flag','/rest/v1/rpc/dd_cr_review','/rest/v1/rpc/dd_cr_moderation_queue','/rest/v1/rpc/dd_cr_my_publications'].includes(path);
+ const draftTest=method==='POST'&&['/rest/v1/dd_cr_submissions?select=id,title,status,author_label,version_no','/rest/v1/rpc/dd_cr_withdraw','/rest/v1/rpc/dd_cr_flag','/rest/v1/rpc/dd_cr_review','/rest/v1/rpc/dd_cr_moderation_queue','/rest/v1/rpc/dd_cr_emergency_target','/rest/v1/rpc/dd_cr_emergency_hide','/rest/v1/rpc/dd_cr_my_publications'].includes(path);
  const engagementTest=['GET','HEAD','POST','PATCH','DELETE'].includes(method)&&
   (path.startsWith('/rest/v1/dd_cr_reactions?')||path.startsWith('/rest/v1/dd_cr_comments?'));
  assert.ok(path.startsWith('/auth/v1/')||restRead||draftTest||engagementTest,'Unexpected local fixture route');
@@ -304,7 +304,7 @@ function rows(response,expected,label){
  const queued=await queue(moderation);okEngagement(queued,'Genuine moderator queue');
  assert.ok(Array.isArray(queued.data)&&queued.data.some(row=>row.id===flagId&&row.flag_count===5));
  const queuedCase=queued.data.find(row=>row.id===flagId);
- assert.deepEqual(Object.keys(queuedCase).sort(),['id','author_label','title','abstract','category','body_text','references_text','version_no','revision_of','created_at','review_round','flag_count','flag_reasons'].sort(),'Explicit moderation projection only');
+ assert.deepEqual(Object.keys(queuedCase).sort(),['id','author_label','title','abstract','category','body_text','references_text','version_no','revision_of','created_at','review_round','flag_count','flag_reasons','emergency_reason'].sort(),'Explicit moderation projection only');
  assert.equal(queuedCase.flag_reasons.length,5);assert.equal(queuedCase.review_round,1);
  const restore=(actor,round=queuedCase.review_round)=>call('/rest/v1/rpc/dd_cr_review',{token:actor?.token,method:'POST',body:{p_id:flagId,p_action:'restore',p_reason:'Fictional review completed',p_expected_round:round}});
  assert.equal((await restore(owner)).ok,false,'Non-moderator restore denied');
@@ -390,5 +390,30 @@ function rows(response,expected,label){
  assert.equal(publicRich.body_text,richCopy.body_text);assert.equal(publicRich.status,'published');
  await denied(richMember,richCopy,'Duplicate request');
  console.log('PASS genuine formatted submission, server grammar/URL rejection and exact public snapshot');
+ // Real Auth emergency moderation on a zero-flag research version.
+ sql("insert into public.dd_forum_owner_admins values ('"+moderation.id+"')");
+ const target=(actor,account=actor?.id)=>call('/rest/v1/rpc/dd_cr_emergency_target',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id}});
+ const hide=(actor,round=1,reason='Fictional emergency privacy review',account=actor?.id)=>call('/rest/v1/rpc/dd_cr_emergency_hide',{token:actor?.token,method:'POST',body:{p_id:richId,p_expected_account:account||moderation.id,p_expected_round:round,p_reason:reason}});
+ for(const actor of [null,anonymous,reader,richMember]){assert.equal((await target(actor)).ok,false);assert.equal((await hide(actor)).ok,false);}
+ assert.equal((await target(moderation,reader.id)).ok,false);
+ const preview=await target(moderation);okEngagement(preview,'Owner target lookup');
+ assert.deepEqual(Object.keys(preview.data).sort(),['id','title','author_label','abstract','category','version_no','review_round','created_at'].sort());
+ assert.equal(preview.data.id,richId);assert.equal(preview.data.review_round,1);
+ for(const request of [()=>hide(moderation,2),()=>hide(moderation,null),()=>hide(moderation,1,'short'),()=>hide(moderation,1,'Fictional privacy concern',reader.id)])assert.equal((await request()).ok,false);
+ const holds=await Promise.all([hide(moderation),hide(moderation)]);
+ assert.equal(holds.filter(x=>x.ok&&x.data===true).length,1);
+ assert.ok(!(await read()).data.some(x=>x.id===richId));
+ assert.ok(!(await read(reader.token)).data.some(x=>x.id===richId));
+ assert.equal((await target(moderation)).data,null);
+ const held=(await queue(moderation)).data.find(x=>x.id===richId);assert.equal(held.flag_count,0);
+ assert.equal(held.emergency_reason,'Fictional emergency privacy review');assert.deepEqual(held.flag_reasons,[]);
+ const emergencyRestore=await call('/rest/v1/rpc/dd_cr_review',{token:moderation.token,method:'POST',body:{p_id:richId,p_action:'restore',p_reason:'Fictional review resolved',p_expected_round:1}});
+ okEngagement(emergencyRestore,'Restore emergency hold');assert.equal((await target(moderation)).data.review_round,2);
+ assert.equal((await hide(moderation,1)).ok,false,'Old hold cannot hide restored version');
+ assert.ok((await read()).data.some(x=>x.id===richId));
+ sql("delete from public.dd_forum_owner_admins where user_id='"+moderation.id+"'");
+ assert.equal((await target(moderation)).ok,false);assert.equal((await hide(moderation,2)).ok,false);
+ console.log('PASS genuine Auth emergency exact target, account/round/reason gates, concurrent hold once, zero-flag visibility, restore and owner revocation');
+
 
 })().catch(e=>{console.error(e.message);process.exitCode=1});

@@ -2103,3 +2103,6 @@ Owner approved direct W.NE structured article submission, automatic publication 
 
 ### 2026-11-29 — community article release packaging (no deploy)
 Pre-package exact f09f3fc70fe2b3c6aed9d756c208f72fc98a41e7 genuine disposable Auth/API 46261104036 and prototype QA 46261104053 both SUCCESS. Narrow package allowlist for three reviewed runtime files, local-only fixture excluded entirely, all five community flags OFF; local production-context strict 166-file manifest and 166 dependency checks passed. No migration or activation. Exact updated CI, latest Android baseline acceptance and moderation/policy gates still required before separate owner approval.
+
+### 2026-11-29 — M118 device feedback and emergency community moderation
+Owner confirmed baseline checklist on M118 build 54 all good; website/feature still gated. Emergency exact version owner hold without five flags, private audit and round-bound confirmation, queue prioritisation, and urgent reader report link developed on existing Community Research feature branch. Local isolated DB and responsive UI tests pass; real runner Auth/API and exact package checks pending. See docs/community-research/HANDOVER.md, RELEASE_GATE.md and OPERATIONAL_SAFEGUARDS_DRAFT.md. No activation, live migrations or deployment; retain the five-member rule and separate release approval.

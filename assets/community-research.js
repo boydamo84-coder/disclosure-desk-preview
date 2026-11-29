@@ -254,7 +254,14 @@ function card(row,full=false){
   }catch{say('This research is unavailable or the action could not be completed.');try{if(!await fetchPublic(ref.id))article.remove()}catch{}}
   finally{b.disabled=false}});actions.append(b);
  }
- body.append(actions);article.append(body);return article;
+ body.append(actions);
+ if(full){
+  const urgent=el('div',undefined,'dd-cr-actions');
+  const contact=el('a','Report urgent safety, privacy or copyright concern','outline');
+  contact.href='mailto:support@uapdisclosuredesk.com?subject='+encodeURIComponent('Community Research report · '+ref.id)+'&body='+encodeURIComponent('Publication: '+ref.url+'\n\nPlease explain the concern and the relevant section. Avoid including sensitive personal information or attachments.');
+  urgent.append(contact);body.append(urgent,el('p','Anyone can contact the site owner about urgent safety, privacy or copyright concerns; you do not need five reports or a member account. Do not include sensitive information in email.','muted small'));
+ }
+ article.append(body);return article;
 }
 async function list(append=false){
  const current=++epoch;more.hidden=true;filters.hidden=false;back.hidden=true;
@@ -288,24 +295,29 @@ async function refresh(){
  }catch{if(current===epoch)say('This publication is unavailable.')}
 }
 
-// Owner-only queue, separately disabled by default. No new grants or RPCs.
+// Owner-only queue and emergency hold, separately disabled by default.
 function mountModeration(){
  if(window.DD_COMMUNITY_FEATURES?.researchModeration!==true)return null;
  const profile=$('profilePage'),admin=$('ddProfileAdmin'),anchor=$('ddAdminDiscussions');
  if(!profile||!admin||!anchor)return null;
  const root=el('details',undefined,'dd-profile-card');root.id='ddCRModeration';
  const title=el('summary','Community Research · Owner review');
- const intro=el('p','Review research hidden by five distinct member reports. Only the site-owner allowlist may view or decide these cases. This queue shows up to 30 pending versions.','muted small');
+ const intro=el('p','Review research hidden by five distinct member reports or an emergency owner hold. Only the site-owner allowlist may view or decide these cases. This queue shows up to 30 pending versions, emergency holds first.','muted small');
  const notice=el('p','Open to check owner access.','muted small');notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
  const queue=el('div',undefined,'dd-forum-list');
  const reload=button('Refresh research review',()=>void load());
- root.append(title,intro,reload,notice,queue);anchor.after(root);
- let rev=0,busy=false;
+ const emergency=el('section',undefined,'dd-profile-card');emergency.hidden=true;
+ const lookupInput=el('input');lookupInput.type='text';lookupInput.maxLength=512;lookupInput.className='field';lookupInput.setAttribute('aria-label','Publication ID or Disclosure Desk share link');
+ const emergencyNotice=el('p','Find a published version by its exact article ID or share link.','muted small');emergencyNotice.setAttribute('role','status');
+ const subject=el('div'),emergencyLookup=button('Find published version',()=>void lookup());
+ emergency.append(el('h4','Emergency takedown'),el('p','For an urgent safety, privacy or copyright concern, hide a specific version from public reads without waiting for five member reports. The version remains in private review. Other versions and copies already downloaded are not recalled.','muted small'),lookupInput,emergencyLookup,emergencyNotice,subject);
+ root.append(title,intro,reload,notice,emergency,queue);anchor.after(root);
+ let rev=0,busy=false,emergencyIdentity=null,lookupRev=0;
  const visible=()=>root.open&&root.isConnected&&!admin.hidden&&!profile.hidden&&!profile.classList.contains('hidden');
  const active=ticket=>ticket===rev&&visible();
  const say=s=>{notice.textContent=s};
  const clear=(message='Open to check owner access.')=>{
-  ++rev;busy=false;queue.replaceChildren();reload.disabled=false;say(message);
+  ++rev;busy=false;queue.replaceChildren();clearEmergency();reload.disabled=false;say(message);
  };
  const close=()=>{root.open=false;clear('Owner review closed. Reopen to check access.');};
  // Closing the panel, leaving Profile, logging out and loss of the parent
@@ -319,7 +331,8 @@ function mountModeration(){
  const valid=t=>typeof t==='string';
  function project(row){
   if(!row||!uuid.test(String(row.id||''))||!Number.isInteger(row.version_no)||row.version_no<1||row.version_no>100
-   ||!Number.isSafeInteger(row.review_round)||row.review_round<1||!Number.isSafeInteger(row.flag_count)||row.flag_count<5||!Array.isArray(row.flag_reasons)
+   ||!Number.isSafeInteger(row.review_round)||row.review_round<1||!Number.isSafeInteger(row.flag_count)||row.flag_count<0||row.flag_count>5||!Array.isArray(row.flag_reasons)
+   ||!(row.emergency_reason===null?row.flag_count===5:valid(row.emergency_reason)&&row.emergency_reason.trim().length>=8&&row.emergency_reason.length<=2000&&row.flag_count<5)
    ||row.flag_reasons.length!==row.flag_count||!row.flag_reasons.every(x=>valid(x)&&x.length<=2000)
    ||!valid(row.title)||!row.title.trim()||row.title.length>320||!valid(row.author_label)||!row.author_label.trim()||row.author_label.length>160
    ||!valid(row.abstract)||row.abstract.length>3000||!valid(row.category)||row.category.length>100
@@ -327,7 +340,7 @@ function mountModeration(){
    ||!valid(row.created_at)||!(row.revision_of===null||uuid.test(String(row.revision_of||''))))throw Error('Invalid moderation queue');
   return {id:row.id,version_no:row.version_no,title:row.title,author_label:row.author_label,category:row.category,
    abstract:row.abstract,body_text:row.body_text,references_text:row.references_text,created_at:row.created_at,
-   revision_of:row.revision_of,review_round:row.review_round,flag_count:row.flag_count,flag_reasons:row.flag_reasons.slice()};
+   revision_of:row.revision_of,review_round:row.review_round,flag_count:row.flag_count,flag_reasons:row.flag_reasons.slice(),emergency_reason:row.emergency_reason};
  }
  async function readQueue(identity){
   const result=await memberRequest(identity.token,'POST','rpc/dd_cr_moderation_queue',{});
@@ -339,7 +352,7 @@ function mountModeration(){
  const same=(x,y)=>x&&y&&x.id===y.id&&x.gen===y.gen;
  async function load(success=''){
   if(!visible()||busy)return;
-  const ticket=++rev;busy=true;queue.replaceChildren();reload.disabled=true;say('Checking site-owner access…');
+  const ticket=++rev;busy=true;queue.replaceChildren();clearEmergency();reload.disabled=true;say('Checking site-owner access…');
   try{
    const identity=await verifiedMember();if(!active(ticket))return;
    if(!identity){say('Sign in with the authorised site-owner account.');return;}
@@ -347,9 +360,84 @@ function mountModeration(){
    const confirmed=await verifiedMember();if(!active(ticket))return;
    if(!same(identity,confirmed)){clear('Account changed. Reopen owner review.');return;}
    for(const item of items)queue.append(caseCard(item,{id:identity.id,gen:identity.gen},ticket));
+   emergencyIdentity={id:identity.id,gen:identity.gen};emergency.hidden=false;
    say((success?success+' ':'')+(items.length?items.length+' pending research version(s) shown.':'No research awaiting review.'));
   }catch{if(active(ticket)){queue.replaceChildren();say('Owner review unavailable. Only the authorised site owner may load this queue.');}}
   finally{if(active(ticket)){busy=false;reload.disabled=false;queue.querySelectorAll('select,textarea,input').forEach(n=>{n.disabled=false});queue.querySelectorAll('button').forEach(n=>{n.disabled=true});}}
+ }
+ // Never fetch an arbitrary pasted URL. Only parse a canonical publication ID.
+ function targetId(value){
+  const input=value.trim();if(uuid.test(input))return input.toLowerCase();
+  try{const u=new URL(input),id=u.searchParams.get('dd_publication');
+   if(u.origin==='https://uapdisclosuredesk.com'&&u.pathname==='/'&&!u.username&&!u.password&&!u.hash&&u.searchParams.get('dd_tab')==='communityResearchPage'&&u.searchParams.getAll('dd_publication').length===1&&uuid.test(id||''))return id.toLowerCase();
+  }catch{}return null;
+ }
+ function clearEmergency(){
+  ++lookupRev;emergency.hidden=true;emergencyIdentity=null;lookupInput.value='';lookupInput.disabled=false;emergencyLookup.disabled=false;
+  subject.replaceChildren();emergencyNotice.textContent='Find a published version by its exact article ID or share link.';
+ }
+ lookupInput.addEventListener('input',()=>{++lookupRev;subject.replaceChildren();emergencyNotice.textContent='Find the exact published version before placing a hold.';});
+ async function readTarget(identity,id){
+  const r=await memberRequest(identity.token,'POST','rpc/dd_cr_emergency_target',{p_id:id,p_expected_account:identity.id});
+  if(!r.ok)throw Error('Owner lookup denied');
+  const item=r.data;
+  if(item===null)return null;
+  if(!item||item.id!==id||!Number.isInteger(item.version_no)||item.version_no<1||item.version_no>100||!Number.isSafeInteger(item.review_round)||item.review_round<1||
+   !valid(item.title)||!item.title.trim()||item.title.length>320||!valid(item.author_label)||!item.author_label.trim()||item.author_label.length>160||
+   !valid(item.abstract)||item.abstract.length>3000||!valid(item.category)||item.category.length>100||!valid(item.created_at))throw Error('Invalid emergency target');
+  return {id:item.id,version_no:item.version_no,review_round:item.review_round,title:item.title,author_label:item.author_label,abstract:item.abstract,category:item.category,created_at:item.created_at};
+ }
+ function lockEmergency(locked){
+  lookupInput.disabled=locked;emergencyLookup.disabled=locked;reload.disabled=locked;
+  if(locked)queue.querySelectorAll('button,select,textarea,input').forEach(n=>n.disabled=true);
+  else{queue.querySelectorAll('select,textarea,input').forEach(n=>n.disabled=false);queue.querySelectorAll('button').forEach(n=>n.disabled=true);}
+ }
+ async function lookup(){
+  if(busy||!visible()||!emergencyIdentity)return;
+  const id=targetId(lookupInput.value),ticket=rev,searchTicket=++lookupRev,expected=emergencyIdentity;
+  subject.replaceChildren();
+  if(!id){emergencyNotice.textContent='Enter a valid publication ID or official Disclosure Desk article link.';return;}
+  const current=()=>active(ticket)&&searchTicket===lookupRev;
+  busy=true;lockEmergency(true);emergencyNotice.textContent='Checking the exact version…';
+  try{
+   const identity=await verifiedMember();if(!current())return;
+   if(!same(identity,expected)){close();return;}
+   const item=await readTarget(identity,id);if(!current())return;
+   const verified=await verifiedMember();if(!current())return;
+   if(!same(verified,expected)){close();return;}
+   if(!item){emergencyNotice.textContent='No eligible published version found. For your own research, use author withdrawal.';return;}
+   emergencyNotice.textContent='Confirm the exact published version below.';
+   const reason=el('textarea');reason.rows=3;reason.maxLength=1000;reason.className='field';reason.setAttribute('aria-label','Emergency hold reason');
+   const box=el('input');box.type='checkbox';const label=el('label');label.append(box,document.createTextNode(' I confirm this exact version requires an emergency hold.'));
+   const action=button('Hide version immediately',()=>void hide());
+   const release=el('a','Open public version','outline');release.href='https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+item.id;release.target='_blank';release.rel='noopener noreferrer';
+   subject.append(el('h4',item.title),el('p',item.author_label+' · v'+item.version_no+' · '+item.category,'muted small'),el('p',item.id,'muted small'),el('p',item.abstract),release,el('p','Reason (8–1000 characters; private owner review)','muted small'),reason,label,el('div'),action);
+   const can=()=>reason.value.trim().length>=8&&reason.value.trim().length<=1000&&box.checked&&targetId(lookupInput.value)===item.id;
+   const update=()=>action.disabled=busy||!can();action.disabled=true;
+   reason.addEventListener('input',()=>{box.checked=false;update()});box.addEventListener('input',update);
+   async function hide(){
+    if(busy||!current()||!can())return;
+    busy=true;lockEmergency(true);reason.disabled=box.disabled=action.disabled=true;const explanation=reason.value.trim();let sent=false;
+    emergencyNotice.textContent='Rechecking owner access and exact version…';
+    try{
+     const before=await verifiedMember();if(!current())return;
+     if(!same(before,expected)){close();return;}
+     const exact=await readTarget(before,item.id);if(!current())return;
+     if(!exact||JSON.stringify(exact)!==JSON.stringify(item)){subject.replaceChildren();emergencyNotice.textContent='Version changed or is no longer public. Find it again before acting.';return;}
+     const verified=await verifiedMember();if(!current())return;
+     if(!same(verified,expected)){close();return;}
+     sent=true;
+     const result=await memberRequest(verified.token,'POST','rpc/dd_cr_emergency_hide',{p_id:item.id,p_expected_account:verified.id,p_expected_round:item.review_round,p_reason:explanation});
+     if(!current())return;
+     const after=await verifiedMember();if(!current())return;
+     if(!same(after,expected)){close();return;}
+     if(!result.ok||result.data!==true){subject.replaceChildren();emergencyNotice.textContent='Hold not confirmed. Refresh the review queue before trying again.';return;}
+     busy=false;await load('Version hidden from public reads for emergency review.');
+    }catch{if(current()){subject.replaceChildren();emergencyNotice.textContent=sent?'Hold outcome uncertain. Refresh the queue before taking further action.':'Could not verify owner or version. No hold was sent.';}}
+    finally{if(current()){busy=false;lockEmergency(false);reason.disabled=box.disabled=false;update();}}
+   }
+  }catch{if(current()){subject.replaceChildren();emergencyNotice.textContent='Owner lookup unavailable. Refresh owner review.';}}
+  finally{if(current()){busy=false;lockEmergency(false);}}
  }
  function caseCard(item,identity,ticket){
   const card=el('article',undefined,'dd-forum-item');card.dataset.reviewId=item.id;
@@ -364,10 +452,12 @@ function mountModeration(){
    const option=el('option',label);option.value=value;decision.append(option);
   }
   const explanation=el('textarea');explanation.className='field';explanation.rows=3;explanation.maxLength=1000;explanation.setAttribute('aria-label','Decision reason');
-  const confirmBox=el('input');confirmBox.type='checkbox';const confirmLabel=el('label');confirmLabel.append(confirmBox,document.createTextNode(' I have reviewed this specific version and its reporting reasons.'));
+  const confirmBox=el('input');confirmBox.type='checkbox';const confirmLabel=el('label');confirmLabel.append(confirmBox,document.createTextNode(' I have reviewed this specific version and its reporting or emergency-hold reasons.'));
   const submit=button('Confirm review decision',()=>void decide());
   const hint=el('p','Review round '+item.review_round+'. Restore starts a fresh reporting round. Reject keeps the version hidden; the moderation audit remains.','muted small');
-  card.append(el('h4',item.title),meta,el('p',item.abstract),evidence,flags,hint,el('p','Review decision','muted small'),decision,el('p','Explain your decision (8–1000 characters)','muted small'),explanation,confirmLabel,el('div'),submit);
+  card.append(el('h4',item.title),meta,el('p',item.abstract),evidence);
+  if(item.emergency_reason!==null)card.append(el('h4','Emergency owner hold'),el('p',item.emergency_reason,'dd-cr-text'));
+  card.append(flags,hint,el('p','Review decision','muted small'),decision,el('p','Explain your decision (8–1000 characters)','muted small'),explanation,confirmLabel,el('div'),submit);
   const can=()=>['restore','reject'].includes(decision.value)&&explanation.value.trim().length>=8&&explanation.value.trim().length<=1000&&confirmBox.checked;
   const update=()=>{submit.disabled=busy||!can();};
   submit.disabled=true;

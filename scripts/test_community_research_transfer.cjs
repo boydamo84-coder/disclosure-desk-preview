@@ -122,10 +122,10 @@ const server=http.createServer((req,res)=>{
      const reviewOwner='00000000-0000-4000-8000-000000000012';
      const pending={id:'00000000-0000-4000-8000-000000000021',title:'Fictional hidden research',author_label:'Fixture researcher',category:'Case analysis',
       abstract:'Fictional abstract',body_text:'<img src=x onerror=alert(1)> Private reviewed text',references_text:'Fictional reference',
-      version_no:2,created_at:'2026-11-26T00:00:00Z',revision_of:null,review_round:1,flag_count:5,
+      version_no:2,created_at:'2026-11-26T00:00:00Z',revision_of:null,review_round:1,flag_count:5,emergency_reason:null,
       flag_reasons:['Fictional reason 1','Fictional reason 2','Fictional reason 3','Fictional reason 4','Fictional reason 5'],author_id:'PRIVATE OWNER ID'};
      window.DDNativeQueue=[pending,{...pending,id:'00000000-0000-4000-8000-000000000022',title:'Second hidden research'}];
-     window.DDNativeReviewWrites=[];
+     window.DDNativeReviewWrites=[];window.DDNativeEmergencyWrites=[];window.DDNativeEmergencyReads=0;
      window.DDNativeAuthorRows=[];window.DDNativeWithdrawWrites=[];
      Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{window.DDNativeRevisionClipboard=text;}}});
      const listeners=[];
@@ -159,6 +159,25 @@ const server=http.createServer((req,res)=>{
        for(const x of window.DDNativeRows)if(chain.some(y=>y.id===x.id))x.status='withdrawn';
        window.DDNativeWithdrawWrites.push({actor,id:chosen.id,affected:chain.length});
        return reply(chain.length);
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr_emergency_target'&&method==='POST'){
+       if(actor!==reviewOwner||json?.p_expected_account!==actor)return reply({code:'42501'},403);
+       window.DDNativeEmergencyReads++;
+       const target=window.DDNativeEmergency;
+       if(!target||target.id!==json.p_id||target.status!=='published')return reply(null);
+       const {status,body_text,references_text,...metadata}=target;
+       const snapshot=JSON.parse(JSON.stringify(metadata));
+       if(window.DDNativeHoldLookup)await new Promise(resolve=>{window.DDNativeReleaseLookup=resolve});
+       return reply(snapshot);
+      }
+      if(url.pathname==='/rest/v1/rpc/dd_cr_emergency_hide'&&method==='POST'){
+       const target=window.DDNativeEmergency;
+       if(actor!==reviewOwner||json?.p_expected_account!==actor||target?.id!==json.p_id||target.status!=='published'||json.p_expected_round!==target.review_round||json.p_reason?.trim().length<8)return reply({code:'42501'},403);
+       target.status='flagged';
+       const row=window.DDNativeRows.find(x=>x.id===target.id);if(row)row.status='flagged';
+       const {status,...fields}=target;window.DDNativeQueue.unshift({...fields,revision_of:null,flag_count:0,flag_reasons:[],emergency_reason:json.p_reason});
+       window.DDNativeEmergencyWrites.push({id:target.id,actor,round:json.p_expected_round,reason:json.p_reason});
+       return reply(true);
       }
       if(url.pathname==='/rest/v1/rpc/dd_cr_moderation_queue'&&method==='POST'){
        if(actor!==reviewOwner)return reply({code:'42501'},403);
@@ -243,6 +262,11 @@ const server=http.createServer((req,res)=>{
     assert.equal(await feedback.getByRole('button',{name:'Load more comments'}).isVisible(),false);
     await feedback.getByText('Sign in with a member account',{exact:false}).waitFor();
     assert.equal(await feedback.getByRole('button',{name:'Like',exact:true}).isVisible(),false);
+    const urgentReport=native.getByRole('link',{name:'Report urgent safety, privacy or copyright concern'});
+    await urgentReport.waitFor();
+    const reportHref=await urgentReport.getAttribute('href');
+    assert.ok(reportHref.startsWith('mailto:support@uapdisclosuredesk.com?'));
+    assert.ok(decodeURIComponent(reportHref).includes(expected),'Report contains fixed branded target, not private content');
     const memberA='00000000-0000-4000-8000-000000000011',memberB='00000000-0000-4000-8000-000000000012';
     await native.evaluate(id=>window.DDNativeSetIdentity(id,true),memberA);
     await feedback.getByText('Sign in with a member account',{exact:false}).waitFor();
@@ -371,8 +395,47 @@ const server=http.createServer((req,res)=>{
     await second.getByRole('button',{name:'Confirm review decision'}).click();
     await mod.getByText('Version rejected and kept hidden. No research awaiting review.',{exact:true}).waitFor();
     assert.deepEqual(await native.evaluate(()=>window.DDNativeReviewWrites.map(x=>[x.action,x.round])),[['restore',1],['reject',3]]);
+    // Emergency owner action, canonical URL parser, stale preview and explicit confirmation.
+    const urgentId='00000000-0000-4000-8000-000000000098';
+    await native.evaluate(id=>{
+     const target={id,title:'Fictional urgent research',author_label:'Fixture researcher',abstract:'Urgent concern fixture',category:'Case analysis',created_at:'2026-11-29T00:00:00Z',version_no:1,review_round:1,status:'published',body_text:'Public fictional text',references_text:''};
+     window.DDNativeEmergency=target;window.DDNativeRows.push({...target});
+    },urgentId);
+    const input=mod.getByLabel('Publication ID or Disclosure Desk share link'),find=mod.getByRole('button',{name:'Find published version'});
+    await input.fill('https://evil.example/?dd_tab=communityResearchPage&dd_publication='+urgentId);await find.click();
+    await mod.getByText('Enter a valid publication ID or official Disclosure Desk article link.',{exact:true}).waitFor();
+    assert.equal(await native.evaluate(()=>window.DDNativeEmergencyReads),0);
+    await input.fill('https://uapdisclosuredesk.com/?dd_tab=communityResearchPage&dd_publication='+urgentId);await find.click();
+    await mod.getByText('Fictional urgent research',{exact:true}).waitFor();
+    const hold=mod.getByRole('button',{name:'Hide version immediately'}),holdReason=mod.getByLabel('Emergency hold reason'),holdConfirm=mod.getByLabel('I confirm this exact version requires an emergency hold.');
+    assert.equal(await hold.isEnabled(),false);await holdReason.fill('Sensitive fictional concern.');assert.equal(await hold.isEnabled(),false);
+    await holdConfirm.check();await native.evaluate(()=>window.DDNativeEmergency.review_round++);
+    await hold.click();await mod.getByText('Version changed or is no longer public.',{exact:false}).waitFor();
+    assert.equal(await native.evaluate(()=>window.DDNativeEmergencyWrites.length),0);
+    await input.fill(urgentId);await find.click();await holdReason.waitFor();await holdReason.fill('Sensitive fictional concern.');await holdConfirm.check();
+    // A silent account change cannot send the reviewed hold.
+    await native.evaluate(id=>window.DDNativeSetIdentity(id,false,false),memberA);
+    await hold.click();await native.waitForFunction(()=>!document.getElementById('ddCRModeration').open);
+    assert.equal(await native.evaluate(()=>window.DDNativeEmergencyWrites.length),0);
+    await native.evaluate(id=>window.DDNativeSetIdentity(id),memberB);
+    await mod.locator('summary').first().click();await mod.getByText('No research awaiting review.',{exact:true}).waitFor();
+    // A slow private lookup cannot leak its result after an account switch.
+    await native.evaluate(()=>window.DDNativeHoldLookup=true);await input.fill(urgentId);await find.click();
+    await native.waitForFunction(()=>typeof window.DDNativeReleaseLookup==='function');
+    await native.evaluate(id=>{window.DDNativeSetIdentity(id);window.DDNativeHoldLookup=false;window.DDNativeReleaseLookup()},memberA);
+    await native.waitForFunction(()=>!document.getElementById('ddCRModeration').open);
+    assert.equal(await mod.getByText('Fictional urgent research',{exact:true}).count(),0);
+    await native.evaluate(id=>window.DDNativeSetIdentity(id),memberB);
+    await mod.locator('summary').first().click();await mod.getByText('No research awaiting review.',{exact:true}).waitFor();
+    await input.fill(urgentId);await find.click();await holdReason.waitFor();await holdReason.fill('Sensitive fictional concern.');await holdConfirm.check();await hold.click();
+    await mod.getByText('Version hidden from public reads for emergency review. 1 pending research version(s) shown.',{exact:true}).waitFor();
+    const held=mod.locator('[data-review-id="'+urgentId+'"]');await held.getByText('Emergency owner hold',{exact:true}).waitFor();
+    assert.equal(await held.getByText('Sensitive fictional concern.',{exact:true}).count(),1);
+    assert.equal(await held.getByText('0 report reasons',{exact:true}).count(),1);
+    assert.deepEqual(await native.evaluate(()=>window.DDNativeEmergencyWrites.map(x=>[x.id,x.round])),[[urgentId,2]]);
     await native.evaluate(()=>window.navigateTo('originalResearchPage'));
     assert.equal(await mod.locator('[data-review-id]').count(),0);
+    console.log('PASS emergency owner lookup, exact version confirmation, zero flags, stale/account denial and late response clearing at '+width+'px');
     console.log('PASS owner queue, explicit reason/confirmation, restore/reject, stale case, silent account change and delayed private response clearing at '+width+'px');
     // Only fictional account-scoped metadata and a previously public snapshot.
     await native.evaluate(({memberA,memberB})=>{

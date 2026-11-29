@@ -88,9 +88,11 @@ create table dd_cr_private.audit (
  actor uuid not null,
  report_id uuid not null references public.dd_cr_submissions(id),
  action text not null,
+ review_round integer check(review_round>0),
  reason text not null default '',
  occurred_at timestamptz not null default clock_timestamp()
 );
+create unique index dd_cr_audit_emergency_round on dd_cr_private.audit(report_id,review_round) where action='emergency_hide';
 alter table dd_cr_private.audit enable row level security;
 revoke all on dd_cr_private.audit from public,anon,authenticated;
 alter table public.dd_cr_submissions add column version_no integer not null default 1 check(version_no between 1 and 100);
@@ -264,6 +266,36 @@ begin
  end if;
  return jsonb_build_object('accepted',added=1,'hidden',tally>=5);
 end $$;
+-- Emergency hold is independent of the member-report threshold. It targets one
+-- immutable published version; the owner must provide the exact round, account
+-- and a reason. The same author/row locks serialize flags, review and withdrawal.
+create function dd_cr_private.emergency_target(p_id uuid,p_expected_account uuid)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.owner();
+begin
+ if p_expected_account is distinct from actor then raise exception 'Account confirmation required' using errcode='42501'; end if;
+ return (select jsonb_build_object('id',p.id,'title',p.title,'author_label',p.author_label,'abstract',p.abstract,'category',p.category,
+  'version_no',p.version_no,'review_round',p.flag_round,'created_at',p.created_at)
+  from public.dd_cr_submissions p where p.id=p_id and p.status='published' and p.author_id<>actor);
+end $$;
+create function dd_cr_private.emergency_hide(p_id uuid,p_expected_account uuid,p_expected_round integer,p_reason text)
+returns boolean language plpgsql security definer set search_path='' as $$
+declare actor uuid:=dd_cr_private.owner(); item public.dd_cr_submissions%rowtype;
+begin
+ if p_expected_account is distinct from actor then raise exception 'Account confirmation required' using errcode='42501'; end if;
+ if p_reason is null or char_length(btrim(p_reason)) not between 8 and 1000 then raise exception 'Emergency reason required' using errcode='22023'; end if;
+ select * into item from public.dd_cr_submissions where id=p_id;
+ if not found or item.author_id=actor then raise exception 'Cannot hold this submission' using errcode='42501'; end if;
+ perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(item.author_id::text,93271));
+ select * into item from public.dd_cr_submissions where id=p_id for update;
+ -- Recheck the allowlist after waiting on the author lock.
+ perform dd_cr_private.owner();
+ if item.status<>'published' then raise exception 'Research is not publicly available' using errcode='42501'; end if;
+ if p_expected_round is null or p_expected_round<1 or item.flag_round<>p_expected_round then raise exception 'Review round changed' using errcode='22023'; end if;
+ update public.dd_cr_submissions set status='flagged',reviewed_at=now() where id=p_id;
+ insert into dd_cr_private.audit(actor,report_id,action,review_round,reason) values(actor,p_id,'emergency_hide',item.flag_round,btrim(p_reason));
+ return true;
+end $$;
 create function dd_cr_private.review(p_id uuid,p_action text,p_reason text,p_expected_round integer)
 returns boolean language plpgsql security definer set search_path='' as $$
 declare actor uuid:=dd_cr_private.owner(); item public.dd_cr_submissions%rowtype; next_state text;
@@ -310,11 +342,12 @@ create function dd_cr_private.queue()
 returns jsonb language plpgsql stable security definer set search_path='' as $$
 begin
  perform dd_cr_private.owner();
- return (select coalesce(jsonb_agg(to_jsonb(s) order by s.created_at),'[]'::jsonb) from
+ return (select coalesce(jsonb_agg(to_jsonb(s) order by s.emergency_reason is null,s.created_at,s.id),'[]'::jsonb) from
  (select p.id,p.author_label,p.title,p.abstract,p.category,p.body_text,p.references_text,p.version_no,p.revision_of,p.created_at,p.flag_round as review_round,
  (select count(*) from dd_cr_private.flags f where f.report_id=p.id and f.flag_round=p.flag_round) as flag_count,
- (select coalesce(jsonb_agg(f.reason order by f.created_at),'[]'::jsonb) from dd_cr_private.flags f where f.report_id=p.id and f.flag_round=p.flag_round) as flag_reasons
- from public.dd_cr_submissions p where p.status='flagged' order by p.created_at limit 30) s);
+ (select coalesce(jsonb_agg(f.reason order by f.created_at),'[]'::jsonb) from dd_cr_private.flags f where f.report_id=p.id and f.flag_round=p.flag_round) as flag_reasons,
+ (select a.reason from dd_cr_private.audit a where a.report_id=p.id and a.review_round=p.flag_round and a.action='emergency_hide') as emergency_reason
+ from public.dd_cr_submissions p where p.status='flagged' order by (select a.reason from dd_cr_private.audit a where a.report_id=p.id and a.review_round=p.flag_round and a.action='emergency_hide') is null,p.created_at,p.id limit 30) s);
 end $$;
 -- Read-only receipt lookup for initial text-only submissions. This private helper
 -- is not a public API endpoint and must never return tokens, account IDs or text.
@@ -342,6 +375,10 @@ create function public.dd_cr_review(p_id uuid,p_action text,p_reason text,p_expe
 returns boolean language sql security invoker set search_path='' as $$select dd_cr_private.review(p_id,p_action,p_reason,p_expected_round)$$;
 create function public.dd_cr_withdraw(p_id uuid,p_reason text)
 returns integer language sql security invoker set search_path='' as $$select dd_cr_private.withdraw(p_id,p_reason)$$;
+create function public.dd_cr_emergency_target(p_id uuid,p_expected_account uuid)
+returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr_private.emergency_target(p_id,p_expected_account)$$;
+create function public.dd_cr_emergency_hide(p_id uuid,p_expected_account uuid,p_expected_round integer,p_reason text)
+returns boolean language sql security invoker set search_path='' as $$select dd_cr_private.emergency_hide(p_id,p_expected_account,p_expected_round,p_reason)$$;
 create function public.dd_cr_moderation_queue()
 returns jsonb language sql stable security invoker set search_path='' as $$select dd_cr_private.queue()$$;
 -- Author-only metadata projection. Public reads intentionally do not expose
@@ -369,6 +406,11 @@ grant execute on function dd_cr_private.lookup_receipt(uuid,uuid,jsonb) to authe
 grant execute on function dd_cr_private.flag(uuid,text),dd_cr_private.review(uuid,text,text,integer),dd_cr_private.withdraw(uuid,text),dd_cr_private.queue() to authenticated;
 revoke all on function public.dd_cr_flag(uuid,text),public.dd_cr_review(uuid,text,text,integer),public.dd_cr_withdraw(uuid,text),public.dd_cr_moderation_queue() from public,anon,authenticated;
 grant execute on function public.dd_cr_flag(uuid,text),public.dd_cr_review(uuid,text,text,integer),public.dd_cr_withdraw(uuid,text),public.dd_cr_moderation_queue() to authenticated;
+
+-- Explicit RPC grants; no public/anonymous execution and no direct audit writes.
+grant execute on function dd_cr_private.emergency_target(uuid,uuid),dd_cr_private.emergency_hide(uuid,uuid,integer,text) to authenticated;
+revoke all on function public.dd_cr_emergency_target(uuid,uuid),public.dd_cr_emergency_hide(uuid,uuid,integer,text) from public,anon,authenticated;
+grant execute on function public.dd_cr_emergency_target(uuid,uuid),public.dd_cr_emergency_hide(uuid,uuid,integer,text) to authenticated;
 
 grant execute on function dd_cr_private.my_publications(uuid,timestamptz,uuid) to authenticated;
 revoke all on function public.dd_cr_my_publications(uuid,timestamptz,uuid) from public,anon,authenticated;
