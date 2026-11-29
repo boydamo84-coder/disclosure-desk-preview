@@ -94,16 +94,42 @@ jobs:
           # GitHub-hosted Linux KVM only. No physical device, production app or remote backend.
           test -c /dev/kvm
           sudo chmod 666 /dev/kvm
-          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64"
-          "$ANDROID_HOME/emulator/emulator" -avd dd_isolated_qa -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 2048 > "$RUNNER_TEMP/dd-cr-emulator.log" 2>&1 &
+          emulator="$ANDROID_HOME/emulator/emulator"
+          "$emulator" -version
+          "$emulator" -accel-check
+          df -h "$HOME" "$RUNNER_TEMP" "$ANDROID_HOME"
+          # A clean GitHub-hosted job may have unused cached Docker layers.
+          # Prune unused images only on this ephemeral runner; keep all local services/data.
+          available=$(df -Pk "$HOME" | awk 'NR==2 {print $4}')
+          if [ "$available" -lt 8388608 ]; then
+            docker image prune -a -f
+            df -h "$HOME"
+          fi
+          test "$(df -Pk "$HOME" | awk 'NR==2 {print $4}')" -ge 5242880
+          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64" --device pixel_6
+          "$emulator" -list-avds
+          adb start-server
+          "$emulator" -avd dd_isolated_qa -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -cores 2 -memory 2048 > "$RUNNER_TEMP/dd-cr-emulator.log" 2>&1 &
           emu=$!
-          trap 'adb emu kill || true; kill "$emu" || true' EXIT
-          timeout 180 adb wait-for-device
+          cleanup_emulator() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "Emulator diagnostics (no application/Auth payloads):"
+              tail -100 "$RUNNER_TEMP/dd-cr-emulator.log" || true
+              adb devices || true
+              df -h "$HOME" || true
+            fi
+            adb emu kill || true
+            kill "$emu" 2>/dev/null || true
+          }
+          trap cleanup_emulator EXIT
+          # Fail immediately if emulator crashes; never mislabel boot failure as UI failure.
           for i in $(seq 1 150); do
-            if [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ]; then break; fi
+            kill -0 "$emu" || { echo "Emulator exited before boot"; exit 1; }
+            if [ "$(timeout 5 adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]; then break; fi
             sleep 2
           done
-          test "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1
+          test "$(timeout 5 adb -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')" = 1
           adb shell input keyevent 82
           adb shell settings put global window_animation_scale 0
           adb shell settings put global transition_animation_scale 0
