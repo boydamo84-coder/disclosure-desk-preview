@@ -1,7 +1,7 @@
 name: Community Research strict public packaging gate (no deploy)
 on:
   push:
-    branches: [feature/community-research-20261126]
+    branches: [feature/community-html-publishing-20261129]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run the unchanged production-context offline package verifier
+      - name: Run the strict production-context offline package verifier
         env:
           CONTEXT: production
         run: |
