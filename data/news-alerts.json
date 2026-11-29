@@ -92,6 +92,8 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/931/523/UFO-Files-003.jpg?ve=1&tl=1",
+    "imageSource": "Publisher Open Graph image",
     "relatedCoverage": [
       {
         "id": "88178c47b176cbef4cc5",
@@ -103,9 +105,7 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ],
-    "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/11/931/523/UFO-Files-003.jpg?ve=1&tl=1",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "5824101b0c924ecf43f0",
@@ -146,14 +146,28 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
-    "id": "105b4115e7526af970d9",
+    "id": "e3cfab4fd555319c352a",
     "headline": "Pastors at a secret UFO meeting warn humanity will come face-to-face with alien beings in 2027",
     "source": "Daily Mail",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYnV2UEdjd1Z4cDJiNEhRbTBPOE5JM18yS1lHbFJCd3VGc0VLc1ItNWcxbWdoTUhxN1U0VU9oaWFTcEljVzI3UWpsOERlVnd0RnhldGlVYWFQLWZWOUpZa3p3V3ZCV2JyMlNPODhhT2ZvVjVxcGNVSTFfRHRYYURaVlRlZzR5bU9VNFd4TjNyMmxwWmtnd3lkci1TNzBXMXVlRTNfMHRGdzZEWktPUERTQw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNLWJlUVFUU2djYWlGMzZjTEdOX1NmaU5IY2pvTE1iVDJncXg4M0JxeXFTT1pDMnd0QlBURERkaGZ5VzhNTC00bTdoQTJDUS0tdjAwQ2RhQ3phTnRyS3h6WERES3M1SkxxWWhqSHhkQXowQ21Ua0VFM2syeklEUWgzSGdna0hQR3ZUS2lTUVllZHFKVW1sZ0FkZ1ZvSUtocVE?oc=5",
     "date": "2026-11-27T19:36:58+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "relatedCoverage": [
+      {
+        "id": "105b4115e7526af970d9",
+        "headline": "Pastors at a secret UFO meeting warn humanity will come face-to-face with alien beings in 2027",
+        "source": "Daily Mail",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQYnV2UEdjd1Z4cDJiNEhRbTBPOE5JM18yS1lHbFJCd3VGc0VLc1ItNWcxbWdoTUhxN1U0VU9oaWFTcEljVzI3UWpsOERlVnd0RnhldGlVYWFQLWZWOUpZa3p3V3ZCV2JyMlNPODhhT2ZvVjVxcGNVSTFfRHRYYURaVlRlZzR5bU9VNFd4TjNyMmxwWmtnd3lkci1TNzBXMXVlRTNfMHRGdzZEWktPUERTQw?oc=5",
+        "date": "2026-11-27T19:36:58+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details.",
+        "imageUrl": "https://i.dailymail.com/1s/2026/11/27/19/112771607-0-image-a-23_1795807891902.jpg",
+        "imageSource": "Publisher Open Graph image"
+      }
+    ],
     "imageUrl": "https://i.dailymail.com/1s/2026/11/27/19/112771607-0-image-a-23_1795807891902.jpg",
     "imageSource": "Publisher Open Graph image"
   },
@@ -346,27 +360,27 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
-    "id": "a74c17156345b90cb222",
+    "id": "e87d072c4ed2fa55d094",
     "headline": "Pentagon planned deep Nevada bunker for 'exotic material or tissue' related to UFOs: new docs",
     "source": "New York Post",
-    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOdThGR0F1eW9fNzc2T0VteE13TTM3ZklqOVhVYlhsOVdKUm1xYk9vOVN4c2ZlVDRIa21zQkEwdV8zZEZ3TlAtZVVtVkJlUjBNTEZtd0dtMktia3FPUTMySUdvX0pycmNsYTBILVFLWURyQTkwOTg3RUFuakRpNy1FNV9Kb1NDejNPUEhfdlV6VElKTTJQSE1Wb1ZPbHVEV0pDMFBkcmdpUjVralZpRkU2UHMzUjlraG5CUGFaR2NZRm1qWHVkWnNZLVhhRFQ3RktZdVhaT241WlRwZXR3NUxvZTM0NjBEeHlpQm9WT0V4cjMybG1hTGtpRU9pN09zZw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQVNFSVhFLVhnaUhoYXB5S3hYSlhxVHo0ekl2SGV1aWY4aml4QzhCWnRxM2trOGllZldrbVZrV29sLTRIM0EtdGdxSllwOW1XelM3NmZSUDFDM3NmblBwd0ZOMTNoX3NIeG1JbHc0Q1pIR0VoWUF1dHZjS0dpVUlmR21KaUJ6bks0SEtfSGNGam40QXQzempVSWFzdVFoMWJ0MGw2WEhMakszb3UxclFIYjZKdy01dzFYTWl5ZU91Q2UxSmJFLVNwbA?oc=5",
     "date": "2026-11-26T19:35:00+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
     "relatedCoverage": [
       {
-        "id": "e87d072c4ed2fa55d094",
+        "id": "a74c17156345b90cb222",
         "headline": "Pentagon planned deep Nevada bunker for 'exotic material or tissue' related to UFOs: new docs",
         "source": "New York Post",
-        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQQVNFSVhFLVhnaUhoYXB5S3hYSlhxVHo0ekl2SGV1aWY4aml4QzhCWnRxM2trOGllZldrbVZrV29sLTRIM0EtdGdxSllwOW1XelM3NmZSUDFDM3NmblBwd0ZOMTNoX3NIeG1JbHc0Q1pIR0VoWUF1dHZjS0dpVUlmR21KaUJ6bks0SEtfSGNGam40QXQzempVSWFzdVFoMWJ0MGw2WEhMakszb3UxclFIYjZKdy01dzFYTWl5ZU91Q2UxSmJFLVNwbA?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxOdThGR0F1eW9fNzc2T0VteE13TTM3ZklqOVhVYlhsOVdKUm1xYk9vOVN4c2ZlVDRIa21zQkEwdV8zZEZ3TlAtZVVtVkJlUjBNTEZtd0dtMktia3FPUTMySUdvX0pycmNsYTBILVFLWURyQTkwOTg3RUFuakRpNy1FNV9Kb1NDejNPUEhfdlV6VElKTTJQSE1Wb1ZPbHVEV0pDMFBkcmdpUjVralZpRkU2UHMzUjlraG5CUGFaR2NZRm1qWHVkWnNZLVhhRFQ3RktZdVhaT241WlRwZXR3NUxvZTM0NjBEeHlpQm9WT0V4cjMybG1hTGtpRU9pN09zZw?oc=5",
         "date": "2026-11-26T19:35:00+00:00",
         "category": "UAP",
         "priority": "standard",
         "desc": "Read the source article for details."
       }
     ],
-    "imageUrl": "https://nypost.com/2026/11/26/us-news/pentagon-planned-deep-nevada-bunker-for-exotic-material-or-tissue-related-to-ufos-new-docs/?utm_campaign=nypost&utm_medium=referral",
+    "imageUrl": "https://nypost.com/2026/11/26/us-news/pentagon-planned-deep-nevada-bunker-for-exotic-material-or-tissue-related-to-ufos-new-docs/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -411,7 +425,9 @@
     "date": "2026-11-26T15:13:21+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://img.etimg.com/thumb/msid-136196525,width-1200,height-900,imgsize-2603850,overlay-economictimes/articleshow.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "7f062e409f7d36dc24e5",
@@ -421,7 +437,9 @@
     "date": "2026-11-26T15:07:54+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/11/project-blue-book-report-1966.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "a48521af4b0c906161be",
@@ -431,7 +449,9 @@
     "date": "2026-11-26T15:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.timesunion.com/projects/2026/ufo-history/",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "50cc581ecdbde4241aae",
@@ -441,7 +461,9 @@
     "date": "2026-11-26T13:55:32+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://staticprintenglish.theprint.in/wp-content/uploads/2023/07/Astronomy.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "1c4f0717b86f604310ed",
@@ -463,7 +485,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/05/ufo-declassified-flight-01.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "607c3a43fb74a6c7c0e0",
@@ -473,7 +497,9 @@
     "date": "2026-11-26T11:37:27+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://media.cybernews.com/images/featured-big/2026/11/ufo-disc.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "540ce8de07aa8fe3ed6a",
@@ -483,7 +509,9 @@
     "date": "2026-11-26T03:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/11/pentagon-aerial-view-uap-files.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "5bad83e210ff29065146",
@@ -505,9 +533,7 @@
     "date": "2026-11-25T23:27:29+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://townsquare.media/site/94/files/2026/11/attachment-robin-canfield-yraeam6h2yq-unsplash-1.jpg?w=1200&q=75&format=natural",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "2bbf4b6d8430bce816a6",
@@ -774,7 +800,7 @@
   {
     "id": "a3daea5648fcd2848740",
     "headline": "Are 'jellyfish UFO' videos real?",
-    "source": "Snopes.com",
+    "source": "Snopes",
     "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1SMDFTZWhwTWU4LXZSa2FtQXVVbWlBcWYzSlgyemlRak05SXY5N0tSX2o3U3ZybWp3dFdMZnQ0QTBISml3LWVnX2pnU0NvZzFVaThqYUVDNXlEVE00aDRSRzRiTW9ZR0tvQ1Uzbg?oc=5",
     "date": "2026-11-23T20:54:37+00:00",
     "category": "UAP",
