@@ -94,3 +94,7 @@ if (netlify && [branch, process.env.HEAD].includes('android/m116-fast-news')) {
 if (netlify && [branch, process.env.HEAD].includes('android/m117-source-links')) {
   throw new Error('M117 Android candidate must never deploy a website.');
 }
+
+if (netlify && [branch, process.env.HEAD].includes('android/m118-community-article-gated')) {
+  throw new Error('M118 Android gated community article candidate must never deploy a website.');
+}

@@ -15,7 +15,7 @@ const webExt=new Set(['.html','.js','.css','.svg','.png','.jpg','.jpeg','.webp',
 const files=[];
 // Explicitly excluded development-only worksheet. It remains executable in its
 // isolated fixture, but is never copied into the candidate public website.
-const developmentOnly=Object.freeze({assets:['who-community-worksheet-m57.js']});
+const developmentOnly=Object.freeze({assets:['who-community-worksheet-m57.js'],research:['community-publication-preview.js']});
 function copy(rel){
  const src=path.resolve(root,rel),dest=path.resolve(out,rel);
  if(!src.startsWith(root+path.sep)||!dest.startsWith(out+path.sep))throw Error('Unsafe path '+rel);
@@ -38,7 +38,7 @@ function copy(rel){
 const approvedWeb=Object.freeze({
  assets:[
   'baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
-  'community-test-config.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',
+  'community-test-config.js','community-article.js','community-research.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',
   'discussions-admin.js','historical-satellite.js','inline-news-comments.js','unified-action-rails.js',
   'live-chat.js','live-hearings.js','live-schedule.css','live-schedule.js',
   'news-ticker.css','news-ticker.js','news-article-votes.js',
@@ -47,7 +47,7 @@ const approvedWeb=Object.freeze({
  ],
  research:[
   'google-drive-config.js','google-drive.js','vendor-jszip-3.10.1.js','vendor-dompurify-3.4.17.js','vendor-docx-9.5.1.js','vendor-mammoth-1.12.3.js','docx-tools.js','docx-import-worker.js','guest-preview.html','import-cloud-bridge.js','import.html',
-  'index.html','research-auth-guard.js','research-bible.html','research-entry.js',
+  'index.html','community-article-publish.js','research-auth-guard.js','research-bible.html','research-entry.js',
   'research-library-cloud-bridge.js','research-site-nav.css',
   'research-docx-import.js','research-insert-menu.js','research-site-nav.js','research-text-size.js','research-workspace.html','restore-copy.html',
   'restore-library.html','restore-library-core.js','restore-library.js',
@@ -105,7 +105,7 @@ for(const file of ['27-f-0917-decision-extract.pdf','27-f-0917-referral-extracts
 // ciphertext only. Original website bundle and navigation stay intact.
 require('./build_r3_hosted_assets.cjs')(root,out,files);
 const cfg=fs.readFileSync(path.join(out,'assets/community-test-config.js'),'utf8');
-for(const flag of ['privateChat:enabled','discussions:enabled','profileAvatars:enabled','researchPublishing:false','discussionHosts:enabled','hostRecommendations:enabled'])
+for(const flag of ['privateChat:enabled','discussions:enabled','profileAvatars:enabled','researchPublishing:false','researchEngagement:false','researchModeration:false','researchAuthorTools:false','researchArticlePublishing:false','discussionHosts:enabled','hostRecommendations:enabled'])
  if(!cfg.includes(flag))throw Error('Unapproved feature activation detected: '+flag);
 // M70 release gate: unfinished claim ballots and real Adsterra cannot be activated by this bundle.
 const whoHtml=fs.readFileSync(path.join(out,'who-is-who.html'),'utf8');
