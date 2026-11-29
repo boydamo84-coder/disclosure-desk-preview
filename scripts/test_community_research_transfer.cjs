@@ -279,6 +279,7 @@ const server=http.createServer((req,res)=>{
     const native=await ctx.newPage();
     await native.goto(base+'/index.html?dd_tab=communityResearchPage&dd_publication='+id);
     const pane=native.locator('#communityResearchPage');
+    await pane.getByText('Challenge the claims, not the people.',{exact:true}).waitFor({state:'visible'});
     await pane.getByText('Sample published text',{exact:true}).waitFor();
     const feedback=pane.getByRole('region',{name:'Reader feedback'});
     await feedback.getByText('2 likes · 1 dislike',{exact:true}).waitFor();
