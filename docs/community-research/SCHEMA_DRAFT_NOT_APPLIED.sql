@@ -75,6 +75,14 @@ create policy dd_cr_comment_insert on public.dd_cr_comments for insert to authen
 create schema dd_cr_private;
 revoke all on schema dd_cr_private from public,anon,authenticated;
 grant usage on schema dd_cr_private to authenticated;
+-- Independent database kill switch: applying the draft cannot enable publishing.
+create table dd_cr_private.publication_settings (
+ singleton boolean primary key default true check(singleton),
+ enabled boolean not null default false
+);
+insert into dd_cr_private.publication_settings(singleton,enabled) values(true,false);
+alter table dd_cr_private.publication_settings enable row level security;
+revoke all on dd_cr_private.publication_settings from public,anon,authenticated;
 create table dd_cr_private.audit (
  id bigint generated always as identity primary key,
  actor uuid not null,
@@ -144,12 +152,71 @@ begin
 end $$;
 create trigger dd_cr_check_comment before insert on public.dd_cr_comments
  for each row execute function dd_cr_private.before_comment();
+-- Article scanner: typed JSON grammar, not HTML, no attributes or URLs.
+-- All strings are data and must be rendered as text, never markup. Plain text
+-- existing clients remain safe because the reader uses textContent.
+create function dd_cr_private.article_node(n jsonb, depth integer)
+returns integer language plpgsql immutable set search_path='' as $$
+declare c jsonb; tally integer:=1; tag text;
+begin
+ if depth>20 then raise exception 'Article structure is too deep' using errcode='22023'; end if;
+ if jsonb_typeof(n)='string' then
+  if (n #>> '{}') ~ '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]' then raise exception 'Invalid article text' using errcode='22023'; end if;
+  return 1;
+ end if;
+ if jsonb_typeof(n) is distinct from 'object' then raise exception 'Invalid article node' using errcode='22023'; end if;
+ if (select count(*) from jsonb_object_keys(n))<>2 or jsonb_typeof(n->'tag') is distinct from 'string' or jsonb_typeof(n->'children') is distinct from 'array' then
+  raise exception 'Unsupported article attributes' using errcode='22023';
+ end if;
+ tag:=n->>'tag';
+ if tag not in ('div','p','h1','h2','h3','h4','h5','h6','strong','b','em','i','u','s','del','blockquote','ul','ol','li','table','thead','tbody','tfoot','tr','th','td','br','hr','pre','code','sub','sup')
+ or (tag in ('br','hr') and jsonb_array_length(n->'children')<>0) then
+  raise exception 'Unsupported article element' using errcode='22023';
+ end if;
+ for c in select value from jsonb_array_elements(n->'children') loop
+  tally:=tally+dd_cr_private.article_node(c,depth+1);
+  if tally>5000 then raise exception 'Article structure is too complex' using errcode='22023'; end if;
+ end loop;
+ return tally;
+end $$;
+create function dd_cr_private.scan_article(body text, refs text)
+returns void language plpgsql immutable set search_path='' as $$
+declare item jsonb; nodes jsonb; tally integer:=0; ref text; ref_url text;
+begin
+ if body is null or refs is null or octet_length(body)+octet_length(refs)>180000
+ or char_length(body)>120000 or char_length(refs)>20000 or btrim(body)=''
+ or body ~ '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]' or refs ~ '[\x01-\x08\x0B\x0C\x0E-\x1F\x7F]' then
+  raise exception 'Invalid article text or size' using errcode='22023';
+ end if;
+ if left(body,14)<>E'DD-ARTICLE-V1\n' then return; end if;
+ if refs<>'' then
+  if cardinality(string_to_array(refs,E'\n'))>100 then raise exception 'Too many references' using errcode='22023'; end if;
+  foreach ref in array string_to_array(refs,E'\n') loop
+   ref_url:=substring(ref from ' \| (https://[^[:space:]]+)$');
+   if ref_url is null or ref_url !~* '^https://([a-z0-9-]+\.)+[a-z]{2,63}([/?#][!-~]*)?$'
+     or strpos(ref_url,chr(92))>0 or ref_url ~* '^https://[^/?#]*\.(local|internal|localhost|test|invalid|onion)([/?#]|$)' or char_length(ref_url)>2048 then
+    raise exception 'Unsupported reference URL' using errcode='22023';
+   end if;
+  end loop;
+ end if;
+ nodes:=substring(body from 15)::jsonb;
+ if jsonb_typeof(nodes) is distinct from 'array' or jsonb_array_length(nodes)=0 then raise exception 'Invalid article' using errcode='22023'; end if;
+ for item in select value from jsonb_array_elements(nodes) loop
+  tally:=tally+dd_cr_private.article_node(item,1);
+  if tally>5000 then raise exception 'Article structure is too complex' using errcode='22023'; end if;
+ end loop;
+ -- Require text (not only empty formatting elements).
+ if not exists (select 1 from jsonb_array_elements(nodes) e where jsonb_typeof(e)='string' and btrim(e #>> '{}')<>'') and not jsonb_path_exists(nodes,'lax $.**.children[*] ? (@.type() == "string" && @ like_regex "[^[:space:]]")') then
+  raise exception 'Article has no text' using errcode='22023';
+ end if;
+end $$;
 -- Serialize operations per author (including review and whole-chain withdrawal).
 create function dd_cr_private.before_submit()
 returns trigger language plpgsql security definer set search_path='' as $$
 declare actor uuid:=dd_cr_private.member(); parent public.dd_cr_submissions%rowtype;
 begin
- if new.author_id<>actor or new.status<>'pending' then raise exception 'Invalid submission identity or status' using errcode='42501'; end if;
+ if not exists(select 1 from dd_cr_private.publication_settings where singleton and enabled) then raise exception 'Community publishing is disabled' using errcode='42501'; end if;
+ if new.expected_account is distinct from actor or new.author_id<>actor or new.status<>'pending' then raise exception 'Invalid submission identity or status' using errcode='42501'; end if;
  perform pg_catalog.pg_advisory_xact_lock(pg_catalog.hashtextextended(actor::text,93271));
  if (select count(*) from public.dd_cr_submissions where author_id=actor and created_at>now()-interval '24 hours')>=5 then
   raise exception 'Daily submission limit reached';
@@ -160,6 +227,8 @@ begin
   new.version_no:=parent.version_no+1;
  else new.version_no:=1;
  end if;
+ -- All submitted content is validated before the server changes publication status.
+ perform dd_cr_private.scan_article(new.body_text,new.references_text);
  -- Explicit text-only submissions become public after the consent and validation constraints pass.
  new.author_label:=dd_cr_private.public_label();
  new.status:='published';

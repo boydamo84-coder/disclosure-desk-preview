@@ -1,12 +1,14 @@
 name: Community Research genuine local Auth smoke (no deploy)
 on:
   push:
-    branches: [feature/community-research-20261126]
+    branches: [feature/community-research-20261126, feature/community-html-publishing-20261129]
     paths:
       - '.github/workflows/community-research-auth-local-no-deploy.yml'
       - 'scripts/test_community_research_auth_local.cjs'
       - 'docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql'
       - 'research/community-publication-preview.js'
+      - 'assets/community-article.js'
+      - 'research/community-article-publish.js'
   workflow_dispatch:
 permissions:
   contents: read

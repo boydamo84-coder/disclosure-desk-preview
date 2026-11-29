@@ -27,6 +27,29 @@ const submit=(title='Test research')=>q("insert into public.dd_cr_submissions(ti
  await claim('authenticated',author,true);
  await assert.rejects(submit(),/Member access required|row-level security/);
  await claim('authenticated',author);
+ await assert.rejects(submit(),/publishing is disabled/);
+ await db.exec('reset role; update dd_cr_private.publication_settings set enabled=true');
+ await claim('authenticated',author);
+ const rich=require('../assets/community-article.js');
+ const valid=rich.encode([{tag:'h2',children:['Findings']},{tag:'table',children:[{tag:'tbody',children:[{tag:'tr',children:[{tag:'td',children:['A <script> literal']},{tag:'td',children:['B']}]}]}]}]);
+ const insertRich=(body,refs='Example | https://example.org/record')=>q("insert into public.dd_cr_submissions(title,abstract,category,body_text,references_text,consent) values('Rich fixture','Summary','Case analysis',$1,$2,true) returning id",[body,refs]);
+ for(const bad of [
+   rich.prefix+'{bad',rich.prefix+'[]',rich.prefix+'[{"tag":"script","children":["bad"]}]',
+   rich.prefix+'[{"tag":"img","children":[]}]',
+   rich.prefix+'[{"tag":"a","children":["link"],"href":"javascript:alert(1)"}]',
+   rich.prefix+'[{"tag":"p","children":[""],"onclick":"alert(1)"}]',
+   rich.prefix+'[{"tag":"p","children":[" "]}]',
+   rich.prefix+'[{"tag":"br","children":["bad"]}]',
+   rich.prefix+JSON.stringify(Array(5001).fill('x')),
+   rich.prefix+JSON.stringify([Array.from({length:21}).reduce(n=>({tag:'p',children:[n]}),'deep')])
+ ]) await assert.rejects(insertRich(bad),/Invalid|Unsupported|Article|JSON|json/);
+ for(const badRefs of ['Bad | javascript:alert(1)','Bad | https://a.internal/x','Bad | https://user@example.org/x','Bad | https://example.org/foo bar']) await assert.rejects(insertRich(valid,badRefs),/Unsupported reference URL/);
+ // Exercise scanner inside the actual authenticated INSERT without consuming the
+ // existing moderation fixture's author quota or leaving an extra publication.
+ await db.exec('begin');
+ const richId=(await insertRich(valid)).rows[0].id;
+ assert.equal((await q('select status,body_text from public.dd_cr_submissions where id=$1',[richId])).rows[0].body_text,valid);
+ await db.exec('rollback');
  const id=(await submit()).rows[0].id;
  assert.equal((await read()).rows[0].status,'published');
  assert.equal((await q('select author_label from public.dd_cr_submissions where id=$1',[id])).rows[0].author_label,'ExampleAuthor');
@@ -134,7 +157,7 @@ const submit=(title='Test research')=>q("insert into public.dd_cr_submissions(ti
  const attempt=(account,body='Reviewed copy')=>q("insert into public.dd_cr_submissions(request_token,expected_account,title,abstract,category,body_text,consent) values($1,$2,'Retry fixture','Summary','Case analysis',$3,true) returning id",[token,account,body]);
  await assert.rejects(attempt(author),/permission denied/);
  await claim('authenticated',reader);
- await assert.rejects(attempt(author),/check constraint/);
+ await assert.rejects(attempt(author),/Invalid submission identity or status/);
  await claim('authenticated',author);
  const first=(await attempt(author)).rows[0].id;
  const reviewed={title:'Retry fixture',abstract:'Summary',category:'Case analysis',body_text:'Reviewed copy',references_text:'',consent:true};

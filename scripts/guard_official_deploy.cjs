@@ -28,3 +28,27 @@ if(netlify&&branch==='feature/news-pagination-20261127'){
 if(netlify&&branch==='fix/news-pager-full-width-20261127'){
  throw new Error('News pager layout candidate tests run in GitHub Actions only.');
 }
+
+if(netlify&&[branch,process.env.HEAD].includes('feature/issue-22-final-launch-polish')){
+ throw new Error('Issue #22 candidate is restricted to isolated testing.');
+}
+
+if (netlify && [branch, process.env.HEAD].includes('fix/issue22-mobile-nav-polish-20261127')) {
+  throw new Error('Mobile navigation polish candidate is restricted to isolated testing.');
+}
+
+if (netlify && [branch, process.env.HEAD].includes('feature/brand-public-sharing-20261127')) {
+  throw new Error('Public sharing candidate is restricted to isolated testing.');
+}
+
+if (netlify && [branch, process.env.HEAD].includes('feature/share-identifiable-previews-20261127')) {
+  throw new Error('Share-title candidate is restricted to isolated testing.');
+}
+
+if (netlify && [branch, process.env.HEAD].includes('feature/seo-keyword-launch-20261128')) {
+  throw new Error('SEO keyword launch candidate is restricted to isolated testing.');
+}
+
+if(netlify&&[branch,process.env.HEAD].some(value=>['feature/baass-document-reader-20261128','fix/baass-source-links-20261128'].includes(value))){
+ throw new Error('BAASS document reader candidate is restricted to isolated testing.');
+}

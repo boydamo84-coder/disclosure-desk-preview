@@ -71,6 +71,7 @@ function rows(response,expected,label){
  // The local SQL admin seeds only synthetic test rows under the fixture identity.
  // The actual API below authenticates with real Auth-issued JWTs, not fixture claims.
  sql(`begin;
+ update dd_cr_private.publication_settings set enabled=true;
  select set_config('request.jwt.claims',jsonb_build_object('sub','${owner.id}','role','authenticated','is_anonymous',false)::text,true);
  set local role authenticated;
  insert into public.dd_cr_submissions(title,abstract,category,body_text,consent)
@@ -373,4 +374,21 @@ function rows(response,expected,label){
  const publicAfter=await read();assert.ok(!publicAfter.data.some(x=>[parent.id,revision.id].includes(x.id)));
  const ownAfter=await mine(owner);assert.ok([parent.id,revision.id].every(id=>ownAfter.data.some(x=>x.id===id&&x.status==='withdrawn')));
  console.log('PASS genuine author-only list isolation, expected account and cursor, existing owned revision transport, old citable version and whole-chain withdrawal');
+ const richMember=await identity('rich-author');
+ sql("insert into public.dd_public_names values ('"+richMember.id+"','FixtureRichAuthor',true)");
+ const rich=require('../assets/community-article.js');
+ const richCopy={title:'Fixture formatted article',abstract:'Fictional research',category:'Case analysis',body_text:rich.encode([{tag:'p',children:['Evidence ',{tag:'strong',children:['bold']}]}]),references_text:'Example | https://example.org/source',consent:true,expected_account:richMember.id,request_token:randomUUID()};
+ for(const [label,body] of [
+  ['Script node',rich.prefix+'[{"tag":"script","children":["bad"]}]'],
+  ['Image node',rich.prefix+'[{"tag":"img","children":[]}]'],
+  ['Attribute',rich.prefix+'[{"tag":"p","children":["bad"],"onclick":"alert(1)"}]']
+ ]) await denied(richMember,{...richCopy,body_text:body,request_token:randomUUID()},label);
+ await denied(richMember,{...richCopy,references_text:'Bad | javascript:alert(1)',request_token:randomUUID()},'Unsafe reference');
+ const richResult=await submit(richMember,richCopy);okEngagement(richResult,'Genuine formatted article');
+ const richId=richResult.data[0].id;
+ const publicRich=(await read(undefined,'id,title,status,body_text,references_text')).data.find(x=>x.id===richId);
+ assert.equal(publicRich.body_text,richCopy.body_text);assert.equal(publicRich.status,'published');
+ await denied(richMember,richCopy,'Duplicate request');
+ console.log('PASS genuine formatted submission, server grammar/URL rejection and exact public snapshot');
+
 })().catch(e=>{console.error(e.message);process.exitCode=1});

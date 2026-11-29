@@ -238,8 +238,11 @@ function card(row,full=false){
  article.dataset.publicationId=ref.id;
  body.append(el('p','COMMUNITY RESEARCH · '+String(row.category||'Research'),'muted small'),el('h3',ref.title),el('p',ref.publisher,'muted small'),el('p',String(row.abstract||'')));
  if(full){
-  body.append(el('h3','Published research'),el('div',String(row.body_text||''),'dd-cr-text'));
-  if(row.references_text)body.append(el('h3','References'),el('div',String(row.references_text),'dd-cr-text'));
+  const content=el('div',undefined,'dd-cr-text');
+  if(window.DDCommunityArticle)window.DDCommunityArticle.render(content,row.body_text);
+  else content.textContent=String(row.body_text||'');
+  body.append(el('h3','Published research'),content);
+  if(row.references_text){const refs=el('div',undefined,'dd-cr-text');if(window.DDCommunityArticle)window.DDCommunityArticle.renderReferences(refs,row.references_text);else refs.textContent=String(row.references_text);body.append(el('h3','References'),refs);}
  }
  const actions=el('div',undefined,'dd-cr-actions');
  if(!full)actions.append(button('Read research',()=>setRoute(ref.id)));
@@ -352,7 +355,7 @@ function mountModeration(){
   const card=el('article',undefined,'dd-forum-item');card.dataset.reviewId=item.id;
   const dt=new Date(item.created_at);
   const meta=el('p',item.category+' · '+item.author_label+' · v'+item.version_no+' · '+(Number.isNaN(dt.getTime())?'Date unavailable':dt.toLocaleDateString()),'muted small');
-  const evidence=el('details');evidence.append(el('summary','Read full research and references'),el('h4','Research text'),el('div',item.body_text,'dd-cr-text'));
+  const evidence=el('details');evidence.append(el('summary','Read full research and references'),el('h4','Research text'));const content=el('div',undefined,'dd-cr-text');if(window.DDCommunityArticle)window.DDCommunityArticle.render(content,item.body_text);else content.textContent=item.body_text;evidence.append(content);
   if(item.references_text)evidence.append(el('h4','References'),el('div',item.references_text,'dd-cr-text'));
   const flags=el('details');flags.append(el('summary',item.flag_count+' report reasons'));
   const reasons=el('ol');for(const reason of item.flag_reasons)reasons.append(el('li',reason,'dd-cr-text'));flags.append(reasons);
