@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-11-28T20:53:56.983290+00:00",
+  "checkedAt": "2026-11-29T02:02:11.410574+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 50,
-      "latestArticleAt": "2026-11-28T18:04:00+00:00"
+      "items": 49,
+      "latestArticleAt": "2026-11-29T01:40:52+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
@@ -17,13 +17,13 @@
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
       "items": 18,
-      "latestArticleAt": "2026-11-28T15:30:00+00:00"
+      "latestArticleAt": "2026-11-29T01:20:44+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 3,
-      "latestArticleAt": "2026-11-27T14:15:00+00:00"
+      "items": 6,
+      "latestArticleAt": "2026-11-28T20:29:12+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
@@ -140,10 +140,9 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: Chile",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: OVNI UFO Chile when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Peru",
@@ -204,5 +203,5 @@
       "latestArticleAt": null
     }
   ],
-  "storiesPublished": 447
+  "storiesPublished": 450
 }
