@@ -1,5 +1,11 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 30 November 2026 · W.NE research writing round 4
+
+- Owner requested practical reliable Word-/Docs-familiar writing for research, explicitly no macros or Office clone. [Round 4 handover](docs/WNE_RESEARCH_WRITING_ROUND4_2026-11-30.md).
+- Prior production rollback: `67a4d7391d6372cdc0ab97b18e8db943e557af30`; guest nav hotfix retained. Twenty distinct scenario/browser tests (ten writing, ten research); research comparison insertion position, mobile expanded-tool writing area, true rectangular table editing, clipboard/link styles, common Word styles, safe four-format Home import and recovery focus fixed. Exact printed boundaries remain browser print preview, editing guide intentionally estimated.
+- Production manifest expected `683ee8a496018c4d77649311fcd30a7edbf1de527fc007074ebf281fb596ee3a`. Physical device/cloud/assistive technology checks remain separate. No schema, Android APK, account data or publishing changes.
+
 ## 30 November 2026 · W.NE website usability follow-up & real guest preview — TESTED / NO DEPLOY
 
 - Owner accepted the ten-reviewer findings and requested tap-again-to-close menus, then a better guest demo. Candidate `feature/wne-usability-round2-20261130` from production `7075c1c`: [dedicated handover](docs/WNE_WEBSITE_USABILITY_ROUND2_2026-11-30.md).

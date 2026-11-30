@@ -2,7 +2,9 @@
 window.WNEDocumentFormat = (() => {
  'use strict';
  const fonts = ['Georgia', 'Arial', 'Times New Roman', 'Courier New', 'Calibri', 'Verdana', 'Tahoma', 'Trebuchet MS'];
- const sizes = [10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 48, 64];
+ const sizes = [10, 11, 12, 13, 14, 14.6667, 15, 16, 18, 18.6667, 20, 22, 24, 28, 32, 36, 48, 64];
+ const safeFont=value=>{const first=String(value||'').split(',')[0].replace(/["']/g,'').trim();return fonts.find(f=>f.toLowerCase()===first.toLowerCase())||''};
+ const safeSize=value=>{const match=/^(\d+(?:\.\d+)?)(px|pt)?$/i.exec(String(value||'').trim());if(!match)return 0;const n=Number(match[1])*(match[2]?.toLowerCase()==='pt'?4/3:1);return sizes.find(s=>Math.abs(s-n)<.012)||0};
  const block = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE|TD|TH)$/;
  const attribute = (name, value) => ' ' + name + '="' + String(value).replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c])) + '"';
  const color = value => /^(#[0-9a-f]{6}|rgb\(\d{1,3}, \d{1,3}, \d{1,3}\))$/i.test(value) ? value : '';
@@ -10,7 +12,7 @@ window.WNEDocumentFormat = (() => {
   const number = Number(value.slice(0, unit ? -unit.length : undefined));
   return value && value.endsWith(unit) && Number.isFinite(number) && number >= min && number <= max ? number + unit : '';
  };
- function attributes(el) {
+ function attributes(el,{paste=false}={}) {
   const tag = el.tagName, style = el.style, safe = {};
   let out = '';
   if (block.test(tag)) {
@@ -20,14 +22,15 @@ window.WNEDocumentFormat = (() => {
    safe['margin-bottom'] = numeric(style.marginBottom, 'px', 0, 48);
    safe['line-height'] = numeric(style.lineHeight, '', 1, 3);
   }
-  if (tag === 'SPAN' || tag === 'FONT') {
-   const font = (style.fontFamily || el.getAttribute('face') || '').replace(/["']/g, '');
-   if (fonts.includes(font)) safe['font-family'] = font;
+  if (block.test(tag)||/^(SPAN|FONT|B|STRONG|I|EM|U|S|STRIKE|A)$/.test(tag)) {
+   const font = safeFont(style.fontFamily || el.getAttribute('face'));
+   if (font) safe['font-family'] = font;
    safe.color = color(style.color || el.getAttribute('color') || '');
    safe['background-color'] = color(style.backgroundColor);
-   const size = Number(el.getAttribute('data-wne-font-size')) || Number.parseFloat(style.fontSize);
-   if (sizes.includes(size)) out += attribute('data-wne-font-size', size);
+   const size = safeSize(el.getAttribute('data-wne-font-size')) || safeSize(style.fontSize);
+   if (size) {out += attribute('data-wne-font-size',size);if(paste)safe['font-size']=size+'px'}
   }
+  if (/^(P|H1|H2|H3)$/.test(tag)&&['Title','Caption'].includes(el.getAttribute('data-wne-paragraph-style')))out+=attribute('data-wne-paragraph-style',el.getAttribute('data-wne-paragraph-style'));
   if (tag === 'TABLE' && el.hasAttribute('data-wne-table')) out += ' data-wne-table="ordinary"';
   if (['TD','TH'].includes(tag)) {
    for (const name of ['colspan','rowspan']) {
@@ -83,14 +86,14 @@ window.WNEDocumentFormat = (() => {
   const root=document.createElement('template');
   root.innerHTML=window.DOMPurify.sanitize(html||'',{
    ALLOWED_TAGS:'p br b strong i em u s strike blockquote h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr td th a div span hr img figure figcaption'.split(' '),
-   ALLOWED_ATTR:'href colspan rowspan src alt width height data-wne-font-size data-wne-image-width class style align'.split(' ')
+   ALLOWED_ATTR:'href colspan rowspan src alt width height data-wne-font-size data-wne-image-width data-wne-paragraph-style class style align'.split(' ')
   });
   finalCopy(root.content,original);
   for(const node of root.content.querySelectorAll('*')){
    const clean=document.createElement('template');
    clean.innerHTML='<span'+attributes(node)+'></span>';
    const validated=clean.content.firstElementChild;
-   for(const name of ['style','data-wne-font-size','data-wne-table','data-wne-toc','data-wne-page-break','rowspan','colspan']){
+   for(const name of ['style','data-wne-font-size','data-wne-paragraph-style','data-wne-table','data-wne-toc','data-wne-page-break','rowspan','colspan']){
     if(validated.hasAttribute(name))node.setAttribute(name,validated.getAttribute(name));
     else node.removeAttribute(name);
    }
@@ -105,5 +108,5 @@ window.WNEDocumentFormat = (() => {
   }
   return root;
  }
- return {attributes, layout, comments, color, fonts, sizes, exportName, finalCopy, exportContent};
+ return {attributes, layout, comments, color, fonts, sizes, safeFont, safeSize, exportName, finalCopy, exportContent};
 })();

@@ -43,7 +43,7 @@ body:not(.tv).wne-m39-fit-page .workarea{
 body:not(.tv).wne-m39-fit-page .paper{
  /* A4-like page at 96 CSS pixels per inch; zoom scales the visual page only. */
  box-sizing:border-box!important;width:var(--wne-page-width,794px)!important;max-width:none!important;
- min-height:var(--wne-page-height,1123px)!important;padding:var(--wne-page-margin,55px)!important;
+ min-height:var(--wne-page-height,1123px)!important;padding:var(--wne-page-margin-top,55px) var(--wne-page-margin-right,55px) var(--wne-page-margin-bottom,55px) var(--wne-page-margin-left,55px)!important;
  zoom:var(--wne-m39-fit-ratio,1)!important;
  margin-left:auto!important;margin-right:auto!important;
 }

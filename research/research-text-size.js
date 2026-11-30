@@ -8,7 +8,7 @@ const editor=document.getElementById('editor');
 const bar=document.querySelector('.formatbar');
 const wholeSize=document.getElementById('size');
 if(!editor||!bar||!wholeSize||document.getElementById('dd-research-selected-size'))return;
-const SIZES=[10,11,12,13,14,15,16,18,20,22,24,28,32,36,48,64];
+const SIZES=window.WNEDocumentFormat.sizes;
 const allowed=new Set(SIZES);
 const blockedTags='figure,table,img,iframe,video,object,svg,form,.dd-comparison-block';
 const blocks=new Set(['P','DIV','LI','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','PRE','TD','TH']);
@@ -20,8 +20,8 @@ const control=document.createElement('select');
 control.id='dd-research-selected-size';
 control.title='Select words first, then set the size of only those words';
 control.setAttribute('aria-label','Selected text font size');
-control.append(new Option('Select size…',''));
-for(const size of SIZES)control.append(new Option((size*.75)+' pt ('+size+' px)',String(size)));
+control.append(new Option('Select size…',''));const mixed=new Option('Mixed sizes','mixed');mixed.disabled=true;control.append(mixed);
+for(const size of SIZES)control.append(new Option(Number((size*.75).toFixed(2))+' pt ('+Number(size.toFixed(2))+' px)',String(size)));
 label.append(control);
 bar.querySelector('#redo').after(label);
 const status=document.createElement('span');
@@ -63,7 +63,7 @@ function remember(){
    const value=n=>Number(el(n)?.closest('[data-wne-font-size]')?.dataset.wneFontSize||wholeSize.value);
    const values=new Set([value(range.startContainer),value(range.endContainer)]);
    if(!range.collapsed){const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode()))if(range.intersectsNode(n)&&n.textContent.trim())values.add(value(n))}
-   control.value=values.size===1&&allowed.has([...values][0])?String([...values][0]):'';
+   control.value=values.size>1?'mixed':allowed.has([...values][0])?String([...values][0]):'';
   }
  }
 }
@@ -92,6 +92,8 @@ function apply(){
   // Native insertHTML can move font-size onto a <b> ancestor; the
   // allowlisted save sanitizer then drops that size. Apply the exact Range
   // on a detached section instead, preserving all surrounding emphasis.
+  const prefix=document.createRange();prefix.selectNodeContents(editor);prefix.setEnd(range.startContainer,range.startOffset);
+  const textStart=prefix.toString().length,textEnd=textStart+range.toString().length;
   const pathTo=node=>{const path=[];for(let n=node;n!==editor;n=n.parentNode){if(!n.parentNode)throw Error('Selection changed');path.unshift(Array.from(n.parentNode.childNodes).indexOf(n));}return path;};
   const copy=editor.cloneNode(true);
   const at=path=>path.reduce((node,index)=>node.childNodes[index],copy);
@@ -111,7 +113,11 @@ function apply(){
   if(!window.WNEWordTools?.replaceSection)throw Error('Undoable formatting tools are not ready.');
   window.WNEWordTools.replaceSection(copy);
   editor.focus({preventScroll:true});
-  remembered=null;
+  // innerHTML drops empty text nodes created by extractContents; a child-node
+  // index would point at the wrong item. Rebuild from unchanged text offsets.
+  const locate=(offset,end)=>{const w=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let n,last;while((n=w.nextNode())){if(!n.length)continue;last=n;if(offset<n.length||(end&&offset===n.length))return [n,offset];offset-=n.length}return last&&offset===0?[last,last.length]:null};
+  const start=locate(textStart,false),end=locate(textEnd,true);
+  if(start&&end){const selectedRange=document.createRange();selectedRange.setStart(...start);selectedRange.setEnd(...end);const selection=getSelection();selection.removeAllRanges();selection.addRange(selectedRange);remembered=selectedRange.cloneRange()}else remembered=null;
   status.textContent='Selected text set to '+size+' px · Undo is available · saving.';
   return true;
  }catch(_){

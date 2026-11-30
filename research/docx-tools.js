@@ -148,6 +148,7 @@ function restoreWordBasics(holder,metadata,warnings){
   const pPr=first(part,'pPr'),alignment=val(first(pPr,'jc'));
   if(index<0){if(alignment||first(part,'sz')||first(part,'color')||first(part,'br'))unmatched++;continue}
   at=index+1;let p=paragraphs[index];
+  const semantic=val(first(pPr,'pStyle'));if(['Title','Caption'].includes(semantic))p.dataset.wneParagraphStyle=semantic;
   if(pendingBreaks&&!p.closest('table,li')){while(pendingBreaks>0){const hr=document.createElement('hr');hr.dataset.wnePageBreak='true';p.before(hr);pendingBreaks--}}
   else if(pendingBreaks){omitted+=pendingBreaks;pendingBreaks=0}
   if(['left','right','center','both'].includes(alignment))p.style.textAlign=alignment==='both'?'justify':alignment;
@@ -163,8 +164,7 @@ function restoreWordBasics(holder,metadata,warnings){
     if(child.localName==='br'&&val(child,'type')==='page')breaks.push(offset);
    }
    const prop=first(run,'rPr'),color=val(first(prop,'color')),points=Number(val(first(prop,'sz')))/2;
-   const px=Math.round(points*96/72);
-   const allowedSizes=[10,11,12,13,14,15,16,18,20,22,24,28,32,36,48,64];
+   const allowedSizes=window.WNEDocumentFormat.sizes;const px=window.WNEDocumentFormat.safeSize(points+'pt')||Math.round(points*96/72);
    const font=val(first(prop,'rFonts'),'ascii');
    if(offset>begin)runs.push({begin,end:offset,color:/^[0-9a-f]{6}$/i.test(color)?color:'',size:allowedSizes.includes(px)?px:0,font:['Georgia','Arial','Times New Roman','Courier New','Calibri','Verdana','Tahoma','Trebuchet MS'].includes(font)?font:''});
    if(points&&!allowedSizes.includes(px))omitted++;
@@ -252,12 +252,13 @@ async function importFile(file){
    warnings:ext==='txt'?[]:[ext.toUpperCase()+' imports basic content. Review layout, advanced styles and attachments in the original.']};
  }
  const result=await convertWord(file);
- const sanitised=window.DOMPurify.sanitize(result.value,{ALLOWED_TAGS:['p','br','b','strong','i','em','u','s','strike','h1','h2','h3','h4','h5','h6','ul','ol','li','table','tbody','thead','tr','td','th','a','blockquote','div','span','figure','figcaption','img'],ALLOWED_ATTR:['href','colspan','rowspan','title','src','alt','width','height','data-wne-font-size']});
+ const sanitised=window.DOMPurify.sanitize(result.value,{ALLOWED_TAGS:['p','br','b','strong','i','em','u','s','strike','h1','h2','h3','h4','h5','h6','ul','ol','li','table','tbody','thead','tr','td','th','a','blockquote','div','span','figure','figcaption','img'],ALLOWED_ATTR:['href','colspan','rowspan','title','src','alt','width','height','data-wne-font-size','data-wne-paragraph-style']});
  const temp=document.createElement('div');temp.innerHTML=sanitised;
  const title=file.name.replace(/\.docx$/i,'').slice(0,180);
  const warnings=['Word import preserves basic content and supported formatting. Review complex styles, fields, advanced layouts and comments against the original.'];
  const metadata=restoreWordBasics(temp,result.metadata,warnings);
- warnings.push(...result.messages.map(x=>x.message));
+ for(const a of temp.querySelectorAll('a'))if(!a.textContent&&!a.querySelector('img'))a.remove();
+ if(result.messages.length)warnings.push('Some source styles or Word features were simplified ('+result.messages.length+' conversion notes). Review the imported report against your original.');
  for(const table of temp.querySelectorAll('table'))table.dataset.wneTable='ordinary';
  let missingImages=0;
  for(const img of temp.querySelectorAll('img')){
@@ -289,15 +290,15 @@ function inlineRuns(node, initial={}, omitLists=false){
   if(['b','strong'].includes(tag))next.bold=true;
   if(['i','em'].includes(tag))next.italics=true;
   if(tag==='u')next.underline={};
-  if(tag==='span'){
-   const font=(n.style.fontFamily||'').replace(/["']/g,'');
+  if(/^(span|font|b|strong|i|em|u|s|strike|a|p|div|h[1-6]|li|blockquote|td|th)$/.test(tag)){
+   const font=window.WNEDocumentFormat.safeFont(n.style.fontFamily);
    if(window.WNEDocumentFormat.fonts.includes(font))next.font=font;
    const foreground=hexColor(n.style.color);
    const background=hexColor(n.style.backgroundColor);
    if(foreground)next.color=foreground;
    if(background)next.shading={fill:background,type:d.ShadingType.CLEAR};
    const selectedSize=n.getAttribute('data-wne-font-size')||'';
-   if(/^(10|11|12|13|14|15|16|18|20|22|24|28|32|36|48|64)$/.test(selectedSize)){
+   if(window.WNEDocumentFormat.safeSize(selectedSize)){
     // Stored value is CSS px; Word TextRun.size uses half-points.
     next.size=Math.round(Number(selectedSize)*1.5);
    }
@@ -345,10 +346,11 @@ function paragraph(node,heading,list,level=0){
  const px=Number.parseFloat(node.style.marginBottom),line=Number.parseFloat(node.style.lineHeight);
  const indent=Number.parseFloat(node.style.marginInlineStart);
  const align={left:d.AlignmentType.LEFT,center:d.AlignmentType.CENTER,right:d.AlignmentType.RIGHT,justify:d.AlignmentType.JUSTIFIED};
- const opts={children:inlineRuns(node,{},Boolean(list)),alignment:align[node.style.textAlign],
+ const inherited={};const f=window.WNEDocumentFormat.safeFont(node.style.fontFamily);if(f)inherited.font=f;const sz=window.WNEDocumentFormat.safeSize(node.getAttribute('data-wne-font-size'));if(sz)inherited.size=Math.round(sz*1.5);
+ const opts={children:inlineRuns(node,inherited,Boolean(list)),alignment:align[node.style.textAlign],
   spacing:{after:Number.isFinite(px)?Math.round(px*15):120,line:Number.isFinite(line)?Math.round(line*240):undefined}};
  if(Number.isFinite(indent))opts.indent={left:Math.round(indent*15)};
- if(heading)opts.heading=heading;
+ if(node.dataset.wneParagraphStyle==='Title')opts.heading=d.HeadingLevel.TITLE;else if(node.dataset.wneParagraphStyle==='Caption')opts.style='Caption';else if(heading)opts.heading=heading;
  if(list==='ul')opts.bullet={level};
  if(list==='ol')opts.numbering={reference:'wne-numbered-list',level};
  return new d.Paragraph(opts);
@@ -462,7 +464,7 @@ async function exportFile(doc){
  if(layout.pageNumbers)footerChildren.push(new d.Paragraph({alignment:d.AlignmentType.RIGHT,children:[new d.TextRun({children:[d.PageNumber.CURRENT]})]}));
  const levels=Array.from({length:9},(_,level)=>({level,format:d.LevelFormat.DECIMAL,text:'%'+(level+1)+'.',alignment:d.AlignmentType.START,style:{paragraph:{indent:{left:480+level*240,hanging:240}}}}));
  const word=new d.Document({
-  features:{updateFields:true},styles:{default:{document:{run:{font,size}}}},
+  features:{updateFields:true},styles:{default:{document:{run:{font,size}}},paragraphStyles:[{id:'Caption',name:'Caption',basedOn:'Normal',next:'Normal',run:{italics:true,size:18},paragraph:{spacing:{after:90}}}]},
   numbering:{config:[{reference:'wne-numbered-list',levels}]},
   sections:[{children:contents,properties:{page:{
    size:{width:layout.paper==='Letter'?12240:11906,height:layout.paper==='Letter'?15840:16838,orientation:layout.orientation==='landscape'?d.PageOrientation.LANDSCAPE:d.PageOrientation.PORTRAIT},

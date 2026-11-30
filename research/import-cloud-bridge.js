@@ -15,16 +15,18 @@ window.fetch=async(input,options={})=>{
   if(path==='/api/manuscript')return reply({revision:0,remote_seq:0,manuscript:null});
   if(path==='/api/import/preview'){
    if(options.method!=='POST')return reply({error:'POST required'},405);
-   if(!window.DDResearchDocx?.importFile)throw Error('Word import module unavailable');
+   if(!window.DDResearchDocx?.importFile)throw Error('Document import module unavailable');
    const raw=options.body;
-   if(!(raw instanceof ArrayBuffer)||raw.byteLength>14*1024*1024)throw Error('Invalid Word document');
-   const file=new File([raw],'research-import.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+   if(!(raw instanceof ArrayBuffer)||raw.byteLength>14*1024*1024)throw Error('Invalid document size');
+   const fileName=url.searchParams.get('name')||'research-import.docx';
+   if(!/\.(docx|odt|rtf|txt)$/i.test(fileName)||fileName.length>240)throw Error('Choose DOCX, ODT, RTF or TXT.');
+   const file=new File([raw],fileName);
    const parsed=await window.DDResearchDocx.importFile(file);
    const chapters=parsed.document.chapters;
    if(!chapters?.length||chapters.length>500)throw Error('No supported Word sections found');
    const token='browser-'+crypto.randomUUID();
-   const candidates=chapters.map((c,index)=>({index,title:c.title||'Section '+(index+1),text:c.title||'',source:'Word heading'}));
-   scan={token,chapters};
+   const candidates=chapters.map((c,index)=>({index,title:c.title||'Section '+(index+1),text:c.title||'',source:'Imported section'}));
+   scan={token,chapters,document:parsed.document};
    return reply({token,bookTitle:parsed.document.bookTitle,candidates,warnings:parsed.warnings||[],paragraphCount:chapters.length,characterCount:chapters.reduce((n,c)=>n+c.html.length,0),frontMatterParagraphs:0});
   }
   if(path==='/api/import/search'){
@@ -41,7 +43,7 @@ window.fetch=async(input,options={})=>{
    const chapters=indices.map((i,n)=>({id:'import-'+crypto.randomUUID(),title:String(payload.titles?.[i]||scan.chapters[i].title||'Section '+(n+1)).slice(0,150),html:scan.chapters[i].html}));
    const title=String(payload.bookTitle||'').trim();
    if(!title||title.length>180)throw Error('A title under 180 characters is required');
-   const document={version:2,bookTitle:title,chapters,active:chapters[0].id,font:'Georgia',size:12};
+   const document={version:2,bookTitle:title,chapters,active:chapters[0].id,font:scan.document.font||'Georgia',size:scan.document.size||12,wne_structure:chapters.length===1?scan.document.wne_structure||'sections':'sections',...(scan.document.wne_layout?{wne_layout:scan.document.wne_layout}:{})};
    const {data,error}=await client.from('research_documents').insert({user_id:user.user.id,title:title.slice(0,150),content:document}).select('id').single();
    if(error)throw error;
    scan=null;

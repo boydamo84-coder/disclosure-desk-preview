@@ -49,7 +49,11 @@ function show(kind,message,options={}){
    if(done)return;done=true;
    if(dialog.open)dialog.close();
    dialog.remove();
-   if(origin?.isConnected&&origin!==document.body&&origin.getClientRects().length)origin.focus({preventScroll:true});
+   if(options.focusAfter==='recovery'){
+    let file=document.querySelector('[data-ribbon=file]');
+    if(!file?.getClientRects().length&&window.parent!==window){try{const toggle=window.parent.document.getElementById('editorHeaderTools');if(toggle?.getAttribute('aria-expanded')==='false')toggle.click()}catch(_){}}
+    file=document.querySelector('[data-ribbon=file]');if(file?.getClientRects().length){file.focus();file.scrollIntoView({block:'nearest'})}else document.getElementById('wne-retry-cloud-save')?.focus();
+   }else if(origin?.isConnected&&origin!==document.body&&origin.getClientRects().length)origin.focus({preventScroll:true});
    else if(range&&editor?.isContentEditable&&editor.contains(range.commonAncestorContainer))editor.focus({preventScroll:true});
    else document.querySelector('[data-ribbon][aria-selected=true]')?.focus({preventScroll:true});
    if(document.activeElement===editor&&range&&editor.contains(range.commonAncestorContainer)){const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
