@@ -23,7 +23,7 @@ async function convertWord(file){
 async function importFile(file){
  if(!/\.docx$/i.test(file.name)||file.size>14*1024*1024)throw Error('Choose a DOCX smaller than 14 MB');
  const result=await convertWord(file);
- const sanitised=window.DOMPurify.sanitize(result.value,{ALLOWED_TAGS:['p','br','b','strong','i','em','u','h1','h2','h3','ul','ol','li','table','tbody','thead','tr','td','th','a','blockquote','div','span','figure','figcaption','img'],ALLOWED_ATTR:['href','colspan','rowspan','title','src','alt','width','height','data-wne-font-size']});
+ const sanitised=window.DOMPurify.sanitize(result.value,{ALLOWED_TAGS:['p','br','b','strong','i','em','u','s','strike','h1','h2','h3','ul','ol','li','table','tbody','thead','tr','td','th','a','blockquote','div','span','figure','figcaption','img'],ALLOWED_ATTR:['href','colspan','rowspan','title','src','alt','width','height','data-wne-font-size']});
  const temp=document.createElement('div');temp.innerHTML=sanitised;
  const segments=[],headings=[...temp.querySelectorAll('h1,h2,h3')];
  if(!headings.length)segments.push({id:'docx-1',title:'Section 1',html:sanitised});
@@ -31,13 +31,13 @@ async function importFile(file){
   let current={id:'docx-1',title:'Section 1',html:''};
   for(const node of [...temp.childNodes]){
    if(node.nodeType===1&&/^H[123]$/.test(node.nodeName)){
-    if(current.html.trim())segments.push(current);
-    current={id:'docx-'+(segments.length+1),title:(node.textContent||'Section').slice(0,150),html:''};
+    if(current.html.trim()||current.explicitHeading)segments.push(current);
+    current={id:'docx-'+(segments.length+1),title:(node.textContent||'Section').slice(0,150),html:'',explicitHeading:true};
    }else current.html+=node.outerHTML||esc(node.textContent);
   }
-  if(current.html.trim()||!segments.length)segments.push(current);
+  if(current.html.trim()||current.explicitHeading||!segments.length)segments.push(current);
  }
- return {document:{version:2,bookTitle:file.name.replace(/\.docx$/i,'').slice(0,180),chapters:segments,font:'Georgia',size:12},warnings:result.messages.map(x=>x.message).slice(0,15)};
+ return {document:{version:2,bookTitle:file.name.replace(/\.docx$/i,'').slice(0,180),chapters:segments.map(({explicitHeading,...section})=>section),font:'Georgia',size:12},warnings:['Word import converts content to W.NE sections; original Word page layout, document-level font and advanced formatting may differ.',...result.messages.map(x=>x.message)].slice(0,15)};
 }
 
 function inlineRuns(node){
@@ -81,10 +81,12 @@ function imageRun(node){
  return new window.docx.ImageRun({data:bytes,type:m[1].toLowerCase()==='jpeg'?'jpg':'png',
   transformation:{width:Math.max(1,Math.round(width*ratio)),height:Math.max(1,Math.round(height*ratio))}});
 }
-function paragraph(node,heading){
+function paragraph(node,heading,list){
  const d=window.docx;
  const opts={children:inlineRuns(node),spacing:{after:120}};
  if(heading)opts.heading=heading;
+ if(list==='ul')opts.bullet={level:0};
+ if(list==='ol')opts.numbering={reference:'wne-numbered-list',level:0};
  return new d.Paragraph(opts);
 }
 function tableBlock(node){
@@ -118,7 +120,7 @@ function tableBlock(node){
     shading:isHeading?{fill:'E8EDF2'}:(comparison&&column===0?{fill:'F4F6F8'}:undefined)
    });
   });
-  return new d.TableRow({children:result,cantSplit:true,tableHeader:isHeading});
+  return new d.TableRow({children:result,cantSplit:true,tableHeader:isHeading?true:undefined});
  });
  return new d.Table({
   rows:matrix,
@@ -158,7 +160,7 @@ function blocks(html){
   }
   if(['p','h1','h2','h3','li','blockquote'].includes(tag)){
    const heading={h1:d.HeadingLevel.HEADING_1,h2:d.HeadingLevel.HEADING_2,h3:d.HeadingLevel.HEADING_3}[tag];
-   items.push(paragraph(node,heading));return;
+   items.push(paragraph(node,heading,tag==='li'?node.parentElement.tagName.toLowerCase():null));return;
   }
   if(tag==='br'){items.push(new d.Paragraph(''));return}
   for(const child of node.childNodes)visit(child);
@@ -175,7 +177,9 @@ async function exportFile(doc){
   contents.push(new d.Paragraph({text:String(section.title||'Section'),heading:d.HeadingLevel.HEADING_2}));
   contents.push(...blocks(section.html));
  }
- const word=new d.Document({sections:[{children:contents}]});
+ const font=['Georgia','Arial','Times New Roman','Courier New'].includes(doc.font)?doc.font:'Georgia';
+ const size=Number.isInteger(doc.size)&&doc.size>=8&&doc.size<=72?Math.round(doc.size*1.5):18;
+ const word=new d.Document({styles:{default:{document:{run:{font,size}}}},numbering:{config:[{reference:'wne-numbered-list',levels:[{level:0,format:d.LevelFormat.DECIMAL,text:'%1.',alignment:d.AlignmentType.START,style:{paragraph:{indent:{left:480,hanging:240}}}}]}]},sections:[{children:contents}]});
  return await d.Packer.toBlob(word);
 }
 return {importFile,exportFile};

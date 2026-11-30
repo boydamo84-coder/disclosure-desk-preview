@@ -186,15 +186,23 @@ async function researchBoards(path,method){
  if(error)throw error;
  return {board:{...data.content,id:data.id,name:data.name}};
 }
+let archivePromise=null;
+const searchText=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 async function archiveSearch(search){
- const q=(search.searchParams.get('q')||'').trim().toLocaleLowerCase();
- if(q.length<2)throw Error('Enter at least two characters');
- const response=await originalFetch('./data/curated-public-cases.json',{cache:'no-store'});
- if(!response.ok)throw Error('Public archive index unavailable');
- const data=await response.json();
- if(!Array.isArray(data))throw Error('Invalid public archive index');
- const matched=data.filter(c=>[c.id,c.title,c.year,c.source,c.category,c.description].some(x=>String(x||'').toLocaleLowerCase().includes(q)));
- return {cases:matched.slice(0,80),total:matched.length,archiveCount:data.length,source:'Disclosure Desk curated public case index'};
+ const q=searchText(search.searchParams.get('q'));
+ if(q.length<2||q.length>160)throw Error('Enter a search of 2–160 characters');
+ const collection=search.searchParams.get('collection')||'';
+ const offset=Math.max(0,Math.min(100000,Number.parseInt(search.searchParams.get('offset'),10)||0)),pageSize=30;
+ if(!archivePromise)archivePromise=(async()=>{
+  const response=await originalFetch('./data/public-evidence-index.json',{cache:'default'});
+  if(!response.ok)throw Error('Public evidence index unavailable. Try again when connected.');
+  const rows=await response.json();if(!Array.isArray(rows))throw Error('Invalid public archive index');
+  return rows.map(c=>({c,terms:searchText([c.id,c.title,c.year,c.location,c.category,c.publisher,c.description,c.evidenceStatus,c.dateType].join(' ')),title:searchText(c.title)}));
+ })().catch(e=>{archivePromise=null;throw e});
+ const rows=await archivePromise,tokens=q.split(' '),joined=q.replace(/ /g,'');
+ const matches=rows.filter(({c,terms})=>(!collection||c.collection===collection)&&(tokens.every(t=>terms.includes(t))||terms.replace(/ /g,'').includes(joined)));
+ matches.sort((a,b)=>Number(b.title.includes(q)||b.title.replace(/ /g,'').includes(joined))-Number(a.title.includes(q)||a.title.replace(/ /g,'').includes(joined)));
+ return {cases:matches.slice(offset,offset+pageSize).map(x=>x.c),total:matches.length,archiveCount:rows.length,offset,pageSize,source:'Disclosure Desk public evidence catalogue'};
 }
 async function recovery(path,method,body){
  await ensureLoaded(); // Includes signed-in user and current owner/RLS checks.
@@ -261,6 +269,19 @@ async function route(input,init){
  const method=(init?.method||(input instanceof Request?input.method:'GET')).toUpperCase();
  const supported=['/api/manuscript','/api/library'];
  const boardRoute=path==='/api/research/boards'||path.startsWith('/api/research/boards/');
+ const dictionaryKey=(owner)=>'dd-wne-personal-dictionary-v1:'+owner;
+ const dictionaryWords=owner=>{try{const words=JSON.parse(localStorage.getItem(dictionaryKey(owner))||'[]');return Array.isArray(words)?words.filter(x=>typeof x==='string').slice(0,2000):[]}catch{return []}};
+ if(path==='/api/proofread/dictionary'){
+  if(method!=='POST')return fail('Dictionary changes require POST',405);
+  try{
+   const owner=(await user()).id,raw=init?.body||(input instanceof Request?await input.clone().text():null),body=typeof raw==='string'?JSON.parse(raw):raw||{};
+   const word=typeof body.word==='string'?body.word.trim().normalize('NFKC').toLowerCase():'';
+   if(body.action!=='add'||!word||word.length>80||!/^[\p{L}\p{M}'’-]+$/u.test(word))return fail('Add a single word up to 80 characters',400);
+   const list=dictionaryWords(owner);
+   if(!list.includes(word)){if(list.length>=2000)return fail('Personal dictionary is full',400);localStorage.setItem(dictionaryKey(owner),JSON.stringify([...list,word]));}
+   return json({ok:true,storage:'this signed-in account on this device'});
+  }catch(e){return fail(e.message||'Dictionary could not be saved',400)}
+ }
  if(path==='/api/writer/live-spelling'){
   if(method!=='POST')return fail('Spelling checks require POST',405);
   try{
@@ -277,6 +298,7 @@ async function route(input,init){
      body:JSON.stringify({language:body.language,text:body.text}),cache:'no-store'
    });
    const payload=await upstream.json();
+   if(upstream.ok&&Array.isArray(payload?.matches)){const words=new Set(dictionaryWords(session.user?.id||state.owner));payload.matches=payload.matches.filter(m=>m.category!=='Spelling'||!words.has(String(m.word||'').normalize('NFKC').toLowerCase()));}
    return json(payload,upstream.status);
   }catch(e){return fail(e.message||'Spelling gateway unavailable',503)}
  }

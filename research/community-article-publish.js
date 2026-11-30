@@ -57,6 +57,26 @@
     }
     dialog.append(select);
     const refs=el('textarea');refs.rows=4;refs.maxLength=20000;refs.placeholder='Source title | https://example.org/report';label(dialog,'Public references (one per line)',refs);
+    // Opt-in only: never automatically publish a browser's private source ledger.
+    const importPanel=el('details');importPanel.append(el('summary','Choose saved citations for this article'));
+    importPanel.append(el('p','Select only links you intend to make public. The rest of your citation collection stays private. Citation numbering is preserved in your document; verify it against your public references.'));
+    const candidateRows=window.DDWNECitations?.publicCandidates()||[],selectedSources=[];
+    const list=el('div');list.style.cssText='max-height:220px;overflow:auto;padding:4px';
+    for(const row of candidateRows){
+     const check=el('input');check.type='checkbox';const l=el('label');l.style.cssText='display:block;margin:8px 0;overflow-wrap:anywhere';l.append(check,document.createTextNode(' ['+row.number+'] '+row.title+' — '+row.url));list.append(l);selectedSources.push({row,check});
+    }
+    if(!candidateRows.length)list.append(el('p','No eligible HTTPS references in the linked citation collection.'));
+    const importStatus=el('p');importStatus.setAttribute('role','status');
+    const importSelected=action('Add selected citations',()=>{
+     const lines=refs.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),known=new Set(lines.map(line=>line.slice(line.lastIndexOf(' | ')+3)));
+     let added=0;for(const {row,check} of selectedSources)if(check.checked&&!known.has(row.url)){
+      lines.push('['+row.number+'] '+row.title+' | '+row.url);known.add(row.url);added++;
+     }
+     const value=lines.join('\n');
+     if(lines.length>100||value.length>refs.maxLength){importStatus.textContent='Reference limit reached. Choose fewer sources or remove existing lines.';return;}
+     refs.value=value;refs.dispatchEvent(new Event('input',{bubbles:true}));importStatus.textContent=added+' reference(s) added. Review the public reference list.';
+    });importSelected.disabled=!candidateRows.length;
+    importPanel.append(list,importSelected,importStatus);dialog.append(importPanel);
     const status=el('p');status.setAttribute('role','status');
     const preview=el('section');preview.hidden=true;preview.style.cssText='border:1px solid #977f55;border-radius:8px;margin:12px 0;padding:10px;max-height:42vh;overflow:auto';
     const consent=el('input');consent.type='checkbox';

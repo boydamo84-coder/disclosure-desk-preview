@@ -265,7 +265,7 @@ add.addEventListener('click',async()=>{
     const response=await fetch('/api/proofread/dictionary',{method:'POST',credentials:'same-origin',
       headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add',word:item.word})});
     const payload=await response.json();if(!response.ok||!payload.ok)throw Error(payload.error||'Dictionary not saved');
-    hidePanel();serviceUnavailable=false;schedule(100);statusMessage(`Added “${item.word}” to personal dictionary`);
+    hidePanel();serviceUnavailable=false;schedule(100);statusMessage(`Added “${item.word}” to personal dictionary on this device`);
   }catch(err){statusMessage(err.message||'Dictionary error');}
 });
 // Switching chapters replaces editor contents outside input events.

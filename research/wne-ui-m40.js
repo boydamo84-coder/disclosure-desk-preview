@@ -102,7 +102,7 @@ citeTab.type='button';citeTab.dataset.ribbon='citations';citeTab.textContent='Ci
 citeTab.setAttribute('role','tab');citeTab.setAttribute('aria-selected','false');citeTab.tabIndex=-1;
 const review=tabs.querySelector('[data-ribbon="review"]');
 if(review)review.before(citeTab);else tabs.append(citeTab);
-let citationsDialog=null,visibleProject='legacy',mode='saved';
+let citationsDialog=null,visibleProject='legacy',mode='saved',citationPosition=null;
 const ledger='wne_research_references_v1',projectKey='wne_research_reference_projects_v1';
 const linksKey='wne_research_doc_project_links_v1';
 const safeJson=(s,fallback)=>{try{const o=JSON.parse(s);return o??fallback}catch{return fallback}};
@@ -147,20 +147,22 @@ function citationPreview(){
  const chosen=select.value===''?null:list[Number(select.value)];
  const obj=mode==='saved'?chosen:{title,url,publisher:''};
  pane.replaceChildren();
- const valid=!!obj?.title&&!!safeUrl(obj?.url);
+ const valid=!!obj?.title&&!!window.DDWNECitations?.safeURL(obj?.url);
  const submit=citationsDialog.querySelector('#dd-m40-cite-insert');
  submit.disabled=!valid;
- if(!valid){pane.append(make('p',mode==='saved'?'Choose a saved reference, or tap Add new source.':'Enter a title and a valid http(s) source link.'));return}
+ if(!valid){pane.append(make('p',mode==='saved'?'Choose a saved reference, or tap Add new source.':'Enter a title and a valid HTTPS source link.'));return}
  const heading=make('strong',obj.title);pane.append(heading);
  const a=make('a',safeUrl(obj.url));a.href=safeUrl(obj.url);a.rel='noopener noreferrer';a.target='_blank';
  pane.append(a);
  const style=citationsDialog.querySelector('#dd-m40-cite-style').value;
- const n=list.findIndex(x=>x.url===obj.url);
- const number=n>=0?n+1:list.length+1;
+ const raw=window.DDWNECitations?.ledger(picker.value)||list;
+ const n=raw.findIndex(x=>x?.url===safeUrl(obj.url));
+ const number=n>=0?n+1:raw.length+1;
  const label=style==='academic'?'['+number+']':obj.title.replace(/[.!?]+$/,'')+'. Source: '+(obj.publisher||new URL(obj.url).hostname)+'. ['+number+']';
  pane.append(make('p','Will insert: '+label,'dd-m40-citation-example'));
 }
 function showCitationDialog(nextMode){
+ citationPosition=window.DDWNECitations?.position();
  if(!citationsDialog){
   const d=document.createElement('dialog');d.id='dd-m40-citation-dialog';d.className='dd-m40-citation-dialog';
   d.innerHTML='<div class="dd-m40-cite-head"><h2>My citations</h2><p>Save original sources to your citation list, or choose a source to insert into your document.</p></div><div class="dd-m40-cite-scroll"><div class="dd-m40-cite-modes" role="group" aria-label="Citation source"><button type="button" id="dd-m40-cite-saved">Saved sources</button><button type="button" id="dd-m40-cite-new">Add new source</button></div><label>Reference collection<select id="dd-m40-cite-project"></select></label><div id="dd-m40-cite-saved-area"><label>Choose a reference<select id="dd-m40-cite-select"></select></label></div><div id="dd-m40-cite-new-area" hidden><label>Source title<input id="dd-m40-cite-title" maxlength="160" placeholder="e.g. Original government report"></label><label>Source web link<input id="dd-m40-cite-url" type="url" maxlength="1800" placeholder="https://..."></label><button type="button" id="dd-m40-cite-save-only">＋ Save to citation list (no insertion)</button></div><label>Citation style<select id="dd-m40-cite-style"><option value="investigative">Investigative report</option><option value="academic">Numbered [1]</option></select></label><div id="dd-m40-cite-preview" aria-live="polite"></div><p class="dd-m40-help">References are saved locally in this browser, not automatically synced between devices.</p><button type="button" id="dd-m40-cite-library">Open Research Library</button></div><div class="dd-m40-cite-footer"><p id="dd-m40-cite-status" role="status"></p><button type="button" id="dd-m40-cite-close">Cancel</button><button type="button" id="dd-m40-cite-insert" disabled>Insert citation</button></div>';
@@ -244,24 +246,13 @@ function insertCitation(){
   output.textContent='This document is linked to a different reference collection. Open Research Library to change the document link first.';
   return;
  }
- const existing=list.findIndex(x=>x.url===url);
- if(existing<0&&list.length>=499){output.textContent='This collection is full. Export it from Research Library.';return}
- const next=existing<0?[...list,{title:source.title.slice(0,160),url,publisher:source.publisher||new URL(url).hostname,addedAt:new Date().toISOString()}]:list;
- const number=existing<0?next.length:existing+1;
- const publisher=source.publisher||new URL(url).hostname;
  const style=d.querySelector('#dd-m40-cite-style').value;
- const insertion=style==='academic'?'['+number+']':source.title.replace(/[.!?]+$/,'')+'. Source: '+publisher+'. ['+number+']';
  try{
   button.disabled=true;
-  // Maintain the reference ledger before modifying the editor, like the
-  // existing Research Library citation path. Cancel is always non-destructive.
-  localStorage.setItem(sourceKey(p),JSON.stringify(next));
-  d.close();
-  editor.focus();
-  const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);
-  const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
-  if(!document.execCommand('insertText',false,'\n'+insertion))throw Error('Editor did not accept this citation.');
-  editor.dispatchEvent(new Event('input',{bubbles:true}));
+  const api=window.DDWNECitations;if(!api)throw Error('Citation tools unavailable.');
+  const ref=api.register({title:source.title,url,publisher:source.publisher},p);
+  d.close();api.insert(ref,style,citationPosition);
+
  }catch(e){if(!d.open)d.showModal();output.textContent=e.message||'Citation not inserted';button.disabled=false}
 }
 function showCitationsTab(){
@@ -270,10 +261,11 @@ function showCitationsTab(){
   const selected=b===citeTab;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;
  }
  panel.replaceChildren();panel.hidden=false;
- const choose=make('button','📚 Insert saved citation'),add=make('button','＋ Add source to citation list'),library=make('button','Research Library');
- [choose,add,library].forEach(b=>{b.type='button';b.classList.add('dd-m40-ribbon-action');panel.append(b)});
+ const choose=make('button','📚 Insert saved citation'),add=make('button','＋ Add source to citation list'),bib=make('button','Insert bibliography'),library=make('button','Research Library');
+ [choose,add,bib,library].forEach(b=>{b.type='button';b.classList.add('dd-m40-ribbon-action');panel.append(b)});
  choose.onclick=()=>showCitationDialog('saved');
  add.onclick=()=>showCitationDialog('new');
+ bib.onclick=()=>{try{const n=window.DDWNECitations.bibliography();window.WNEExportNotice?.('Inserted '+n+' linked references at the cursor. Review older manual citations separately.')}catch(e){window.WNEExportNotice?.(e.message)}};
  library.onclick=()=>{if(!openLibrary())window.WNEExportNotice?.('Open Research Library from the Research Studio header.')};
 }
 tabs.addEventListener('click',event=>{

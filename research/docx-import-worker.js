@@ -16,7 +16,7 @@ self.onmessage=async event=>{
   }
   const result=await self.mammoth.convertToHtml({arrayBuffer:buffer},{
    externalFileAccess:false,includeEmbeddedStyleMap:false,
-   styleMap:["p[style-name='Title'] => h1:fresh"],
+   styleMap:["p[style-name='Title'] => h1:fresh","u => u","strike => s"],
    convertImage:self.mammoth.images.imgElement(async image=>{
     if(!['image/png','image/jpeg'].includes(image.contentType))return {alt:'Unsupported Word image omitted: '+image.contentType};
     const base64=await image.read('base64');
