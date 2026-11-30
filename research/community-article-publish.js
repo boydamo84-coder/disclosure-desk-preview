@@ -26,7 +26,16 @@
  function action(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;return b;}
  function init(){
   const menu=document.getElementById('wne-file-menu');if(!menu||document.getElementById('dd-community-article-publish'))return;
-  const open=action('Submit to Community Research',()=>void show());open.id='dd-community-article-publish';open.setAttribute('role','menuitem');menu.prepend(open);
+  const open=action('Submit to Community Research',()=>void show());open.id='dd-community-article-publish';open.setAttribute('role','menuitem');
+  // Decorative community glyph, matching the existing navy/gold File menu.
+  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  for(const [k,v] of Object.entries({viewBox:'0 0 24 24',width:'18',height:'18',fill:'none',stroke:'#e4c58b','stroke-width':'1.8','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))icon.setAttribute(k,v);
+  icon.style.cssText='vertical-align:-3px;margin-right:5px';
+  for(const d of ['M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2','M22 21v-2a4 4 0 0 0-3-3.87','M16 3.13a4 4 0 0 1 0 7.75']){
+   const part=document.createElementNS(icon.namespaceURI,'path');part.setAttribute('d',d);icon.append(part);
+  }
+  const person=document.createElementNS(icon.namespaceURI,'circle');person.setAttribute('cx','10');person.setAttribute('cy','7');person.setAttribute('r','4');icon.append(person);
+  open.prepend(icon);menu.prepend(open);
   dialog=el('dialog');dialog.setAttribute('aria-label','Community Research submission');dialog.style.cssText='width:min(680px,94vw);max-height:86dvh;overflow:auto;padding:18px;border:1px solid #977f55;border-radius:12px;background:var(--paper,#fff);color:var(--ink,#222);overflow-wrap:anywhere';document.body.append(dialog);
   dialog.addEventListener('close',()=>{dialog.replaceChildren();});
   async function show(){

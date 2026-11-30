@@ -35,6 +35,8 @@ const types={'.html':'text/html','.js':'application/javascript','.css':'text/css
    await menu.evaluate(e=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const first=await menu.evaluate(e=>[...e.querySelectorAll('[role="menuitem"]')].find(b=>b.getClientRects().length)?.id);
    assert.equal(first,'dd-community-article-publish','Publishing must be the first visible action');
+   assert.equal(await publish.locator('svg[aria-hidden="true"]').isVisible(),true,'The visible publishing icon must be decorative and accessible');
+   assert.equal(await frame.getByRole('menuitem',{name:'Submit to Community Research',exact:true}).count(),1);
    const dock=await page.locator('.dd-site-dock').boundingBox(),btn=await publish.boundingBox(),menuBounds=await menu.boundingBox();
    assert(btn&&dock&&btn.y>=0&&btn.y+btn.height<=dock.y+1,JSON.stringify({viewport,dock,btn,menuBounds}));
    assert(btn.y>=menuBounds.y&&btn.y+btn.height<=menuBounds.y+menuBounds.height+1,'Publish must be wholly in the visible menu');
