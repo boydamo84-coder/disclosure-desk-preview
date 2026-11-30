@@ -175,7 +175,7 @@ sizeSlider.addEventListener('input',()=>{libraryScale=Number(sizeSlider.value);u
 bible.addEventListener('load',updateLibraryScale);
 const key='dd-research-studio-layout-v2', widthKey='dd-research-studio-panel-width-v2';
 const preferredViewKey='dd-research-studio-view-choice-v1';
-let mode='both', manual=false, editorPct=55, drag=null;
+let mode='both', manual=false, editorPct=55, drag=null, widthChosen=false, splitToolsBefore=null;
 try{
  const explicit=localStorage.getItem(preferredViewKey);
  const saved=JSON.parse(localStorage.getItem(key)||'null');
@@ -184,34 +184,38 @@ try{
  if(allowed.includes(explicit)){mode=explicit;manual=true;}
  else if(saved&&allowed.includes(saved.mode)){mode=saved.mode;manual=!!saved.manual;
   if(manual)localStorage.setItem(preferredViewKey,mode);}
- const p=Number(localStorage.getItem(widthKey));if(p>=20&&p<=80)editorPct=p;
+ const p=Number(localStorage.getItem(widthKey));if(p>=20&&p<=80){editorPct=p;widthChosen=true;}
 }catch{}
 function horizontal(){return window.matchMedia('(orientation: landscape)').matches || window.innerWidth>=900 || (screen.orientation && Math.abs(screen.orientation.angle)===90)}
 function phoneLandscape(){return horizontal() && window.innerHeight<650}
 function applyWidth(){
  const split=horizontal(), phone=phoneLandscape(), main=document.querySelector('main');
+ const compactSplit=mode==='both'&&!split&&innerWidth<650;
+ if(compactSplit&&splitToolsBefore===null){splitToolsBefore=toolExpanded;toolExpanded=false;applyEditorTools()}
+ else if(!compactSplit&&splitToolsBefore!==null){toolExpanded=compactViewport.matches?false:splitToolsBefore;splitToolsBefore=null;applyEditorTools()}
+ const pct=!widthChosen&&compactSplit?70:editorPct;
  document.body.classList.toggle('layout-horizontal',split);
  splitter.setAttribute('aria-orientation',split?'vertical':'horizontal');
  if(mode!=='both'){main.style.gridTemplateColumns='';main.style.gridTemplateRows='';return}
  if(split){
    const available=main.clientWidth-10;
    const total=phone?Math.max(available,920):available;
-   const left=Math.round(total*editorPct/100), right=total-left;
+   const left=Math.round(total*pct/100), right=total-left;
    main.style.setProperty('grid-template-columns',left+'px 10px '+right+'px','important');
    main.style.setProperty('grid-template-rows','minmax(0,1fr)','important');
  }else{
    main.style.setProperty('grid-template-columns','minmax(0,1fr)','important');
-   main.style.setProperty('grid-template-rows',editorPct+'fr 9px '+(100-editorPct)+'fr','important');
+   main.style.setProperty('grid-template-rows',pct+'fr 9px '+(100-pct)+'fr','important');
  }
- splitter.setAttribute('aria-valuenow',String(editorPct));
+ splitter.setAttribute('aria-valuenow',String(pct));
 }
 function select(next,user=false){if(!allowed.includes(next))return;mode=next;if(user)manual=true;document.body.classList.remove('mode-writer','mode-bible','mode-both');document.body.classList.add('mode-'+mode);syncQuickTool();for(const [name,btn] of Object.entries(buttons))btn.setAttribute('aria-pressed',String(name===mode));applyWidth();try{localStorage.setItem(key,JSON.stringify({mode,manual}));if(user)localStorage.setItem(preferredViewKey,mode)}catch{}}
 for(const [name,btn] of Object.entries(buttons))btn.addEventListener('click',()=>select(name,true));
-function resize(p){editorPct=Math.max(20,Math.min(80,Math.round(p)));applyWidth();try{localStorage.setItem(widthKey,String(editorPct))}catch{}}
+function resize(p){widthChosen=true;editorPct=Math.max(20,Math.min(80,Math.round(p)));applyWidth();try{localStorage.setItem(widthKey,String(editorPct))}catch{}}
 splitter.addEventListener('pointerdown',ev=>{if(mode!=='both')return;ev.preventDefault();drag=ev.pointerId;document.body.classList.add('dd-resizing');splitter.setPointerCapture(ev.pointerId)});
 splitter.addEventListener('pointermove',ev=>{if(drag!==ev.pointerId)return;const main=document.querySelector('main'),r=main.getBoundingClientRect(),split=horizontal(),phone=phoneLandscape();const coord=split?ev.clientX-r.left+main.scrollLeft:ev.clientY-r.top;const total=split?(phone?Math.max(main.clientWidth-10,920):main.clientWidth-10):main.clientHeight;resize(100*coord/Math.max(1,total))});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])splitter.addEventListener(type,()=>{drag=null;document.body.classList.remove('dd-resizing')});
-splitter.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'||ev.key==='ArrowRight'||ev.key==='ArrowDown'){ev.preventDefault();resize(editorPct+((ev.key==='ArrowRight'||ev.key==='ArrowDown')?5:-5))}else if(ev.key==='Home'){resize(20)}else if(ev.key==='End'){resize(80)}});
+splitter.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft'||ev.key==='ArrowUp'||ev.key==='ArrowRight'||ev.key==='ArrowDown'){ev.preventDefault();resize(Number(splitter.getAttribute('aria-valuenow'))+((ev.key==='ArrowRight'||ev.key==='ArrowDown')?5:-5))}else if(ev.key==='Home'){resize(20)}else if(ev.key==='End'){resize(80)}});
 function adapt(){if(!manual)select('writer');else applyWidth()}
 function setTyping(active){document.body.classList.remove('typing');try{writer.contentWindow.ddTemporaryTypewriter?.(false)}catch{}syncQuickTool();applyWidth()}
 writer.addEventListener('load',()=>{try{const doc=writer.contentDocument;doc.addEventListener('focusin',ev=>{if(ev.target.closest('input,textarea,[contenteditable]'))setTyping(true)});doc.addEventListener('focusout',()=>setTimeout(()=>{if(!doc.activeElement?.closest('input,textarea,[contenteditable]'))setTyping(false)},150))}catch{}});

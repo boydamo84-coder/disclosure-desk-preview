@@ -28,14 +28,37 @@ function restore(saved=position()){
  else{range=document.createRange();range.selectNodeContents(ed);range.collapse(false);}
  const sel=getSelection();sel.removeAllRanges();sel.addRange(range);return ed;
 }
-function register(source,p=project()){
+// Numbers are document-local; a source URL is the durable identity. Never
+// renumber existing anchors or reuse numbers found in older text/bibliographies.
+function numbering(){
+ const doc=window.wneCaptureDocument(),byURL=new Map(),byNumber=new Map();let highest=0;
+ for(const chapter of doc.chapters){
+  const parsed=new DOMParser().parseFromString(chapter.html,'text/html');
+  for(const a of parsed.querySelectorAll('a[data-wne-citation]')){
+   const url=safeURL(a.getAttribute('href')),n=Number(a.dataset.wneCitation);
+   if(!url||!Number.isInteger(n)||n<1||n>500)continue;
+   if((byNumber.has(n)&&byNumber.get(n)!==url)||(byURL.has(url)&&byURL.get(url)!==n))
+    throw Error('Conflicting old citations: review their numbers and source links before adding new ones.');
+   byURL.set(url,n);byNumber.set(n,url);highest=Math.max(highest,n);
+  }
+  for(const match of (parsed.body.textContent||'').matchAll(/\[([1-9]\d{0,2})\]/g)){const n=Number(match[1]);if(n<=500)highest=Math.max(highest,n)}
+ }
+ return {existing:()=>new Map(byURL),next(value){const url=safeURL(value);if(!url)throw Error('A valid HTTPS source link is required.');
+  if(byURL.has(url))return byURL.get(url);
+  if(highest>=500)throw Error('This document has reached its citation numbering limit (500). Existing citations are unchanged.');
+  const number=++highest;byURL.set(url,number);byNumber.set(number,url);return number;
+ }};
+}
+function numberFor(url){return numbering().next(url)}
+function register(source,p=project(),numbers=numbering()){
  if(p!==project())throw Error('Choose the document’s linked reference collection first.');
  const url=safeURL(source.url),title=String(source.title||'').trim().slice(0,400);if(!url||!title)throw Error('A title and a public HTTPS source link are required.');
+ const number=numbers.next(url);
  const entries=ledger(p),idx=entries.findIndex(r=>safeURL(r?.url)===url);
  if(idx<0&&entries.length>=500)throw Error('Reference collection is full.');
  const record=idx>=0?entries[idx]:{title,url,publisher:String(source.publisher||new URL(url).hostname).slice(0,100),addedAt:new Date().toISOString()};
  if(idx<0)localStorage.setItem(key(p),JSON.stringify([...entries,record]));
- return {title:String(record.title||title).slice(0,400),url,number:idx>=0?idx+1:entries.length+1,publisher:String(record.publisher||new URL(url).hostname)};
+ return {title:String(record.title||title).slice(0,400),url,number,publisher:String(record.publisher||new URL(url).hostname)};
 }
 function anchor(ref){
  const a=document.createElement('a');a.href=ref.url;a.dataset.wneCitation=String(ref.number);a.title=ref.title;a.textContent='['+ref.number+']';return a;
@@ -63,10 +86,11 @@ function bibliography(){
  return refs.size;
 }
 function publicCandidates(){
- return ledger().flatMap((r,i)=>{
+ let used=new Map();try{used=numbering().existing()}catch{}
+ return ledger().flatMap(r=>{
   const url=safeURL(r?.url),title=String(r?.title||'').replace(/[\r\n|]/g,' ').trim().slice(0,400);
-  return title&&url?[{title,url,number:i+1}]:[];
+  return title&&url?[{title,url,number:used.get(url)||null}]:[];
  });
 }
-window.DDWNECitations=Object.freeze({project,ledger,safeURL,register,anchor,insert,position,bibliography,publicCandidates});
+window.DDWNECitations=Object.freeze({project,ledger,safeURL,register,anchor,insert,position,bibliography,publicCandidates,numbering,numberFor});
 })();

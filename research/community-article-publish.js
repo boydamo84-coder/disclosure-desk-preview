@@ -64,14 +64,14 @@
     const candidateRows=window.DDWNECitations?.publicCandidates()||[],selectedSources=[];
     const list=el('div');list.style.cssText='max-height:220px;overflow:auto;padding:4px';
     for(const row of candidateRows){
-     const check=el('input');check.type='checkbox';const l=el('label');l.style.cssText='display:block;margin:8px 0;overflow-wrap:anywhere';l.append(check,document.createTextNode(' ['+row.number+'] '+row.title+' — '+row.url));list.append(l);selectedSources.push({row,check});
+     const check=el('input');check.type='checkbox';const l=el('label');l.style.cssText='display:block;margin:8px 0;overflow-wrap:anywhere';l.append(check,document.createTextNode((row.number?' ['+row.number+'] ':' (saved source) ')+row.title+' — '+row.url));list.append(l);selectedSources.push({row,check});
     }
     if(!candidateRows.length)list.append(el('p','No eligible HTTPS references in the linked citation collection.'));
     const importStatus=el('p');importStatus.setAttribute('role','status');
     const importSelected=action('Add selected citations',()=>{
      const lines=refs.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean),known=new Set(lines.map(line=>line.slice(line.lastIndexOf(' | ')+3)));
      let added=0;for(const {row,check} of selectedSources)if(check.checked&&!known.has(row.url)){
-      lines.push('['+row.number+'] '+row.title+' | '+row.url);known.add(row.url);added++;
+      lines.push((row.number?'['+row.number+'] ':'')+row.title+' | '+row.url);known.add(row.url);added++;
      }
      const value=lines.join('\n');
      if(lines.length>100||value.length>refs.maxLength){importStatus.textContent='Reference limit reached. Choose fewer sources or remove existing lines.';return;}

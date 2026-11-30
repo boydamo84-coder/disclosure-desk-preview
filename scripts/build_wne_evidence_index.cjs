@@ -22,8 +22,22 @@ module.exports=function build(root){
   const title=str(r.title,240),id=str(r.id||r.identifier,160),href=url(r.url);
   if(!title||!id||!href)continue;
   const key=collection+'|'+id;if(seen.has(key))continue;seen.add(key);
-  rows.push({id:key,title,collection,year:str(r.year,20),location:str(r.location||r.city||r.country,150),category:str(r.category||r.kind,100),publisher:str(r.source,160),source:href,description:str(r.description,500),evidenceStatus:str(r.evidenceStatus||r.status||'Catalogue metadata — inspect original source',240),dateType:str(r.dateType||r.date,150)});
+  let year=str(r.year,20),dateType=str(r.dateType||r.date,150);
+  if(collection==='PURSUE releases'){
+   const raw=str(r.date,100),short=raw.match(/^\d{1,2}\/\d{1,2}\/(\d{2})$/);
+   // Only recover a two-digit year if the source title independently gives
+   // exactly one matching four-digit year. Never guess century or day/month.
+   const titleYears=[...new Set(title.match(/\b(?:19|20)\d{2}\b/g)||[])];
+   if(!year&&short&&titleYears.length===1&&titleYears[0].endsWith(short[1]))year=titleYears[0];
+   dateType=raw?'Catalogue date as supplied: '+raw+(year&&short?' (year '+year+' corroborated by source title; day/month not inferred)':''):'Catalogue date not supplied';
+  }
+  rows.push({id:key,title,collection,year,location:str(r.location||r.city||r.country,150),category:str(r.category||r.kind,100),publisher:str(r.source,160),source:href,description:str(r.description,500),evidenceStatus:str(r.evidenceStatus||r.status||'Catalogue metadata — inspect original source',240),dateType});
  }
+ // Keep all catalogue rows. Only link identical, specifically identifiable
+ // original assets (e.g. DVIDS video ID); never infer equivalence from title.
+ const sourceKey=r=>{const u=new URL(r.source),v=u.hostname.replace(/^www\./,'')==='dvidshub.net'&&u.pathname.match(/^\/video\/(\d+)(?:\/|$)/);return v?'DVIDS video '+v[1]:null};
+ const linked=new Map();for(const row of rows){const k=sourceKey(row);if(k){if(!linked.has(k))linked.set(k,[]);linked.get(k).push(row)}}
+ for(const [k,group] of linked)if(group.length>1)for(const row of group){row.originalAsset=k;row.sourceRelationship='Same identified original asset is listed '+group.length+' times across catalogue records; not independent corroboration.'}
  return rows;
 };
 if(require.main===module){const rows=module.exports(path.resolve(__dirname,'..'));process.stdout.write(JSON.stringify(rows)+'\n')}

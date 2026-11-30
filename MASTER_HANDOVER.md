@@ -1,5 +1,10 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 30 November 2026 · W.NE research library round 5
+
+- Owner approved remaining research-specific fixes. [Round 5 handover](docs/WNE_RESEARCH_LIBRARY_ROUND5_2026-11-30.md). Document-local citation numbering preserves existing numbers and source links; archive collection provenance and exact DVIDS asset overlap; portable private note/reference merge backup; portrait split gives editing priority. Existing documents, raw archive records, database schema, Android APK and public publishing unchanged.
+- Prior verified production rollback: `781d13fc7aacf71cf4ce014701f90f9d60f8e5e9`. Expected 172-file production manifest `465d43f60163d223f5dacfed96bd886d53e3d4569ce9a4c3c484dc7978cea37f`. Physical device/real cloud and accessibility acceptance remain separate.
+
 ## 30 November 2026 · W.NE research writing round 4
 
 - Owner requested practical reliable Word-/Docs-familiar writing for research, explicitly no macros or Office clone. [Round 4 handover](docs/WNE_RESEARCH_WRITING_ROUND4_2026-11-30.md).

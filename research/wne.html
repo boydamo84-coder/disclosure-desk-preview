@@ -1102,7 +1102,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
 }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js?v=usability-round2-20261130"></script><script src="./wne-cloud-bridge.js?v=usability-round2-20261130"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./wne-document-format.js?v=research-writing-round4-20261130"></script><script src="./docx-tools.js?v=research-writing-round4-20261130"></script><script src="./research-docx-import.js?v=usability-20261130" defer></script><script src="./wne-export-integration.js?v=research-writing-round4-20261130"></script><script src="./wne-citations.js?v=wne-qa2"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js?v=usability-round2-20261130"></script><script src="./wne-cloud-bridge.js?v=usability-round2-20261130"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./wne-document-format.js?v=research-writing-round4-20261130"></script><script src="./docx-tools.js?v=research-writing-round4-20261130"></script><script src="./research-docx-import.js?v=usability-20261130" defer></script><script src="./wne-export-integration.js?v=research-writing-round4-20261130"></script><script src="./wne-citations.js?v=research-library-round5-20261130"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
 /* Always provide an obvious way out of the standalone Research editor, including in an iframe. */
 .dd-return-to-site{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;border:1px solid #957d55!important;border-radius:9px;background:#243747!important;color:#eed4a0!important;text-decoration:none!important;font:600 12px/1.3 system-ui,sans-serif;white-space:nowrap;padding:9px 11px}
 .dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
@@ -3985,6 +3985,9 @@ refresh(null);
 <button id="dd-comparison-cancel" type="button">Cancel</button>
 <button id="dd-comparison-confirm" type="button">Insert into document</button>
 </dialog>
+<script id="dd-compare-field-labels-v1">
+window.DDComparisonFields=Object.freeze({keys:cases=>[...new Set(cases.flatMap(c=>Object.keys(c||{})))].filter(k=>!['id','_id','title','name'].includes(k)).slice(0,15),label:k=>({collection:'Source collection',year:'Catalogue / publication year',dateType:'Date meaning / original date',originalAsset:'Original asset identifier',sourceRelationship:'Source relationship',evidenceStatus:'Evidence status',source:'Original source link'}[k]||k.replace(/_/g,' ')),value:(c,k)=>k==='year'?(c?.[k]||'Not established'):(c?.[k]??'—'),warning:cases=>{const assets=cases.map(c=>c?.originalAsset).filter(Boolean);return new Set(assets).size<assets.length?'Source overlap: selected catalogue records identify the same original asset. Do not count them as independent evidence.':''}});
+</script>
 <script id="dd-comparison-insert-js">
 (function(){
 const editor=document.getElementById('editor'),bar=document.querySelector('.formatbar'),dlg=document.getElementById('dd-comparison-dialog');
@@ -4047,14 +4050,14 @@ const block=element('div');block.className='dd-comparison-block';block.append(el
 const names=cases.map((c,i)=>String(c.title||c.name||'Case '+(i+1)).slice(0,160));
 if(mode!=='summary'){
 const table=element('table'),header=element('tr');header.append(element('th','Field'));names.forEach(name=>header.append(element('th',name)));table.append(header);
-const fields=[...new Set(cases.flatMap(c=>Object.keys(c)))].filter(k=>!['id','_id','title','name'].includes(k)).slice(0,15);
-for(const key of fields){const row=element('tr');row.append(element('th',key.replace(/_/g,' ')));for(const c of cases){const v=c[key];row.append(element('td',v==null?'—':typeof v==='object'?JSON.stringify(v):String(v)))}table.append(row)}
+const fields=window.DDComparisonFields.keys(cases);
+for(const key of fields){const row=element('tr');row.append(element('th',window.DDComparisonFields.label(key)));for(const c of cases){const v=window.DDComparisonFields.value(c,key);row.append(element('td',v==null?'—':typeof v==='object'?JSON.stringify(v):String(v)))}table.append(row)}
 block.append(table);
 }
 if(mode!=='table')block.append(element('p','Comparing '+cases.length+' cases: '+names.join('; ')+'. Assess similarities, differences and evidence strength in your analysis.'));
-const refs=element('p');refs.append(document.createTextNode('Sources: '));cases.forEach((c,i)=>{if(i)refs.append(document.createTextNode(' · '));const url=String(c.url||c.source||'').trim(),api=window.DDWNECitations;
-if(api?.safeURL(url)){const ref=api.register({title:names[i],url,publisher:c.publisher});refs.append(api.anchor(ref),document.createTextNode(' '+names[i]+' '+ref.url))}
-else refs.append(document.createTextNode(names[i]+': '+(url||'No source URL supplied')))});block.append(refs);
+const refs=element('p'),numbers=window.DDWNECitations?.numbering();refs.append(document.createTextNode('Sources: '));cases.forEach((c,i)=>{if(i)refs.append(document.createTextNode(' · '));const url=String(c.url||c.source||'').trim(),api=window.DDWNECitations;
+if(api?.safeURL(url)){const ref=api.register({title:names[i],url,publisher:c.publisher},api.project(),numbers);refs.append(api.anchor(ref),document.createTextNode(' '+names[i]+' '+ref.url))}
+else refs.append(document.createTextNode(names[i]+': '+(url||'No source URL supplied')))});block.append(refs);const overlap=window.DDComparisonFields.warning(cases);if(overlap)block.append(element('p',overlap));
 
 dlg.close();try{window.WNEWordTools.insertBlockAt(comparisonPosition,block);editor.focus({preventScroll:true});msg.textContent='';}catch(e){dlg.showModal();throw e}
 }catch(e){msg.textContent=e.message||'Could not insert comparison'}
@@ -4085,12 +4088,12 @@ function render(){
  message.textContent=names.join(' ↔ ')+' · '+(mode==='table'?'Formatted table':mode==='both'?'Table + summary':'Summary');
  if(mode!=='summary'){
   const table=document.createElement('table'),head=document.createElement('tr');head.append(cell('th','Field'));names.forEach(n=>head.append(cell('th',n)));table.append(head);
-  const fields=[...new Set(cases.flatMap(c=>Object.keys(c||{})))].filter(k=>!['id','_id','title','name'].includes(k)).slice(0,15);
-  for(const key of fields){const tr=document.createElement('tr');tr.append(cell('th',key.replace(/_/g,' ')));for(const c of cases){const v=c?.[key];tr.append(cell('td',v&&typeof v==='object'?JSON.stringify(v):v))}table.append(tr)}
+  const fields=window.DDComparisonFields.keys(cases);
+  for(const key of fields){const tr=document.createElement('tr');tr.append(cell('th',window.DDComparisonFields.label(key)));for(const c of cases){const v=window.DDComparisonFields.value(c,key);tr.append(cell('td',v&&typeof v==='object'?JSON.stringify(v):v))}table.append(tr)}
   content.append(table);
  }
  if(mode!=='table'){const p=document.createElement('p');p.textContent='Comparing '+cases.length+' cases: '+names.join('; ')+'. Assess similarities, differences and evidence strength in your analysis.';content.append(p)}
- const sources=document.createElement('p');sources.textContent='Sources (citation numbers assigned at insertion): '+cases.map((c,i)=>names[i]+': '+(c?.url||c?.source||'Not supplied')).join(' · ');content.append(sources);
+ const sources=document.createElement('p');sources.textContent='Sources (citation numbers assigned at insertion): '+cases.map((c,i)=>names[i]+': '+(c?.url||c?.source||'Not supplied')).join(' · ');content.append(sources);const overlap=window.DDComparisonFields.warning(cases);if(overlap)content.append(cell('p',overlap));
 }
 area.addEventListener('input',render);
 dlg.addEventListener('change',e=>{if(e.target.name==='dd-comparison-format')render()});
@@ -4130,7 +4133,7 @@ async function searchPage(start=0){
  offset=d.offset;status.textContent=d.total+' matches in '+d.archiveCount+' mapped records'+(group?' · '+group:'')+(d.total?'':' · Try another term, record ID or collection.');
  for(const c of d.cases){
  const label=document.createElement('label'),box=document.createElement('input'),copy=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small');
- box.type='checkbox';box.checked=selected.has(c.id);name.textContent=c.title;detail.textContent=[c.collection,c.year,c.location,c.publisher,c.evidenceStatus].filter(Boolean).join(' · ');
+ box.type='checkbox';box.checked=selected.has(c.id);name.textContent=c.title;detail.textContent=[c.collection,'Year: '+(c.year||'Not established'),c.dateType,c.location,c.publisher,c.evidenceStatus,c.originalAsset,c.sourceRelationship].filter(Boolean).join(' · ');
  copy.append(name,detail);const source=document.createElement('a');source.textContent='Original source ↗';source.href=c.source;source.target='_blank';source.rel='noopener noreferrer';copy.append(source);
  label.append(box,copy);box.onchange=()=>{if(box.checked){if(selected.size>=8){box.checked=false;status.textContent='Maximum 8 records';return}selected.set(c.id,c)}else selected.delete(c.id);count()};results.append(label);
  }
@@ -4395,11 +4398,11 @@ html body #dd-research-insert-trigger{display:inline-flex!important;align-items:
 <link rel="stylesheet" href="./wne-view-m39.css?v=research-writing-round4-20261130">
 <script src="./wne-view-m39.js?v=usability-20261130"></script>
 <link rel="stylesheet" href="./wne-ui-m40.css?v=m51">
-<script src="./wne-ui-m40.js?v=usability-round2-20261130" defer></script>
+<script src="./wne-ui-m40.js?v=research-library-round5-20261130" defer></script>
 <script src="./google-drive-config.js?v=m52"></script>
 <script src="./google-drive.js?v=researchrc1"></script>
 <script src="../assets/community-test-config.js?v=cr2-live-pilot-1"></script>
 <script src="../assets/community-article.js"></script>
-<script src="./community-article-publish.js?v=launch"></script>
+<script src="./community-article-publish.js?v=research-library-round5-20261130"></script>
 </body>
 </html>
