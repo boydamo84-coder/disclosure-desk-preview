@@ -18,7 +18,8 @@
 .dd-site-dock.is-hidden .dd-site-dock-status{display:none}
 .dd-site-dock.is-hidden .dd-site-dock-toggle{font-weight:700;min-height:36px}
 body.dd-site-nav-visible:not(.dd-site-nav-workspace){padding-bottom:calc(var(--dd-research-dock-height, 105px) + 32px + env(safe-area-inset-bottom))!important}
-body.dd-site-nav-workspace>main{min-height:0!important;height:calc(100dvh - var(--dd-research-shell-header-height, 95px) - var(--dd-research-dock-height, 95px))!important}
+/* Respect the measured dock height: a growing flex item otherwise fills the dock area. */
+body.dd-site-nav-workspace>main{flex:0 1 auto!important;min-height:0!important;height:calc(100dvh - var(--dd-research-shell-header-height, 95px) - var(--dd-research-dock-height, 95px))!important}
 body.dd-site-nav-workspace.dd-site-nav-hidden>main{height:calc(100dvh - var(--dd-research-shell-header-height, 95px))!important}
 @media(max-width:390px){.dd-site-dock-tab{min-width:68px;flex-basis:68px}.dd-site-dock-head{gap:5px}}
 

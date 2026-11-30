@@ -2247,7 +2247,7 @@ html body #wne-bible-open,html body #wne-idea-open,html body #wne-companion-laun
  function hide(){m.hidden=true;b.setAttribute('aria-expanded','false')}
  function open(){
    if(typeof closeMore==='function')closeMore();
-   m.hidden=false;b.setAttribute('aria-expanded','true');
+   m.hidden=false;m.scrollTop=0;b.setAttribute('aria-expanded','true');
    const r=b.getBoundingClientRect(),h=window.innerHeight;
    m.style.left=Math.min(Math.max(8,r.left),Math.max(8,window.innerWidth-m.offsetWidth-8))+'px';
    m.style.right='auto';m.style.top=Math.min(r.bottom+7,Math.max(8,h-m.offsetHeight-8))+'px';
@@ -4060,6 +4060,6 @@ html body #dd-research-insert-trigger{display:inline-flex!important;align-items:
 <script src="./google-drive.js?v=researchrc1"></script>
 <script src="../assets/community-test-config.js?v=cr2-live-pilot-1"></script>
 <script src="../assets/community-article.js"></script>
-<script src="./community-article-publish.js?v=cr2-safety-1"></script>
+<script src="./community-article-publish.js?v=cr2-mobile-menu-1"></script>
 </body>
 </html>
