@@ -16,7 +16,7 @@ self.onmessage=async event=>{
   }
   const result=await self.mammoth.convertToHtml({arrayBuffer:buffer},{
    externalFileAccess:false,includeEmbeddedStyleMap:false,
-   styleMap:["p[style-name='Title'] => h1:fresh","u => u","strike => s"],
+   styleMap:["p[style-name='Title'] => h1:fresh","p[style-name='Caption'] => p:fresh","u => u","strike => s"],
    convertImage:self.mammoth.images.imgElement(async image=>{
     if(!['image/png','image/jpeg'].includes(image.contentType))return {alt:'Unsupported Word image omitted: '+image.contentType};
     const base64=await image.read('base64');
@@ -25,6 +25,15 @@ self.onmessage=async event=>{
    })
   });
   if(result.value.length>16*1024*1024)throw Error('Converted Word content is too large.');
-  self.postMessage({value:result.value,messages:result.messages.map(row=>({message:String(row.message).slice(0,600)})).slice(0,15)});
+  // Return bounded source metadata for browser-side XML interpretation.
+  // The conversion is still isolated, and never reads external files.
+  const metadata={};
+  for(const entry of entries){
+   if(!/^word\/(?:document\.xml|_rels\/document\.xml\.rels|(?:header|footer)\d+\.xml)$/.test(entry.name))continue;
+   if(entry._data.uncompressedSize>4*1024*1024)continue;
+   if(Object.keys(metadata).length>=25)break;
+   metadata[entry.name]=await entry.async('string');
+  }
+  self.postMessage({value:result.value,metadata,messages:result.messages.map(row=>({message:String(row.message).slice(0,600)})).slice(0,15)});
  }catch(error){self.postMessage({error:String(error?.message||'Word import failed.').slice(0,250)})}
 };

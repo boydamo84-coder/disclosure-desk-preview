@@ -8,11 +8,35 @@
  const paragraphs = 'p,div,h1,h2,h3,h4,h5,h6,li,blockquote,td,th';
  let savedRange, savedSection, inputVersion = 0, savedVersion = -1;
  let historyEntries=[], future=[], lastHTML=editor.innerHTML, replaying=false, customHistory=false;
+ let lastInputType='', lastInputAt=0, beforeSelection=null, lastSelection=null;
+ function bookmark(range=currentRange()){
+  if(!range)return null;
+  const path=node=>{const indexes=[];while(node!==editor){if(!node?.parentNode)return null;indexes.unshift([...node.parentNode.childNodes].indexOf(node));node=node.parentNode}return indexes};
+  return {start:path(range.startContainer),end:path(range.endContainer),a:range.startOffset,b:range.endOffset};
+ }
+ function restore(mark,focus=true){
+  if(!mark)return false;
+  try{
+   const locate=path=>path.reduce((node,index)=>node.childNodes[index],editor);
+   const start=locate(mark.start),end=locate(mark.end),r=document.createRange();
+   r.setStart(start,mark.a);r.setEnd(end,mark.b);
+   if(focus)select(r);else{const selection=getSelection();selection.removeAllRanges();selection.addRange(r)}
+   return true;
+  }catch(_){return false}
+ }
+ function entry(html=lastHTML,mark=lastSelection){return {html,mark}}
+ function push(item){historyEntries.push(item);historyBytes+=item.html.length*2;future=[];trimHistory()}
+ function recordStyle(){
+  if(!editable())return;
+  const doc=manuscript();
+  push({...entry(editor.innerHTML,bookmark()),style:{font:doc.font,size:doc.size}});
+  customHistory=true;lastInputType='';
+ }
  const sectionHistories=new Map();
  let historyDocument=null, historySection=null, historyBytes=0;
  function trimHistory(){
   while(historyEntries.length>24||historyBytes>4*1024*1024){
-   historyBytes-=historyEntries.shift().length*2;
+   historyBytes-=historyEntries.shift().html.length*2;
   }
  }
 
@@ -36,22 +60,28 @@
    historyEntries=[];future=[];historyBytes=0;customHistory=false;
   }
   historyDocument=doc;historySection=next;lastHTML=html;
-  savedRange=null;savedSection=null;savedVersion=-1;
+  savedRange=null;savedSection=null;savedVersion=-1;lastInputType='';lastSelection=null;beforeSelection=null;
  }
  function history(action){
-  if(!customHistory||!editable())return false;
+  if(!editable())return false;
+  if(bridge.documentHistory?.(action,true))return true;
   const source=action==='undo'?historyEntries:future;
   const target=action==='undo'?future:historyEntries;
-  const html=source.pop();
-  if(html===undefined)return true;
-  target.push(lastHTML);
-  historyBytes=historyEntries.reduce((total,entry)=>total+entry.length*2,0);
+  if(!source.length&&bridge.documentHistory?.(action))return true;
+  if(!customHistory)return false;
+  const item=source.pop();
+  if(!item)return true;
+  const opposite=entry(lastHTML,bookmark());
+  if(item.style)opposite.style={font:manuscript().font,size:manuscript().size};
+  target.push(opposite);
+  historyBytes=historyEntries.reduce((total,entry)=>total+entry.html.length*2,0);
   trimHistory();
   replaying=true;
-  editor.innerHTML=html;
+  if(item.style){Object.assign(manuscript(),item.style);bridge.applyStyle()}
+  if(editor.innerHTML!==item.html)editor.innerHTML=item.html;
   editor.dispatchEvent(new Event('input',{bubbles:true}));
-  replaying=false;
-  editor.focus({preventScroll:true});
+  replaying=false;lastInputType='';
+  if(!restore(item.mark)){const caret=document.createRange();caret.selectNodeContents(editor);caret.collapse(false);select(caret)}
   return true;
  }
 
@@ -60,8 +90,72 @@
  const status=document.getElementById('count');
  const selectedCount=document.createElement('span');
  selectedCount.id='wne-selected-count';status.after(selectedCount);
+ const saveSummary=document.createElement('div');saveSummary.id='wne-save-summary';saveSummary.className='wne-save-summary';
+ const saveState=document.createElement('span');saveState.setAttribute('role','status');
+ const wordSummary=document.createElement('span');wordSummary.title='Current section and document word count';
+ saveSummary.append(saveState,wordSummary);
+ const sticky=document.getElementById('wne-m39-sticky-controls');
+ function updateStatus(){
+  const text=document.getElementById('status').textContent;
+  saveState.textContent=text;
+  saveSummary.dataset.warning=String(document.getElementById('status').classList.contains('bad'));
+  wordSummary.textContent=status.textContent+selectedCount.textContent;
+ }
+ for(const element of [document.getElementById('status'),status,selectedCount])new MutationObserver(updateStatus).observe(element,{childList:true,subtree:true,attributes:true,characterData:true});
+ if(sticky)sticky.append(saveSummary);
+ updateStatus();
+ // Copy all is deliberately explicit: Ctrl+A remains a native section selection.
+ const file=document.getElementById('wne-file-menu');
+ const copyAll=document.createElement('button');copyAll.type='button';copyAll.id='wne-copy-all';copyAll.setAttribute('role','menuitem');
+ copyAll.textContent='Copy entire document (text)';
+ const hint=document.createElement('small');hint.textContent='Copy every section to your clipboard, including unsaved writing';copyAll.append(hint);
+ file.querySelector('[data-file-action="download-word"]')?.after(copyAll);
+ copyAll.addEventListener('click',async()=>{
+  if(!manuscript())return bridge.toast('Open a document first');
+  const doc=manuscript(),text=doc.chapters.map(part=>{
+   const temp=document.createElement('div');temp.innerHTML=bridge.sanitize(part.id===doc.active?editor.innerHTML:part.html);
+   for(const br of temp.querySelectorAll('br'))br.replaceWith(document.createTextNode('\n'));
+   for(const cell of temp.querySelectorAll('td,th'))cell.append(document.createTextNode('\t'));
+   for(const block of temp.querySelectorAll('p,div,h1,h2,h3,h4,h5,h6,li,blockquote,tr,figure,figcaption'))block.append(document.createTextNode('\n'));
+   return (doc.wne_structure==='single'?'':part.title+'\n')+temp.textContent.trim();
+  }).join('\n\n');
+  file.hidden=true;document.getElementById('wne-file-button')?.setAttribute('aria-expanded','false');
+  try{await navigator.clipboard.writeText(text);bridge.toast('Entire document copied as text')}
+  catch(_){
+   const ui=dialog('Copy entire document'),area=document.createElement('textarea');
+   area.readOnly=true;area.value=text;area.rows=8;area.setAttribute('aria-label','Entire document text');ui.body.append(area);
+   ui.show();area.focus();area.select();
+  }
+ });
+
  const quick=document.querySelector('.formatbar');
  quick.prepend(...['bold','italic','underline','undo','redo'].map(id=>document.getElementById(id)));
+ const selectedFont=document.createElement('select'),selectedStyle=document.createElement('select');
+ selectedFont.id='wne-selected-font';selectedFont.setAttribute('aria-label','Selected text font');selectedFont.title='Font of selected text or typing at the cursor';
+ for(const font of format.fonts)selectedFont.append(new Option(font,font));
+ selectedStyle.id='wne-selected-style';selectedStyle.setAttribute('aria-label','Paragraph style');selectedStyle.title='Current paragraph style';
+ for(const [value,label] of [['p','Normal'],['h1','Heading 1'],['h2','Heading 2'],['h3','Heading 3']])selectedStyle.append(new Option(label,value));
+ const fontLabel=document.createElement('label');fontLabel.htmlFor=selectedFont.id;fontLabel.textContent='Text font';
+ const styleLabel=document.createElement('label');styleLabel.htmlFor=selectedStyle.id;styleLabel.textContent='Style';
+ const tableButton=document.createElement('button');tableButton.type='button';tableButton.textContent='Edit table';tableButton.hidden=true;
+ tableButton.onclick=()=>tableTools(rangeForEdit());
+ const firstDocumentFont=document.querySelector('label[for=font]');
+ firstDocumentFont?.before(fontLabel,selectedFont,styleLabel,selectedStyle,tableButton);
+ for(const [control,commandName] of [[selectedFont,'fontName'],[selectedStyle,'formatBlock']]){
+  control.addEventListener('pointerdown',remember);
+  control.addEventListener('change',()=>{try{command(rangeForEdit(),commandName,control.value)}catch(error){bridge.toast(error.message)}});
+ }
+ function updateSelectionTools(range){
+  const node=elementAt(range?.startContainer);
+  if(!node)return;
+  const computed=getComputedStyle(node),family=computed.fontFamily.replace(/['"]/g,'').split(',')[0].trim();
+  if(document.activeElement!==selectedFont)selectedFont.value=format.fonts.includes(family)?family:manuscript()?.font||'Georgia';
+  const block=node.closest(paragraphs);
+  if(document.activeElement!==selectedStyle)selectedStyle.value=/^H[1-3]$/.test(block?.tagName)?block.tagName.toLowerCase():'p';
+  tableButton.hidden=!selectedCell(range);
+  for(const name of ['bold','italic','underline'])document.getElementById(name)?.setAttribute('aria-pressed',String(document.queryCommandState(name)));
+ }
+
  function currentRange() {
   const selection = getSelection();
   const range = selection?.rangeCount ? selection.getRangeAt(0) : null;
@@ -71,6 +165,7 @@
   const range = currentRange();
   if (!range || document.activeElement !== editor) return;
   savedRange = range.cloneRange();
+  if(!lastSelection)lastSelection=bookmark(range);
   savedSection = manuscript()?.active;
   savedVersion = inputVersion;
  }
@@ -79,14 +174,22 @@
   const html=editor.innerHTML;
   if(!replaying&&html!==lastHTML){
    if(!customHistory&&event.inputType==='historyUndo'){
-    if(historyEntries.at(-1)===html){historyEntries.pop();future.push(lastHTML)}
+    // Native editing may group several keystrokes. Reconcile the tracked history.
+    const i=historyEntries.findLastIndex(item=>item.html===html);
+    if(i>=0){historyEntries.splice(i);future.push(entry())}else{historyEntries=[];future=[]}
+    historyBytes=historyEntries.reduce((total,item)=>total+item.html.length*2,0);
    }else if(!customHistory&&event.inputType==='historyRedo'){
-    if(future.at(-1)===html){future.pop();historyEntries.push(lastHTML)}
+    if(future.at(-1)?.html===html){future.pop();historyEntries.push(entry());historyBytes+=lastHTML.length*2;trimHistory()}
    }else{
-    historyEntries.push(lastHTML);historyBytes+=lastHTML.length*2;future=[];trimHistory();
+    const type=event.inputType||'', now=performance.now();
+    const contiguous=beforeSelection&&lastSelection&&JSON.stringify(beforeSelection)===JSON.stringify(lastSelection);
+    const grouped=contiguous&&type===lastInputType&&['insertText','deleteContentBackward','deleteContentForward'].includes(type)&&now-lastInputAt<750;
+    if(!grouped)push(entry(lastHTML,beforeSelection||lastSelection));else future=[];
+    lastInputType=type;lastInputAt=now;
    }
   }
   lastHTML=html;
+  lastSelection=bookmark();beforeSelection=null;
   remember();
  });
  editor.addEventListener('keydown', event=>{
@@ -95,12 +198,14 @@
      history(key==='y'||event.shiftKey?'redo':'undo'))event.preventDefault();
  });
  editor.addEventListener('beforeinput', event=>{
+  beforeSelection=bookmark();
   if(event.cancelable&&['historyUndo','historyRedo'].includes(event.inputType)&&
      history(event.inputType==='historyUndo'?'undo':'redo'))event.preventDefault();
  });
  document.addEventListener('selectionchange',()=>{
   remember();
   const range=currentRange();
+  updateSelectionTools(range);
   const text=range&&!range.collapsed?range.toString().trim():'';
   selectedCount.textContent=text?' · '+text.split(/\s+/u).length.toLocaleString()+' selected':'';
  });
@@ -138,7 +243,7 @@
   if(html===editor.innerHTML)return;
   // Native insertHTML inherits the first block's attributes and can nest
   // unrelated paragraphs inside a heading. Preserve the exact block tree.
-  customHistory=true;
+  customHistory=true;lastInputType='';beforeSelection=bookmark();
   editor.innerHTML=html;
   editor.dispatchEvent(new Event('input',{bubbles:true}));
  }
@@ -161,6 +266,7 @@
   const paragraph=document.createElement('p');paragraph.append(document.createElement('br'));return paragraph;
  }
  function dialog(title) {
+  const origin=bookmark(rangeForEdit()), section=manuscript()?.active;
   const modal = document.createElement('dialog');
   modal.className = 'dd-m34-dialog wne-word-dialog';
   modal.setAttribute('aria-label', title);
@@ -175,20 +281,29 @@
   close.type = 'button'; close.textContent = 'Close'; close.onclick = () => modal.close();
   menu.append(close);
   modal.append(heading, body, status, menu);
-  modal.addEventListener('close', () => {if(!modal.open)modal.remove()});
+  let applying=false;
+  modal.addEventListener('close', () => {
+   if(!modal.open&&!applying){modal.remove();if(section===manuscript()?.active&&editable())restore(origin)}
+  });
   document.body.append(modal);
   function action(label, handler, parent = menu, stay = false) {
    const button = document.createElement('button');
    button.type = 'button'; button.textContent = label;
    button.onclick = async () => {
-    button.disabled = true;
+    button.disabled = true;applying=true;
     if (!stay) modal.close();
-    try {await handler()}
-    catch (error) {
+    try {
+     await handler();
+     if(!stay){
+      if(document.activeElement!==editor&&section===manuscript()?.active&&editable()){
+       if(!restore(origin))editor.focus({preventScroll:true});
+      }
+      modal.remove();
+     }
+    }catch (error) {
      status.textContent = error.message;
      if (!modal.open && modal.isConnected) modal.showModal();
-    }
-    finally {button.disabled = false}
+    }finally {applying=false;button.disabled = false}
    };
    parent.append(button);
    return button;
@@ -209,6 +324,26 @@
   }
   return {modal, body, status, action, field, show:() => modal.showModal()};
  }
+ function clearFormatting(range){
+  if(!range||range.collapsed)return command(range,'removeFormat');
+  // Retain links, review annotations and content. Unwrap formatting entirely
+  // for the common whole-paragraph selection, including semantic strong/em.
+  const start=elementAt(range.startContainer)?.closest(paragraphs);
+  const end=elementAt(range.endContainer)?.closest(paragraphs);
+  if(start&&start===end&&range.toString()===start.textContent){
+   const copy=editor.cloneNode(true), index=[...editor.querySelectorAll(paragraphs)].indexOf(start);
+   const target=copy.querySelectorAll(paragraphs)[index];
+   for(const n of [...target.querySelectorAll('span,font,b,strong,i,em,u,s,strike')].reverse()){
+    if(n.hasAttribute('data-wne-comment')||n.hasAttribute('data-wne-change')){n.removeAttribute('style');n.removeAttribute('data-wne-font-size')}
+    else n.replaceWith(...n.childNodes);
+   }
+   target.removeAttribute('style');target.removeAttribute('align');
+   let normalized=target;
+   if(/^H[1-6]$/.test(target.tagName)){normalized=document.createElement('p');normalized.append(...target.childNodes);target.replaceWith(normalized)}
+   wholeEdit(copy);
+   const result=editor.querySelectorAll(paragraphs)[index],r=document.createRange();r.selectNodeContents(result);select(r);
+  }else command(range,'removeFormat');
+ }
  function formatting(range) {
   const ui = dialog('Format paragraph & text');
   const options = [
@@ -219,31 +354,19 @@
   ];
   const buttons = document.createElement('div'); buttons.className = 'wne-word-buttons'; ui.body.append(buttons);
   for (const [label, name] of options) ui.action(label, () => {
-   if (name === 'removeFormat' && range && !range.collapsed) {
-    // Native removeFormat does not remove the selected-size attribute.
-    const content = range.cloneContents();
-    for (const item of content.querySelectorAll('span, font, b, strong, i, em, u, s, strike')) {
-     if (item.hasAttribute('data-wne-comment') || item.hasAttribute('data-wne-change')) {
-      item.removeAttribute('style'); item.removeAttribute('data-wne-font-size');
-     } else item.replaceWith(...item.childNodes);
-    }
-    const holder = document.createElement('div'); holder.append(content);
-    const host = elementAt(range.startContainer);
-    if (host === elementAt(range.endContainer) || host?.closest(paragraphs) === elementAt(range.endContainer)?.closest(paragraphs)) {
-     const plain = document.createElement('div'); plain.textContent = range.toString();
-     command(range, 'insertHTML', holder.querySelector('a,[data-wne-comment],[data-wne-change]') ? holder.innerHTML : plain.innerHTML);
-     // InsertHTML may inherit the destination's bold, colour or size.
-     document.execCommand('removeFormat');
-     return;
-    }
+   if(name==='removeFormat'&&range&&!range.collapsed){
+    clearFormatting(range);return;
    }
    command(range, name);
   }, buttons);
   const plain=ui.field('Paste plain text',document.body.dataset.wnePlainPaste==='true',null,{type:'checkbox'});
   plain.onchange=()=>{if(plain.checked)document.body.dataset.wnePlainPaste='true';else delete document.body.dataset.wnePlainPaste;};
-  const heading = ui.field('Paragraph style','p',[['p','Normal'],['h1','Heading 1'],['h2','Heading 2'],['h3','Heading 3']]);
+  const selected=elementAt(range?.startContainer)||editor;
+  const block=selected.closest(paragraphs), computed=getComputedStyle(selected);
+
+  const heading = ui.field('Paragraph style',/^H[1-3]$/.test(block?.tagName)?block.tagName.toLowerCase():'p',[['p','Normal'],['h1','Heading 1'],['h2','Heading 2'],['h3','Heading 3']]);
   ui.action('Apply style', () => command(range, 'formatBlock', heading.value));
-  const font = ui.field('Selected text font','Georgia',format.fonts);
+  const font = ui.field('Selected text font',format.fonts.find(f=>computed.fontFamily.replace(/['"]/g,'').split(',')[0].trim()===f)||manuscript().font,format.fonts);
   ui.action('Apply font', () => command(range, 'fontName', font.value));
   const color = ui.field('Text colour','#9a2828',null,{type:'color'});
   ui.action('Apply colour', () => command(range, 'foreColor', color.value));
@@ -253,8 +376,8 @@
    try {command(range, 'hiliteColor', highlight.value)}
    finally {document.execCommand('styleWithCSS', false, false)}
   });
-  const line = ui.field('Line spacing','1.5',['1','1.15','1.5','2','2.5','3']);
-  const space = ui.field('Space after paragraphs','8',[0,4,8,12,16,24,32,48].map(n => [n,n+' px']));
+  const line = ui.field('Line spacing',block?.style.lineHeight||'1.5',['1','1.15','1.5','2','2.5','3']);
+  const space = ui.field('Space after paragraphs',String(parseInt(block?.style.marginBottom)||8),[0,4,8,12,16,24,32,48].map(n => [n,n+' px']));
   ui.action('Apply spacing', () => {
    if (!range) throw Error('Place your cursor in a paragraph first.');
    const copy = editor.cloneNode(true);
@@ -264,7 +387,7 @@
    const clones = copy.querySelectorAll(paragraphs);
    if (!matched.length) throw Error('Choose a paragraph in the document.');
    for (const i of matched) {clones[i].style.lineHeight = line.value; clones[i].style.marginBottom = space.value + 'px'}
-   wholeEdit(copy);
+   const location=bookmark(range);wholeEdit(copy);restore(location);
   });
   ui.show();
  }
@@ -429,7 +552,33 @@
   ui.show();
  }
  function insertPageBreak(range){
-  const block=document.createElement('hr');block.dataset.wnePageBreak='true';insertBlock(range,block);
+  const block=document.createElement('hr');block.dataset.wnePageBreak='true';
+  if(!range)return insertBlock(range,block);
+  const caret=range.cloneRange();caret.collapse(true);
+  let top=caret.startContainer;
+  while(top!==editor&&top.parentNode!==editor)top=top.parentNode;
+  if(top===editor){
+   const copy=editor.cloneNode(true), index=caret.startOffset;
+   copy.insertBefore(block,copy.childNodes[index]||null);
+   if(!block.nextSibling)copy.append(newCellParagraph());
+   wholeEdit(copy);const r=document.createRange();r.setStartAfter(editor.childNodes[index]);r.collapse(true);select(r);return;
+  }
+  if(top.nodeType!==1||!top.matches('p,div,h1,h2,h3,h4,h5,h6,blockquote')||top.querySelector('table,figure,ul,ol,hr,p,div')||top.matches('[data-wne-toc],.dd-comparison-block'))
+   return insertBlock(caret,block);
+  const copy=editor.cloneNode(true), index=[...editor.childNodes].indexOf(top), target=copy.childNodes[index];
+  const before=document.createRange(),after=document.createRange();
+  before.selectNodeContents(top);before.setEnd(caret.startContainer,caret.startOffset);
+  after.selectNodeContents(top);after.setStart(caret.startContainer,caret.startOffset);
+  const hasContent=r=>{const f=r.cloneContents();return !!f.textContent||!!f.querySelector('img,br')};
+  if(!hasContent(before))target.before(block);
+  else if(!hasContent(after)){target.after(block);if(!block.nextSibling)copy.append(newCellParagraph())}
+  else{
+   const tail=target.cloneNode(false);tail.append(after.cloneContents());
+   target.replaceChildren(before.cloneContents());target.after(block,tail);
+  }
+  wholeEdit(copy);
+  const newBlock=editor.childNodes[[...copy.childNodes].indexOf(block)];
+  const r=document.createRange();if(newBlock.nextSibling?.nodeType===1){r.selectNodeContents(newBlock.nextSibling);r.collapse(true)}else{r.setStartAfter(newBlock);r.collapse(true)}select(r);
  }
  function insertLayout(range) {
   const ui=dialog('Page break & contents');
@@ -459,9 +608,74 @@
   });
   ui.show();
  }
+ const paper=editor.closest('.paper');
+ const guideStart=document.createElement('div');guideStart.id='wne-page-guide-start';
+ guideStart.textContent='Page 1 · approximate page guides (print layout may differ)';
+ editor.before(guideStart);
+ const guides=document.createElement('div');guides.id='wne-page-guides';guides.setAttribute('aria-hidden','true');paper.append(guides);
+ let guideFrame=0;
+ function scheduleGuides(){
+  if(guideFrame)return;
+  guideFrame=requestAnimationFrame(()=>{guideFrame=0;drawGuides()});
+ }
+ function drawGuides(){
+  const layout=format.layout(manuscript()?.wne_layout);
+  const box=paper.getBoundingClientRect(),ed=editor.getBoundingClientRect();
+  const zoom=box.width/(paper.offsetWidth||box.width||1)||1;
+  const pageMM=layout.orientation==='landscape'?(layout.paper==='Letter'?215.9:210):(layout.paper==='Letter'?279.4:297);
+  // Use physical paper/margin length in CSS px. In readable reflow the
+  // line wrapping differs, so guides are intentionally approximate.
+  const capacity=Math.max(200,(pageMM-2*layout.margin)*96/25.4*zoom);
+  const boundaries=[];const manual=[];let bottom=ed.top;
+  for(const node of editor.childNodes){
+   const range=document.createRange();range.selectNode(node);
+   const rect=range.getBoundingClientRect();
+   if(!rect.height)continue;
+   bottom=Math.max(bottom,rect.bottom);
+   if(node.nodeType===1&&node.matches('[data-wne-page-break]')){manual.push(rect.top);continue}
+   boundaries.push(rect.top,rect.bottom);
+   // Find the inter-line gap in very long paragraphs, rather than
+   // drawing a dashed rule through a line of editable text.
+   if(rect.height>capacity*.6){
+    const contents=document.createRange();contents.selectNodeContents(node);
+    const rects=contents.getClientRects();
+    for(let i=0;i<Math.min(rects.length,12000);i++)boundaries.push(rects[i].bottom);
+   }
+  }
+  boundaries.sort((a,b)=>a-b);manual.sort((a,b)=>a-b);
+  const fragment=document.createDocumentFragment();
+  let page=1,start=ed.top,limit=0;
+  function marker(y){
+   const line=document.createElement('div');line.className='wne-page-guide';line.style.top=((y-box.top)/zoom)+'px';
+   const label=document.createElement('span');label.textContent='≈ Page '+(++page);line.append(label);fragment.append(line);
+  }
+  for(const stop of [...manual,bottom]){
+   while(start+capacity<stop-12*zoom&&limit++<250){
+    const target=start+capacity;
+    // Snap to the latest nearby block/line end without delaying a break
+    // indefinitely (e.g. a single full-page image).
+    const snapped=boundaries.findLast(v=>v<=target&&v>start+capacity*.65);
+    const y=snapped??target;
+    marker(y);start=y;
+   }
+   if(stop!==bottom){page++;start=stop}
+  }
+  guides.replaceChildren(fragment);
+ }
+ new ResizeObserver(scheduleGuides).observe(editor);
+ new MutationObserver(scheduleGuides).observe(editor,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['style','width']});
+ window.addEventListener('resize',scheduleGuides,{passive:true});
+ editor.addEventListener('load',scheduleGuides,true);
  function applyLayout() {
   const layout=format.layout(manuscript()?.wne_layout);
-  document.querySelector('.paper').dataset.wneOrientation=layout.orientation;
+  paper.dataset.wneOrientation=layout.orientation;paper.dataset.wnePaper=layout.paper;
+  const dimensions=layout.paper==='Letter'?[215.9,279.4]:[210,297];
+  if(layout.orientation==='landscape')dimensions.reverse();
+  paper.style.setProperty('--wne-page-width',Math.round(dimensions[0]*96/25.4)+'px');
+  paper.style.setProperty('--wne-page-height',Math.round(dimensions[1]*96/25.4)+'px');
+  paper.style.setProperty('--wne-page-margin',Math.round(layout.margin*96/25.4)+'px');
+  window.DDWNEPageView?.refresh?.();
+  scheduleGuides();
  }
  function reviewTools(range) {
   const ui=dialog('Comments & changes');
@@ -486,7 +700,13 @@
    manuscript().wne_comments ||= {};
    if (Object.keys(manuscript().wne_comments).length >=500) throw Error('The document has reached its comment limit.');
    manuscript().wne_comments[id]=comment.value.trim();
-   try {command(range,'insertHTML',marker.outerHTML)} catch (error) {delete manuscript().wne_comments[id];throw error}
+   try {
+    const copy=editor.cloneNode(true),mark=bookmark(range);
+    const locate=path=>path.reduce((node,i)=>node.childNodes[i],copy);
+    const r=document.createRange();r.setStart(locate(mark.start),mark.a);r.setEnd(locate(mark.end),mark.b);
+    r.deleteContents();r.insertNode(marker);wholeEdit(copy);
+    const actual=editor.querySelector('[data-wne-comment="'+id+'"]');if(actual){const selected=document.createRange();selected.selectNodeContents(actual);select(selected)}
+   } catch (error) {delete manuscript().wne_comments[id];throw error}
   });
   ui.action('Suggest edit', () => {
    const id=token(), before=document.createElement('span'), after=document.createElement('span');
@@ -527,6 +747,19 @@
    }
    item.prepend(text);
   }
+  // Older releases could lose a span anchor during browser editing, even
+  // though the comment text survived. Surface recoverable text explicitly.
+  const anchored=new Set();
+  for(const part of manuscript().chapters){
+   const holder=document.createElement('template');holder.innerHTML=part.id===manuscript().active?editor.innerHTML:part.html;
+   for(const mark of holder.content.querySelectorAll('[data-wne-comment]'))anchored.add(mark.dataset.wneComment);
+  }
+  for(const [id,value] of Object.entries(manuscript().wne_comments||{})){
+   if(anchored.has(id))continue;
+   const item=document.createElement('section');item.className='wne-word-review-item';
+   const line=document.createElement('p');line.textContent='Unanchored or previously removed comment (original selection unavailable): '+value;
+   item.append(line);ui.body.append(item);
+  }
   if(editor.querySelector('[data-wne-change]')) {
    ui.action('Accept all in section', () => applyChanges(null,true));
    ui.action('Reject all in section', () => applyChanges(null,false));
@@ -538,7 +771,12 @@
   if(!range||!editable()||event.isComposing)return;
   if(event.key==='Tab'&&!event.ctrlKey&&!event.altKey&&!event.metaKey){
    const cell=selectedCell(range);
-   if(!cell)return;
+   if(!cell){
+    if(elementAt(range.startContainer)?.closest('li')){
+     event.preventDefault();command(range,event.shiftKey?'outdent':'indent');
+    }
+    return;
+   }
    event.preventDefault();
    const table=cell.closest('table'), cells=[...table.rows].flatMap(row=>Array.from(row.cells));
    const position=cells.indexOf(cell)+(event.shiftKey?-1:1);
@@ -558,23 +796,29 @@
   }
   if(!(event.ctrlKey||event.metaKey)||event.shiftKey)return;
   const key=event.key.toLowerCase();
+  if(!event.altKey&&key==='a'&&manuscript().chapters.length>1)bridge.toast('All text in this section selected. Use File for a full-document copy.');
   if(event.altKey&&!['1','2','3'].includes(key))return;
   try{
    if(!event.altKey&&key==='k'){event.preventDefault();linkTools(range.cloneRange());return}
    if(!event.altKey&&key==='enter'){event.preventDefault();insertPageBreak(range);return}
    const align={l:'justifyLeft',e:'justifyCenter',r:'justifyRight',j:'justifyFull',' ':'removeFormat'}[key];
    if(event.altKey){event.preventDefault();command(range,'formatBlock','h'+key)}
-   else if(align){event.preventDefault();command(range,align)}
+   else if(align){event.preventDefault();if(align==='removeFormat')clearFormatting(range);else command(range,align)}
   }catch(error){bridge.toast(error.message)}
  });
+ const quickCommands={'quick-bullets':'insertUnorderedList','quick-numbers':'insertOrderedList','quick-left':'justifyLeft','quick-center':'justifyCenter','quick-right':'justifyRight'};
  const tools={formatting,table:tableTools,link:linkTools,'insert-layout':insertLayout,'page-layout':pageLayout,'review-edits':reviewTools};
  window.WNEWordTools={
   open(name) {
+   if(quickCommands[name]){
+    try{command(rangeForEdit(),quickCommands[name])}catch(error){bridge.toast(error.message)}
+    return true;
+   }
    if(!tools[name])return false;
    if(!editable()){bridge.toast('Open an editable document first');return true}
    tools[name](rangeForEdit());return true;
   },
-  applyLayout, resetHistory, history, insertBlock, replaceSection:wholeEdit
+  applyLayout, resetHistory, history, recordStyle, insertBlock, replaceSection:wholeEdit
  };
  resetHistory();
  applyLayout();

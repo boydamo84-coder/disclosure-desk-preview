@@ -30,3 +30,44 @@ html[data-theme=dark] :is(#count,#wne-selected-count){color:#e4d5b9}
   width:auto!important;max-height:calc(100dvh - 20px)!important;box-sizing:border-box;
  }
 }
+
+/* Usability release: page guides are decorations, never document HTML.
+   The precise printed pagination depends on the export renderer. */
+.paper{position:relative}
+#wne-page-guide-start{font:600 10px/1.25 system-ui;color:var(--sub);border-bottom:1px dashed var(--line);padding:3px 0 5px;margin:0 0 8px}
+#wne-page-guides{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.wne-page-guide{position:absolute;left:3px;right:3px;border-top:1px dashed #ad9672;opacity:.95;height:0}
+.wne-page-guide span{position:absolute;right:3px;top:1px;background:var(--paper);color:var(--sub);font:600 10px/1.2 system-ui;padding:1px 3px;border-radius:2px}
+.editor hr[data-wne-page-break]{position:relative;border:0;border-top:2px dashed #9d8665;margin:24px 0 31px;height:0;overflow:visible}
+.editor hr[data-wne-page-break]::after{content:"Page break · next page";position:absolute;top:3px;left:0;color:var(--sub);font:600 10px/1.2 system-ui;background:var(--paper);padding:2px 5px}
+@media print{#wne-page-guide-start,#wne-page-guides{display:none!important}.editor hr[data-wne-page-break]::after{display:none!important}}
+
+/* Keep the normal mobile editor readable. File, all tabs, and formatting
+   remain available; the two contextual/format strips can scroll. */
+@media(max-width:899px),(max-height:649px){
+ html[data-theme] body:not(.tv) #wne-m39-sticky-controls>.mobilebar{min-height:36px!important;padding:2px 7px!important}
+ html[data-theme] body:not(.tv) .mobilebar .mobilebrand{display:none!important}
+ html[data-theme] body:not(.tv) .mobilebar #drawer{min-height:34px;padding:5px 9px!important}
+ html[data-theme] body:not(.tv) #dd-word-ribbon-v1{min-height:38px!important;padding:2px 3px!important;gap:1px!important;scrollbar-width:thin!important}
+ html[data-theme] body:not(.tv) #dd-word-ribbon-v1 button{padding:5px 3px!important;min-width:0!important;min-height:36px!important;font-size:clamp(10px,2.9vw,12px)!important;flex:1 0 auto!important}
+ html[data-theme] body:not(.tv) #dd-word-context-v1{padding:3px 5px!important;min-height:38px!important;gap:4px!important;scrollbar-width:thin!important}
+ html[data-theme] body:not(.tv) #dd-word-context-v1 button{min-height:34px!important;padding:5px 7px!important}
+ html[data-theme] body:not(.tv) #wne-m39-sticky-controls>.formatbar{min-height:40px!important;padding:3px 5px!important;gap:4px!important;scrollbar-width:thin!important}
+ html[data-theme] body:not(.tv) .formatbar :is(button,select){min-height:36px!important;height:36px!important}
+ html[data-theme] body:not(.tv) .formatbar :is(#bold,#italic,#underline,#undo,#redo){min-width:36px!important;flex:0 0 36px!important}
+ html[data-theme] body:not(.tv):not(.wne-m39-fit-page) .workarea{padding:5px 4px 16px!important}
+ html[data-theme] body:not(.tv):not(.wne-m39-fit-page) .paper{padding:10px 14px!important;min-height:calc(100dvh - 100px)!important}
+ html[data-theme] body:not(.tv):not(.wne-m39-fit-page) .paper .book-title{padding:3px 0!important;margin:0 0 4px!important;font-size:11px!important}
+ html[data-theme] body:not(.tv):not(.wne-m39-fit-page) .paper .chapter-title{font-size:20px!important;margin:0 0 4px!important;padding:1px 0!important}
+ html[data-theme] body:not(.tv) .workspace-banner{display:none!important}
+ html[data-theme] body:not(.tv) .footer{margin-top:12px!important;padding-top:6px!important}
+}
+.wne-save-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:3px 9px;font:600 11px/1.25 system-ui;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.wne-save-summary span{min-width:0;overflow-wrap:anywhere}
+.wne-save-summary[data-warning=true] span:first-child{color:var(--warn)}
+.wne-word-dialog textarea{box-sizing:border-box;width:100%;max-width:100%;font:inherit}
+@media(max-width:820px){
+ /* Above-ribbon mobile status is redundant with persistent count/status. */
+ html[data-theme] body:not(.tv) #wne-m39-sticky-controls>.mobilebar #mobile-status{display:none!important}
+ .wne-save-summary{font-size:10px;padding:2px 6px;gap:5px}
+}

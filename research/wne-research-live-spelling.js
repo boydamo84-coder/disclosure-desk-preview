@@ -55,6 +55,17 @@ const occurrenceKey=(item,part)=>part+'\n'+item.start+'\n'+findingKey(item);
 
 let matches=[],timer=0,generation=0,selected=null,requestActive=false,serviceUnavailable=false,activeReviewIndex=-1;
 function statusMessage(message){status.textContent=message;}
+function findingStatus(){
+ const labels=['Spelling','Grammar','Punctuation','Style'];
+ statusMessage(labels.map(label=>matches.filter(m=>m.category===label).length+' '+label.toLowerCase()).join(' · '));
+}
+function markBatchStale(){
+ if(!fullResults.children.length)return;
+ if(!fullResults.querySelector('[data-stale]')){
+  const notice=document.createElement('p');notice.dataset.stale='true';notice.textContent='Results are from the last full-document check. Recheck to refresh counts.';
+  fullResults.prepend(notice);
+ }
+}
 function enabled(){return toggle.checked && ['en-GB','en-US'].includes(select.value) && editor.getAttribute('contenteditable')==='true';}
 function updateReview(){
  const ready=matches.length>0&&enabled();
@@ -212,8 +223,12 @@ async function scanDocument(all,openFirst=false){
    if(run.cancelled||manuscript()!==run.owner||!enabled()||select.value!==run.language)break;
    complete++;
    if(manuscript().active===part.id && spellingSnapshot().text===snapshot.text)paint(snapshot,found);
-   if(all&&found.length){
-    const button=document.createElement('button');button.type='button';button.textContent=part.title+' · '+found.length;
+   const visibleFound=found.filter(item=>{
+    const mapped=mapSpellingMatch(item,snapshot);
+    return mapped&&!ignoredWords.has(findingKey(mapped))&&!ignoredOccurrences.has(occurrenceKey(mapped,part.id));
+   });
+   if(all&&visibleFound.length){
+    const button=document.createElement('button');button.type='button';button.textContent=part.title+' · '+visibleFound.length;
     button.onclick=async()=>{
      if(manuscript()!==run.owner||select.value!==run.language)return;
      if(manuscript().active!==part.id)await bridge.switchSection(part.id);
@@ -299,7 +314,7 @@ function retainOtherHighlights(item,replacement,before){
     ranges[['Grammar','Style'].includes(next.category)?'Grammar':next.category==='Punctuation'?'Punctuation':'Spelling'].push(range);
   }
 
-  matches=kept;activeReviewIndex=-1;updateReview();
+  matches=kept;activeReviewIndex=-1;updateReview();findingStatus();markBatchStale();
   for(const [category,key] of [['Spelling','wne-spelling'],['Grammar','wne-grammar'],['Punctuation','wne-punctuation']]){
     if(ranges[category].length)CSS.highlights.set(key,makeHighlight(ranges[category]));
     else CSS.highlights.delete(key);
@@ -341,7 +356,7 @@ editor.addEventListener('click',(event)=>{
   const choice=matches.find(m=>pos>=m.start&&pos<=m.end);
   if(choice)show(choice);else hidePanel();
 });
-editor.addEventListener('input',()=>{ignoredOccurrences.clear();if(!wneCorrecting)schedule(700)});
+editor.addEventListener('input',()=>{markBatchStale();ignoredOccurrences.clear();if(!wneCorrecting)schedule(700)});
 editor.addEventListener('compositionstart',()=>{clearTimeout(timer);generation++;clearHighlights();hidePanel()});
 editor.addEventListener('compositionend',()=>schedule(850));
 select.addEventListener('change',()=>{if(batch)batch.cancelled=true;fullResults.replaceChildren();serviceUnavailable=false;schedule(400)});
@@ -365,7 +380,7 @@ function ignore(everywhere){
   const a=byRaw(item.start,false),b=byRaw(item.end,true);
   return a&&b?[{...item,start:a.vStart+item.start-a.rStart,end:b.vStart+item.end-b.rStart}]:[];
  });
- hidePanel();paint(snapshot,rawMatches);
+ hidePanel();paint(snapshot,rawMatches);markBatchStale();
  if(matches.length)show(matches[Math.min(old,matches.length-1)],true);
 }
 ignoreOnce.addEventListener('click',()=>ignore(false));

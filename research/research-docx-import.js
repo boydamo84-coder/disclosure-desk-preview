@@ -35,14 +35,16 @@ async function confirmImport(title,chapters,warnings){
  const h=document.createElement('h2');h.textContent='Import document';
  const body=document.createElement('p');body.textContent='Create a separate private research document: '+title;
  const detail=document.createElement('p');detail.textContent=chapters+' section(s) will be imported. Your open report and original file will stay unchanged.';
- const warn=document.createElement('p');warn.textContent=warnings
-  ?warnings+' formatting warning(s). Please review the new copy after import.'
+ const warn=document.createElement('p');warn.textContent=warnings.length
+  ?warnings.length+' import note(s). Please review the new copy after import.'
   :'The original document remains on your device.';
  const feedback=document.createElement('p');feedback.textContent='The import will be saved to your cloud library only after you confirm.';
  const menu=document.createElement('menu');
  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';
  const ok=document.createElement('button');ok.type='submit';ok.textContent='Create imported copy';
- menu.append(cancel,ok);dialog.append(h,body,detail,warn,feedback,menu);document.body.append(dialog);
+ menu.append(cancel,ok);dialog.append(h,body,detail,warn);
+ if(warnings.length){const list=document.createElement('ul');for(const warning of warnings){const li=document.createElement('li');li.textContent=String(warning).slice(0,600);list.append(li)}dialog.append(list)}
+ dialog.append(feedback,menu);document.body.append(dialog);
  return new Promise(resolve=>{
   let complete=false;
   const done=value=>{if(complete)return;complete=true;dialog.close();dialog.remove();resolve(value)};
@@ -70,9 +72,9 @@ async function importFile(file){
    html:String(part.html||'')
   }));
   const title=String(result.bookTitle||file.name.replace(/\.[^.]+$/i,'')).trim().slice(0,150);
-  const documentData={version:2,bookTitle:title,chapters,active:chapters[0]?.id,font:result.font||'Georgia',size:result.size||12,wne_structure:result.wne_structure||'sections'};
+  const documentData={version:2,bookTitle:title,chapters,active:chapters[0]?.id,font:result.font||'Georgia',size:result.size||12,wne_structure:result.wne_structure||'sections',...(result.wne_layout?{wne_layout:window.WNEDocumentFormat.layout(result.wne_layout)}:{})};
   if(!valid(documentData))throw Error('The Word file could not be turned into safe report sections.');
-  const warnings=Array.isArray(parsed?.warnings)?parsed.warnings.length:0;
+  const warnings=Array.isArray(parsed?.warnings)?parsed.warnings:[];
   const accepted=await confirmImport(title,chapters.length,warnings);
   if(!accepted)return;
   const response=await fetch('/api/library',{

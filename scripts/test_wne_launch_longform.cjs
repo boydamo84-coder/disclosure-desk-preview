@@ -49,7 +49,7 @@ const total=manuscript.reduce((n,s)=>n+(s.html.replace(/<\/p><p>/g,' ').replaceA
   const t=performance.now();
   await btn('wne-find-query').fill('BlueHarbour');
   const searchMs=Math.round(performance.now()-t);
-  assert.equal(await btn('wne-find-count').textContent(),'20 matches · 20 sections');
+  assert.equal(await btn('wne-find-count').textContent(),'1 of 20 matches · 20 sections');
   await btn('wne-find-results').getByRole('button',{name:/^Chapter 20/}).click();
   await child.waitForFunction(()=>document.querySelector('#chapter-title').value==='Chapter 20');
   assert.equal(await child.evaluate(()=>getSelection().toString()),'BlueHarbour');

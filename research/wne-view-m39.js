@@ -28,18 +28,19 @@
  const formatButton=document.createElement('button');
  formatButton.id='wne-m39-fit-toggle';
  formatButton.type='button';
- formatButton.title='Fit the complete A4-width document onto this screen (view only)';
+ formatButton.title='Fit the selected paper width onto this screen (view only)';
  formatButton.setAttribute('aria-label','Fit full document page width to screen');
  // Keep Fit Page visible at the START of the horizontally scrolling Home bar.
  // Appending it would bury it behind all formatting tools on mobile.
  bar.prepend(formatButton);
- const pageWidth=794;
+
  function updateFit(){
   if(!fit||document.body.classList.contains('tv'))return;
   const computed=getComputedStyle(workarea);
   const available=Math.max(90,workarea.clientWidth-
    (parseFloat(computed.paddingLeft)||0)-(parseFloat(computed.paddingRight)||0)-4);
-  const ratio=Math.min(1,Math.max(.15,available/pageWidth));
+  const width=Number.parseFloat(getComputedStyle(paper).getPropertyValue('--wne-page-width'))||794;
+  const ratio=Math.min(1,Math.max(.15,available/width));
   document.body.style.setProperty('--wne-m39-fit-ratio',String(ratio));
  }
  function syncButtons(){
@@ -104,5 +105,5 @@
  window.addEventListener('orientationchange',()=>requestAnimationFrame(updateFit),{passive:true});
  // Reflect the selected view when returning from another Research document.
  setFit(fit);syncViewMenu();
- window.DDWNEPageView={get mode(){return fit?'fit':'readable'},setFit};
+ window.DDWNEPageView={get mode(){return fit?'fit':'readable'},setFit,refresh:updateFit};
 })();
