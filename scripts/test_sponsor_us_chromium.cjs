@@ -79,6 +79,21 @@ async function verifyCard(page,width){
       await page.evaluate(()=>history.forward());
       await page.waitForURL(base+sponsorPath);
       await verifyNative(page,width);
+      // Header Sponsor is visible next to Ko-fi/profile without horizontal overflow.
+      await page.goto(base+'/?dd_tab=discover',{waitUntil:'domcontentloaded'});
+      const sponsor=page.locator('#ddHeaderSponsor');
+      const kofi=page.locator('.dd-header-support');
+      await sponsor.waitFor({state:'visible'});
+      await kofi.waitFor({state:'visible'});
+      const bounds=await page.evaluate(()=>['#ddSiteHome','#ddHeaderSponsor','.dd-header-support','#ddProfileShortcut'].map(s=>{const r=document.querySelector(s).getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right}}));
+      assert.ok(bounds[1].w>=44&&bounds[1].h>=44,JSON.stringify(bounds));
+      assert.ok(bounds.every(r=>r.x>=0&&r.right<=width)&&bounds.every((r,i)=>!i||r.x>=bounds[i-1].right-1),JSON.stringify(bounds));
+      await sponsor.click();
+      await page.waitForURL(base+sponsorPath);
+      await verifyNative(page,width);
+      await page.waitForFunction(()=>document.activeElement?.id==='sponsor-us-title');
+      assert.equal(await page.locator('#sponsor-us').getByText('£25 / 30 days:',{exact:false}).count(),1);
+      if(process.env.SPONSOR_SCREENSHOT_DIR&&width===393)await page.screenshot({path:path.join(process.env.SPONSOR_SCREENSHOT_DIR,'header-sponsor.png')});
       // A shared/direct URL also opens and scrolls to the existing card.
       await page.goto(base+sponsorPath,{waitUntil:'domcontentloaded'});
       await verifyNative(page,width);
