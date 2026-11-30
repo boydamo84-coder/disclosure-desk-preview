@@ -1,5 +1,11 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 30 November 2026 · W.NE website usability follow-up & real guest preview — TESTED / NO DEPLOY
+
+- Owner accepted the ten-reviewer findings and requested tap-again-to-close menus, then a better guest demo. Candidate `feature/wne-usability-round2-20261130` from production `7075c1c`: [dedicated handover](docs/WNE_WEBSITE_USABILITY_ROUND2_2026-11-30.md).
+- Unified edit transactions (including global replace and redo), landscape compaction, Editor-first preference, focus/selection/accessibility, rectangular cell picker, plain/branded PDF, print-only image/caption grouping, Word image size and margins, RTF basic emphasis, expanded fonts/sizes, account-local dictionary review and native clipboard guidance. Six menu tabs toggle. Actual fictional report screenshot + existing account creation path in guest and sign-in pages.
+- Strict production package: 172 allowlisted files; focused and prior browser/long-form/export/recovery tests passed with synthetic auth and no public writes. Physical phone/real cloud checks remain separate. Current production unchanged; request explicit promotion authorization, retain rollback and verify live hashes.
+
 ## 28 November 2026 · BAASS direct-source simplification — QA candidate
 
 - Owner identified that a shared reader opened empty without the PDF. Archive New releases, PURSUE featured release and D172 record now link directly to the official PDF, with native sharing or copy of the actual source URL and a clearly labelled independent alternative.

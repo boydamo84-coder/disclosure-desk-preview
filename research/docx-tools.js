@@ -23,13 +23,16 @@ async function convertWord(file){
 function textParagraphs(text){
  return text.replace(/\r\n?/g,'\n').split('\n').map(line=>'<p>'+ (esc(line)||'<br>') +'</p>').join('');
 }
-function rtfText(raw){
+function rtfHtml(raw){
  if(!/^\{\\rtf[1-9]/i.test(raw)||/\\bin\d/i.test(raw))throw Error('This RTF uses an unsupported binary or document format.');
  const skipped=new Set('fonttbl colortbl stylesheet info pict object header headerf headerl headerr footer footerf footerl footerr footnote annotation fldinst listtable listoverridetable generator filetbl xmlnstbl datastore themedata'.split(' '));
- const states=[{skip:false,uc:1}];
- let text='',fallback=0,i=0;
+ const states=[{skip:false,uc:1,b:false,i:false,u:false}];
+ const runs=[];let fallback=0,i=0;
  const decode=new TextDecoder('windows-1252');
- const emit=value=>{if(fallback){fallback--;return}if(!states.at(-1).skip)text+=value};
+ const emit=value=>{if(fallback){fallback--;return}const state=states.at(-1);if(state.skip)return;
+  const key=(state.b?'b':'')+(state.i?'i':'')+(state.u?'u':'');
+  if(runs.at(-1)?.key===key)runs.at(-1).text+=value;else runs.push({key,text:value});
+ };
  while(i<raw.length){
   const c=raw[i++];
   if(c==='{'){
@@ -53,13 +56,27 @@ function rtfText(raw){
   const current=states.at(-1);
   if(skipped.has(name)){current.skip=true;continue}
   if(current.skip)continue;
+  if(['b','i','ul'].includes(name)){current[name==='ul'?'u':name]=parameter!==0;continue}
+  if(name==='ulnone'){current.u=false;continue}
+  if(name==='plain'){current.b=current.i=current.u=false;continue}
   if(name==='uc'&&parameter>=0&&parameter<=10){current.uc=parameter;continue}
   if(name==='u'&&Number.isInteger(parameter)){fallback=0;emit(String.fromCharCode(parameter&0xffff));fallback=current.uc;continue}
   const characters={par:'\n',line:'\n',tab:'\t',emdash:'—',endash:'–',lquote:'‘',rquote:'’',ldblquote:'“',rdblquote:'”',bullet:'•'};
   if(characters[name])emit(characters[name]);
  }
  if(states.length!==1)throw Error('Unbalanced RTF groups.');
- return text.trimEnd();
+ const paragraphs=[''];
+ for(const run of runs){
+  const chunks=run.text.split('\n');
+  for(const [index,chunk] of chunks.entries()){
+   if(index)paragraphs.push('');
+   if(!chunk)continue;
+   let value=esc(chunk);for(const tag of run.key)value='<'+tag+'>'+value+'</'+tag+'>';
+   paragraphs[paragraphs.length-1]+=value;
+  }
+ }
+ while(paragraphs.length>1&&!paragraphs.at(-1))paragraphs.pop();
+ return paragraphs.map(value=>'<p>'+(value||'<br>')+'</p>').join('');
 }
 async function odtHtml(file){
  const zip=await window.JSZip.loadAsync(file);
@@ -147,9 +164,9 @@ function restoreWordBasics(holder,metadata,warnings){
    }
    const prop=first(run,'rPr'),color=val(first(prop,'color')),points=Number(val(first(prop,'sz')))/2;
    const px=Math.round(points*96/72);
-   const allowedSizes=[10,11,12,13,14,15,16,18,20,22,24];
+   const allowedSizes=[10,11,12,13,14,15,16,18,20,22,24,28,32,36,48,64];
    const font=val(first(prop,'rFonts'),'ascii');
-   if(offset>begin)runs.push({begin,end:offset,color:/^[0-9a-f]{6}$/i.test(color)?color:'',size:allowedSizes.includes(px)?px:0,font:['Georgia','Arial','Times New Roman','Courier New'].includes(font)?font:''});
+   if(offset>begin)runs.push({begin,end:offset,color:/^[0-9a-f]{6}$/i.test(color)?color:'',size:allowedSizes.includes(px)?px:0,font:['Georgia','Arial','Times New Roman','Courier New','Calibri','Verdana','Tahoma','Trebuchet MS'].includes(font)?font:''});
    if(points&&!allowedSizes.includes(px))omitted++;
   }
   if(offset===raw.length){
@@ -172,13 +189,20 @@ function restoreWordBasics(holder,metadata,warnings){
   }
  }
  while(pendingBreaks>0){const hr=document.createElement('hr');hr.dataset.wnePageBreak='true';holder.append(hr);pendingBreaks--}
+ const imageExtents=[...source.getElementsByTagNameNS('http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing','extent')];
+ const images=[...holder.querySelectorAll('img')];
+ // Map only when drawing and image counts match; otherwise leave sizing untouched.
+ if(images.length===imageExtents.length)for(const [i,img] of images.entries()){
+  const px=Math.round(Number(imageExtents[i].getAttribute('cx'))/9525);
+  if(px>=1&&px<=2000){img.dataset.wneImageWidth=String(px);img.setAttribute('width',String(px))}
+ }
  const sectionProperties=all(source,'sectPr'),section=sectionProperties.at(-1),size=first(section,'pgSz'),margin=first(section,'pgMar');
  const w=Number(val(size,'w')),h=Number(val(size,'h'));
  const layout={paper:Math.abs(Math.min(w,h)-12240)<=100&&Math.abs(Math.max(w,h)-15840)<=100?'Letter':'A4',orientation:w>h||val(size,'orient')==='landscape'?'landscape':'portrait'};
  const margins=['top','bottom','left','right'].map(key=>Number(val(margin,key))*25.4/1440);
- if(margins.every(n=>Number.isFinite(n)&&n>0)){
+ if(margins.every(n=>Number.isFinite(n)&&n>=5&&n<=55)){
   layout.margin=[12,18,25,32].reduce((best,n)=>Math.abs(n-margins[0])<Math.abs(best-margins[0])?n:best,18);
-  if(margins.some(n=>Math.abs(n-layout.margin)>1.1))warnings.push('Custom or unequal page margins were approximated to the nearest available W.NE margin.');
+  [layout.marginTop,layout.marginBottom,layout.marginLeft,layout.marginRight]=margins.map(n=>Math.round(n*100)/100);
  }
  const relations=parse(metadata?.['word/_rels/document.xml.rels']);
  const lookup=id=>[...(relations?.documentElement?.children||[])].find(el=>el.getAttribute('Id')===id)?.getAttribute('Target');
@@ -221,7 +245,7 @@ async function importFile(file){
   else{
    const raw=ext==='rtf'?new TextDecoder('windows-1252').decode(await file.arrayBuffer()):await file.text();
    if(raw.includes('\0'))throw Error('Choose a text file saved as UTF-8.');
-   html=textParagraphs(ext==='rtf'?rtfText(raw):raw.replace(/^\uFEFF/,''));
+   html=ext==='rtf'?rtfHtml(raw):textParagraphs(raw.replace(/^\uFEFF/,''));
   }
   if(html.length>8*1024*1024)throw Error('Imported text is too large.');
   return {document:{version:2,bookTitle:file.name.replace(/\.[^.]+$/,'').slice(0,180),chapters:[{id:'import-1',title:'Document',html}],font:'Georgia',size:12,wne_structure:'single'},
@@ -273,7 +297,7 @@ function inlineRuns(node, initial={}, omitLists=false){
    if(foreground)next.color=foreground;
    if(background)next.shading={fill:background,type:d.ShadingType.CLEAR};
    const selectedSize=n.getAttribute('data-wne-font-size')||'';
-   if(/^(10|11|12|13|14|15|16|18|20|22|24)$/.test(selectedSize)){
+   if(/^(10|11|12|13|14|15|16|18|20|22|24|28|32|36|48|64)$/.test(selectedSize)){
     // Stored value is CSS px; Word TextRun.size uses half-points.
     next.size=Math.round(Number(selectedSize)*1.5);
    }
@@ -310,7 +334,9 @@ function imageRun(node){
  if(!w||!h||w>100000||h>100000)throw Error('Could not verify the embedded image dimensions; no distorted Word copy was downloaded.');
  const percent=Number.parseFloat(node.closest('figure')?.getAttribute('width')||node.getAttribute('width'))||100;
  const relative=node.closest('figure')||node.getAttribute('width')?.includes('%')?Math.min(1,Math.max(.2,percent/100)):1;
- const ratio=Math.min(1,500*relative/w,650/h);
+ const imported=Number(node.getAttribute('data-wne-image-width'));
+ const widthLimit=Number.isInteger(imported)&&imported>=1&&imported<=2000&&!node.closest('figure')?Math.min(700,imported):500*relative;
+ const ratio=Math.min(Number.isInteger(imported)&&imported>0?widthLimit/w:1,widthLimit/w,650/h);
  return new window.docx.ImageRun({data:bytes,type:m[1].toLowerCase()==='jpeg'?'jpg':'png',
   transformation:{width:Math.max(1,Math.round(w*ratio)),height:Math.max(1,Math.round(h*ratio))}});
 }
@@ -428,7 +454,7 @@ async function exportFile(doc){
   if(doc.wne_structure!=='single')contents.push(new d.Paragraph({text:String(section.title||'Section'),heading:d.HeadingLevel.HEADING_2}));
   contents.push(...blocks(section.html));
  }
- const font=['Georgia','Arial','Times New Roman','Courier New'].includes(doc.font)?doc.font:'Georgia';
+ const font=['Georgia','Arial','Times New Roman','Courier New','Calibri','Verdana','Tahoma','Trebuchet MS'].includes(doc.font)?doc.font:'Georgia';
  const size=Number.isInteger(doc.size)&&doc.size>=8&&doc.size<=72?Math.round(doc.size*1.5):18;
  const layout=window.WNEDocumentFormat.layout(doc.wne_layout),margin=Math.round(layout.margin*1440/25.4);
  const footerChildren=[];
@@ -440,7 +466,7 @@ async function exportFile(doc){
   numbering:{config:[{reference:'wne-numbered-list',levels}]},
   sections:[{children:contents,properties:{page:{
    size:{width:layout.paper==='Letter'?12240:11906,height:layout.paper==='Letter'?15840:16838,orientation:layout.orientation==='landscape'?d.PageOrientation.LANDSCAPE:d.PageOrientation.PORTRAIT},
-   margin:{top:margin,right:margin,bottom:margin,left:margin,header:Math.round(margin/2),footer:Math.round(margin/2)}
+   margin:{top:Math.round(layout.marginTop*1440/25.4),right:Math.round(layout.marginRight*1440/25.4),bottom:Math.round(layout.marginBottom*1440/25.4),left:Math.round(layout.marginLeft*1440/25.4),header:Math.round(margin/2),footer:Math.round(margin/2)}
   }},
   headers:layout.header?{default:new d.Header({children:[new d.Paragraph(layout.header)]})}:undefined,
   footers:footerChildren.length?{default:new d.Footer({children:footerChildren})}:undefined}]

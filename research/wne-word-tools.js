@@ -7,12 +7,13 @@
  const manuscript = bridge.current;
  const paragraphs = 'p,div,h1,h2,h3,h4,h5,h6,li,blockquote,td,th';
  let savedRange, savedSection, inputVersion = 0, savedVersion = -1;
- let historyEntries=[], future=[], lastHTML=editor.innerHTML, replaying=false, customHistory=false;
+ let historyEntries=[], future=[], lastHTML=editor.innerHTML, replaying=false;
  let lastInputType='', lastInputAt=0, beforeSelection=null, lastSelection=null;
  function bookmark(range=currentRange()){
   if(!range)return null;
   const path=node=>{const indexes=[];while(node!==editor){if(!node?.parentNode)return null;indexes.unshift([...node.parentNode.childNodes].indexOf(node));node=node.parentNode}return indexes};
-  return {start:path(range.startContainer),end:path(range.endContainer),a:range.startOffset,b:range.endOffset};
+  const offset=(node,index)=>{const r=document.createRange();r.selectNodeContents(editor);r.setEnd(node,index);return r.toString().length};
+  return {start:path(range.startContainer),end:path(range.endContainer),a:range.startOffset,b:range.endOffset,from:offset(range.startContainer,range.startOffset),to:offset(range.endContainer,range.endOffset)};
  }
  function restore(mark,focus=true){
   if(!mark)return false;
@@ -24,64 +25,57 @@
    return true;
   }catch(_){return false}
  }
- function entry(html=lastHTML,mark=lastSelection){return {html,mark}}
- function push(item){historyEntries.push(item);historyBytes+=item.html.length*2;future=[];trimHistory()}
- function recordStyle(){
-  if(!editable())return;
-  const doc=manuscript();
-  push({...entry(editor.innerHTML,bookmark()),style:{font:doc.font,size:doc.size}});
-  customHistory=true;lastInputType='';
- }
- const sectionHistories=new Map();
- let historyDocument=null, historySection=null, historyBytes=0;
+ // One chronological history for edits, document defaults and multi-section replace.
+ // Only changed sections are stored. Never replay against unexpected contents.
+ let historyDocument=null,historySection=null;
+ const bytes=item=>item.changes.reduce((total,c)=>total+2*(c.before.length+c.after.length),128);
  function trimHistory(){
-  while(historyEntries.length>24||historyBytes>4*1024*1024){
-   historyBytes-=historyEntries.shift().html.length*2;
+  let total=historyEntries.reduce((sum,item)=>sum+bytes(item),0)+future.reduce((sum,item)=>sum+bytes(item),0);
+  while(historyEntries.length>64||total>12*1024*1024){
+   if(!historyEntries.length){future=[];break}
+   total-=bytes(historyEntries.shift());
   }
  }
-
+ function push(item){historyEntries.push(item);future=[];trimHistory();lastInputType='';if(!historyEntries.includes(item))bridge.toast('This unusually large edit exceeded the local undo limit. Keep a separate copy or use saved versions.')}
+ function recordStyle(next){
+  if(!editable())return;
+  const doc=manuscript(),before={font:doc.font,size:doc.size};
+  if(before.font===next.font&&before.size===next.size)return;
+  push({section:doc.active,changes:[],style:{before,after:next},beforeMark:bookmark(),afterMark:bookmark()});
+ }
+ function recordDocumentReplace(edits){
+  push({section:manuscript().active,global:true,changes:edits.map(e=>({id:e.part.id,before:e.before,after:e.after})),beforeMark:bookmark(),afterMark:null});
+ }
  function resetHistory(){
-  const doc=manuscript(), next=doc?.active, html=editor.innerHTML;
-  const sameDocument=doc===historyDocument;
-  const sameContent=(a,b)=>bridge.sanitize(a)===bridge.sanitize(b);
-  // Render can run before this deferred module is loaded. Start from the
-  // current section, and retain each bounded undo stack across navigation.
-  if(!sameDocument)sectionHistories.clear();
-  else if(historySection&&historySection!==next){
-   sectionHistories.delete(historySection);
-   sectionHistories.set(historySection,{entries:historyEntries,future,lastHTML,historyBytes});
-   if(sectionHistories.size>4)sectionHistories.delete(sectionHistories.keys().next().value);
-  }
-  const cached=sameDocument&&historySection!==next?sectionHistories.get(next):null;
-  if(cached&&sameContent(cached.lastHTML,html)){
-   historyEntries=cached.entries;future=cached.future;historyBytes=cached.historyBytes;customHistory=true;
-   sectionHistories.delete(next);
-  }else if(!sameDocument||historySection!==next||!sameContent(lastHTML,html)){
-   historyEntries=[];future=[];historyBytes=0;customHistory=false;
-  }
-  historyDocument=doc;historySection=next;lastHTML=html;
+  const doc=manuscript();
+  if(historyDocument!==doc){historyEntries=[];future=[]}
+  historyDocument=doc;historySection=doc?.active;lastHTML=editor.innerHTML;
   savedRange=null;savedSection=null;savedVersion=-1;lastInputType='';lastSelection=null;beforeSelection=null;
  }
+ function hasDocumentReplace(){return historyEntries.some(item=>item.global)}
+ function undoDocumentReplace(){return !!historyEntries.at(-1)?.global&&history('undo')}
  function history(action){
   if(!editable())return false;
-  if(bridge.documentHistory?.(action,true))return true;
-  const source=action==='undo'?historyEntries:future;
-  const target=action==='undo'?future:historyEntries;
-  if(!source.length&&bridge.documentHistory?.(action))return true;
-  if(!customHistory)return false;
-  const item=source.pop();
-  if(!item)return true;
-  const opposite=entry(lastHTML,bookmark());
-  if(item.style)opposite.style={font:manuscript().font,size:manuscript().size};
-  target.push(opposite);
-  historyBytes=historyEntries.reduce((total,entry)=>total+entry.html.length*2,0);
-  trimHistory();
-  replaying=true;
-  if(item.style){Object.assign(manuscript(),item.style);bridge.applyStyle()}
-  if(editor.innerHTML!==item.html)editor.innerHTML=item.html;
-  editor.dispatchEvent(new Event('input',{bubbles:true}));
-  replaying=false;lastInputType='';
-  if(!restore(item.mark)){const caret=document.createRange();caret.selectNodeContents(editor);caret.collapse(false);select(caret)}
+  const source=action==='undo'?historyEntries:future,target=action==='undo'?future:historyEntries;
+  const item=source.at(-1);if(!item)return true; // Do not invoke an unrelated browser history.
+  bridge.syncEditor();
+  const doc=manuscript(),expected=action==='undo'?'after':'before',wanted=action==='undo'?'before':'after';
+  const parts=item.changes.map(c=>({change:c,part:doc.chapters.find(p=>p.id===c.id)}));
+  const styleMismatch=item.style&&(doc.font!==item.style[expected].font||doc.size!==item.style[expected].size);
+  if(doc!==historyDocument||styleMismatch||parts.some(({change,part})=>!part||bridge.sanitize(part.html)!==bridge.sanitize(change[expected]))){
+   historyEntries=[];future=[];lastInputType='';bridge.toast('Document contents changed outside this edit history. Nothing was overwritten.');return true;
+  }
+  source.pop();target.push(item);replaying=true;
+  try{
+   for(const {part,change} of parts)part.html=bridge.sanitize(change[wanted]);
+   if(item.style)Object.assign(doc,item.style[wanted]);
+   if(!item.global&&parts.length&&doc.chapters.some(p=>p.id===item.section))doc.active=item.section;
+   bridge.render();bridge.dirty();bridge.findScan();
+   if(!restore(action==='undo'?item.beforeMark:item.afterMark)){
+    const caret=document.createRange();caret.selectNodeContents(editor);caret.collapse(false);select(caret);
+   }
+   if(item.global)bridge.toast(action==='undo'?'Document replacement undone':'Document replacement redone');
+  }finally{replaying=false;lastInputType='';lastSelection=bookmark()}
   return true;
  }
 
@@ -89,7 +83,7 @@
  const elementAt = node => node?.nodeType === 1 ? node : node?.parentElement;
  const status=document.getElementById('count');
  const selectedCount=document.createElement('span');
- selectedCount.id='wne-selected-count';status.after(selectedCount);
+ selectedCount.id='wne-selected-count';selectedCount.setAttribute('aria-live','polite');status.after(selectedCount);
  const saveSummary=document.createElement('div');saveSummary.id='wne-save-summary';saveSummary.className='wne-save-summary';
  const saveState=document.createElement('span');saveState.setAttribute('role','status');
  const wordSummary=document.createElement('span');wordSummary.title='Current section and document word count';
@@ -153,7 +147,7 @@
   const block=node.closest(paragraphs);
   if(document.activeElement!==selectedStyle)selectedStyle.value=/^H[1-3]$/.test(block?.tagName)?block.tagName.toLowerCase():'p';
   tableButton.hidden=!selectedCell(range);
-  for(const name of ['bold','italic','underline'])document.getElementById(name)?.setAttribute('aria-pressed',String(document.queryCommandState(name)));
+  for(const name of ['bold','italic','underline'])document.getElementById(name)?.setAttribute('aria-pressed',document.queryCommandIndeterm(name)?'mixed':String(document.queryCommandState(name)));
  }
 
  function currentRange() {
@@ -171,26 +165,18 @@
  }
  editor.addEventListener('input', event => {
   inputVersion++;
-  const html=editor.innerHTML;
+  const html=editor.innerHTML,mark=bookmark();
   if(!replaying&&html!==lastHTML){
-   if(!customHistory&&event.inputType==='historyUndo'){
-    // Native editing may group several keystrokes. Reconcile the tracked history.
-    const i=historyEntries.findLastIndex(item=>item.html===html);
-    if(i>=0){historyEntries.splice(i);future.push(entry())}else{historyEntries=[];future=[]}
-    historyBytes=historyEntries.reduce((total,item)=>total+item.html.length*2,0);
-   }else if(!customHistory&&event.inputType==='historyRedo'){
-    if(future.at(-1)?.html===html){future.pop();historyEntries.push(entry());historyBytes+=lastHTML.length*2;trimHistory()}
-   }else{
-    const type=event.inputType||'', now=performance.now();
-    const contiguous=beforeSelection&&lastSelection&&JSON.stringify(beforeSelection)===JSON.stringify(lastSelection);
-    const grouped=contiguous&&type===lastInputType&&['insertText','deleteContentBackward','deleteContentForward'].includes(type)&&now-lastInputAt<750;
-    if(!grouped)push(entry(lastHTML,beforeSelection||lastSelection));else future=[];
-    lastInputType=type;lastInputAt=now;
-   }
+   const type=event.inputType||'',now=performance.now(),section=manuscript()?.active;
+   const previous=historyEntries.at(-1);
+   const contiguous=beforeSelection&&lastSelection&&beforeSelection.from===lastSelection.from&&beforeSelection.to===lastSelection.to;
+   const grouped=previous?.changes.length===1&&!previous.global&&!previous.style&&previous.section===section&&
+    contiguous&&type===lastInputType&&['insertText','deleteContentBackward','deleteContentForward'].includes(type)&&now-lastInputAt<750;
+   if(grouped){previous.changes[0].after=html;previous.afterMark=mark;future=[];trimHistory()}
+   else push({section,changes:[{id:section,before:lastHTML,after:html}],beforeMark:beforeSelection||lastSelection,afterMark:mark});
+   lastInputType=type;lastInputAt=now;
   }
-  lastHTML=html;
-  lastSelection=bookmark();beforeSelection=null;
-  remember();
+  lastHTML=html;lastSelection=mark;beforeSelection=null;remember();
  });
  editor.addEventListener('keydown', event=>{
   const key=event.key.toLowerCase();
@@ -207,7 +193,7 @@
   const range=currentRange();
   updateSelectionTools(range);
   const text=range&&!range.collapsed?range.toString().trim():'';
-  selectedCount.textContent=text?' · '+text.split(/\s+/u).length.toLocaleString()+' selected':'';
+  const next=text?' · '+text.split(/\s+/u).length.toLocaleString()+' selected':'';if(selectedCount.textContent!==next)selectedCount.textContent=next;
  });
  document.addEventListener('pointerdown', event => {
   if (event.target.closest('#dd-word-ribbon-v1,#dd-word-context-v1')) remember();
@@ -226,7 +212,7 @@
  function command(range, name, value) {
   if (!editable() || !range || !editor.contains(range.commonAncestorContainer)) throw Error('Place your cursor in the section first.');
   select(range);
-  const version = inputVersion;
+  const version = inputVersion;beforeSelection=bookmark(range);lastInputType='';
   if (!document.execCommand(name, false, value) && !['justifyLeft','outdent','removeFormat'].includes(name)) throw Error('This edit is unavailable at the current selection.');
   if (inputVersion === version) editor.dispatchEvent(new Event('input', {bubbles:true}));
  }
@@ -243,7 +229,7 @@
   if(html===editor.innerHTML)return;
   // Native insertHTML inherits the first block's attributes and can nest
   // unrelated paragraphs inside a heading. Preserve the exact block tree.
-  customHistory=true;lastInputType='';beforeSelection=bookmark();
+  lastInputType='';beforeSelection=bookmark();
   editor.innerHTML=html;
   editor.dispatchEvent(new Event('input',{bubbles:true}));
  }
@@ -343,6 +329,23 @@
    wholeEdit(copy);
    const result=editor.querySelectorAll(paragraphs)[index],r=document.createRange();r.selectNodeContents(result);select(r);
   }else command(range,'removeFormat');
+ }
+ function clipboardTools(range){
+  const ui=dialog('Clipboard & keyboard shortcuts');
+  const intro=document.createElement('p');intro.textContent='Use your device’s normal selection and paste menus, or copy, cut and insert plain text here.';ui.body.append(intro);
+  ui.action('Copy selected text',()=>{
+   if(!editable()||!range||range.collapsed||!editor.contains(range.commonAncestorContainer))throw Error('Select text in an editable document first.');
+   select(range);if(!document.execCommand('copy'))throw Error('Copy was blocked by the browser. Use Ctrl+C or your device copy menu.');
+  });
+  ui.action('Cut selected text',()=>{
+   if(!editable()||!range||range.collapsed||!editor.contains(range.commonAncestorContainer))throw Error('Select text in an editable document first.');
+   select(range);if(!document.execCommand('cut'))throw Error('Cut was blocked. Use Ctrl+X or your device cut menu.');
+  });
+  const label=document.createElement('label');label.textContent='Paste plain text';
+  const area=document.createElement('textarea');area.rows=4;area.placeholder='Paste text here using your device clipboard';label.append(area);ui.body.append(label);
+  ui.action('Insert pasted text',()=>{if(!area.value)throw Error('Paste some text first.');command(range,'insertText',area.value)});
+  const help=document.createElement('p');help.textContent='Ctrl/⌘ + B, I, U: bold, italic, underline · Ctrl/⌘ + Z: undo · Ctrl/⌘ + Shift + Z or Ctrl + Y: redo · Ctrl/⌘ + F: find · Ctrl/⌘ + H: replace · Ctrl/⌘ + K: link · Ctrl/⌘ + Enter: page break.';ui.body.append(help);
+  ui.show();
  }
  function formatting(range) {
   const ui = dialog('Format paragraph & text');
@@ -445,6 +448,39 @@
    edit(target, model, model.slots[y][x]);
    wholeEdit(copy);
   }
+  const selectionButton=ui.action('Select cells / rows / columns',()=>{
+   const picker=dialog('Select table cells');
+   const rows=grid.slots.length,cols=grid.columns;
+   const choices=n=>Array.from({length:n},(_,i)=>[i+1,String(i+1)]);
+   const firstRow=picker.field('First row',y+1,choices(rows)),lastRow=picker.field('Last row',y+1,choices(rows));
+   const firstCol=picker.field('First column',x+1,choices(cols)),lastCol=picker.field('Last column',x+1,choices(cols));
+   const preview=document.createElement('table');preview.className='wne-cell-selection-preview';preview.setAttribute('aria-label','Selected cell preview');picker.body.append(preview);
+   const bounds=()=>({r0:Math.min(+firstRow.value,+lastRow.value)-1,r1:Math.max(+firstRow.value,+lastRow.value)-1,c0:Math.min(+firstCol.value,+lastCol.value)-1,c1:Math.max(+firstCol.value,+lastCol.value)-1});
+   function chosen(model){const {r0,r1,c0,c1}=bounds();return new Set(model.slots.slice(r0,r1+1).flatMap(row=>row.slice(c0,c1+1)).filter(Boolean))}
+   function draw(){
+    const cells=chosen(grid);
+    preview.replaceChildren();
+    for(let r=0;r<rows;r++){const tr=preview.insertRow();for(let c=0;c<cols;c++){
+     const td=tr.insertCell(),item=grid.slots[r][c];td.textContent=item?.textContent.slice(0,30)||'—';
+     td.classList.toggle('selected',cells.has(item));td.setAttribute('aria-label','Row '+(r+1)+', column '+(c+1)+(cells.has(item)?', selected':''));
+    }}
+    picker.status.textContent=cells.size+' selected '+(cells.size===1?'cell':'cells')+' (merged cells selected together)';
+   }
+   for(const input of [firstRow,lastRow,firstCol,lastCol])input.addEventListener('change',draw);
+   picker.action('Select whole row',()=>{firstCol.value=1;lastCol.value=cols;draw()},undefined,true);
+   picker.action('Select whole column',()=>{firstRow.value=1;lastRow.value=rows;draw()},undefined,true);
+   picker.action('Copy selected cells',async()=>{
+    const {r0,r1,c0,c1}=bounds();
+    const seen=new Set(),tsv=grid.slots.slice(r0,r1+1).map(row=>row.slice(c0,c1+1).map(item=>{if(!item||seen.has(item))return '';seen.add(item);return item.textContent.replace(/\t|\r|\n/g,' ')}).join('\t')).join('\n');
+    try{await navigator.clipboard.writeText(tsv);picker.status.textContent='Selected cells copied as tab-separated text'}
+    catch(_){const area=document.createElement('textarea');area.readOnly=true;area.value=tsv;area.setAttribute('aria-label','Selected cells to copy');picker.body.append(area);area.focus();area.select()}
+   },undefined,true);
+   picker.action('Clear selected cells',async()=>{
+    if(!await window.WNEDialogs.confirm('Clear the selected cell contents? Undo is available.'))return;
+    editTable((target,model)=>{for(const item of chosen(model))item.replaceChildren(document.createElement('br'))});
+   });
+   draw();picker.show();
+  });
   const gridButtons = document.createElement('div');
   gridButtons.className = 'wne-word-buttons'; ui.body.append(gridButtons);
   const gridAction = (label, handler) => ui.action(label, () => editTable(handler), gridButtons);
@@ -596,14 +632,19 @@
   const ui=dialog('Page layout'), layout=format.layout(manuscript().wne_layout);
   const orientation=ui.field('Orientation',layout.orientation,[['portrait','Portrait'],['landscape','Landscape']]);
   const paper=ui.field('Paper size',layout.paper,[['A4','A4'],['Letter','US Letter']]);
-  const margin=ui.field('Page margins',layout.margin,[12,18,25,32].map(n=>[n,n+' mm']));
+  const margin=ui.field('Page margins preset',layout.margin,[12,18,25,32].map(n=>[n,n+' mm']));
+  const marginFields={};
+  for(const edge of ['Top','Right','Bottom','Left'])marginFields['margin'+edge]=ui.field(edge+' margin (mm)',layout['margin'+edge],null,{type:'number',min:5,max:55,step:0.01});
+  margin.addEventListener('change',()=>{for(const input of Object.values(marginFields))input.value=margin.value});
   const header=ui.field('Page header',layout.header,null,{maxLength:160});
   const footer=ui.field('Page footer',layout.footer,null,{maxLength:160});
   const pageNumbers=ui.field('Page numbers',layout.pageNumbers,null,{type:'checkbox'});
+  const brandedPrint=ui.field('Include Disclosure Desk branding in PDF',layout.brandedPrint,null,{type:'checkbox'});
   const filename=ui.field('Export filename',layout.filename,null,{maxLength:120});
   filename.placeholder=manuscript().bookTitle;
   ui.action('Save page layout', () => {
-   manuscript().wne_layout=format.layout({orientation:orientation.value,paper:paper.value,margin:margin.value,header:header.value,footer:footer.value,pageNumbers:pageNumbers.checked,filename:filename.value});
+   if(Object.values(marginFields).some(input=>!input.value||!input.checkValidity()))throw Error('Enter page margins from 5 to 55 mm.');
+   manuscript().wne_layout=format.layout({...Object.fromEntries(Object.entries(marginFields).map(([key,input])=>[key,Number(input.value)])),orientation:orientation.value,paper:paper.value,margin:margin.value,header:header.value,footer:footer.value,pageNumbers:pageNumbers.checked,brandedPrint:brandedPrint.checked,filename:filename.value});
    applyLayout(); bridge.dirty();
   });
   ui.show();
@@ -625,7 +666,7 @@
   const pageMM=layout.orientation==='landscape'?(layout.paper==='Letter'?215.9:210):(layout.paper==='Letter'?279.4:297);
   // Use physical paper/margin length in CSS px. In readable reflow the
   // line wrapping differs, so guides are intentionally approximate.
-  const capacity=Math.max(200,(pageMM-2*layout.margin)*96/25.4*zoom);
+  const capacity=Math.max(200,(pageMM-layout.marginTop-layout.marginBottom)*96/25.4*zoom);
   const boundaries=[];const manual=[];let bottom=ed.top;
   for(const node of editor.childNodes){
    const range=document.createRange();range.selectNode(node);
@@ -807,7 +848,7 @@
   }catch(error){bridge.toast(error.message)}
  });
  const quickCommands={'quick-bullets':'insertUnorderedList','quick-numbers':'insertOrderedList','quick-left':'justifyLeft','quick-center':'justifyCenter','quick-right':'justifyRight'};
- const tools={formatting,table:tableTools,link:linkTools,'insert-layout':insertLayout,'page-layout':pageLayout,'review-edits':reviewTools};
+ const tools={formatting,clipboard:clipboardTools,table:tableTools,link:linkTools,'insert-layout':insertLayout,'page-layout':pageLayout,'review-edits':reviewTools};
  window.WNEWordTools={
   open(name) {
    if(quickCommands[name]){
@@ -818,7 +859,7 @@
    if(!editable()){bridge.toast('Open an editable document first');return true}
    tools[name](rangeForEdit());return true;
   },
-  applyLayout, resetHistory, history, recordStyle, insertBlock, replaceSection:wholeEdit
+  applyLayout, resetHistory, history, recordStyle, recordDocumentReplace, hasDocumentReplace, undoDocumentReplace, insertBlock, replaceSection:wholeEdit
  };
  resetHistory();
  applyLayout();

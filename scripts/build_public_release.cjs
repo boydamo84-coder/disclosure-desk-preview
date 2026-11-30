@@ -46,7 +46,7 @@ const approvedWeb=Object.freeze({
   'support-site.js','watch-read.js','witness-community.js'
  ],
  research:[
-  'google-drive-config.js','google-drive.js','vendor-jszip-3.10.1.js','vendor-dompurify-3.4.17.js','vendor-docx-9.5.1.js','vendor-mammoth-1.12.3.js','docx-tools.js','docx-import-worker.js','guest-preview.html','import-cloud-bridge.js','import.html',
+  'google-drive-config.js','google-drive.js','vendor-jszip-3.10.1.js','vendor-dompurify-3.4.17.js','vendor-docx-9.5.1.js','vendor-mammoth-1.12.3.js','docx-tools.js','docx-import-worker.js','guest-preview.html','wne-demo-workspace.png','import-cloud-bridge.js','import.html',
   'index.html','community-article-publish.js','research-auth-guard.js','research-bible.html','research-entry.js',
   'research-library-cloud-bridge.js','research-site-nav.css',
   'research-docx-import.js','research-insert-menu.js','research-site-nav.js','research-text-size.js','research-workspace.html','restore-copy.html',

@@ -256,10 +256,10 @@ function insertCitation(){
  }catch(e){if(!d.open)d.showModal();output.textContent=e.message||'Citation not inserted';button.disabled=false}
 }
 function showCitationsTab(){
- document.body.dataset.ddRibbonView='citations';
- for(const b of tabs.querySelectorAll('[data-ribbon]')){
-  const selected=b===citeTab;b.setAttribute('aria-selected',String(selected));b.tabIndex=selected?0:-1;
- }
+ window.WNERibbon.closeFile();
+ const close=document.body.dataset.ddRibbonView==='citations'&&!panel.hidden;
+ window.WNERibbon.mark('citations',!close);
+ if(close){panel.hidden=true;return}
  panel.replaceChildren();panel.hidden=false;
  const choose=make('button','📚 Insert saved citation'),add=make('button','＋ Add source to citation list'),bib=make('button','Insert bibliography'),library=make('button','Research Library');
  [choose,add,bib,library].forEach(b=>{b.type='button';b.classList.add('dd-m40-ribbon-action');panel.append(b)});
@@ -272,7 +272,5 @@ tabs.addEventListener('click',event=>{
  if(!event.target.closest('[data-ribbon="citations"]'))return;
  event.stopImmediatePropagation();event.preventDefault();showCitationsTab();
 },true);
-tabs.addEventListener('keydown',()=>queueMicrotask(()=>{
- if(document.body.dataset.ddRibbonView==='citations')showCitationsTab();
-}));
+
 })();

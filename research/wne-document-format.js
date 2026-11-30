@@ -1,8 +1,8 @@
 /* Shared, allowlisted document formatting for storage and private exports. */
 window.WNEDocumentFormat = (() => {
  'use strict';
- const fonts = ['Georgia', 'Arial', 'Times New Roman', 'Courier New'];
- const sizes = [10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24];
+ const fonts = ['Georgia', 'Arial', 'Times New Roman', 'Courier New', 'Calibri', 'Verdana', 'Tahoma', 'Trebuchet MS'];
+ const sizes = [10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24, 28, 32, 36, 48, 64];
  const block = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE|TD|TH)$/;
  const attribute = (name, value) => ' ' + name + '="' + String(value).replace(/[&"<>]/g, c => ({'&':'&amp;','"':'&quot;','<':'&lt;','>':'&gt;'}[c])) + '"';
  const color = value => /^(#[0-9a-f]{6}|rgb\(\d{1,3}, \d{1,3}, \d{1,3}\))$/i.test(value) ? value : '';
@@ -50,13 +50,16 @@ window.WNEDocumentFormat = (() => {
  }
  function layout(value = {}) {
   const margin = Number(value?.margin);
+  const base=[12,18,25,32].includes(margin)?margin:18;
+  const edges={};for(const edge of ['Top','Right','Bottom','Left']){const n=Number(value?.['margin'+edge]);edges['margin'+edge]=Number.isFinite(n)&&n>=5&&n<=55?Math.round(n*100)/100:base}
   return {
    paper:value?.paper==='Letter'?'Letter':'A4',
    orientation: value?.orientation === 'landscape' ? 'landscape' : 'portrait',
-   margin: [12,18,25,32].includes(margin) ? margin : 18,
+   margin:base,...edges,
    header: typeof value?.header === 'string' ? value.header.slice(0,160) : '',
    footer: typeof value?.footer === 'string' ? value.footer.slice(0,160) : '',
    pageNumbers: value?.pageNumbers === true,
+   brandedPrint: value?.brandedPrint === true,
    filename: typeof value?.filename === 'string' ? value.filename.slice(0,120) : ''
   };
  }
@@ -80,7 +83,7 @@ window.WNEDocumentFormat = (() => {
   const root=document.createElement('template');
   root.innerHTML=window.DOMPurify.sanitize(html||'',{
    ALLOWED_TAGS:'p br b strong i em u s strike blockquote h1 h2 h3 h4 h5 h6 ul ol li table thead tbody tfoot tr td th a div span hr img figure figcaption'.split(' '),
-   ALLOWED_ATTR:'href colspan rowspan src alt width height data-wne-font-size class style align'.split(' ')
+   ALLOWED_ATTR:'href colspan rowspan src alt width height data-wne-font-size data-wne-image-width class style align'.split(' ')
   });
   finalCopy(root.content,original);
   for(const node of root.content.querySelectorAll('*')){
@@ -94,6 +97,7 @@ window.WNEDocumentFormat = (() => {
    if(node.getAttribute('class')!=='dd-comparison-block')node.removeAttribute('class');
    if(node.tagName==='A'&&!/^https:\/\//i.test(node.getAttribute('href')||''))node.removeAttribute('href');
    if(node.tagName==='IMG'&&!/^data:image\/(png|jpeg|webp);base64,[a-z0-9+/=]+$/i.test(node.getAttribute('src')||''))node.remove();
+   if(node.tagName==='IMG'){const px=Number(node.getAttribute('data-wne-image-width'));if(Number.isInteger(px)&&px>=1&&px<=2000){node.setAttribute('width',String(px));node.style.width=px+'px';node.style.maxWidth='100%';node.style.height='auto'}else node.removeAttribute('data-wne-image-width')}
    if(node.tagName==='FIGURE'){
     const width=Math.min(100,Math.max(20,Number.parseFloat(node.getAttribute('width'))||100));
     node.style.width=width+'%';

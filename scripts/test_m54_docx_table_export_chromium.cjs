@@ -4,7 +4,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright-core');
 const JSZip=require('../research/vendor-jszip-3.10.1.js');
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   const page=await browser.newPage({viewport:{width:393,height:900}});
   // Give document.currentScript's relative import-worker URL a valid base.
@@ -15,14 +15,14 @@ const JSZip=require('../research/vendor-jszip-3.10.1.js');
    return route.abort();
   });
   await page.goto('https://offline.example/research/m54-test.html');
-  for(const source of ['research/vendor-dompurify-3.4.17.js','research/vendor-docx-9.5.1.js','research/docx-tools.js'])
+  for(const source of ['research/vendor-dompurify-3.4.17.js','research/vendor-docx-9.5.1.js','research/wne-document-format.js','research/docx-tools.js'])
    await page.addScriptTag({content:fs.readFileSync(source,'utf8')});
   const bytes=await page.evaluate(async()=>{
-   const table=(name)=>'<h3>CASE COMPARISON</h3><table><thead><tr><th>Field</th><th>'+name+'</th><th>Test Case B</th></tr></thead><tbody>'+
+   const table=(name)=>'<div class="dd-comparison-block"><h3>CASE COMPARISON</h3><table><thead><tr><th>Field</th><th>'+name+'</th><th>Test Case B</th></tr></thead><tbody>'+
     '<tr><td>location</td><td>Northern Ireland</td><td>Scotland</td></tr>'+
     '<tr><td>description</td><td>Publicly released footage, still under assessment</td><td>Official archival evidence record</td></tr>'+
     '<tr><td>source</td><td><a href="https://www.archives.gov/research/topics/uaps">https://www.archives.gov/research/topics/uaps</a></td><td>Test source B</td></tr></tbody></table>'+
-    '<p>Sources: [1] National Archives · [2] Test source B</p>';
+    '<p>Sources: [1] National Archives · [2] Test source B</p></div>';
    const html='<p>Test text before repeated tables</p>'+table('Test Case A')+table('Test Case A')+
     '<p>Text after repeated tables remains present.</p>';
    const file=await window.DDResearchDocx.exportFile({bookTitle:'M54 Export Test',chapters:[{title:'Section 1',html}]});

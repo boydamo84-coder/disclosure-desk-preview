@@ -6,7 +6,7 @@
 const UUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const FORMAT='disclosure-desk-wne-research-backup-v1';
 const MAX_ZIP=25*1024*1024,MAX_DOC=8*1024*1024,MAX_TOTAL=60*1024*1024,MAX_FILES=1000;
-const FONTS=['Georgia','Arial','Times New Roman','Courier New'];
+const FONTS=['Georgia','Arial','Times New Roman','Courier New','Calibri','Verdana','Tahoma','Trebuchet MS'];
 function valid(doc){
  if(!doc||doc.version!==2||typeof doc.bookTitle!=='string'||!doc.bookTitle.trim()
  ||!Array.isArray(doc.chapters)||!doc.chapters.length||doc.chapters.length>500
@@ -37,7 +37,9 @@ function safeMarkup(html){
     const embedded=key==='src'&&/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i.test(value)&&value.length<=450000;
     if(!embedded&&!/^https:\/\//i.test(value)&&!(key==='href'&&value.startsWith('#')))return false;
    }else if(key==='data-wne-font-size'){
-    if(node.tagName!=='SPAN'||!/^(10|11|12|13|14|15|16|18|20|22|24)$/.test(value))return false;
+    if(node.tagName!=='SPAN'||!/^(10|11|12|13|14|15|16|18|20|22|24|28|32|36|48|64)$/.test(value))return false;
+   }else if(key==='data-wne-image-width'){
+    if(node.tagName!=='IMG'||!/^\d{1,4}$/.test(value)||Number(value)<1||Number(value)>2000)return false;
    }else if(key==='data-wne-citation'){
     if(node.tagName!=='A'||!/^(?:[1-9]\d?|[1-4]\d{2}|500)$/.test(value))return false;
    }else if(key==='data-wne-page-break'||key==='data-wne-toc'||key==='data-wne-table'){

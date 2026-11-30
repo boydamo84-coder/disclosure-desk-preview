@@ -9,32 +9,13 @@
  /* The primary Word-style tabs must precede secondary formatting controls. */
  if(mobile?.parentElement){mobile.after(tabs,panel)}
  else document.querySelector('.topbar')?.before(tabs,panel);
- function markFile(active){
-  const buttons=[...tabs.querySelectorAll('[data-ribbon]')];
-  if(active){
-   for(const b of buttons){const on=b.dataset.ribbon==='file';b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1}
-   document.body.dataset.ddRibbonView='file';
-  }else{
-   const f=buttons.find(b=>b.dataset.ribbon==='file');
-   f?.setAttribute('aria-selected','false');
-  }
- }
  tabs.addEventListener('click',event=>{
-  const b=event.target.closest('[data-ribbon]');
-  if(!b)return;
-  if(b.dataset.ribbon==='file')markFile(!fileMenu.hidden);
-  else {
-   markFile(false);
-   if(b.dataset.ribbon==='insert'){
-    const compare=panel.querySelector('[data-action=compare]');
-    if(compare)compare.textContent='📑 Comparison';
-    const image=panel.querySelector('[data-action=image]');
-    if(image)image.textContent='🖼 Image & caption';
-   }
+  if(event.target.closest('[data-ribbon=insert]')){
+   const compare=panel.querySelector('[data-action=compare]');
+   if(compare)compare.textContent='📑 Comparison';
+   const image=panel.querySelector('[data-action=image]');
+   if(image)image.textContent='🖼 Image & caption';
   }
- });
- document.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&fileMenu.hidden)markFile(false)
  });
  /* A readable, reversible light/dark choice belongs in View (not another toolbar). */
  function addTheme(){

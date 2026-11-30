@@ -17,7 +17,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(-
 h2{color:var(--gold);font:700 25px Georgia,serif;margin:0 0 12px}p{margin:10px 0}
 label{display:block;margin-top:11px;font-size:13px;color:#d5e0e6}input{width:100%;border:1px solid #667e91;background:#223a4b;color:white;padding:12px;border-radius:8px;font:inherit;min-height:45px}
 form button{margin-top:18px;width:100%}.muted{color:var(--muted)}.small{font-size:12px}.preview{background:#0d1a26;border:1px solid #4b6173;border-radius:12px;padding:17px;margin-top:16px}
-.mock{border:1px solid #506375;border-radius:11px;overflow:hidden;background:#eae4d7;color:#2e3a41}
+.actual-preview{margin:16px 0 0;padding:8px}.actual-preview img{display:block;width:100%;height:auto;border-radius:7px;border:1px solid #506375}.actual-preview figcaption{font-size:11px;color:var(--muted);padding:8px 3px 2px}.mock{border:1px solid #506375;border-radius:11px;overflow:hidden;background:#eae4d7;color:#2e3a41}
 .mockbar{background:#172c3b;padding:9px 12px;display:flex;justify-content:space-between;gap:8px;color:#e7c994;font-size:12px}
 .mockbody{display:grid;grid-template-columns:110px 1fr;min-height:125px}.mocknav{background:#243d50;color:#e6d8bd;padding:13px;font-size:11px}.mockpaper{padding:17px;font:14px/1.6 Georgia,serif}
 #status{min-height:26px;color:#e6c58f}a{color:var(--gold)}[hidden]{display:none!important}
@@ -37,11 +37,12 @@ form button{margin-top:18px;width:100%}.muted{color:var(--muted)}.small{font-siz
 <form id="auth-form"><label for="email">Email address</label><input id="email" type="email" autocomplete="username" required maxlength="254">
 <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
 <button id="sign-in" type="submit">Sign in &amp; continue</button></form>
-<p id="status" aria-live="polite" role="status"></p>
+<p id="status" aria-live="polite" role="status"></p><p class="small muted">New to Disclosure Desk? <a href="/?dd_tab=profilePage">Create your shared account</a>, then return to W.NE.</p>
 <p class="small muted">Your account is shared with Disclosure Desk. Your private research is never included in the guest preview.</p></section>
 <section class="panel" aria-labelledby="preview-title"><h2 id="preview-title">Just looking around?</h2>
 <p class="muted">Explore a sample of W.NE Research Edition without an account. See the layout and how a report is organised before signing in.</p>
-<div class="preview"><div class="mock"><div class="mockbar"><span>Research Studio</span><span>Demo</span></div><div class="mockbody"><div class="mocknav">Research<br>Library<br><br>Sections<br>Sources</div><div class="mockpaper"><strong>Case study</strong><p>Evidence, references and research notes organised into sections.</p></div></div></div></div>
+<figure class="preview actual-preview"><a href="./guest-preview.html" aria-label="Explore the W.NE guest preview"><img src="./wne-demo-workspace.png" width="1440" height="1050" alt="Actual W.NE editor showing a fictional field observation report with document sections, formatting toolbar, evidence table and next steps."></a><figcaption>Actual W.NE workspace · fictional sample document</figcaption></figure>
+<p class="small muted">Write and format reports, organise sections, add tables and citations, check your writing, and export Word or PDF copies. Explore the example before signing in.</p>
 <div class="actions"><button id="guest" type="button" class="secondary">Preview as Guest</button></div><p class="small muted">View-only sample. No editing, saving, Boards access or personal documents.</p></section>
 </div></div>
 <div class="small muted">Beta preview · New features are tested before general release.</div>

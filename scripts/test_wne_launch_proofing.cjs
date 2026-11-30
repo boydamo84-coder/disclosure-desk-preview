@@ -16,7 +16,7 @@ const {open}=require('./fixtures/wne-research-qa2.cjs');
   const id=name=>f.locator('#'+name);
   const ribbon=name=>f.locator('[data-ribbon="'+name+'"]');
   const openReview=async()=>{
-   await ribbon('review').click();
+   if(await ribbon('review').getAttribute('aria-expanded')!=='true')await ribbon('review').click();
    if(!await id('wne-spell-full').isVisible())await id('wne-spell-toggle').click();
   };
   const waitText=(name,needle)=>child.waitForFunction(([name,needle])=>document.getElementById(name)?.textContent.includes(needle),[name,needle],{timeout:20000});
@@ -86,7 +86,7 @@ const {open}=require('./fixtures/wne-research-qa2.cjs');
   log('Personal dictionary stored per account on this device and filtered during a new check');
 
   const review=async(selected)=>{
-   await ribbon('review').click();
+   if(await ribbon('review').getAttribute('aria-expanded')!=='true')await ribbon('review').click();
    if(selected)assert.equal(await q.selectText(selected),true);
    await f.getByRole('button',{name:/comments & changes/i}).click();
    return f.getByRole('dialog',{name:'Comments & changes'});

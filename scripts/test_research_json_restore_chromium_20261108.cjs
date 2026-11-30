@@ -9,7 +9,7 @@ const B='bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb';
 const sourceDoc={version:2,bookTitle:'Synthetic primary notebook',active:'one',
  font:'Georgia',size:12,chapters:[{id:'one',title:'Evidence',html:'<p>Preserve my first draft.</p>'}]};
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',
   headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  let n=0;
  const pass=t=>{n++;console.log('PASS M29 JSON RESTORE '+t)};

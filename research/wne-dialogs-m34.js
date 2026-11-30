@@ -5,12 +5,29 @@
 (()=>{
 'use strict';
 let queue=Promise.resolve(),serial=0;
+ // A dialog inside the Writer iframe must not Tab into the surrounding site.
+ const focusables=root=>[...root.querySelectorAll('button,select,input,textarea,a[href],summary,[tabindex],[contenteditable=true]')].filter(el=>!el.disabled&&!el.closest('[inert]')&&el.tabIndex>=0&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='Tab')return;
+  const modal=[...document.querySelectorAll('dialog[open]')].at(-1);
+  const drawer=document.querySelector('.sidebar.open');
+  const root=modal||((matchMedia('(max-width:820px)').matches&&drawer)?drawer:null);
+  if(!root)return;
+  const items=focusables(root),index=items.indexOf(document.activeElement);
+  if(!items.length){event.preventDefault();root.focus();return}
+  if(index<0||(!event.shiftKey&&index===items.length-1)||(event.shiftKey&&index===0)){
+   event.preventDefault();event.stopPropagation();items[event.shiftKey?items.length-1:0].focus();
+  }
+ },true);
 function enqueue(factory){
  const task=queue.then(factory,factory);
  queue=task.then(()=>undefined,()=>undefined);
  return task;
 }
 function show(kind,message,options={}){
+ const origin=document.activeElement;
+ const editor=document.getElementById('editor');
+ const selection=getSelection(),range=selection?.rangeCount&&editor?.contains(selection.anchorNode)?selection.getRangeAt(0).cloneRange():null;
  return enqueue(()=>new Promise(resolve=>{
   const id='wne-m34-dialog-title-'+(++serial);
   const dialog=document.createElement('dialog');
@@ -32,6 +49,10 @@ function show(kind,message,options={}){
    if(done)return;done=true;
    if(dialog.open)dialog.close();
    dialog.remove();
+   if(origin?.isConnected&&origin!==document.body&&origin.getClientRects().length)origin.focus({preventScroll:true});
+   else if(range&&editor?.isContentEditable&&editor.contains(range.commonAncestorContainer))editor.focus({preventScroll:true});
+   else document.querySelector('[data-ribbon][aria-selected=true]')?.focus({preventScroll:true});
+   if(document.activeElement===editor&&range&&editor.contains(range.commonAncestorContainer)){const sel=getSelection();sel.removeAllRanges();sel.addRange(range)}
    resolve(value);
   };
   const cancelled=()=>finish(kind==='input'?null:false);

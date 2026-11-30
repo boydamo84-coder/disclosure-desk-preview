@@ -47,7 +47,36 @@ const fullResults=document.createElement('div');fullResults.id='wne-spell-full-r
 const ignoreOnce=reviewButton('wne-spell-ignore-once','Ignore once','Ignore this occurrence');
 const ignoreAll=reviewButton('wne-spell-ignore-all','Ignore all','Ignore matching findings in this document session');
 dismiss.before(ignoreOnce,ignoreAll);
-bar.append(status,startReview,retry,full,fullResults);
+const manageDictionary=document.createElement('button');manageDictionary.type='button';manageDictionary.textContent='Personal dictionary';manageDictionary.id='wne-spell-dictionary-manager';
+manageDictionary.onclick=async()=>{
+ const origin=document.activeElement,d=document.createElement('dialog');d.className='dd-m34-dialog';d.setAttribute('aria-label','Personal dictionary');
+ const heading=document.createElement('h2');heading.textContent='Personal dictionary';
+ const intro=document.createElement('p');intro.textContent='Words ignored for this signed-in account on this device. Remove a word to check it again.';
+ const list=document.createElement('div'),msg=document.createElement('p');msg.setAttribute('role','status');
+ const close=document.createElement('button');close.textContent='Close';close.type='button';close.onclick=()=>d.close();
+ d.append(heading,intro,list,msg,close);document.body.append(d);
+ d.addEventListener('close',()=>{d.remove();origin?.focus({preventScroll:true})});d.showModal();close.focus();
+ const load=async()=>{
+  msg.textContent='Loading dictionary…';
+  try{
+   const response=await fetch('/api/proofread/dictionary'),payload=await response.json();if(!response.ok||!payload.ok)throw Error(payload.error||'Dictionary unavailable');
+   list.replaceChildren();
+   for(const word of payload.words){
+    const row=document.createElement('div'),label=document.createElement('span'),remove=document.createElement('button');
+    label.textContent=word+' ';remove.type='button';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+word+' from dictionary');
+    remove.onclick=async()=>{remove.disabled=true;try{
+     const r=await fetch('/api/proofread/dictionary',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'remove',word})}),p=await r.json();
+     if(!r.ok||!p.ok)throw Error(p.error||'Could not remove word');
+     if(batch)batch.cancelled=true;fullResults.replaceChildren();schedule(100);row.remove();msg.textContent='Removed '+word;close.focus();
+    }catch(e){msg.textContent=e.message;remove.disabled=false}};
+    row.append(label,remove);list.append(row);
+   }
+   msg.textContent=payload.words.length?payload.words.length+' saved words':'No words added yet.';
+  }catch(e){msg.textContent=e.message}
+ };
+ await load();
+};
+bar.append(status,startReview,retry,full,manageDictionary,fullResults);
 let batch=null;
 const ignoredWords=new Set(), ignoredOccurrences=new Set();
 const findingKey=item=>item.category+'\n'+String(item.word).toLocaleLowerCase(select.value);

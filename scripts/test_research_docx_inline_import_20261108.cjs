@@ -59,7 +59,7 @@ async function runScenario(options={}){
  }};
 }
 (async()=>{
- assert(writer.includes('<script src="./research-docx-import.js" defer></script>'));
+ assert.match(writer,/<script src="\.\/research-docx-import\.js(?:\?v=[^"]+)?" defer><\/script>/);
  assert(writer.includes("else if(action==='import')"));
  assert(writer.includes('window.DDResearchImport.open()'));
  assert(!writer.includes("location.assign('/research/import.html')"));
@@ -97,9 +97,9 @@ async function runScenario(options={}){
  assert.match(failCloud.log.alerts[0],/Synthetic cloud rejection/);
  pass('rejected cloud save cannot navigate or claim success');
 
- const wrong=await runScenario();await wrong.select({name:'bad.txt',size:50});
+ const wrong=await runScenario();await wrong.select({name:'bad.exe',size:50});
  assert.equal(wrong.log.saves,0);assert.equal(wrong.log.uploads.length,0);
- pass('rejects non-DOCX file before any action');
+ pass('rejects unsupported file before any action');
 
  console.log('PASS DOCX IMPORT TOTAL '+count+' safe source/runtime checks, NO live cloud or Netlify.');
 })().catch(e=>{console.error('FAIL DOCX IMPORT',e.stack||e);process.exitCode=1});

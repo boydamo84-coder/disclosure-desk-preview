@@ -42,7 +42,7 @@ async function test(name,fn){try{results.push({name,ok:true,detail:await fn()})}
   });
   await test('Apply spacing retains selection and typing focus',async()=>{
    await q.selectText('First needle');await child.evaluate(()=>getSelection().collapseToEnd());
-   await f.locator('[data-ribbon=home]').click();await f.locator('[data-action=formatting]').click();
+   if(await f.locator('[data-ribbon=home]').getAttribute('aria-expanded')!=='true')await f.locator('[data-ribbon=home]').click();await f.locator('[data-action=formatting]').click();
    const d=f.locator('dialog.wne-word-dialog[open]');
    await d.getByLabel('Line spacing').selectOption('2');
    await d.getByRole('button',{name:'Apply spacing'}).click();

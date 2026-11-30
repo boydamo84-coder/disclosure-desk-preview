@@ -7,7 +7,7 @@ const q=await open({html:'<p>Vary style nominal</p><p>select whole styled word</
 const {f,child,editor}=q;
 const choose=async(text)=>assert(await q.selectText(text));
 const m=f.locator('dialog.wne-word-dialog');
-const tab=key=>f.locator('[data-ribbon="'+key+'"]').click();
+const tab=async key=>{const b=f.locator('[data-ribbon="'+key+'"]');if(await b.getAttribute('aria-expanded')!=='true')await b.click()};
 const tool=key=>f.locator('[data-action="'+key+'"]').click();
 const snapshot=async(label)=>{await q.save();qlog(label,{dom:await editor.innerHTML(),saved:(await child.evaluate(()=>window.WNECloudIntegration.readSavedDocument())).chapters[0].html});};
 try{

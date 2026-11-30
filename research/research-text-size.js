@@ -8,7 +8,7 @@ const editor=document.getElementById('editor');
 const bar=document.querySelector('.formatbar');
 const wholeSize=document.getElementById('size');
 if(!editor||!bar||!wholeSize||document.getElementById('dd-research-selected-size'))return;
-const SIZES=[10,11,12,13,14,15,16,18,20,22,24];
+const SIZES=[10,11,12,13,14,15,16,18,20,22,24,28,32,36,48,64];
 const allowed=new Set(SIZES);
 const blockedTags='figure,table,img,iframe,video,object,svg,form,.dd-comparison-block';
 const blocks=new Set(['P','DIV','LI','H1','H2','H3','H4','H5','H6','BLOCKQUOTE','PRE','TD','TH']);
@@ -21,9 +21,9 @@ control.id='dd-research-selected-size';
 control.title='Select words first, then set the size of only those words';
 control.setAttribute('aria-label','Selected text font size');
 control.append(new Option('Select size…',''));
-for(const size of SIZES)control.append(new Option(size+' px',String(size)));
+for(const size of SIZES)control.append(new Option((size*.75)+' pt ('+size+' px)',String(size)));
 label.append(control);
-wholeSize.insertAdjacentElement('afterend',label);
+bar.querySelector('#redo').after(label);
 const status=document.createElement('span');
 status.id='dd-research-selected-size-status';
 status.setAttribute('role','status');
@@ -58,6 +58,13 @@ function remember(){
  const range=selection.getRangeAt(0);
  if(inEditor(range.startContainer)&&inEditor(range.endContainer)){
   remembered=range.collapsed?null:range.cloneRange();
+  if(document.activeElement!==control){
+   const el=n=>n.nodeType===1?n:n.parentElement;
+   const value=n=>Number(el(n)?.closest('[data-wne-font-size]')?.dataset.wneFontSize||wholeSize.value);
+   const values=new Set([value(range.startContainer),value(range.endContainer)]);
+   if(!range.collapsed){const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode()))if(range.intersectsNode(n)&&n.textContent.trim())values.add(value(n))}
+   control.value=values.size===1&&allowed.has([...values][0])?String([...values][0]):'';
+  }
  }
 }
 editor.addEventListener('pointerup',remember);
@@ -68,7 +75,6 @@ control.addEventListener('pointerdown',remember);
 control.addEventListener('touchstart',remember,{passive:true});
 function apply(){
  const size=Number(control.value);
- control.value='';
  if(!allowed.has(size)){status.textContent='Choose a supported text size.';return false}
  if(editor.contentEditable!=='true'){status.textContent='Open an editable research document first.';return false}
  const selection=window.getSelection();

@@ -49,7 +49,7 @@ function valid(doc){
  if(!doc||doc.version!==2||typeof doc.bookTitle!=='string'||!Array.isArray(doc.chapters)||doc.chapters.length<1||doc.chapters.length>500)return false;
  const ids=new Set;
  for(const c of doc.chapters){if(!c||typeof c.id!=='string'||typeof c.title!=='string'||typeof c.html!=='string'||!c.id||ids.has(c.id))return false;ids.add(c.id)}
- return ids.has(doc.active)&&['Georgia','Arial','Times New Roman','Courier New'].includes(doc.font)&&Number.isInteger(doc.size);
+ return ids.has(doc.active)&&['Georgia','Arial','Times New Roman','Courier New','Calibri','Verdana','Tahoma','Trebuchet MS'].includes(doc.font)&&Number.isInteger(doc.size);
 }
 // Recovery is a separate-copy operation. Verify that the checkpoint can be
 // represented by W.NE without changing any original section HTML or images.
@@ -304,12 +304,15 @@ async function route(input,init){
  const dictionaryKey=(owner)=>'dd-wne-personal-dictionary-v1:'+owner;
  const dictionaryWords=owner=>{try{const words=JSON.parse(localStorage.getItem(dictionaryKey(owner))||'[]');return Array.isArray(words)?words.filter(x=>typeof x==='string').slice(0,2000):[]}catch{return []}};
  if(path==='/api/proofread/dictionary'){
-  if(method!=='POST')return fail('Dictionary changes require POST',405);
+  if(!['GET','POST'].includes(method))return fail('Unsupported dictionary request',405);
   try{
-   const owner=(await user()).id,raw=init?.body||(input instanceof Request?await input.clone().text():null),body=typeof raw==='string'?JSON.parse(raw):raw||{};
+   const owner=(await user()).id;
+   if(method==='GET')return json({ok:true,words:dictionaryWords(owner).sort()});
+   const raw=init?.body||(input instanceof Request?await input.clone().text():null),body=typeof raw==='string'?JSON.parse(raw):raw||{};
    const word=typeof body.word==='string'?body.word.trim().normalize('NFKC').toLowerCase():'';
-   if(body.action!=='add'||!word||word.length>80||!/^[\p{L}\p{M}'’-]+$/u.test(word))return fail('Add a single word up to 80 characters',400);
+   if(!['add','remove'].includes(body.action)||!word||word.length>80||!/^[\p{L}\p{M}'’-]+$/u.test(word))return fail('Add a single word up to 80 characters',400);
    const list=dictionaryWords(owner);
+   if(body.action==='remove'){localStorage.setItem(dictionaryKey(owner),JSON.stringify(list.filter(x=>x!==word)));return json({ok:true});}
    if(!list.includes(word)){if(list.length>=2000)return fail('Personal dictionary is full',400);localStorage.setItem(dictionaryKey(owner),JSON.stringify([...list,word]));}
    return json({ok:true,storage:'this signed-in account on this device'});
   }catch(e){return fail(e.message||'Dictionary could not be saved',400)}

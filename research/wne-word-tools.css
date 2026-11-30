@@ -71,3 +71,12 @@ html[data-theme=dark] :is(#count,#wne-selected-count){color:#e4d5b9}
  html[data-theme] body:not(.tv) #wne-m39-sticky-controls>.mobilebar #mobile-status{display:none!important}
  .wne-save-summary{font-size:10px;padding:2px 6px;gap:5px}
 }
+
+/* A keyboard-operated rectangular selection never modifies the source table. */
+.wne-cell-selection-preview{border-collapse:collapse;max-width:100%;font-size:12px;table-layout:fixed}
+.wne-cell-selection-preview td{border:1px solid #888;padding:5px;overflow-wrap:anywhere}
+.wne-cell-selection-preview td.selected{background:#d5e7ff;color:#102e4c;outline:2px solid #245c9c;outline-offset:-2px}
+#dd-research-selected-size-label{flex:0 0 auto;white-space:nowrap}
+@media(min-width:1100px) and (min-height:650px){
+ body:not(.tv) #wne-m39-sticky-controls>.formatbar{flex-wrap:wrap!important;overflow-x:visible!important}
+}
