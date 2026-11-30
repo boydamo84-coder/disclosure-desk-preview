@@ -196,6 +196,8 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "imageUrl": "https://www.the-express.com/news/science/220577/pastors-secret-ufo-meeting-warn/amp",
+    "imageSource": "Publisher Open Graph image",
     "relatedCoverage": [
       {
         "id": "5040b8300ac3a5d73c41",
@@ -209,9 +211,7 @@
         "imageUrl": "https://cdn-images.the-express.com/img/dynamic/15/1200x630/637772.jpg",
         "imageSource": "Publisher Open Graph image"
       }
-    ],
-    "imageUrl": "https://www.the-express.com/news/science/220577/pastors-secret-ufo-meeting-warn/amp",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "105b4115e7526af970d9",
@@ -222,6 +222,8 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "imageUrl": "https://i.dailymail.com/1s/2026/11/27/19/112771607-0-image-a-23_1795807891902.jpg",
+    "imageSource": "Publisher Open Graph image",
     "relatedCoverage": [
       {
         "id": "e3cfab4fd555319c352a",
@@ -235,9 +237,7 @@
         "imageUrl": "https://i.dailymail.com/1s/2026/11/27/19/112771607-0-image-a-23_1795807891902.jpg",
         "imageSource": "Publisher Open Graph image"
       }
-    ],
-    "imageUrl": "https://i.dailymail.com/1s/2026/11/27/19/112771607-0-image-a-23_1795807891902.jpg",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "bc9fd617f5e4c05fca14",
@@ -402,6 +402,18 @@
     "desc": "Read the source article for details."
   },
   {
+    "id": "e2d8936d85e85324d5af",
+    "headline": "David Shoebridge says the Greens need to stop 'preaching'. He's also not ruling out UFOs",
+    "source": "SBS",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQM2k2WEkzT1hNLUtYWkY1V0VQc3RLYlBiVGJSZFhqSlFWUzhtTVBWakVzYk5tSlpZMm85NURFVkxZSmxONVRvcVZEQTJzcWpncTBHT1VPVjRlMk9kallNa3JFeDFRcGRmdUZKaWtjRWJqS0NhWExTaFctd3g2aWhEZ2t5WEFFV1diaFlKZUFHWDJhTEs3V0w0eFFKQkowX2pM?oc=5",
+    "date": "2026-11-27T06:07:27+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://assets.sbs.com.au/dims4/default/aea655e/2147483647/strip/true/crop/6247x3514+0+185/resize/1280x720!/quality/90/?url=https%3A%2F%2Fsbs-au-brightspot.s3.ap-southeast-2.amazonaws.com%2F8b%2F62%2Ff7e58f2a4373878a460d7515d848%2F20230321001777416365-original.jpg",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
     "id": "b4cb58315a6ba0c799fe",
     "headline": "Pentagon Contractor Planned Bunker to Store 'Retrieved' UFO Hardware and 'Exotic' Biological Samples",
     "source": "Breitbart",
@@ -527,7 +539,9 @@
     "date": "2026-11-26T13:55:32+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://staticprintenglish.theprint.in/wp-content/uploads/2023/07/Astronomy.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "1c4f0717b86f604310ed",
@@ -549,7 +563,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/05/ufo-declassified-flight-01.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "607c3a43fb74a6c7c0e0",
@@ -571,7 +587,9 @@
     "date": "2026-11-26T03:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/11/pentagon-aerial-view-uap-files.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "5bad83e210ff29065146",
@@ -627,7 +645,9 @@
     "date": "2026-11-25T15:13:11+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.bransonglobe.com/post/burlison-names-uap-whistleblower-jake-barber-senior-advisor",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "c3416487a7e5ca605d33",
@@ -689,7 +709,9 @@
     "date": "2026-11-25T06:02:24+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://statico.soapcentral.com/editor/2026/11/e2ce2-17955854538202-1920.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "4484a9523eeb36c1693e",
@@ -699,7 +721,9 @@
     "date": "2026-11-25T06:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.abc27.com/wp-content/uploads/sites/55/2026/11/AP26162586674778.jpg?w=1280",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "aadcaa125f450084fa00",
