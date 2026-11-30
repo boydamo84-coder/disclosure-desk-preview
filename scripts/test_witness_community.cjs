@@ -55,6 +55,6 @@ assert.match(vote,/widget\.dataset\.myVote===String\(value\)\?0:value/);
 assert.match(vote,/\.rpc\('dd_vote_summary'/);
 assert.match(vote,/\.rpc\('dd_vote_set'/);
 assert.match(cfg,/environment:production\?'production':enabled\?'test':'disabled'/,'Only trusted official domains enable public community APIs');
-assert.match(cfg,/researchPublishing:false/,'Publishing private research remains disabled');
+assert.match(cfg,/researchPublishing:production/,'Explicitly selected public snapshots are production-only; private research is not published automatically');
 assert.match(rules,/Community Rules/);
 console.log('PASS: static witness/community API, privacy, rate, map and voting contracts (NOT live RLS acceptance)');

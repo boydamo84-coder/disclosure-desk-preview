@@ -20,6 +20,6 @@ assert.match(robot,/User-agent:\s*\*/);
 assert.match(robot,/Allow:\s*\//);
 assert.match(robot,/Sitemap:\s*https:\/\/uapdisclosuredesk\.com\/sitemap\.xml/);
 assert.match(sitemap,/https:\/\/uapdisclosuredesk\.com\//);
-for(const flag of ['privateChat:enabled','discussions:enabled','profileAvatars:enabled','researchPublishing:false'])
+for(const flag of ['privateChat:enabled','discussions:enabled','profileAvatars:enabled','researchPublishing:production'])
  assert.ok(config.includes(flag),'Unapproved public social flag change: '+flag);
 console.log('PASS: AdSense verification meta and seller record match; source sitemap/crawler entry points present; strict public packaging includes ads.txt, social flags active only on approved hostnames, subject to server access control. LIVE HTTP/GOOGLE REVIEW NOT CHECKED.');

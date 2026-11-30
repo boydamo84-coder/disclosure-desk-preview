@@ -11,7 +11,7 @@ const themeEnabled=themeHtml.includes('id="ddHomeThemeHero" data-media-ready="tr
 const themeAssets=['nightfall','eclipse'].flatMap(n=>['mp4','jpg'].map(e=>'data/'+n+'.'+e));
 assert.deepEqual(paths.filter(p=>themeAssets.includes(p)).sort(),themeEnabled?themeAssets.sort():[],'Theme assets must match the explicit activation gate');
 assert.ok(!names.has('data/orbital.mp4')&&!names.has('data/orbital.jpg'),'Uncleared Orbital must not ship');
-assert.equal(paths.length,(process.env.CONTEXT==='production'?159:160)+(themeEnabled?4:0),'Unexpected public file count');
+assert.equal(paths.length,(process.env.CONTEXT==='production'?162:163)+(themeEnabled?4:0),'Unexpected public file count');
 for(const f of m.files){
  const bytes=fs.readFileSync(path.join(out,f.path));
  assert.equal(bytes.length,f.bytes,f.path);
@@ -22,8 +22,25 @@ for(const f of ['index.html','data/case-dossier-readers.js','assets/site-dock.js
  'research/research-site-nav.js','research/google-drive.js','research/google-drive-config.js',
  'research/vendor-jszip-3.10.1.js','research/vendor-docx-9.5.1.js','research/vendor-dompurify-3.4.17.js','research/vendor-mammoth-1.12.3.js','research/docx-import-worker.js',
  'assets/community-polish.css','assets/media-submissions.js','assets/community-test-config.js','assets/profile-private-chat.js',
- 'assets/community-discussions.js','assets/host-recommendations.js','assets/page-help.js','assets/evidence-dna.js','assets/person-case-links.js','assets/people-directory.js','data/public-people-directory.json','data/evidence-dna-claim-drafts.json','data/public-person-case-links.json','data/approved-live-events.json','data/historical-news-archive.json'])
+ 'assets/community-discussions.js','assets/community-article.js','assets/community-research.js','research/community-article-publish.js','assets/host-recommendations.js','assets/page-help.js','assets/evidence-dna.js','assets/person-case-links.js','assets/people-directory.js','data/public-people-directory.json','data/evidence-dna-claim-drafts.json','data/public-person-case-links.json','data/approved-live-events.json','data/historical-news-archive.json'])
  assert.ok(names.has(f),'Required site dependency missing: '+f);
+// Owner-approved text-only pilot. All five runtime gates must be production-only; previews and loopback stay disabled.
+assert.ok(!names.has('research/community-publication-preview.js'),'Local publication fixture must not ship');
+const communityCfg=fs.readFileSync(path.join(out,'assets/community-test-config.js'),'utf8');
+for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools']){
+ const entries=[...communityCfg.matchAll(new RegExp('\\b'+flag+'\\s*:\\s*([^,}\\n]+)','g'))];
+ assert.equal(entries.length,1,'Expected exactly one feature flag: '+flag);
+ assert.equal(entries[0][1].trim().split('//')[0].trim(),'production','Unapproved community flag: '+flag);
+}
+const vm=require('node:vm');
+for(const host of ['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app','deploy-preview-1--uap-disclosure-desk.netlify.app','localhost','127.0.0.1','example.invalid','uapdisclosuredesk.com.evil.invalid']){
+ const window={};vm.runInNewContext(communityCfg,{window,location:{hostname:host}},{timeout:1000});
+ const live=['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app'].includes(host);
+ for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools'])
+  assert.equal(window.DD_COMMUNITY_FEATURES[flag],live,host+' '+flag);
+ assert.notEqual(window.DD_COMMUNITY_FEATURES.researchPdfPreview,true,'No file upload in public config');
+}
+assert.doesNotMatch(fs.readFileSync(path.join(out,'research/wne.html'),'utf8'),/community-publication-preview\.js/);
 // R3 public route is an explicit, allowlisted browser interface, never a
 // server-side engine, SQL schema, private profile, file export or account data.
 for(const f of ['research/r3-lab/index.html','research/r3-lab/hypothesis-ui.js',

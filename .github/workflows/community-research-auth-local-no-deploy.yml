@@ -1,0 +1,166 @@
+name: Community Research genuine local Auth smoke (no deploy)
+on:
+  push:
+    branches: [feature/community-research-20261126, feature/community-html-publishing-20261129]
+    paths:
+      - '.github/workflows/community-research-auth-local-no-deploy.yml'
+      - 'scripts/test_community_research_auth_local.cjs'
+      - 'scripts/test_community_article_android_local.cjs'
+      - 'docs/community-research/android-local-qa/**'
+      - 'docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql'
+      - 'supabase/migrations/20261130000534_dd_cr2_structured_research_pilot.sql'
+      - 'research/community-publication-preview.js'
+      - 'assets/community-article.js'
+      - 'research/community-article-publish.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  local-auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: supabase/setup-cli@689adcfb80d947100a1eab127289b97d1fb07b13 # reviewed v3.2.0
+        with:
+          version: '2.84.2'
+      - name: Initialise only an ephemeral unlinked local project
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v docker
+          command -v psql
+          supabase --version
+          supabase init --help
+          supabase start --help
+          supabase status --help
+          mkdir -p "$RUNNER_TEMP/dd-cr-local-auth"
+          cd "$RUNNER_TEMP/dd-cr-local-auth"
+          supabase init
+          python3 - <<'PY'
+          import pathlib, tomllib
+          p=pathlib.Path("supabase/config.toml")
+          s=p.read_text()
+          assert s.count("enable_anonymous_sign_ins = false")==1
+          s=s.replace("enable_anonymous_sign_ins = false","enable_anonymous_sign_ins = true")
+          p.write_text(s)
+          c=tomllib.loads(s)
+          assert c["api"]["port"] == 54321
+          assert c["db"]["port"] == 54322
+          assert c["auth"]["email"]["enable_confirmations"] is False
+          assert c["auth"]["enable_anonymous_sign_ins"] is True
+          assert c["api"]["schemas"] == ["public", "graphql_public"]
+          PY
+          # No link, migration push, project ID, access token or remote endpoint.
+          supabase start > "$RUNNER_TEMP/dd-cr-start.log" 2>&1 || { tail -40 "$RUNNER_TEMP/dd-cr-start.log"; exit 1; }
+          umask 077
+          supabase status -o json > "$RUNNER_TEMP/dd-cr-local-status.json"
+      - name: Install pinned browser QA runner
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+      - name: Verify genuine local Auth, draft submission boundaries and W.NE preview UI
+        run: node scripts/test_community_research_auth_local.cjs "$RUNNER_TEMP/dd-cr-local-status.json"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+      - name: Build disposable Android WebView QA harness (not the release APK)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk_root="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          sdkmanager="$sdk_root/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$sdkmanager" ]; then
+            sdkmanager=$(find "$sdk_root/cmdline-tools" -path '*/bin/sdkmanager' -type f -print -quit)
+          fi
+          test -n "$sdkmanager" && test -x "$sdkmanager"
+          test -x "$(dirname "$sdkmanager")/avdmanager"
+          echo "ANDROID_HOME=$sdk_root" >> "$GITHUB_ENV"
+          echo "$(dirname "$sdkmanager")" >> "$GITHUB_PATH"
+          echo "$sdk_root/platform-tools" >> "$GITHUB_PATH"
+          "$sdkmanager" --sdk_root="$sdk_root" "platforms;android-35" "build-tools;35.0.0" "platform-tools" "emulator" "system-images;android-35;google_apis;x86_64"
+          export ANDROID_HOME="$sdk_root"
+          gradle --no-daemon -p docs/community-research/android-local-qa :app:assembleDebug
+      - name: Verify actual Android WebView publication against disposable Auth/API
+        shell: bash
+        run: |
+          set -euo pipefail
+          # GitHub-hosted Linux KVM only. No physical device, production app or remote backend.
+          test -c /dev/kvm
+          sudo chmod 666 /dev/kvm
+          # Latest emulator links PulseAudio even with -no-audio on the hosted runner.
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libpulse0
+          qemu="$ANDROID_HOME/emulator/qemu/linux-x86_64/qemu-system-x86_64"
+          # The emulator launcher supplies its own bundled Qt/Android libraries.
+          # Bare qemu ldd cannot resolve those until the launcher's library path is set.
+          ldd "$qemu" | tee "$RUNNER_TEMP/dd-cr-emulator-libs.log" || true
+          # The launcher version and acceleration checks are the real preflight.
+          emulator="$ANDROID_HOME/emulator/emulator"
+          "$emulator" -version
+          "$emulator" -accel-check
+          df -h "$HOME" "$RUNNER_TEMP" "$ANDROID_HOME"
+          # A clean GitHub-hosted job may have unused cached Docker layers.
+          # Prune unused images only on this ephemeral runner; keep all local services/data.
+          available=$(df -Pk "$HOME" | awk 'NR==2 {print $4}')
+          if [ "$available" -lt 8388608 ]; then
+            docker image prune -a -f
+            df -h "$HOME"
+          fi
+          test "$(df -Pk "$HOME" | awk 'NR==2 {print $4}')" -ge 5242880
+          # Align current and legacy Android tool configuration paths. The hosted
+          # avdmanager previously created a device outside the emulator's search path.
+          export ANDROID_SDK_HOME="$RUNNER_TEMP/dd-cr-android"
+          export ANDROID_USER_HOME="$ANDROID_SDK_HOME/.android"
+          export ANDROID_EMULATOR_HOME="$ANDROID_USER_HOME"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
+          echo no | avdmanager create avd --force --name dd_isolated_qa --package "system-images;android-35;google_apis;x86_64" --device pixel_6 --path "$ANDROID_AVD_HOME/dd_isolated_qa.avd"
+          test -s "$ANDROID_AVD_HOME/dd_isolated_qa.ini"
+          test -s "$ANDROID_AVD_HOME/dd_isolated_qa.avd/config.ini"
+          "$emulator" -list-avds | tee "$RUNNER_TEMP/dd-cr-avds.txt"
+          grep -Fx dd_isolated_qa "$RUNNER_TEMP/dd-cr-avds.txt"
+          adb start-server
+          "$emulator" -avd dd_isolated_qa -port 5554 -accel on -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader -cores 2 -memory 2048 > "$RUNNER_TEMP/dd-cr-emulator.log" 2>&1 &
+          emu=$!
+          cleanup_emulator() {
+            status=$?
+            if [ "$status" -ne 0 ]; then
+              echo "Emulator diagnostics (no application/Auth payloads):"
+              tail -100 "$RUNNER_TEMP/dd-cr-emulator.log" || true
+              adb devices || true
+              df -h "$HOME" || true
+            fi
+            adb emu kill || true
+            kill "$emu" 2>/dev/null || true
+          }
+          trap cleanup_emulator EXIT
+          # Fail immediately if emulator crashes; never mislabel boot failure as UI failure.
+          for i in $(seq 1 150); do
+            kill -0 "$emu" || { echo "Emulator exited before boot"; exit 1; }
+            if [ "$(timeout 5 adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r' || true)" = 1 ]; then break; fi
+            sleep 2
+          done
+          test "$(timeout 5 adb -s emulator-5554 shell getprop sys.boot_completed | tr -d '\r')" = 1
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+          node scripts/test_community_article_android_local.cjs "$RUNNER_TEMP/dd-cr-local-status.json"
+      - name: Stop disposable local services
+        if: always()
+        shell: bash
+        run: |
+          if [ -d "$RUNNER_TEMP/dd-cr-local-auth/supabase" ]; then
+            cd "$RUNNER_TEMP/dd-cr-local-auth"
+            supabase stop --help
+            supabase stop --no-backup
+          fi
+          rm -f "$RUNNER_TEMP/dd-cr-local-status.json" "$RUNNER_TEMP/dd-cr-start.log"

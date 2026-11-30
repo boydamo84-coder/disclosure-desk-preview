@@ -24,6 +24,10 @@ window.DD_COMMUNITY_FEATURES=Object.freeze({
  whoEvidenceBallots:false, // M70: claim ratings closed, no voting runtime bundled
  discussionHosts:enabled, // Approved 14-day automated hosts trial; database scheduler and pause gate control posting
  hostRecommendations:enabled, // Read-only topic matches, never community vote writes
- researchPublishing:false
+ researchPublishing:production,
+ researchEngagement:production,
+ researchModeration:production,
+ researchAuthorTools:production,
+ researchArticlePublishing:production // Owner-approved structured article pilot; official production hosts only
 });
 })();
