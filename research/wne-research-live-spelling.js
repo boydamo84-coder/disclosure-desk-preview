@@ -4,6 +4,8 @@
  */
 (()=>{'use strict';
 const editor=document.getElementById('editor');
+const bridge=window.WNEWordDocument;
+const manuscript=bridge.current;
 const select=document.getElementById('wne-language');
 const toggle=document.getElementById('wne-spellcheck');
 const panel=document.getElementById('wne-spell-panel');
@@ -12,7 +14,7 @@ const options=document.getElementById('wne-spell-choices');
 const add=document.getElementById('wne-spell-add');
 const dismiss=document.getElementById('wne-spell-dismiss');
 const bar=document.getElementById('wne-language-bar');
-if(!editor||!select||!toggle||!panel||!bar)return;
+if(!editor||!select||!toggle||!panel||!bar||document.documentElement.dataset.wneOffline==='true')return;
 const supportsHighlight=Boolean(window.CSS&&CSS.highlights&&window.Highlight&&window.Range);
 const status=document.createElement('span');status.id='wne-spell-status';status.setAttribute('role','status');
 const retry=document.createElement('button');retry.type='button';retry.textContent='↻ Recheck writing';
@@ -36,12 +38,27 @@ const next=reviewButton('wne-spell-review-next','›','Next writing finding');
 retry.id='wne-spell-review-retry';retry.textContent='↻ Recheck';
 review.append(previous,reviewPosition,next);
 panel.insertBefore(review,options);
-bar.append(status,retry);
+const full=document.createElement('button');
+full.type='button';full.id='wne-spell-full';full.textContent='Check entire document';
+const startReview=document.createElement('button');
+startReview.type='button';startReview.id='wne-spell-start-review';startReview.textContent='Start review';
+startReview.onclick=()=>{if(matches.length){jumpReview(1);panel.querySelector('button:not([disabled])')?.focus()}else scanDocument(false,true)};
+const fullResults=document.createElement('div');fullResults.id='wne-spell-full-results';fullResults.setAttribute('aria-live','polite');
+const ignoreOnce=reviewButton('wne-spell-ignore-once','Ignore once','Ignore this occurrence');
+const ignoreAll=reviewButton('wne-spell-ignore-all','Ignore all','Ignore matching findings in this document session');
+dismiss.before(ignoreOnce,ignoreAll);
+bar.append(status,startReview,retry,full,fullResults);
+let batch=null;
+const ignoredWords=new Set(), ignoredOccurrences=new Set();
+const findingKey=item=>item.category+'\n'+String(item.word).toLocaleLowerCase(select.value);
+const occurrenceKey=(item,part)=>part+'\n'+item.start+'\n'+findingKey(item);
+
 let matches=[],timer=0,generation=0,selected=null,requestActive=false,serviceUnavailable=false,activeReviewIndex=-1;
 function statusMessage(message){status.textContent=message;}
 function enabled(){return toggle.checked && ['en-GB','en-US'].includes(select.value) && editor.getAttribute('contenteditable')==='true';}
 function updateReview(){
- const ready=matches.length>0&&enabled()&&supportsHighlight;
+ const ready=matches.length>0&&enabled();
+ ignoreOnce.disabled=!selected;ignoreAll.disabled=!selected;
  previous.disabled=!ready;next.disabled=!ready;
  const active=activeReviewIndex>=0&&activeReviewIndex<matches.length;
  reviewPosition.textContent=!ready?'No findings'
@@ -67,7 +84,7 @@ function nodes(){const list=[],walker=document.createTreeWalker(editor,NodeFilte
 // Build a *read-only* spelling snapshot that includes these visible line breaks.
 // Track each text node's virtual and original UTF-16 offsets, so no extra
 // newlines are ever inserted into the manuscript or into the correction range.
-function spellingSnapshot(){
+function spellingSnapshot(root=editor){
   let text='',rawPosition=0;const spans=[];
   const block=/^(?:DIV|P|LI|UL|OL|BLOCKQUOTE|H[1-6]|PRE|SECTION|ARTICLE|TABLE|TR|TD)$/;
   function lineBreak(){if(text.length&&!text.endsWith('\n'))text+='\n';}
@@ -80,13 +97,13 @@ function spellingSnapshot(){
     }
     if(node.nodeType!==Node.ELEMENT_NODE)return;
     if(node.tagName==='BR'){lineBreak();return;}
-    const isBlock=node!==editor&&block.test(node.tagName);
+    const isBlock=node!==root&&block.test(node.tagName);
     if(isBlock)lineBreak();
     for(const child of node.childNodes)walk(child);
     if(isBlock)lineBreak();
   }
-  for(const child of editor.childNodes)walk(child);
-  return {text,raw:editor.textContent||'',spans};
+  for(const child of root.childNodes)walk(child);
+  return {text,raw:root.textContent||'',spans};
 }
 function mapSpellingMatch(item,snapshot){
   const a=snapshot.spans.find(s=>item.start>=s.vStart&&item.start<s.vEnd);
@@ -105,45 +122,115 @@ function paint(snapshot,items){clearHighlights();if(!enabled()||editor.textConte
   for(const item of items){if(!Number.isInteger(item.start)||!Number.isInteger(item.end)||item.start<0||item.end<=item.start||item.end>snapshot.text.length)continue;
     if(snapshot.text.slice(item.start,item.end)!==item.word)continue;
     const mapped=mapSpellingMatch(item,snapshot);
-    if(!mapped)continue;
+    if(!mapped||ignoredWords.has(findingKey(mapped))||ignoredOccurrences.has(occurrenceKey(mapped,manuscript()?.active)))continue;
     const r=makeRange(mapped.start,mapped.end,all);if(!r||r.toString()!==mapped.word)continue;
     const category=['Spelling','Grammar','Punctuation','Style'].includes(mapped.category)?mapped.category:'Spelling';
     valid.push({...mapped,category});ranges[category==='Style'?'Grammar':category].push(r);
   }
   matches=valid;
   if(supportsHighlight){
-    if(ranges.Spelling.length)CSS.highlights.set('wne-spelling',new Highlight(...ranges.Spelling));
-    if(ranges.Grammar.length)CSS.highlights.set('wne-grammar',new Highlight(...ranges.Grammar));
-    if(ranges.Punctuation.length)CSS.highlights.set('wne-punctuation',new Highlight(...ranges.Punctuation));
+    if(ranges.Spelling.length)CSS.highlights.set('wne-spelling',makeHighlight(ranges.Spelling));
+    if(ranges.Grammar.length)CSS.highlights.set('wne-grammar',makeHighlight(ranges.Grammar));
+    if(ranges.Punctuation.length)CSS.highlights.set('wne-punctuation',makeHighlight(ranges.Punctuation));
   }
   statusMessage(`${matches.filter(m=>m.category==='Spelling').length} spelling · ${matches.filter(m=>m.category==='Grammar').length} grammar · ${matches.filter(m=>m.category==='Punctuation').length} punctuation · ${matches.filter(m=>m.category==='Style').length} style`);
   updateReview();
 }
+function makeHighlight(ranges){const highlight=new Highlight();for(const range of ranges)highlight.add(range);return highlight;}
 function schedule(ms=700,retain=false){clearTimeout(timer);generation++;if(!retain)clearHighlights();hidePanel();
   if(!toggle.checked){statusMessage('Spellcheck off');return;}
   if(!['en-GB','en-US'].includes(select.value)){statusMessage('Browser dictionary for this language');return;}
-  if(!supportsHighlight){statusMessage('Coloured underlines unsupported in this browser; native spelling remains enabled');return;}
+  if(batch)return;
   if(serviceUnavailable){statusMessage('LanguageTool not ready — tap ↻ Check spelling');return;}
   if(editor.getAttribute('contenteditable')!=='true'){statusMessage('Waiting for Writer to unlock');return;}
   const snapshot=spellingSnapshot();if(snapshot.text.length<2){statusMessage('Ready · checks as you type');return;}
+  if(snapshot.text.length>4000){statusMessage('Long section · choose Recheck or Check entire document');return;}
   const gen=generation;const language=select.value;
   timer=setTimeout(()=>scan(snapshot,language,gen,retain),ms);
 }
-async function scan(snapshot,language,gen,retain){
-  // Keep background typing snappy. Do not spam multiple LanguageTool calls.
-  if(requestActive){if(gen===generation)schedule(300,retain);return;}
-  requestActive=true;statusMessage('Checking writing securely…');
-  const limited=snapshot.text.slice(0,4000);
-  try{
-    const response=await fetch('/api/writer/live-spelling',{method:'POST',credentials:'same-origin',cache:'no-store',
-       headers:{'Content-Type':'application/json'},body:JSON.stringify({text:limited,language})});
-    const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'Spelling service unavailable');
-    if(gen!==generation||!enabled()||editor.textContent!==snapshot.raw||spellingSnapshot().text!==snapshot.text||select.value!==language)return;
-    paint(snapshot,result.matches||[]);
-    if(snapshot.text.length>4000)statusMessage(`${matches.length} findings · first 4,000 characters checked`);
-  }catch(err){if(gen!==generation)return;
-    serviceUnavailable=true;clearHighlights();statusMessage('LanguageTool unavailable · tap ↻ to retry');
-  }finally{requestActive=false;}
+async function check(text,language){
+ const response=await fetch('/api/writer/live-spelling',{method:'POST',credentials:'same-origin',cache:'no-store',
+  headers:{'Content-Type':'application/json'},body:JSON.stringify({text,language})});
+ const result=await response.json();
+ if(!response.ok||!result.ok)throw Error(result.error||'Spelling service unavailable');
+ return Array.isArray(result.matches)?result.matches:[];
+}
+async function scan(snapshot,language,ticket,retain){
+ if(requestActive||batch){if(!batch&&ticket===generation)schedule(300,retain);return;}
+ requestActive=true;statusMessage('Checking writing…');
+ try{
+  const found=await check(snapshot.text,language);
+  if(ticket===generation&&enabled()&&select.value===language&&spellingSnapshot().text===snapshot.text)paint(snapshot,found);
+ }catch{
+  if(ticket!==generation)return;
+  serviceUnavailable=true;clearHighlights();statusMessage('LanguageTool unavailable · tap Recheck to retry');
+ }finally{requestActive=false;}
+}
+function* chunks(text){
+ let start=0;
+ while(start<text.length){
+  let end=Math.min(text.length,start+3900);
+  if(end<text.length){
+   const tail=text.slice(start+2900,end);
+   const boundary=Math.max(tail.lastIndexOf('\n'),tail.lastIndexOf('. '),tail.lastIndexOf(' '));
+   if(boundary>=0)end=start+2900+boundary+1;
+   else if(/[\uDC00-\uDFFF]/.test(text[end]))end--;
+  }
+  yield {start,text:text.slice(start,end)};
+  start=end;
+ }
+}
+async function scanDocument(all,openFirst=false){
+ if(batch){batch.cancelled=true;return}
+ if(!enabled()||!manuscript())return;
+ clearTimeout(timer);generation++;hidePanel();
+ const run={owner:manuscript(),language:select.value,cancelled:false};batch=run;
+ const doc=manuscript();
+ const scope=all?doc.chapters.slice():doc.chapters.filter(part=>part.id===doc.active);
+ const activeId=doc.active,activeHTML=editor.innerHTML;
+ full.textContent='Cancel check';retry.disabled=true;
+ fullResults.replaceChildren();
+ serviceUnavailable=false;
+ let complete=0, requests=0;
+ try{
+  while(requestActive&&!run.cancelled)await new Promise(resolve=>setTimeout(resolve,150));
+  for(const part of scope){
+   if(run.cancelled||!enabled()||manuscript()!==run.owner||select.value!==run.language)break;
+   const holder=document.createElement('div');
+   holder.innerHTML=part.id===activeId?activeHTML:part.html;
+   const snapshot=spellingSnapshot(holder), found=[];
+   for(const chunk of chunks(snapshot.text)){
+    // One request at a time, staying within common LanguageTool free-tier limits.
+    if(requests++)await new Promise(resolve=>setTimeout(resolve,3500));
+    if(run.cancelled||!enabled()||manuscript()!==run.owner||select.value!==run.language)break;
+    statusMessage('Checking '+part.title+' · '+complete+' of '+scope.length+' sections complete');
+    const response=await check(chunk.text,run.language);
+    for(const item of response)if(Number.isInteger(item.start)&&Number.isInteger(item.end)&&
+      item.start>=0&&item.end>item.start&&item.end<=chunk.text.length)
+     found.push({...item,start:item.start+chunk.start,end:item.end+chunk.start});
+   }
+   if(run.cancelled||manuscript()!==run.owner||!enabled()||select.value!==run.language)break;
+   complete++;
+   if(manuscript().active===part.id && spellingSnapshot().text===snapshot.text)paint(snapshot,found);
+   if(all&&found.length){
+    const button=document.createElement('button');button.type='button';button.textContent=part.title+' · '+found.length;
+    button.onclick=async()=>{
+     if(manuscript()!==run.owner||select.value!==run.language)return;
+     if(manuscript().active!==part.id)await bridge.switchSection(part.id);
+     if(manuscript().active!==part.id||spellingSnapshot().text!==snapshot.text){
+      statusMessage('Section changed · recheck it to refresh suggestions');
+      return;
+     }
+     clearTimeout(timer);generation++;paint(snapshot,found);jumpReview(1);
+    };
+    fullResults.append(button);
+   }
+  }
+  if(openFirst&&matches.length){jumpReview(1);panel.querySelector('button:not([disabled])')?.focus()}
+  statusMessage(complete===scope.length?'Checked '+complete+' of '+scope.length+' sections':'Stopped after '+complete+' of '+scope.length+' sections');
+ }catch{
+  statusMessage('Checking stopped after '+complete+' of '+scope.length+' sections · service unavailable, retry later');
+ }finally{batch=null;full.textContent='Check entire document';retry.disabled=false;}
 }
 function caretAtPoint(x,y){
   try{
@@ -171,11 +258,12 @@ function show(item,jump=false){
   const explanation=panel.querySelector('p');if(explanation)explanation.textContent=item.message||'Suggestions from LanguageTool. Nothing changes without your approval.';
   for(const replacement of item.suggestions||[]){const btn=document.createElement('button');btn.type='button';btn.className='wne-spell-suggestion';btn.textContent=replacement;
     btn.addEventListener('click',()=>replace(item,replacement));options.append(btn);}
+  add.hidden=item.category!=='Spelling';
   if(!options.childElementCount){const p=document.createElement('span');p.textContent='No suggested replacement; edit the word manually.';options.append(p);}
   panel.hidden=false;updateReview();
 }
 function jumpReview(direction){
- if(!enabled()||!supportsHighlight||!matches.length)return;
+ if(!enabled()||!matches.length)return;
  const index=activeReviewIndex<0?(direction>0?0:matches.length-1)
   :(activeReviewIndex+direction+matches.length)%matches.length;
  show(matches[index],true);
@@ -213,7 +301,7 @@ function retainOtherHighlights(item,replacement,before){
 
   matches=kept;activeReviewIndex=-1;updateReview();
   for(const [category,key] of [['Spelling','wne-spelling'],['Grammar','wne-grammar'],['Punctuation','wne-punctuation']]){
-    if(ranges[category].length)CSS.highlights.set(key,new Highlight(...ranges[category]));
+    if(ranges[category].length)CSS.highlights.set(key,makeHighlight(ranges[category]));
     else CSS.highlights.delete(key);
   }
   return true;
@@ -244,6 +332,7 @@ function replace(item,replacement){
 
   lastText=editor.textContent||'';
   const retained=retainOtherHighlights(item,replacement,before);
+  if(retained&&matches.length){show(matches.find(match=>match.start>=item.start)||matches[0],true);return;}
   schedule(150,retained);
 }
 editor.addEventListener('click',(event)=>{
@@ -252,12 +341,37 @@ editor.addEventListener('click',(event)=>{
   const choice=matches.find(m=>pos>=m.start&&pos<=m.end);
   if(choice)show(choice);else hidePanel();
 });
-editor.addEventListener('input',()=>{if(!wneCorrecting)schedule(700)});
+editor.addEventListener('input',()=>{ignoredOccurrences.clear();if(!wneCorrecting)schedule(700)});
 editor.addEventListener('compositionstart',()=>{clearTimeout(timer);generation++;clearHighlights();hidePanel()});
 editor.addEventListener('compositionend',()=>schedule(850));
-select.addEventListener('change',()=>{serviceUnavailable=false;schedule(400)});
+select.addEventListener('change',()=>{if(batch)batch.cancelled=true;fullResults.replaceChildren();serviceUnavailable=false;schedule(400)});
 toggle.addEventListener('change',()=>{serviceUnavailable=false;schedule(400)});
-retry.addEventListener('click',()=>{serviceUnavailable=false;schedule(0)});
+retry.addEventListener('click',()=>scanDocument(false));
+full.addEventListener('click',()=>scanDocument(true));
+document.addEventListener('keydown',event=>{
+ if(event.key!=='F7'||!enabled())return;
+ event.preventDefault();
+ document.querySelector('[data-ribbon="review"]')?.click();
+ if(settingsToggle?.getAttribute('aria-expanded')==='false')settingsToggle.click();
+ startReview.click();
+});
+function ignore(everywhere){
+ if(!selected)return;
+ if(everywhere)ignoredWords.add(findingKey(selected));
+ else ignoredOccurrences.add(occurrenceKey(selected,manuscript()?.active));
+ const old=activeReviewIndex, snapshot=spellingSnapshot(), current=matches;
+ const byRaw=(pos,end)=>snapshot.spans.find(span=>end?pos>span.rStart&&pos<=span.rEnd:pos>=span.rStart&&pos<span.rEnd);
+ const rawMatches=current.flatMap(item=>{
+  const a=byRaw(item.start,false),b=byRaw(item.end,true);
+  return a&&b?[{...item,start:a.vStart+item.start-a.rStart,end:b.vStart+item.end-b.rStart}]:[];
+ });
+ hidePanel();paint(snapshot,rawMatches);
+ if(matches.length)show(matches[Math.min(old,matches.length-1)],true);
+}
+ignoreOnce.addEventListener('click',()=>ignore(false));
+ignoreAll.addEventListener('click',()=>ignore(true));
+window.addEventListener('dd-wne-account-changed',()=>{if(batch)batch.cancelled=true;ignoredWords.clear();ignoredOccurrences.clear();fullResults.replaceChildren()});
+
 dismiss.addEventListener('click',hidePanel);
 add.addEventListener('click',async()=>{
   const item=selected;if(!item)return;
@@ -265,7 +379,7 @@ add.addEventListener('click',async()=>{
     const response=await fetch('/api/proofread/dictionary',{method:'POST',credentials:'same-origin',
       headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'add',word:item.word})});
     const payload=await response.json();if(!response.ok||!payload.ok)throw Error(payload.error||'Dictionary not saved');
-    hidePanel();serviceUnavailable=false;schedule(100);statusMessage(`Added “${item.word}” to personal dictionary`);
+    if(batch)batch.cancelled=true;fullResults.replaceChildren();hidePanel();serviceUnavailable=false;schedule(100);statusMessage(`Added “${item.word}” to personal dictionary on this device · recheck entire document for updated results`);
   }catch(err){statusMessage(err.message||'Dictionary error');}
 });
 // Switching chapters replaces editor contents outside input events.

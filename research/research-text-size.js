@@ -83,45 +83,28 @@ function apply(){
   return false;
  }
  try{
-  // Native insertHTML participates in the browser's Undo/Redo history, unlike
-  // Range.extractContents()+Range.insertNode() which silently bypasses Undo.
-  // Serialize only a minimal safe inline subset; never inject untrusted raw HTML.
-  const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')
-   .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
-  const inlineTags=new Set(['b','strong','i','em','u','s','strike','sub','sup','code','mark','small']);
-  function inlineHtml(node){
-   if(node.nodeType===3)return esc(node.nodeValue||'');
-   if(node.nodeType!==1&&node.nodeType!==11)return '';
-   const tag=node.nodeType===1?node.tagName.toLowerCase():'';
-   if(tag==='br')return '<br>';
-   const content=Array.from(node.childNodes||[]).map(inlineHtml).join('');
-   if(inlineTags.has(tag))return '<'+tag+'>'+content+'</'+tag+'>';
-   if(tag==='span'){
-    const existing=node.getAttribute('data-wne-font-size')||'';
-    return allowed.has(Number(existing))&&existing.trim()!==''
-     ?'<span data-wne-font-size="'+esc(existing)+'">'+content+'</span>':content;
-   }
-   if(tag==='a'){
-    const href=node.getAttribute('href')||'';
-    return /^https:\/\/[^<>"']+$/i.test(href)&&href.length<=1000
-     ?'<a href="'+esc(href)+'">'+content+'</a>':content;
-   }
-   return content;
+  // Native insertHTML can move font-size onto a <b> ancestor; the
+  // allowlisted save sanitizer then drops that size. Apply the exact Range
+  // on a detached section instead, preserving all surrounding emphasis.
+  const pathTo=node=>{const path=[];for(let n=node;n!==editor;n=n.parentNode){if(!n.parentNode)throw Error('Selection changed');path.unshift(Array.from(n.parentNode.childNodes).indexOf(n));}return path;};
+  const copy=editor.cloneNode(true);
+  const at=path=>path.reduce((node,index)=>node.childNodes[index],copy);
+  const target=document.createRange();
+  target.setStart(at(pathTo(range.startContainer)),range.startOffset);
+  target.setEnd(at(pathTo(range.endContainer)),range.endOffset);
+  const selected=document.createElement('span');
+  selected.dataset.wneFontSize=String(size);
+  selected.append(target.extractContents());
+  for(const nested of selected.querySelectorAll('[data-wne-font-size],span,font')){
+   nested.removeAttribute('data-wne-font-size');
+   nested.style.removeProperty('font-size');
+   if(nested.tagName==='FONT')nested.removeAttribute('size');
   }
-  const markup='<span data-wne-font-size="'+size+'">'+inlineHtml(range.cloneContents())+'</span>';
-  if(markup.length>250000)throw Error('Selected text is too large to format at once.');
+  if(selected.outerHTML.length>250000)throw Error('Selected text is too large to format at once.');
+  target.insertNode(selected);
+  if(!window.WNEWordTools?.replaceSection)throw Error('Undoable formatting tools are not ready.');
+  window.WNEWordTools.replaceSection(copy);
   editor.focus({preventScroll:true});
-  const current=window.getSelection();
-  current.removeAllRanges();current.addRange(range);
-  let inputFired=false;
-  const onInput=()=>{inputFired=true};
-  editor.addEventListener('input',onInput,{once:true});
-  const applied=typeof document.execCommand==='function'&&document.execCommand('insertHTML',false,markup);
-  editor.removeEventListener('input',onInput);
-  if(!applied)throw Error('Undoable inline formatting is unavailable in this browser.');
-  // Browser-native commands normally dispatch input, but keep W.NE autosave
-  // wired in engines where insertion succeeds without an input notification.
-  if(!inputFired)editor.dispatchEvent(new Event('input',{bubbles:true}));
   remembered=null;
   status.textContent='Selected text set to '+size+' px · Undo is available · saving.';
   return true;

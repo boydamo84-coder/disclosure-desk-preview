@@ -7,12 +7,12 @@ const MAX=14*1024*1024;
 let busy=false;
 const input=document.createElement('input');
 input.type='file';input.id='dd-research-docx-file';
-input.accept='.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document';
-input.hidden=true;input.setAttribute('aria-label','Choose a Word DOCX to import as a new research document');
+input.accept='.docx,.txt,.rtf,.odt';
+input.hidden=true;input.setAttribute('aria-label','Choose a document to import as a new research document');
 document.body.appendChild(input);
 function fail(message){
- const messageText='Word import not completed: '+String(message||'Unknown error').slice(0,230)+
-  '\nYour existing document and original Word file were not replaced.';
+ const messageText='Document import not completed: '+String(message||'Unknown error').slice(0,230)+
+  '\nYour existing document and original file were not replaced.';
  const notice=document.getElementById('toast');
  if(notice){notice.textContent=messageText;notice.classList.remove('hidden')}
  if(window.WNEDialogs?.notice)void window.WNEDialogs.notice(messageText,{title:'Word import'});else window.alert(messageText);
@@ -31,13 +31,13 @@ function valid(documentData){
 }
 async function confirmImport(title,chapters,warnings){
  const dialog=document.createElement('dialog');dialog.className='dd-m34-dialog';
- dialog.setAttribute('aria-label','Review Word import');
- const h=document.createElement('h2');h.textContent='Import Word document';
+ dialog.setAttribute('aria-label','Review document import');
+ const h=document.createElement('h2');h.textContent='Import document';
  const body=document.createElement('p');body.textContent='Create a separate private research document: '+title;
- const detail=document.createElement('p');detail.textContent=chapters+' section(s) will be imported. Your open report and original DOCX will stay unchanged.';
+ const detail=document.createElement('p');detail.textContent=chapters+' section(s) will be imported. Your open report and original file will stay unchanged.';
  const warn=document.createElement('p');warn.textContent=warnings
-  ?warnings+' Word formatting warning(s). Please review the new copy after import.'
-  :'The original Word document remains on your device.';
+  ?warnings+' formatting warning(s). Please review the new copy after import.'
+  :'The original document remains on your device.';
  const feedback=document.createElement('p');feedback.textContent='The import will be saved to your cloud library only after you confirm.';
  const menu=document.createElement('menu');
  const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Cancel';
@@ -55,8 +55,8 @@ async function importFile(file){
  if(busy)return;
  busy=true;
  try{
-  if(!file||!/\.docx$/i.test(file.name)||file.size<=0||file.size>MAX)
-   throw Error('Choose a Word DOCX file smaller than 14 MB.');
+  if(!file||!/\.(?:docx|txt|rtf|odt)$/i.test(file.name)||file.size<=0||file.size>MAX)
+   throw Error('Choose a DOCX, TXT, RTF or ODT file smaller than 14 MB.');
   const save=window.wneSaveBeforeNavigation;
   if(typeof save!=='function'||await save('before importing DOCX')!==true)
    throw Error('Save of your open report was not confirmed. Use Save or Emergency Copy before importing.');
@@ -69,8 +69,8 @@ async function importFile(file){
    title:String(part.title||'Section '+(index+1)).slice(0,150),
    html:String(part.html||'')
   }));
-  const title=String(result.bookTitle||file.name.replace(/\.docx$/i,'')).trim().slice(0,150);
-  const documentData={version:2,bookTitle:title,chapters,active:chapters[0]?.id,font:'Georgia',size:12};
+  const title=String(result.bookTitle||file.name.replace(/\.[^.]+$/i,'')).trim().slice(0,150);
+  const documentData={version:2,bookTitle:title,chapters,active:chapters[0]?.id,font:result.font||'Georgia',size:result.size||12,wne_structure:result.wne_structure||'sections'};
   if(!valid(documentData))throw Error('The Word file could not be turned into safe report sections.');
   const warnings=Array.isArray(parsed?.warnings)?parsed.warnings.length:0;
   const accepted=await confirmImport(title,chapters.length,warnings);

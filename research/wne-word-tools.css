@@ -1,0 +1,32 @@
+.wne-word-dialog{max-height:min(82dvh,720px);overflow:auto;width:min(94vw,530px);box-sizing:border-box}
+.wne-word-dialog .wne-word-fields{display:grid;gap:9px}
+.wne-word-dialog .wne-word-fields label{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:8px;margin:0}
+.wne-word-dialog :is(input,select){min-width:0;width:100%;font:inherit;box-sizing:border-box}
+.wne-word-dialog input[type=checkbox]{width:auto;justify-self:start}
+.wne-word-dialog :is(menu,.wne-word-buttons){display:flex;flex-wrap:wrap;gap:6px}
+.wne-word-dialog button{min-height:40px}
+.wne-word-review-item{padding:6px;border:1px solid #7c765f;border-radius:7px}
+.wne-word-review-item p{margin:0 0 4px;overflow-wrap:anywhere}
+.editor table[data-wne-table]{border-collapse:collapse;table-layout:fixed;width:100%;margin-block:8px}
+.editor table[data-wne-table] :is(td,th){border:1px solid #8a9ba6;padding:7px;min-height:27px;overflow-wrap:anywhere}
+.editor [data-wne-page-break]{border:0;border-top:2px dashed #8a9ba6;margin:18px 0}
+.editor [data-wne-toc]{border:1px solid #8a9ba6;border-radius:6px;padding:8px;margin-block:8px;font-size:.85em}
+.editor [data-wne-comment]{text-decoration:underline dotted #a56a16}
+.editor [data-wne-change$=":delete"]{text-decoration:line-through;color:#a43a42}
+.editor [data-wne-change$=":insert"]{text-decoration:underline;color:#277042}
+.paper[data-wne-orientation="landscape"]{max-width:1120px}
+
+html[data-wne-offline] :is(#wne-spell-wrap,[data-action=writing],[data-action=compare],[data-action=library],#dd-drive-open,[data-file-action=import],[data-file-action=history],[data-file-action=lifeboat],[data-file-action=cloud]){display:none!important}
+
+.wne-skip-editor{position:fixed;top:6px;left:6px;z-index:6010;padding:10px;background:#f1d39d;color:#142535;border-radius:6px;transform:translateY(-150%)}
+.wne-skip-editor:focus{transform:none}
+#count,#wne-selected-count{color:#354955}
+html[data-theme=dark] :is(#count,#wne-selected-count){color:#e4d5b9}
+.formatbar :is(#bold,#italic,#underline,#undo,#redo){flex:0 0 42px}
+
+@media(max-width:600px){
+ html body #wne-file-menu:not([hidden]){
+  top:8px!important;bottom:auto!important;left:8px!important;right:8px!important;
+  width:auto!important;max-height:calc(100dvh - 20px)!important;box-sizing:border-box;
+ }
+}

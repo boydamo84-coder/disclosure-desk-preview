@@ -53,7 +53,7 @@ const approvedWeb=Object.freeze({
   'restore-library.html','restore-library-core.js','restore-library.js',
   'restore-copy.js','wne-cloud-bridge.js','wne-export-integration.js',
   'wne-research-live-spelling.js','wne-dialogs-m34.js','wne-polish-m34.css','wne-polish-m34.js',
-  'wne-view-m39.css','wne-view-m39.js','wne-ui-m40.css','wne-ui-m40.js','wne.html'
+  'wne-view-m39.css','wne-view-m39.js','wne-ui-m40.css','wne-ui-m40.js','wne-citations.js','wne-document-format.js','wne-word-tools.css','wne-word-tools.js','wne.html'
  ]
 });
 function websiteDir(dir){
@@ -100,6 +100,9 @@ if(themeEnabled){
 }
 
 copy('research/data/curated-public-cases.json');
+const evidenceIndex=JSON.stringify(require('./build_wne_evidence_index.cjs')(root))+'\n';
+if(Buffer.byteLength(evidenceIndex)>15000000)throw Error('W.NE evidence index exceeds its budget');
+addGenerated('research/data/public-evidence-index.json',evidenceIndex);
 for(const file of ['27-f-0917-decision-extract.pdf','27-f-0917-referral-extracts.pdf'])copy('data/foia/'+file);
 // R3: a separately scoped, noindex browser page with opt-in account-backed
 // ciphertext only. Original website bundle and navigation stay intact.

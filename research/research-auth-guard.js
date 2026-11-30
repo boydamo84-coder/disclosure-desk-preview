@@ -4,6 +4,7 @@
  */
 (()=>{
  'use strict';
+ if(document.documentElement.dataset.wneOffline==='true')return;
  const style=document.createElement('style');
  style.id='dd-auth-gate-style';
  style.textContent='html[data-research-access="checking"] body{visibility:hidden!important}';

@@ -1,0 +1,90 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {open}=require('./fixtures/wne-launch-longform.cjs');
+const sentence='Mara watched the harbour from the cliff as fog pulled back from the water and boats returned home before sunrise.';
+const words=sentence.split(' ');
+const manuscript=Array.from({length:20},(_,i)=>{
+ const tokens=[`Chapter${i+1}Marker`,'BlueHarbour','blueharbour','BlueHarbours'];
+ while(tokens.length<4250)tokens.push(words[(tokens.length-4)%words.length]);
+ let html='';
+ for(let pos=0;pos<tokens.length;pos+=50)html+='<p>'+tokens.slice(pos,pos+50).join(' ')+'</p>';
+ return {id:`novel-${i+1}`,title:`Chapter ${i+1}`,html};
+});
+const total=manuscript.reduce((n,s)=>n+(s.html.replace(/<\/p><p>/g,' ').replaceAll(/<\/?p>/g,'').split(' ').length),0);
+(async()=>{
+ const start=performance.now();
+ const q=await open({title:'Fog over Greywater — synthetic 85,000-word manuscript',sections:manuscript,width:1280});
+ try{
+  const qMs=Math.round(performance.now()-start);
+  const {child,page,f,editor}=q;
+  const btn=id=>f.locator('#'+id);
+  const getSaved=()=>child.evaluate(()=>window.WNECloudIntegration.readSavedDocument());
+  async function goChapter(i){
+   await f.locator('#chapters').getByRole('button',{name:new RegExp('^'+i+' Chapter '+i+'(?: |$)')}).first().click();
+   await child.waitForFunction(i=>document.querySelector('#chapter-title').value==='Chapter '+i,i);
+  }
+  async function insertAfter(marker,val){
+   assert(await q.selectText(marker));
+   await child.evaluate(()=>getSelection().collapseToEnd());
+   const start=performance.now();
+   await page.keyboard.insertText(val);
+   return Math.round(performance.now()-start);
+  }
+  assert.equal(total,85000);
+  assert.match(await btn('count').textContent(),/4,250.*85,000/);
+  let earlyMs=await insertAfter('Chapter1Marker',' earlyRevision');
+  await q.save();
+  let first=await getSaved();
+  assert.match(first.chapters[0].html,/earlyRevision/);
+  await page.keyboard.press('Control+z');
+  await q.save();
+  assert.doesNotMatch((await getSaved()).chapters[0].html,/earlyRevision/);
+  await page.keyboard.press('Control+Shift+z');
+  await q.save();
+  assert.match((await getSaved()).chapters[0].html,/earlyRevision/);
+  await f.locator('[data-ribbon="review"]').click();
+  await f.locator('[data-action="find"]').click();
+  await btn('wne-find-scope').selectOption('all');
+  await btn('wne-find-case').check();await btn('wne-find-word').check();
+  const t=performance.now();
+  await btn('wne-find-query').fill('BlueHarbour');
+  const searchMs=Math.round(performance.now()-t);
+  assert.equal(await btn('wne-find-count').textContent(),'20 matches · 20 sections');
+  await btn('wne-find-results').getByRole('button',{name:/^Chapter 20/}).click();
+  await child.waitForFunction(()=>document.querySelector('#chapter-title').value==='Chapter 20');
+  assert.equal(await child.evaluate(()=>getSelection().toString()),'BlueHarbour');
+  await btn('wne-find-close').click();
+  let lateMs=await insertAfter('Chapter20Marker',' finalRevision');
+  await q.save();
+  assert.match((await getSaved()).chapters[19].html,/finalRevision/);
+  assert.match(await btn('count').textContent(),/4,251.*85,002/);
+  await f.locator('[data-action="find"]').click();
+  await btn('wne-find-scope').selectOption('all');
+  await btn('wne-find-replace').fill('GreyHarbour');
+  const replaceStart=performance.now();
+  await btn('wne-replace-all').click();await f.getByRole('button',{name:'Continue',exact:true}).click();
+  await q.save();
+  const replaceMs=Math.round(performance.now()-replaceStart);
+  let patched=await getSaved();
+  assert.equal(patched.chapters.filter(section=>/GreyHarbour/.test(section.html)).length,20);
+  assert(patched.chapters.every(section=>/blueharbour BlueHarbours/.test(section.html)));
+  await btn('wne-replace-undo-document').click();
+  await q.save();
+  assert((await getSaved()).chapters.every(section=>/BlueHarbour blueharbour BlueHarbours/.test(section.html)));
+  await btn('wne-find-close').click();
+  const checkReload=performance.now();
+  await page.reload({waitUntil:'domcontentloaded'});
+  const reopened=await page.locator('#writer').elementHandle().then(h=>h.contentFrame());
+  await reopened.waitForFunction(()=>document.querySelector('#editor')?.isContentEditable&&document.querySelector('#status')?.textContent.includes('Saved to cloud'));
+  const reopenMs=Math.round(performance.now()-checkReload);
+  assert.equal(await btn('chapter-title').inputValue(),'Chapter 20');
+  assert.match(await editor.textContent(),/finalRevision/);
+  const post=await reopened.evaluate(()=>window.WNECloudIntegration.readSavedDocument());
+  assert.match(post.chapters[0].html,/earlyRevision/);
+  assert.equal(post.chapters.length,20);
+  assert.match(await btn('count').textContent(),/4,251.*85,002/);
+  assert.equal(q.metrics.publishAttempts,0);
+  assert.deepEqual(q.metrics.errors,[]);
+  console.log(JSON.stringify({total,sections:20,finalWordCount:await btn('count').textContent(),fixtureSizeBytes:Buffer.byteLength(JSON.stringify(post)),initialLoadMs:qMs,earlyMs,lateMs,searchMs,replaceMs,reopenMs,activeSection:post.active,metrics:q.metrics},null,2));
+ }finally{await q.close()}
+})().catch(error=>{console.error(error);process.exitCode=1});

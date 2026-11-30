@@ -29,7 +29,10 @@ if(isBundle){
  const themeCount=names.filter(n=>/^data\/(nightfall|eclipse)\.(mp4|jpg)$/.test(n)).length;
  assert([0,4].includes(themeCount),'Unexpected theme media count');
  assert(!names.includes('data/orbital.mp4')&&!names.includes('data/orbital.jpg'),'Uncleared Orbital must not ship');
- assert(names.length>=120 && names.length<=(process.env.CONTEXT==='production'?163:164)+themeCount,'Unexpected public bundle file count '+names.length);
+ // W.NE launch adds five explicitly reviewed files to the 166-file live package.
+ for(const name of ['research/wne-citations.js','research/wne-document-format.js','research/wne-word-tools.js','research/wne-word-tools.css','research/data/public-evidence-index.json'])
+  assert(names.includes(name),'Missing reviewed W.NE release asset '+name);
+ assert.equal(names.length,(process.env.CONTEXT==='production'?167:168)+themeCount,'Unexpected public bundle file count '+names.length);
  assert(!names.some(x=>/who-evidence-ballot|who-community-approvals|(?:^|\/)(?:docs|scripts|supabase|android-test|\.github)(?:\/|$)/.test(x)),'No staging/voting/private files in live bundle');
 }
 console.log('PASS M70 curated '+(isBundle?'PUBLIC BUNDLE':'SOURCE')+': Who M68 + Profile M69 + BDS; voting closed, Adsterra off, no old Wix');

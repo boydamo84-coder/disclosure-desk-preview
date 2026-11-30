@@ -293,7 +293,7 @@ html[data-theme="dark"] body.tv .tv-controls{border-color:#9d8056}
 .wne-manager-rename{margin-top:15px;padding-top:12px;border-top:1px solid #625646}
 .wne-manager-rename button{width:100%;border:1px solid #73644e;border-radius:9px;background:#302d28;color:#d8c2a0;padding:12px;cursor:pointer;text-align:left;font-size:12px}
 @media(max-width:470px){.wne-manager-jump,.wne-manager-place{padding:10px}}
-</style><style id="wne-0952-file-css">#wne-file-menu{position:fixed;z-index:6000;top:90px;right:14px;width:min(340px,calc(100vw - 28px));padding:9px;border:1px solid #9f855f;border-radius:14px;background:#272523;box-shadow:0 12px 45px #0007}#wne-file-menu[hidden]{display:none!important}#wne-file-menu button{display:block;width:100%;text-align:left;border:0;border-radius:9px;padding:12px;color:#f7eddf;background:transparent;font:600 15px system-ui;cursor:pointer}#wne-file-menu button:hover,#wne-file-menu button:focus{background:#514332}#wne-file-menu small{display:block;font:12px system-ui;color:#c9bba6;margin-top:3px}@media(max-width:820px){#wne-file-button{flex:1 1 calc(50% - 6px)!important}}body.tv #wne-file-menu{top:65px}</style><style id="wne-0983-toolbar-css">
+</style><style id="wne-0952-file-css">#wne-file-menu{position:fixed;z-index:6000;top:90px;right:14px;width:min(340px,calc(100vw - 28px));padding:9px;border:1px solid #9f855f;border-radius:14px;background:#272523;box-shadow:0 12px 45px #0007}#wne-file-menu[hidden],#wne-file-menu button[hidden]{display:none!important}#wne-file-menu button{display:block;width:100%;text-align:left;border:0;border-radius:9px;padding:12px;color:#f7eddf;background:transparent;font:600 15px system-ui;cursor:pointer}#wne-file-menu button:hover,#wne-file-menu button:focus{background:#514332}#wne-file-menu small{display:block;font:12px system-ui;color:#c9bba6;margin-top:3px}@media(max-width:820px){#wne-file-button{flex:1 1 calc(50% - 6px)!important}}body.tv #wne-file-menu{top:65px}</style><style id="wne-0983-toolbar-css">
 /* W.NE v0.9.83 — tidy toolbar, preserve legacy hooks but hide duplicate controls. */
 .topbar .actions>.wne-legacy-toolbar,.more .wne-more-legacy{display:none!important}
 .topbar .actions{gap:7px}
@@ -1102,7 +1102,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
 }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js"></script><script src="./wne-cloud-bridge.js"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./docx-tools.js?v=m54"></script><script src="./research-docx-import.js" defer></script><script src="./wne-export-integration.js"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js"></script><script src="./wne-cloud-bridge.js?v=launch"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./wne-document-format.js?v=launch"></script><script src="./docx-tools.js?v=launch"></script><script src="./research-docx-import.js?v=launch" defer></script><script src="./wne-export-integration.js?v=launch"></script><script src="./wne-citations.js?v=wne-qa2"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
 /* Always provide an obvious way out of the standalone Research editor, including in an iframe. */
 .dd-return-to-site{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;border:1px solid #957d55!important;border-radius:9px;background:#243747!important;color:#eed4a0!important;text-decoration:none!important;font:600 12px/1.3 system-ui,sans-serif;white-space:nowrap;padding:9px 11px}
 .dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
@@ -1111,7 +1111,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
 .mobilebar #mobile-status{max-width:70px;flex:0 1 auto}
 .topbar .actions>.dd-return-desktop{display:none!important}}
 @media(max-width:380px){.mobilebar .mobilebrand{font-size:19px}.mobilebar .dd-return-mobile{padding:6px 8px}}
-</style><script src="./wne-dialogs-m34.js"></script></head><body><div id="wne-splash" class="wne-gone" role="presentation" aria-label="W.NE starting"><div class="wne-mark"><div class="wne-word">W.NE</div><div class="wne-line"></div><div class="wne-tag">WRITE. NOTHING ELSE.</div></div><button class="wne-skip" type="button" aria-label="Skip W.NE intro" onpointerdown="this.closest('#wne-splash').remove()" onclick="this.closest('#wne-splash')?.remove()">Skip Intro →</button></div><span class="home-logo" id="home-link" title="Powered by W.NE" aria-label="W.NE Research Edition branding">W.NE</span><div id="remote-pointer" aria-hidden="true"></div>
+</style><script src="./wne-dialogs-m34.js"></script></head><body><div id="wne-splash" class="wne-gone" role="presentation" aria-label="W.NE starting"><div class="wne-mark"><div class="wne-word">W.NE</div><div class="wne-line"></div><div class="wne-tag">WRITE. NOTHING ELSE.</div></div><button class="wne-skip" type="button" aria-label="Skip W.NE intro" onpointerdown="this.closest('#wne-splash').remove()" onclick="this.closest('#wne-splash')?.remove()">Skip Intro →</button></div><a class="wne-skip-editor" href="#editor" onclick="event.preventDefault();document.getElementById('editor').focus()">Skip to editor</a><span class="home-logo" id="home-link" title="Powered by W.NE" aria-label="W.NE Research Edition branding">W.NE</span><div id="remote-pointer" aria-hidden="true"></div>
 <div class="overlay" id="overlay"></div><div class="shell">
  <aside class="sidebar" id="sidebar"><div class="logo">W.NE<small>Research Edition</small></div><div class="nav-title"><span>Sections</span><button class="add" id="add">+ Section</button></div><nav id="chapters" class="chapters" aria-label="Sections"></nav><div class="side-note"><strong>Research Edition</strong><br>Your report autosaves to your private account. Keep a separate Word copy. <a href="#research-studio-home" data-dd-research-home-link style="color:#d9bb8b">Research Studio Home &amp; backups ↗</a></div></aside>
  <main class="main">
@@ -1137,9 +1137,12 @@ body.tv .tv-controls #tv-exit:focus-visible {
    <p class="wne-file-section">DOCUMENT</p>
    <button type="button" data-file-action="new" role="menuitem">📄 New Document<small>Create a research document</small></button>
    
-   <button type="button" data-file-action="import" role="menuitem">📥 Import Word DOCX<small>Create a separate report; your current document stays safe</small></button>
+   <button type="button" data-file-action="import" role="menuitem">📥 Import document<small>Create a separate report; your current document stays safe</small></button>
    <div class="wne-file-rule"></div><p class="wne-file-section">SAVE &amp; EXPORT</p>
-   <button type="button" data-file-action="save" role="menuitem">💾 Save<small>Save this report to your private cloud · Ctrl+S</small></button>
+   <button type="button" id="wne-retry-cloud-save" role="menuitem" hidden>Retry cloud save</button>
+   <button type="button" id="wne-recover-browser-draft" role="menuitem" hidden>Restore unfinished browser draft<small>Only when the saved revision still matches</small></button>
+   <button type="button" id="wne-download-browser-draft" role="menuitem" hidden>Download unfinished browser draft<small>Private ZIP with exact recovery data and a Word copy</small></button>
+   <button type="button" id="wne-discard-browser-draft" role="menuitem" hidden>Discard unfinished browser draft…<small>Keep the saved document; discard this device's draft only</small></button><button type="button" data-file-action="save" role="menuitem">💾 Save<small>Save this report to your private cloud · Ctrl+S</small></button>
     <button type="button" data-file-action="open" role="menuitem">📂 Open document<small>Choose from My documents</small></button>
     <button type="button" data-file-action="download-word" role="menuitem">📄 Download Word copy<small>Save a DOCX copy to this device</small></button>
    <button id="dd-drive-open" type="button" role="menuitem">☁ Google Drive<small>Back up or open your Word copies</small></button>
@@ -1171,7 +1174,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
    <button class="button wne-more-legacy" id="more-recover" type="button" tabindex="-1" aria-hidden="true">Recovery history</button>
   </div>
   <div class="formatbar"><label for="font">Font</label><select id="font"><option>Georgia</option><option>Arial</option><option>Times New Roman</option><option>Courier New</option></select><label for="size" title="Whole-document display font setting (not selected text)">Document size</label><select id="size"><option>10</option><option>11</option><option selected>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>18</option><option>20</option><option>22</option><option>24</option></select><span class="sep"></span><span class="wne-view-size" aria-label="Editor viewing size"><span class="wne-view-label">View</span><button class="tool" type="button" id="wne-view-minus" aria-label="Decrease editor viewing size" title="Smaller on screen only; report unchanged">A−</button><output id="wne-view-value" aria-live="polite">18</output><button class="tool" type="button" id="wne-view-plus" aria-label="Increase editor viewing size" title="Larger on screen only; report unchanged">A+</button></span><span class="sep"></span><button class="tool" id="bold" title="Bold"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h6a4 4 0 0 1 0 8H7zm0 8h7a4 4 0 0 1 0 8H7z"/></svg></button><button class="tool" id="italic" title="Italic"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6M4 20h6M17 4 7 20"/></svg></button><button class="tool" id="underline" title="Underline"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v9a6 6 0 0 0 12 0V3M4 21h16"/></svg></button><span class="sep"></span><button class="tool" id="undo" title="Undo"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-2"/></svg></button><button class="tool" id="redo" title="Redo"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h2"/></svg></button><button class="tool" id="wne-format-find" type="button" title="Find & Replace (Ctrl+F)"><svg class="wne-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><span class="wne-action-label">Find</span></button></div>
-  <div class="wne-spell-wrap" id="wne-spell-wrap"><button type="button" class="wne-spell-toggle" id="wne-spell-toggle" aria-expanded="false" aria-controls="wne-language-bar">✓ Writing checks <span aria-hidden="true">⌄</span></button><div class="wne-language-bar" id="wne-language-bar"><label for="wne-language">🌍 Language</label><select id="wne-language" aria-label="Document spelling language"><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="lv-LV">Latviešu</option><option value="ru-RU">Русский</option></select><label><input type="checkbox" id="wne-spellcheck" checked> Spellcheck</label><small>LanguageTool English (UK) · suggestions only · no automatic replacements</small></div></div><div class="workspace-banner" id="workspace-banner" aria-live="polite">🔎 Research &amp; Investigations</div><div class="workarea"><section class="paper"><input class="book-title" id="book" placeholder="Investigation report title" aria-label="Research report title"><input class="chapter-title" id="chapter-title" placeholder="Section title" aria-label="Section title"><div id="editor" class="editor" contenteditable="false" role="textbox" aria-multiline="true" aria-label="Section editor" data-placeholder="Your next sentence begins here…" spellcheck="true"></div><footer class="footer"><span id="count">0 words</span><span class="tagline">Write. Nothing Else.</span></footer></section><p class="micro">Research autosave · Keep an independent Word backup</p></div>
+  <div class="wne-spell-wrap" id="wne-spell-wrap"><button type="button" class="wne-spell-toggle" id="wne-spell-toggle" aria-expanded="false" aria-controls="wne-language-bar">✓ Writing checks <span aria-hidden="true">⌄</span></button><div class="wne-language-bar" id="wne-language-bar"><label for="wne-language">🌍 Language</label><select id="wne-language" aria-label="Document spelling language"><option value="en-GB">English (UK)</option><option value="en-US">English (US)</option><option value="fr-FR">Français</option><option value="es-ES">Español</option><option value="de-DE">Deutsch</option><option value="it-IT">Italiano</option><option value="lv-LV">Latviešu</option><option value="ru-RU">Русский</option></select><label><input type="checkbox" id="wne-spellcheck" checked> Spellcheck</label><small>English spelling &amp; grammar sends checked text to LanguageTool. Turn off Spellcheck to keep text on this device.</small></div></div><div class="workspace-banner" id="workspace-banner" aria-live="polite">🔎 Research &amp; Investigations</div><div class="workarea"><section class="paper"><input class="book-title" id="book" placeholder="Investigation report title" aria-label="Research report title"><input class="chapter-title" id="chapter-title" placeholder="Section title" aria-label="Section title"><div id="editor" class="editor" contenteditable="false" role="textbox" aria-multiline="true" aria-label="Section editor" data-placeholder="Your next sentence begins here…" spellcheck="true"></div><footer class="footer"><span id="count">0 words</span><span class="tagline">Write. Nothing Else.</span></footer></section><p class="micro">Research autosave · Keep an independent Word backup</p></div>
  </main>
 </div>
 <dialog id="wne-save-dialog" style="border:1px solid #9f845e;border-radius:16px;max-width:420px;width:calc(100% - 30px);padding:22px;background:#262321;color:#f2e8d7;box-shadow:0 15px 65px #0009"><h2 style="font:700 25px Georgia,serif;margin:0 0 10px">Save research report</h2><p style="font:13px system-ui;color:#c4b9aa">Autosave continues to protect your local research report.</p><div style="display:grid;gap:10px;margin:16px 0"><button id="wne-save-local" type="button" style="padding:13px;border-radius:9px;background:#dfc499;border:0;color:#27221c;font-weight:700;text-align:left">💾 Save to device</button><button id="wne-save-to" type="button" style="padding:13px;border-radius:9px;background:#353c35;border:1px solid #c9a976;color:#f6ebda;text-align:left;font-weight:700">📂 Save To… (choose a folder)</button><button id="wne-save-drive" type="button" style="padding:13px;border-radius:9px;background:#38342e;border:1px solid #a18b6c;color:#fff;text-align:left">☁️ Save &amp; Back Up to Google Drive</button></div><button type="button" id="wne-open-drive" style="padding:12px;border-radius:9px;background:#34312e;border:1px solid #73634f;color:#f3e5cf;width:100%;text-align:left;cursor:pointer">📂 Open from Google Drive (as new copies)</button><p id="wne-save-feedback" role="status" style="font:12px system-ui;color:#dfc499;min-height:16px"></p><button id="wne-save-cancel" type="button" style="background:none;color:#e9dac6;border:0;padding:9px;cursor:pointer">Cancel</button></dialog>
@@ -1222,31 +1225,53 @@ body.tv .tv-controls #tv-exit:focus-visible {
 <button id="wne-find-close" type="button" style="float:right" aria-label="Close">✕</button>
 <div class="find-row"><input id="wne-find-query" type="text" placeholder="Find a word or phrase" aria-label="Find"><button id="wne-find-prev" type="button">↑</button><button id="wne-find-next" type="button">↓</button><span id="wne-find-count" class="find-small">0 matches</span></div>
 <div class="find-row"><input id="wne-find-replace" type="text" placeholder="Replace with" aria-label="Replace with"><button id="wne-replace-one" type="button">Replace</button><button id="wne-replace-all" type="button">Replace All</button></div>
-<div class="find-row"><label><input id="wne-find-case" type="checkbox"> Match case</label><span class="find-small">Formatting is retained for text within a single formatted span.</span></div>
+<div class="find-row"><label><input id="wne-find-case" type="checkbox"> Match case</label><label><input id="wne-find-word" type="checkbox"> Whole words</label><button type="button" id="wne-replace-undo-document" hidden>Undo document replacement</button></div>
 </section>
 <script>
 (()=>{'use strict';
 
 // v0.9.28: chapter-scoped, text-node-safe find and replace.
 // Does not flatten the chapter's HTML or modify content during searching.
-let wneFindMatches=[],wneFindIndex=-1;
-function wneFindNodes(){
- const ed=$('editor'),walk=document.createTreeWalker(ed,NodeFilter.SHOW_TEXT),nodes=[];
- while(walk.nextNode())if(walk.currentNode.nodeValue)nodes.push(walk.currentNode);
- return nodes;
-}
-function wneFindScan(keepIndex=false){
- const q=$('wne-find-query').value,matchCase=$('wne-find-case').checked;
- const old=wneFindIndex;wneFindMatches=[];wneFindIndex=-1;
- if(q){
-  const needle=matchCase?q:q.toLocaleLowerCase();
-  for(const node of wneFindNodes()){
-   const source=matchCase?node.nodeValue:node.nodeValue.toLocaleLowerCase();
-   let from=0,at;
-   while((at=source.indexOf(needle,from))!==-1){wneFindMatches.push({node,start:at,end:at+q.length});from=at+Math.max(1,q.length);}
+let wneFindOrigin=null;
+let wneFindMatches=[],wneFindIndex=-1,wneFindGlobalCount=0,wneFindDocumentUndo=null;
+// Group adjacent inline text within paragraphs/list items/table cells. Never
+// match across a paragraph break or cell boundary.
+function wneFindIn(root,q,matchCase,wholeWord=false){
+ if(!q)return [];
+ const groups=[];let group=[],text='';
+ const flush=()=>{if(group.length){groups.push({group,text});group=[];text=''}};
+ const boundary=/^(P|DIV|H[1-6]|LI|TD|TH|TR|TABLE|UL|OL|BLOCKQUOTE|FIGURE|FIGCAPTION|SECTION)$/;
+ function walk(n){
+  if(n.nodeType===3){if(n.nodeValue){group.push({node:n,from:text.length,to:text.length+n.nodeValue.length});text+=n.nodeValue}return}
+  if(n.nodeType!==1)return;
+  if(n.tagName==='BR'||n.tagName==='IMG'||n.tagName==='HR'){flush();return}
+  const isBoundary=n!==root&&boundary.test(n.tagName);if(isBoundary)flush();
+  for(const child of n.childNodes)walk(child);
+  if(isBoundary)flush();
+ }
+ walk(root);flush();
+ const matches=[];
+ const literal=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const word='[\\p{L}\\p{M}\\p{N}_]';
+ const expression=new RegExp(wholeWord?'(?<!'+word+')'+literal+'(?!'+word+')':literal,matchCase?'gu':'giu');
+ for(const {group,text} of groups){
+  let cursor=0;
+  for(const match of text.matchAll(expression)){
+   const at=match.index,end=at+match[0].length;
+   while(group[cursor]&&group[cursor].to<=at)cursor++;
+   const a=group[cursor];
+   let last=cursor;
+   while(group[last]&&group[last].to<end)last++;
+   const b=group[last];
+   if(a&&b)matches.push({node:a.node,start:at-a.from,endNode:b.node,end:end-b.from});
   }
  }
- if(wneFindMatches.length)wneFindIndex=keepIndex?Math.min(Math.max(0,old),wneFindMatches.length-1):0;
+ return matches;
+}
+function wneFindScan(keepIndex=false){
+ const old=wneFindIndex;
+ wneFindMatches=wneFindIn($('editor'),$('wne-find-query').value,$('wne-find-case').checked,$('wne-find-word').checked);
+ wneFindIndex=wneFindMatches.length?(keepIndex?Math.min(Math.max(0,old),wneFindMatches.length-1):0):-1;
  wneFindCount();return wneFindMatches.length;
 }
 function wneFindCount(){
@@ -1256,28 +1281,26 @@ function wneFindCount(){
  const n=wneFindMatches.length;
  $('wne-find-count').textContent=n?`${wneFindIndex+1} of ${n}`:'0 matches';
  for(const id of ['wne-find-next','wne-find-prev','wne-replace-one','wne-replace-all'])$(id).disabled=(!n||blocked||phoneLocked)||(all&&id.startsWith('wne-replace'));
- if(all){$('wne-replace-one').disabled=true;$('wne-replace-all').disabled=true;}
  wneFindGlobalResults();
+ if(all)$('wne-replace-all').disabled=!wneFindGlobalCount||blocked||phoneLocked;
+ $('wne-replace-undo-document').hidden=!wneFindDocumentUndo;
 }
 function wneFindGlobalResults(){
  const target=$('wne-find-results');target.replaceChildren();
  const all=$('wne-find-scope').value==='all';
- $('wne-find-replace').disabled=all;
+ wneFindGlobalCount=0;
  if(!all||!data){target.hidden=true;return;}
  target.hidden=false;
  const q=$('wne-find-query').value;
  if(!q){$('wne-find-count').textContent='Enter a search term';return;}
  const caseSensitive=$('wne-find-case').checked;
- const needle=caseSensitive?q:q.toLocaleLowerCase();
+ const wholeWord=$('wne-find-word').checked;
  let total=0,chapters=0;
  for(const chapter of data.chapters){
   // The currently edited chapter may contain unsaved changes.
   const html=chapter.id===data.active?$('editor').innerHTML:chapter.html;
   const holder=document.createElement('div');holder.innerHTML=sanitizeHtml(html);
-  const txt=holder.textContent||'';
-  const hay=caseSensitive?txt:txt.toLocaleLowerCase();
-  let start=0,pos,n=0;
-  while((pos=hay.indexOf(needle,start))!==-1){n++;start=pos+Math.max(needle.length,1)}
+  const n=wneFindIn(holder,q,caseSensitive,wholeWord).length;
   if(!n)continue;
   total+=n;chapters++;
   const button=document.createElement('button');button.type='button';
@@ -1289,48 +1312,109 @@ function wneFindGlobalResults(){
   };
   target.append(button);
  }
- $('wne-find-count').textContent=`${total} matches · ${chapters} chapters`;
+ wneFindGlobalCount=total;
+ $('wne-find-count').textContent=`${total} matches · ${chapters} sections`;
  if(!total)target.textContent='No matches in this manuscript';
 }
 function wneFindJump(){
  const m=wneFindMatches[wneFindIndex];if(!m)return;
  try{
-  const range=document.createRange();range.setStart(m.node,m.start);range.setEnd(m.node,m.end);
+  const range=document.createRange();range.setStart(m.node,m.start);range.setEnd(m.endNode,m.end);
   const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range);
   m.node.parentElement?.scrollIntoView({block:'center',behavior:'auto'});
  }catch(e){wneFindScan();}
 }
 function wneFindOpen(){
+ if($('wne-findbar').hidden){
+  const selection=getSelection(),range=selection?.rangeCount?selection.getRangeAt(0):null;
+  wneFindOrigin={section:data?.active,target:document.activeElement,range:range&&$('editor').contains(range.commonAncestorContainer)?range.cloneRange():null};
+ }
  $('wne-findbar').hidden=false;wneFindScan();$('wne-find-query').focus();$('wne-find-query').select();
 }
-function wneFindClose(){$('wne-findbar').hidden=true;window.getSelection()?.removeAllRanges();}
+function wneFindClose(){
+ $('wne-findbar').hidden=true;
+ const origin=wneFindOrigin;wneFindOrigin=null;
+ if(!origin)return;
+ if(origin.target?.isConnected)origin.target.focus({preventScroll:true});
+ if(origin.range&&origin.section===data?.active&&$('editor').contains(origin.range.commonAncestorContainer)){
+  const selection=getSelection();selection.removeAllRanges();selection.addRange(origin.range);
+ }
+}
 async function wneFindReplace(all){
  if(blocked||phoneLocked)return toast('Writing is currently locked');
- if($('wne-find-scope').value==='all')return toast('Switch to Current chapter to replace');
+ if($('wne-find-scope').value==='all')return all&&wneReplaceDocument();
  wneFindScan(true);if(!wneFindMatches.length)return;
- const replacement=$('wne-find-replace').value;
- if(all&&!await window.WNEDialogs.confirm(`Replace all ${wneFindMatches.length} matches in "${active().title}"? This changes the current chapter only.`))return;
- const chosen=all?wneFindMatches:[wneFindMatches[wneFindIndex]];
- // Reverse offsets per text node, retaining existing formatting.
- for(const m of chosen.slice().reverse()){
-  if(!m.node.isConnected)continue;
-  const t=m.node.nodeValue;m.node.nodeValue=t.slice(0,m.start)+replacement+t.slice(m.end);
+ const replacement=$('wne-find-replace').value,originalHTML=$('editor').innerHTML,originalSection=data.active,originalQuery=$('wne-find-query').value,originalCase=$('wne-find-case').checked,originalWord=$('wne-find-word').checked;
+ if(all&&!await window.WNEDialogs.confirm(`Replace all ${wneFindMatches.length} matches in "${active().title}"? This changes the current section only.`))return;
+ if(data.active!==originalSection||$('editor').innerHTML!==originalHTML||$('wne-find-query').value!==originalQuery||$('wne-find-case').checked!==originalCase||$('wne-find-word').checked!==originalWord){toast('Document or search changed. Review and retry.');return;}
+ // Prepare the result in a detached DOM. Submit one native edit operation,
+ // so Replace All is undoable as a single operation, without flattening formatting.
+ const ed=$('editor'),copy=ed.cloneNode(true);
+ const matches=wneFindIn(copy,$('wne-find-query').value,$('wne-find-case').checked,$('wne-find-word').checked);
+ const chosen=all?matches:[matches[wneFindIndex]].filter(Boolean);
+ if(!chosen.length)return;
+ wneReplaceRanges(chosen,replacement);
+ if(window.WNEWordTools)window.WNEWordTools.replaceSection(copy);
+ else{
+  ed.focus();const sel=getSelection(),range=document.createRange();range.selectNodeContents(ed);sel.removeAllRanges();sel.addRange(range);
+  if(!document.execCommand('insertHTML',false,copy.innerHTML)){toast('Replacement could not be applied.');return;}
  }
  syncEditor();count();dirty();wneFindScan(true);saveNow();
  toast(all?`${chosen.length} occurrences replaced`:'One occurrence replaced');
+}
+function wneReplaceRanges(matches,replacement){
+ for(const m of matches.slice().reverse()){
+  const range=document.createRange();range.setStart(m.node,m.start);range.setEnd(m.endNode,m.end);
+  range.deleteContents();if(replacement)range.insertNode(document.createTextNode(replacement));
+ }
+}
+async function wneReplaceDocument(){
+ syncEditor();
+ const doc=data, version=gen, query=$('wne-find-query').value, replacement=$('wne-find-replace').value;
+ const matchCase=$('wne-find-case').checked,word=$('wne-find-word').checked;
+ const edits=[];
+ let total=0;
+ for(const part of doc.chapters){
+  const holder=document.createElement('div');holder.innerHTML=part.html;
+  const matches=wneFindIn(holder,query,matchCase,word);
+  if(!matches.length)continue;
+  wneReplaceRanges(matches,replacement);
+  edits.push({part,before:part.html,after:sanitizeHtml(holder.innerHTML)});
+  total+=matches.length;
+ }
+ if(!total||!await window.WNEDialogs.confirm(`Replace ${total} matches across ${edits.length} sections?`))return;
+ if(data!==doc||gen!==version||blocked||phoneLocked||query!==$('wne-find-query').value||
+  replacement!==$('wne-find-replace').value||matchCase!==$('wne-find-case').checked||
+  word!==$('wne-find-word').checked||$('wne-find-scope').value!=='all')return toast('Document or search changed. Review and retry.');
+ for(const edit of edits)edit.part.html=edit.after;
+ render();dirty();wneFindDocumentUndo={doc,edits};wneFindScan();
+ if(await saveNow('manual'))toast(`${total} occurrences replaced across the document`);
+}
+async function wneUndoDocumentReplace(){
+ const operation=wneFindDocumentUndo;
+ if(!operation||blocked||phoneLocked)return;
+ syncEditor();
+ if(data!==operation.doc||operation.edits.some(edit=>!data.chapters.includes(edit.part)||edit.part.html!==edit.after)){
+  wneFindDocumentUndo=null;wneFindScan();return toast('Affected sections changed. Use earlier versions to recover the replacement.');
+ }
+ for(const edit of operation.edits)edit.part.html=edit.before;
+ wneFindDocumentUndo=null;render();dirty();wneFindScan();
+ if(await saveNow('manual'))toast('Document replacement undone');
 }
 function wneFindInit(){
  const bar=$('wne-findbar');$('wne-find-open').onclick=wneFindOpen; $('wne-tv-find').onclick=wneFindOpen; $('wne-format-find').onclick=wneFindOpen;
  $('wne-find-close').onclick=wneFindClose;
  $('wne-find-query').oninput=()=>{wneFindScan();};
  $('wne-find-case').onchange=()=>{wneFindScan();};
+ $('wne-find-word').onchange=()=>{wneFindScan();};
+ $('wne-replace-undo-document').onclick=wneUndoDocumentReplace;
  $('wne-find-scope').onchange=()=>wneFindScan();
  $('wne-find-next').onclick=()=>{if($('wne-find-scope').value==='all')return;if(!wneFindMatches.length)return;wneFindIndex=(wneFindIndex+1)%wneFindMatches.length;wneFindCount();wneFindJump()};
  $('wne-find-prev').onclick=()=>{if($('wne-find-scope').value==='all')return;if(!wneFindMatches.length)return;wneFindIndex=(wneFindIndex-1+wneFindMatches.length)%wneFindMatches.length;wneFindCount();wneFindJump()};
  $('wne-replace-one').onclick=()=>wneFindReplace(false);
  $('wne-replace-all').onclick=()=>wneFindReplace(true);
  document.addEventListener('keydown',e=>{
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();wneFindOpen();}
+  if((e.ctrlKey||e.metaKey)&&!e.altKey&&!e.shiftKey&&e.key.toLowerCase()==='f'){e.preventDefault();wneFindOpen();}
   if(e.key==='Escape'&&!bar.hidden){e.stopImmediatePropagation();e.preventDefault();wneFindClose();}
  },true);
  $('editor').addEventListener('input',()=>{if(!bar.hidden)wneFindScan(true)});
@@ -1338,7 +1422,7 @@ function wneFindInit(){
  observer.observe($('chapter-title'),{attributes:true});
 }
 
-const $=id=>document.getElementById(id), OLDKEYS=['wne_proto_v03','wne_proto_v02','wne_proto_v01'], THEME_KEY='wne_proto_v07_theme',TV_KEY='wne_proto_v07_tv',DRAFTKEY='wne_proto_v07_pending';
+const $=id=>document.getElementById(id), OLDKEYS=['wne_proto_v03','wne_proto_v02','wne_proto_v01'], THEME_KEY='wne_proto_v07_theme',TV_KEY='wne_proto_v07_tv';
 let wneLanguageKey='wne_spell_active_v097';
 async function wneInitLanguage(){
  try{const r=await fetch('/api/library',{cache:'no-store'});if(r.ok){const d=await r.json();const a=d.items.find(x=>x.active);if(a?.id)wneLanguageKey='wne_spell_doc_v097_'+a.id}}catch(e){}
@@ -1357,12 +1441,58 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const uid=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9);
 let phoneLocked=false,livePolling=false;let data=null,revision=0,remoteSeq=0,remoteBusy=false,pointerBusy=false,remotePointer={x:0,y:0},gen=0,savedGen=0,saveTimer=null,saving=null,blocked=true,theme='dark',tvBoost=4,savedSelection=null,savedSelectionChapter=null,toastTimer=null;
 try{theme=localStorage.getItem(THEME_KEY)||localStorage.getItem('wne_proto_v03_theme')||'dark';const t=Number(localStorage.getItem(TV_KEY));if(Number.isFinite(t)&&t>=0&&t<=16)tvBoost=t;}catch(e){}
-function sanitizeHtml(raw){const doc=new DOMParser().parseFromString(String(raw),'text/html');function walk(n){if(n.nodeType===3)return esc(n.nodeValue);if(n.nodeType!==1)return '';const tag=n.tagName.toLowerCase();if(tag==='img'){const src=n.getAttribute('src')||'';if(!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i.test(src)||src.length>450000)return '';const width=Math.max(20,Math.min(100,Number(n.getAttribute('width'))||100));return '<img src="'+src+'" width="'+width+'%" alt="'+esc(n.getAttribute('alt')||'Research image')+'">';}if(['script','style','iframe','svg','math','object','input','form','video','audio','template'].includes(tag))return '';if(tag==='br')return '<br>';let inside=Array.from(n.childNodes).map(walk).join('');if(tag==='figure'){const a=n.getAttribute('align'),w=Math.max(20,Math.min(100,Number(n.getAttribute('width'))||100));return `<figure width="${w}" style="width:${w}%"${['left','right','center'].includes(a)?' align="'+a+'"':''}>${inside}</figure>`;}if(tag==='figcaption')return `<figcaption>${inside}</figcaption>`;if(tag==='a'){const href=n.getAttribute('href')||'';return /^https:\/\//i.test(href)&&href.length<1000?'<a href="'+esc(href)+'">'+inside+'</a>':inside;}if(['table','thead','tbody','tr','th','td'].includes(tag))return '<'+tag+'>'+inside+'</'+tag+'>';if(tag==='div'&&n.classList.contains('dd-comparison-block'))return '<div class="dd-comparison-block">'+inside+'</div>';if(['b','strong','i','em','u','p','div'].includes(tag))return `<${tag}>${inside}</${tag}>`;if(tag==='span'){const selectedSize=n.getAttribute('data-wne-font-size')||'';if(/^(10|11|12|13|14|15|16|18|20|22|24)$/.test(selectedSize))inside='<span data-wne-font-size="'+selectedSize+'">'+inside+'</span>';const st=n.getAttribute('style')||'';if(/text-decoration(?:-line)?\s*:\s*underline/i.test(st))inside=`<u>${inside}</u>`;if(/font-style\s*:\s*italic/i.test(st))inside=`<i>${inside}</i>`;if(/font-weight\s*:\s*(bold|[6-9]00)/i.test(st))inside=`<b>${inside}</b>`}return inside;}return Array.from(doc.body.childNodes).map(walk).join('');}
-function normalise(x){if(!x||!Array.isArray(x.chapters)||x.chapters.length===0||x.chapters.length>500)throw Error('Invalid backup');let ch;if(x.version===1){ch=x.chapters.map(c=>({id:String(c.id),title:String(c.title),html:esc(String(c.text)).replace(/\r\n?/g,'\n').replace(/\n/g,'<br>')}));}else if(x.version===2){ch=x.chapters.map(c=>({id:String(c.id),title:String(c.title),html:sanitizeHtml(c.html)}));}else throw Error('Unsupported backup version');if(!ch.some(c=>c.id===String(x.active))||new Set(ch.map(c=>c.id)).size!==ch.length)throw Error('Invalid chapter IDs');return {version:2,bookTitle:String(x.bookTitle||'Untitled manuscript'),active:String(x.active),chapters:ch,font:allowedFonts.includes(x.font)?x.font:'Georgia',size:[10,11,12,13,14,15,16,18,20,22,24].includes(Number(x.size))?Number(x.size):12,modified:new Date().toISOString(),uiTheme:x.uiTheme==='dark'?'dark':'light',...( ['chapters','sections','single'].includes(x.wne_structure)?{wne_structure:x.wne_structure}:{} )};}
+function sanitizeHtml(raw,{paste=false}={}){
+ const doc=new DOMParser().parseFromString(String(raw),'text/html');
+ const tags=new Set('b strong i em u p div h1 h2 h3 h4 h5 h6 s strike blockquote ul ol li table thead tbody tfoot tr th td span font'.split(' '));
+ function walk(n){
+  if(n.nodeType===3)return esc(n.nodeValue);
+  if(n.nodeType!==1)return '';
+  const tag=n.tagName.toLowerCase();
+  if(paste)for(const name of ['data-wne-comment','data-wne-change','data-wne-citation','data-wne-page-break','data-wne-toc'])n.removeAttribute(name);
+  const attrs=window.WNEDocumentFormat.attributes(n)+(paste&&tag==='table'&&!n.hasAttribute('data-wne-table')?' data-wne-table="ordinary"':'');
+  if(tag==='img'){
+   if(paste)return '';
+   const src=n.getAttribute('src')||'';
+   if(!/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/i.test(src)||src.length>450000)return '';
+   const width=Math.max(20,Math.min(100,Number.parseFloat(n.getAttribute('width'))||100));
+   return '<img src="'+src+'" width="'+width+'%" alt="'+esc(n.getAttribute('alt')||'Research image')+'">';
+  }
+  if(['script','style','iframe','svg','math','object','input','form','video','audio','template'].includes(tag))return '';
+  if(tag==='br'||tag==='hr')return '<'+tag+attrs+'>';
+  let inside=Array.from(n.childNodes).map(walk).join('');
+  if(tag==='figure'){
+   const align=n.getAttribute('align'),width=Math.max(20,Math.min(100,Number(n.getAttribute('width'))||100));
+   return `<figure width="${width}" style="width:${width}%"${['left','right','center'].includes(align)?' align="'+align+'"':''}>${inside}</figure>`;
+  }
+  if(tag==='figcaption')return '<figcaption>'+inside+'</figcaption>';
+  if(tag==='a'){
+   const href=n.getAttribute('href')||'',num=n.getAttribute('data-wne-citation')||'';
+   let url;
+   try{url=new URL(href);if(url.protocol!=='https:'||url.username||url.password||url.href.length>1800)throw Error()}catch{return inside}
+   const citation=/^(?:[1-9]\d?|[1-4]\d{2}|500)$/.test(num)?' data-wne-citation="'+num+'" title="'+esc((n.getAttribute('title')||url.href).slice(0,400))+'"':'';
+   return '<a href="'+esc(url.href)+'"'+citation+'>'+inside+'</a>';
+  }
+  if(!tags.has(tag))return inside;
+  if(tag==='span'||tag==='font'){
+   const st=n.style;
+   if(st.textDecorationLine.includes('underline')||st.textDecoration.includes('underline'))inside='<u>'+inside+'</u>';
+   if(st.textDecorationLine.includes('line-through')||st.textDecoration.includes('line-through'))inside='<s>'+inside+'</s>';
+   if(st.fontStyle==='italic')inside='<i>'+inside+'</i>';
+   if(/^(bold|[6-9]00)$/.test(st.fontWeight))inside='<b>'+inside+'</b>';
+   return attrs?'<span'+attrs+'>'+inside+'</span>':inside;
+  }
+  const comparison=!paste&&tag==='div'&&n.classList.contains('dd-comparison-block')?' class="dd-comparison-block"':'';
+  return '<'+tag+comparison+attrs+'>'+inside+'</'+tag+'>';
+ }
+ return Array.from(doc.body.childNodes).map(walk).join('');
+}
+function normalise(x){if(!x||!Array.isArray(x.chapters)||x.chapters.length===0||x.chapters.length>500)throw Error('Invalid backup');let ch;if(x.version===1){ch=x.chapters.map(c=>({id:String(c.id),title:String(c.title),html:esc(String(c.text)).replace(/\r\n?/g,'\n').replace(/\n/g,'<br>')}));}else if(x.version===2){ch=x.chapters.map(c=>({id:String(c.id),title:String(c.title),html:sanitizeHtml(c.html)}));}else throw Error('Unsupported backup version');if(!ch.some(c=>c.id===String(x.active))||new Set(ch.map(c=>c.id)).size!==ch.length)throw Error('Invalid chapter IDs');return {version:2,bookTitle:String(x.bookTitle||'Untitled manuscript'),active:String(x.active),chapters:ch,font:allowedFonts.includes(x.font)?x.font:'Georgia',size:[10,11,12,13,14,15,16,18,20,22,24].includes(Number(x.size))?Number(x.size):12,modified:new Date().toISOString(),uiTheme:x.uiTheme==='dark'?'dark':'light',...(x.wne_layout?{wne_layout:window.WNEDocumentFormat.layout(x.wne_layout)}:{}),...(x.wne_comments?{wne_comments:window.WNEDocumentFormat.comments(x.wne_comments)}:{}),...( ['chapters','sections','single'].includes(x.wne_structure)?{wne_structure:x.wne_structure}:{} )};}
 const active=()=>data.chapters.find(c=>c.id===data.active);
-function readText(html){const el=document.createElement('div');el.innerHTML=html.replace(/<\/?(?:p|div|br)\b[^>]*>/gi,' ');return(el.textContent||'').trim()}
+function readText(html){const el=document.createElement('div');el.innerHTML=html.replace(/<\/?(?:p|div|br|h[1-6]|li|td|th|tr|blockquote|figure|figcaption|section|ul|ol|table|hr)\b[^>]*>/gi,' ');return(el.textContent||'').trim()}
 function words(html){const t=readText(html);return t?t.split(/\s+/u).length:0}
-function count(){if(!data)return;const total=data.chapters.reduce((n,c)=>n+words(c.html),0);const kind=wneStructure(),what=kind==='single'?'document':kind==='sections'?'section':'chapter';$('count').textContent=`${words(active().html).toLocaleString()} ${what} words · ${total.toLocaleString()} total`}
+const sectionWordCounts=new WeakMap();
+function sectionWords(section){const cached=sectionWordCounts.get(section);if(cached?.html===section.html)return cached.count;const count=words(section.html);sectionWordCounts.set(section,{html:section.html,count});return count;}
+function count(){if(!data)return;const total=data.chapters.reduce((n,c)=>n+sectionWords(c),0);const kind=wneStructure(),what=kind==='single'?'document':kind==='sections'?'section':'chapter';$('count').textContent=`${sectionWords(active()).toLocaleString()} ${what} words · ${total.toLocaleString()} total`}
 function status(label,bad=false,good=false){$('status').textContent=label;$('status').className='state'+(bad?' bad':good?' good':'');$('mobile-status').textContent=label;$('mobile-status').style.color=bad?'var(--warn)':good?'var(--success)':'var(--sub)'}
 function toast(msg){clearTimeout(toastTimer);$('toast').textContent=msg;$('toast').classList.remove('hidden');toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2800)}
 async function api(path,opt){let resp;try{resp=await fetch(path,{cache:'no-store',...opt});}catch(e){throw Error('Research cloud connection unavailable. Keep W.NE open and download an emergency copy.')}let val;try{val=await resp.json()}catch(e){throw Error('Unexpected research cloud response. Your document has not been overwritten.')}if(!resp.ok)throw Error(val.error||`Server error ${resp.status}`);return val}
@@ -1381,12 +1511,68 @@ function renderNav(){
  }
 }
 function setStyle(){const f=allowedFonts.includes(data.font)?data.font:'Georgia';$('font').value=f;$('size').value=String(data.size);$('editor').style.fontFamily=`"${f}",serif`;const viewScale=typeof window.wneEditorViewScale==='function'?window.wneEditorViewScale():1;const wneGeorgiaPx=Math.round((data.size+(document.body.classList.contains('tv')?tvBoost:0))*viewScale);$('editor').style.fontSize=`${f==='Georgia'&&wneGeorgiaPx===10?11:wneGeorgiaPx}px`;document.body.style.setProperty('--wne-tv-text',`${data.size+tvBoost}px`)}
-function render(){if(!data)return;$('book').value=data.bookTitle;$('chapter-title').value=active().title;$('editor').innerHTML=sanitizeHtml(active().html);renderNav();updateStructureUI();count();setStyle();savedSelection=null;savedSelectionChapter=null;}
+function render(){if(!data)return;$('book').value=data.bookTitle;$('chapter-title').value=active().title;$('editor').innerHTML=sanitizeHtml(active().html);renderNav();updateStructureUI();count();setStyle();window.WNEWordTools?.applyLayout();window.WNEWordTools?.resetHistory();savedSelection=null;savedSelectionChapter=null;}
 function syncEditor(){if(!blocked&&!phoneLocked&&data)active().html=sanitizeHtml($('editor').innerHTML)}
-function draftStore(){try{localStorage.setItem(DRAFTKEY,JSON.stringify({revision,manuscript:data,updated:new Date().toISOString()}))}catch(e){}}
-function clearDraft(){try{localStorage.removeItem(DRAFTKEY)}catch(e){}}
+function draftStore(){try{const key=window.WNECloudIntegration?.draftKey();if(!key)return;localStorage.setItem(key,JSON.stringify({revision,manuscript:data,updated:new Date().toISOString()}))}catch(e){}}
+function clearDraft(){try{const key=window.WNECloudIntegration?.draftKey();if(key)localStorage.removeItem(key)}catch(e){}}
+// A browser draft belongs to a specific owner, document AND base revision.
+// Never replay a stale draft against a newer saved version on startup.
+let pendingBrowserDraft=null;
+function browserDraftLock(draft,key,raw){
+ pendingBrowserDraft={draft,key,raw};
+ blocked=true;$('editor').contentEditable='false';
+ for(const id of ['book','chapter-title','font','size'])$(id).disabled=true;
+ $('wne-recover-browser-draft').hidden=draft.revision!==revision;
+ $('wne-download-browser-draft').hidden=false;
+ $('wne-discard-browser-draft').hidden=false;
+ status(draft.revision===revision?'Unfinished draft — resolve in File':'Draft conflict — resolve in File',true);
+}
+function unlockBrowserDraft(){
+ pendingBrowserDraft=null;blocked=false;$('editor').contentEditable='true';
+ for(const id of ['book','chapter-title','font','size'])$(id).disabled=false;
+ for(const id of ['wne-recover-browser-draft','wne-download-browser-draft','wne-discard-browser-draft'])$(id).hidden=true;
+ status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);
+}
+async function restoreBrowserDraft(){
+ const pending=pendingBrowserDraft;if(!pending||pending.draft.revision!==revision)return;
+ if(!await window.WNEDialogs.confirm('Recover this unfinished draft into the matching saved revision? You can also download a separate copy from File. Cancelling keeps both versions.',{title:'Unfinished browser draft',confirmLabel:'Restore draft'}))return;
+ try{
+  if(pending!==pendingBrowserDraft||window.WNECloudIntegration?.draftKey()!==pending.key||localStorage.getItem(pending.key)!==pending.raw)throw Error('The browser draft or account changed. Reload before recovering.');
+  if(window.WNECloudIntegration?.confirmSaveRevision)await window.WNECloudIntegration.confirmSaveRevision(revision);
+  const restored=normalise(pending.draft.manuscript);
+  unlockBrowserDraft();data=restored;render();dirty();await saveNow('restore');
+ }catch(error){window.WNEDialogs.notice(error.message+' Your browser draft has not been discarded. Use File → Download unfinished browser draft.')}
+}
+$('wne-recover-browser-draft').onclick=restoreBrowserDraft;
+$('wne-download-browser-draft').onclick=async()=>{
+ const pending=pendingBrowserDraft,button=$('wne-download-browser-draft');if(!pending)return;
+ button.disabled=true;
+ try{
+  if(window.WNECloudIntegration?.draftKey()!==pending.key)throw Error('Account or document changed. Reload before downloading.');
+  if(typeof window.JSZip!=='function')throw Error('Recovery ZIP tools unavailable. Keep the draft and retry.');
+  const zip=new window.JSZip();zip.file('browser-draft.json',pending.raw);
+  let word=true;
+  try{zip.file('Recovered-draft.docx',await window.DDResearchDocx.exportFile(normalise(pending.draft.manuscript)))}catch(error){word=false;zip.file('README.txt','The exact browser-draft.json is included. Word export could not be prepared. Keep this ZIP private.')}
+  if(pending!==pendingBrowserDraft||window.WNECloudIntegration?.draftKey()!==pending.key)throw Error('Account or document changed. Download cancelled.');
+  const blob=await zip.generateAsync({type:'blob'});
+  if(pending!==pendingBrowserDraft||window.WNECloudIntegration?.draftKey()!==pending.key)throw Error('Account or document changed. Download cancelled.');
+  const url=URL.createObjectURL(blob);
+  try{const a=document.createElement('a');a.href=url;a.download='WNE-Browser-Recovery-'+new Date().toISOString().replace(/[:.]/g,'-')+'.zip';document.body.append(a);a.click();a.remove()}
+  finally{setTimeout(()=>URL.revokeObjectURL(url),60000)}
+  window.WNEDialogs.notice('Recovery ZIP prepared. Check Downloads and verify your copy before discarding the browser draft.'+(word?'':' The ZIP contains exact recovery JSON only; Word export failed.'));
+ }catch(error){window.WNEDialogs.notice(error.message+' The original draft remains on this device.')}
+ finally{button.disabled=false}
+};
+$('wne-discard-browser-draft').onclick=async()=>{
+ const pending=pendingBrowserDraft;if(!pending)return;
+ if(!await window.WNEDialogs.confirm('Discard the unfinished draft on this device and continue with the saved document? This cannot be undone. Download and verify a copy first if you need the unfinished writing.',{title:'Discard browser draft?',confirmLabel:'Discard draft'}))return;
+ try{
+  if(pending!==pendingBrowserDraft||window.WNECloudIntegration?.draftKey()!==pending.key||localStorage.getItem(pending.key)!==pending.raw)throw Error('The browser draft or account changed. Reload before discarding.');
+  localStorage.removeItem(pending.key);unlockBrowserDraft();render();
+ }catch(error){window.WNEDialogs.notice(error.message)}
+};
 function dirty(){if(blocked||phoneLocked){if(phoneLocked)toast('Phone is editing · controls are on your phone');return;}gen++;data.modified=new Date().toISOString();draftStore();status('Unsaved…');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow(),750)}
-async function saveNow(reason='autosave'){if(blocked)return false;clearTimeout(saveTimer);syncEditor();if(saving){await saving;return gen===savedGen?true:saveNow(reason)}if(gen===savedGen){status('Saved to cloud',false,true);return true}const submittedGen=gen;const snapshot=structuredClone(data);const oldRev=revision;status('Saving…');saving=(async()=>{try{const x=await api('/api/manuscript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:oldRev,remote_seq:remoteSeq,reason,manuscript:snapshot})});revision=x.revision;remoteSeq=x.remote_seq;savedGen=submittedGen;if(gen===savedGen){clearDraft();status('Saved to cloud',false,true)}else{draftStore();status('Unsaved…')}return true}catch(e){blocked=true;$('editor').contentEditable='false';status('SAVE FAILED — EXPORT!',true);window.WNEDialogs.notice(e.message+'\nYour current text remains in this tab. Use File → Emergency Copy. Do not close W.NE yet.');return false}finally{saving=null}})();const ok=await saving;if(ok&&gen>savedGen)setTimeout(()=>saveNow(),100);return ok}
+async function saveNow(reason='autosave'){if(blocked)return false;clearTimeout(saveTimer);syncEditor();if(saving){await saving;return gen===savedGen?true:saveNow(reason)}if(gen===savedGen){status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);return true}const submittedGen=gen;const snapshot=structuredClone(data);const oldRev=revision;status('Saving…');saving=(async()=>{try{const x=await api('/api/manuscript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:oldRev,remote_seq:remoteSeq,reason,manuscript:snapshot})});revision=x.revision;remoteSeq=x.remote_seq;savedGen=submittedGen;if(gen===savedGen){clearDraft();status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true)}else{draftStore();status('Unsaved…')}return true}catch(e){blocked=true;$('editor').contentEditable='false';$('wne-retry-cloud-save').hidden=!window.WNECloudIntegration?.confirmSaveRevision;status('SAVE FAILED — EXPORT!',true);window.WNEDialogs.notice(e.message+'\nYour current text remains in this tab. Use File → Emergency Copy. Do not close W.NE yet.');return false}finally{saving=null}})();const ok=await saving;if(ok&&gen>savedGen)setTimeout(()=>saveNow(),100);return ok}
 // v0.9.64: guarded save bridge for controls declared outside this editor closure.
 // Only allow navigation after the editor confirms it has persisted the current revision.
 window.wneSaveBeforeNavigation = async function(reason='before navigation'){
@@ -1397,7 +1583,8 @@ window.wneSaveBeforeNavigation = async function(reason='before navigation'){
  return gen === savedGen && !saving && !blocked;
 };
 async function beforeSwitch(){if(blocked||phoneLocked)return false;return await saveNow()}
-function closeDrawer(){ $('sidebar').classList.remove('open');$('overlay').classList.remove('on') }
+function syncSectionDrawerAccess(){const sidebar=$('sidebar');if(!sidebar)return;const hide=matchMedia('(max-width:820px)').matches&&!sidebar.classList.contains('open');sidebar.inert=hide;$('drawer').setAttribute('aria-controls','sidebar');$('drawer').setAttribute('aria-expanded',String(!hide));if(hide)sidebar.setAttribute('aria-hidden','true');else sidebar.removeAttribute('aria-hidden');}
+function closeDrawer(){const returnFocus=$('sidebar').classList.contains('open')&&$('sidebar').contains(document.activeElement);$('sidebar').classList.remove('open');$('overlay').classList.remove('on');syncSectionDrawerAccess();if(returnFocus)$('drawer').focus({preventScroll:true});}
 let wneDocId=null,wneRestorePending=false,wnePositionTimer=null;
 const wnePositionKey=()=>wneDocId?'wne_v081_position_'+wneDocId:null;
 function wneSavePosition(){
@@ -1652,7 +1839,7 @@ function wneInitChapterManager(){
  $('wne-manager-renumber').onclick=wneRenumberNumericHeadings;
  $('wne-manage-current-chapter').onclick=()=>wneOpenChapterManager(data?.active);
 }
-async function switchChapter(id){if(id===data.active)return;if(!await beforeSwitch())return;data.active=id;render();window.scrollTo(0,0);document.querySelector('.workarea')?.scrollTo(0,0);$('editor').scrollTop=0;dirty();closeDrawer();await saveNow();wneSavePosition()}
+async function switchChapter(id){if(id===data.active)return;const fromSidebar=$('sidebar').contains(document.activeElement);if(!await beforeSwitch())return;data.active=id;render();window.scrollTo(0,0);document.querySelector('.workarea')?.scrollTo(0,0);$('editor').scrollTop=0;dirty();closeDrawer();if(fromSidebar)$('editor').focus({preventScroll:true});await saveNow();wneSavePosition()}
 async function addChapter(){if(!await beforeSwitch())return;let n=data.chapters.length+1;const c={id:uid(),title:'Section '+n,html:''};data.chapters.push(c);data.active=c.id;render();dirty();closeDrawer();await saveNow('manual');$('editor').focus()}
 async function deleteChapter(){if(blocked)return;if(data.chapters.length===1){toast('Keep at least one chapter');return}if(!await window.WNEDialogs.confirm(`Delete "${active().title}"? A recovery checkpoint is created before the deletion.`))return;if(!await beforeSwitch())return;const idx=data.chapters.findIndex(c=>c.id===data.active);data.chapters.splice(idx,1);data.active=data.chapters[Math.max(0,idx-1)].id;render();dirty();await saveNow('delete');closeMore();toast('Chapter removed · recovery available')}
 async function downloadRaw(obj,prefix='WNE-Word-copy'){
@@ -1714,15 +1901,19 @@ function copyPrev(){closeMore();let key=OLDKEYS.find(k=>{try{return !!localStora
 function rememberSelection(){
  const sel=window.getSelection();if(!sel||!sel.rangeCount)return;
  const r=sel.getRangeAt(0),ed=$('editor');
- if(ed.contains(r.commonAncestorContainer)&&!r.collapsed){savedSelection=r.cloneRange();savedSelectionChapter=data?.active;}
+ if(ed.contains(r.commonAncestorContainer)){savedSelection=r.cloneRange();savedSelectionChapter=data?.active;}
 }
 function format(cmd){
  if(blocked||phoneLocked)return;
+ if(['undo','redo'].includes(cmd)&&window.WNEWordTools?.history(cmd))return;
  const ed=$('editor'),sel=window.getSelection();
  if(['bold','italic','underline'].includes(cmd)){
-  if(!savedSelection||savedSelectionChapter!==data.active||savedSelection.collapsed||!ed.contains(savedSelection.commonAncestorContainer)){
-   toast('Select text in the writer first');return;
+  const current=sel?.rangeCount?sel.getRangeAt(0):null;
+  if(current&&ed.contains(current.commonAncestorContainer)){savedSelection=current.cloneRange();savedSelectionChapter=data.active;}
+  if(!savedSelection||savedSelectionChapter!==data.active||!savedSelection.startContainer.isConnected||!ed.contains(savedSelection.commonAncestorContainer)){
+   toast('Place the cursor or select text in the writer first');return;
   }
+  ed.focus();
   try{sel.removeAllRanges();sel.addRange(savedSelection.cloneRange());}catch(e){toast('Selection expired — select text again');return;}
  }
  ed.focus();
@@ -1914,7 +2105,7 @@ async function pollLive(){
   $('editor').contentEditable=phoneLocked?'false':'true';
   for(const id of ['book','chapter-title','font','size'])$(id).disabled=phoneLocked;
   if(phoneLocked)status('Phone editing · live TV view',false,true);
-  else if(gen===savedGen)status('Saved to cloud',false,true);
+  else if(gen===savedGen)status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);
  }catch(e){status('Cloud connection interrupted · check your connection',true)}
  finally{livePolling=false}
 }
@@ -1976,9 +2167,19 @@ function wneTypewriterCentre(){
  // Keep the active line near the middle only while editing; normal manual scrolling remains free.
  window.scrollBy({top:delta,behavior:'instant'});
 }
-function initEvents(){ wneInitChapterManager(); wneInitFocus();wneTypewriterButtons();$('wne-typewriter').onclick=wneToggleTypewriter;$('wne-tv-typewriter').onclick=wneToggleTypewriter; $('drawer').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('on')};$('overlay').onclick=closeDrawer;
+function initEvents(){ wneInitChapterManager(); wneInitFocus();wneTypewriterButtons();$('wne-typewriter').onclick=wneToggleTypewriter;$('wne-tv-typewriter').onclick=wneToggleTypewriter; $('drawer').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('on');syncSectionDrawerAccess()};$('overlay').onclick=closeDrawer;syncSectionDrawerAccess();window.addEventListener('resize',syncSectionDrawerAccess);
 $('more-button').onclick=toggleMore;$('add').onclick=addChapter;$('delete').onclick=deleteChapter;
-$('editor').addEventListener('input',()=>{syncEditor();count();dirty();wneTypewriterSchedule()});$('editor').addEventListener('paste',e=>{if(!e.clipboardData)return;e.preventDefault();document.execCommand('insertText',false,e.clipboardData.getData('text/plain'));syncEditor();count();dirty()});
+$('editor').addEventListener('input',()=>{syncEditor();count();dirty();wneTypewriterSchedule()});$('editor').addEventListener('paste',event=>{
+ if(!event.clipboardData||blocked||phoneLocked)return;
+ event.preventDefault();
+ const image=[...event.clipboardData.files].find(file=>file.type.startsWith('image/'));
+ if(image){window.WNEPasteImage?.(image);return;}
+ const markup=event.clipboardData.getData('text/html'), text=event.clipboardData.getData('text/plain');
+ if(Math.max(markup.length,text.length)>2*1024*1024){toast('Paste up to 2 MB at a time.');return;}
+ const safe=markup&&!document.body.dataset.wnePlainPaste?sanitizeHtml(markup,{paste:true}):'';
+ if(safe)document.execCommand('insertHTML',false,safe);
+ else if(text)document.execCommand('insertText',false,text);
+});
 $('book').oninput=()=>{data.bookTitle=$('book').value;dirty()};$('chapter-title').oninput=()=>{active().title=$('chapter-title').value;renderNav();dirty()};$('font').onchange=()=>{data.font=$('font').value;setStyle();dirty()};$('size').onchange=()=>{data.size=Number($('size').value);setStyle();dirty()};
 for(const cmd of ['bold','italic','underline','undo','redo']){$(cmd).addEventListener('pointerdown',rememberSelection);$(cmd).onclick=()=>format(cmd)}document.addEventListener('selectionchange',rememberSelection);
 $('lifeboat-restore').onclick=()=>{closeMore();$('lifeboat-file').click()};
@@ -2051,15 +2252,19 @@ $('wne-save-cancel').onclick=()=>$('wne-save-dialog').close();
 async function boot(){
  // This hosted editor never requires a Python server. A standalone first
  // visit with no cloud document belongs in Research Studio Home.
- if(!new URLSearchParams(location.search).get('id') && window.top===window){
+ if(!new URLSearchParams(location.search).get('id') && window.top===window&&document.documentElement.dataset.wneOffline!=='true'){
   location.replace('./research-workspace.html?dd_home=1');
   return;
  }
- wneFindInit();applyTheme();initEvents();refreshWorkspace();await wneInitLanguage();$('wne-language').addEventListener('change',wneApplyLanguage);$('wne-spellcheck').addEventListener('change',wneApplyLanguage);try{const response=await api('/api/manuscript');revision=response.revision;remoteSeq=response.remote_seq||0;data=normalise(response.manuscript);if(data.uiTheme!==theme){theme=data.uiTheme;applyTheme();}blocked=false;$('editor').contentEditable='true';render();savedGen=gen;status('Saved to cloud',false,true);await wneInitPosition();
+ wneFindInit();applyTheme();initEvents();refreshWorkspace();await wneInitLanguage();$('wne-language').addEventListener('change',wneApplyLanguage);$('wne-spellcheck').addEventListener('change',wneApplyLanguage);try{const response=await api('/api/manuscript');revision=response.revision;remoteSeq=response.remote_seq||0;data=normalise(response.manuscript);if(data.uiTheme!==theme){theme=data.uiTheme;applyTheme();}blocked=false;$('editor').contentEditable='true';render();savedGen=gen;status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);await wneInitPosition();
 /* Hosted Research Edition: legacy phone/TV polling routes are unavailable.\n   Supabase /api/manuscript saves continue through the cloud bridge;\n   never display a misleading cloud outage from unsupported /api/live/state. */
-try{const raw=localStorage.getItem(DRAFTKEY);if(raw){const draft=JSON.parse(raw);if(draft.manuscript&&JSON.stringify(draft.manuscript)!==JSON.stringify(response.manuscript)){
- if(await window.WNEDialogs.confirm('W.NE found an unfinished browser draft from an earlier session. Recover that draft into v0.7? (The current saved document will be kept as a recovery checkpoint.)')){data=normalise(draft.manuscript);render();dirty();await saveNow('restore')}else clearDraft();
-}else clearDraft();}}catch(e){console.warn('Draft recovery check:',e)}
+if(document.documentElement.dataset.wneOffline==='true')document.getElementById('workspace-banner').textContent='Offline draft · stored on this device';
+try{const draftKey=window.WNECloudIntegration?.draftKey();const raw=draftKey?localStorage.getItem(draftKey):null;if(raw){let draft;try{draft=JSON.parse(raw)||{}}catch{draft={}}
+ if(!draft.manuscript||JSON.stringify(draft.manuscript)!==JSON.stringify(response.manuscript)){
+ browserDraftLock(draft,draftKey,raw);
+ if(draft.revision===revision)await restoreBrowserDraft();
+ else await window.WNEDialogs.notice('A browser draft was based on a different saved revision. To protect your newer writing, W.NE will not replay it. The saved document is shown read-only; the unfinished draft is preserved. Open File → Download unfinished browser draft to keep a separate copy, then explicitly discard the draft when you are ready to resume.',{title:'Two versions found'});
+}else if(draft.manuscript)clearDraft();}}catch(e){console.warn('Draft recovery check:',e)}
 let key=OLDKEYS.find(k=>{try{return !!localStorage.getItem(k)}catch(e){return false}});$('copy-prev').textContent=key?'Copy '+(key.endsWith('03')?'v0.3':key.endsWith('02')?'v0.2':'v0.1')+' manuscript':'No earlier version found';$('copy-prev').disabled=!key;
 }catch(e){
  blocked=true;
@@ -2074,6 +2279,22 @@ let key=OLDKEYS.find(k=>{try{return !!localStorage.getItem(k)}catch(e){return fa
  }
 }
 }
+$('wne-retry-cloud-save').onclick=async()=>{
+ const button=$('wne-retry-cloud-save');button.disabled=true;
+ try{
+  await window.WNECloudIntegration.confirmSaveRevision(revision);
+  blocked=false;$('editor').contentEditable='true';
+  if(await saveNow('manual')){button.hidden=true;toast('Cloud save confirmed');}
+ }catch(error){window.WNEDialogs.notice(error.message)}
+ finally{button.disabled=false;}
+};
+if(window.DDWNEAndroid&&document.documentElement.dataset.wneOffline!=='true'){
+ const offline=document.createElement('button');
+ offline.type='button';offline.textContent='Offline draft';offline.setAttribute('role','menuitem');
+ offline.onclick=async()=>{if(await saveNow('manual'))window.top.location.assign('./wne.html?dd_offline=1')};
+ $('wne-file-menu')?.append(offline);
+}
+window.WNEWordDocument=Object.freeze({current:()=>data,editable:()=>!blocked&&!phoneLocked,dirty,toast,sanitize:sanitizeHtml,switchSection:switchChapter});
 boot();
 })();
 </script><script>
@@ -2244,7 +2465,7 @@ html body #wne-bible-open,html body #wne-idea-open,html body #wne-companion-laun
 (function(){
  const b=document.getElementById('wne-file-button'),m=document.getElementById('wne-file-menu');
  if(!b||!m)return;
- function hide(){m.hidden=true;b.setAttribute('aria-expanded','false')}
+ function hide(returnFocus=false){if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded','false');if(returnFocus)(document.querySelector('[data-ribbon=file]')||b).focus({preventScroll:true})}
  function open(){
    if(typeof closeMore==='function')closeMore();
    m.hidden=false;m.scrollTop=0;b.setAttribute('aria-expanded','true');
@@ -2254,9 +2475,9 @@ html body #wne-bible-open,html body #wne-idea-open,html body #wne-companion-laun
  }
  b.addEventListener('click',()=>m.hidden?open():hide());
  document.addEventListener('pointerdown',e=>{if(!m.contains(e.target)&&!b.contains(e.target))hide()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
- window.addEventListener('resize',hide);
- document.getElementById('more-button')?.addEventListener('click',hide);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide(true)});
+ window.addEventListener('resize',()=>hide());
+ document.getElementById('more-button')?.addEventListener('click',()=>hide());
  async function saveResearchFile(blob,filename){
    // Always download a private local ZIP instead of silently opening a share sheet.
    // Sharing can be done later from the device Downloads app.
@@ -2288,7 +2509,7 @@ html body #wne-bible-open,html body #wne-idea-open,html body #wne-companion-laun
      else if(action==='emergency'){await window.wneEmergencyCopy();}
      else if(action==='kindle'){performClick('wne-kindle-toolbar');}
      else if(action==='import'){
-       if(!window.DDResearchImport?.open)throw Error('Word importer is still loading. Try again.');
+       if(!window.DDResearchImport?.open)throw Error('Document import tools are still loading. Try again.');
        window.DDResearchImport.open(); // File picker must open directly from the tap on mobile.
      }
      else{
@@ -2724,27 +2945,18 @@ menu.addEventListener('click',e=>{if(e.target.closest('summary'))return;const b=
   const defaultRefKey='wne_research_references_v1';
   window.addEventListener('message',function(ev){
     if(ev.origin!==location.origin||ev.source!==window.parent||ev.data?.type!=='wne-research-insert-citation-v1')return;
-    const title=ev.data.title,url=ev.data.url;const pid=ev.data.projectId;const refKey=typeof pid==='string'&&/^p_[a-z0-9-]{1,60}$/.test(pid)?defaultRefKey+'_'+pid:defaultRefKey;const style=ev.data.style==='academic'?'academic':'investigative';const claimedPublisher=typeof ev.data.publisher==='string'?ev.data.publisher.trim().slice(0,100):'';
+    const {title,url,style,publisher,projectId}=ev.data;
     const reply=(success,reason,number)=>window.parent.postMessage({type:'wne-research-citation-result-v1',success,reason,number},location.origin);
-    if(typeof title!=='string'||!title.trim()||title.length>400||typeof url!=='string'||url.length>1800)return reply(false,'Invalid source');
-    let u;try{u=new URL(url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)throw Error()}catch{return reply(false,'Source URL is invalid')}
-    const editor=document.getElementById('editor');
-    if(!editor||!editor.isContentEditable)return reply(false,'Open a writable chapter first');
-    let refs;try{refs=JSON.parse(localStorage.getItem(refKey)||'[]');if(!Array.isArray(refs)||refs.length>499)throw Error()}catch{return reply(false,'Reference list unavailable; export backup')}
-    const existing=refs.findIndex(x=>x.url===u.href);
-    const number=existing>=0?existing+1:refs.length+1;
-    const publisher=claimedPublisher||u.hostname.replace(/^www\./,'');const next=existing>=0?refs:[...refs,{title:title.trim(),url:u.href,publisher,addedAt:new Date().toISOString()}];
     try{
-      // Confirm the ledger is writable BEFORE inserting in the manuscript.
-      localStorage.setItem(refKey,JSON.stringify(next));
-      editor.focus();
-      const selection=window.getSelection(),range=document.createRange();
-      range.selectNodeContents(editor);range.collapse(false);
-      selection.removeAllRanges();selection.addRange(range);
-      const publisherLabel=publisher==='news.google.com'?'Google News (aggregator)':publisher;const text=style==='academic'?'['+number+']':title.trim().replace(/[.!?]+$/,'')+'. Source: '+publisherLabel+'. ['+number+']';if(!document.execCommand('insertText',false,'\n'+text))throw Error('Editor rejected the insertion');
-      editor.dispatchEvent(new Event('input',{bubbles:true}));
-      reply(true,'Citation added. Save the chapter.',number);
+      const api=window.DDWNECitations;
+      if(!api)throw Error('Citation tools unavailable');
+      if(typeof title!=='string'||!title.trim()||title.length>400||typeof url!=='string')throw Error('Invalid source');
+      const p=typeof projectId==='string'&&/^p_[a-z0-9-]{1,60}$/.test(projectId)?projectId:'legacy';
+      const ref=api.register({title,url,publisher},p);
+      api.insert(ref,style==='academic'?'academic':'investigative',api.position());
+      reply(true,'Citation added. Save the section.',ref.number);
     }catch(e){reply(false,e.message||'Could not insert citation')}
+
   });
 })();
 </script><style id="dd-research-edition-cleanup">
@@ -2772,7 +2984,7 @@ document.addEventListener('click',()=>requestAnimationFrame(clean),true);
 #dd-word-context-v1 button{flex:0 0 auto;min-height:39px;border:1px solid var(--line);border-radius:7px;background:var(--button);color:var(--ink);padding:7px 10px;white-space:nowrap;font:600 12px system-ui}
 #dd-word-context-v1 .dd-word-ribbon-tip{font-size:12px;color:var(--sub);white-space:nowrap}
 body[data-dd-ribbon-view="insert"] .formatbar,body[data-dd-ribbon-view="review"] .formatbar,body[data-dd-ribbon-view="view"] .formatbar{display:none!important}
-body[data-dd-ribbon-view="home"] #dd-word-context-v1{display:none!important}
+body[data-dd-ribbon-view="home"] #dd-word-context-v1{min-height:0;padding-top:3px;padding-bottom:3px}
 body[data-dd-ribbon-view]:not([data-dd-ribbon-view="review"]) #wne-spell-wrap{display:none!important}
 body:not(.tv) .topbar .actions>#wne-kindle-quick,
 body:not(.tv) .topbar .actions>#wne-companion-toolbar,
@@ -2818,14 +3030,18 @@ function select(name){
  document.getElementById('wne-file-menu')?.setAttribute('hidden','');
  document.getElementById('wne-file-button')?.setAttribute('aria-expanded','false');
  document.body.dataset.ddRibbonView=name;
- for(const [key,button] of Object.entries(buttons)){
-  const selected=key===name;
+ for(const button of tabs.querySelectorAll('[data-ribbon]')){
+  const selected=button.dataset.ribbon===name;
   button.setAttribute('aria-selected',String(selected));
   button.tabIndex=selected?0:-1;
  }
  panel.replaceChildren();
- panel.hidden=name==='home';
+ panel.hidden=false;
+ if(name==='home')action('formatting','Format paragraph & text');
  if(name==='insert'){
+  action('table','Table');
+  action('link','Link');
+  action('insert-layout','Page break & contents');
   action('image','▧ Image');
   action('compare','▦ Compare evidence');
   action('paragraph-after','＋ Paragraph after block');
@@ -2833,7 +3049,9 @@ function select(name){
  }else if(name==='review'){
   action('writing','✓ Writing checks');
   action('find','⌕ Find & replace');
+  action('review-edits','Comments & changes');
  }else if(name==='view'){
+  action('page-layout','Page layout');
   action('small','A− Smaller');
   action('large','A+ Larger');
   action('sections','☰ Sections');
@@ -2850,7 +3068,7 @@ tabs.addEventListener('keydown',e=>{
  const all=[...tabs.querySelectorAll('[role="tab"]')],index=all.indexOf(document.activeElement);
  const next=e.key==='Home'?0:e.key==='End'?all.length-1:
   (index+(e.key==='ArrowRight'?1:all.length-1))%all.length;
- all[next].focus();select(all[next].dataset.ribbon);
+ all[next].focus();all[next].click();
 });
 panel.addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');
@@ -2858,6 +3076,7 @@ panel.addEventListener('click',event=>{
  const map={image:'dd-insert-image',compare:'dd-insert-comparison',writing:'wne-spell-toggle',
    find:'wne-format-find',small:'wne-view-minus',large:'wne-view-plus',sections:'drawer',focus:'tvmode'};
  const id=button.dataset.action;
+ if(window.WNEWordTools?.open(id))return;
  if(id==='paragraph-after'){window.WNEBlockLayout?.insertParagraphAfter();return;}
  if(id==='library'){
   try{
@@ -3332,7 +3551,7 @@ html[data-theme=dark] #editor [data-placeholder]:empty:before,html[data-theme=da
 </style>
 <dialog id="dd-image-dialog" aria-labelledby="dd-image-title">
 <h3 id="dd-image-title">Insert research image</h3>
-<p style="font-size:12px;opacity:.85">This test version embeds a reduced image in the local report. Use disposable images only.</p>
+<p style="font-size:12px;opacity:.85">W.NE embeds a reduced copy in your private document. Supported files are JPG, PNG or WebP under 10 MB.</p>
 <label>Image (JPG, PNG or WebP)<input id="dd-image-file" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <label>Caption<input id="dd-image-caption" maxlength="250" placeholder="Figure description"></label>
 <label>Source / attribution<input id="dd-image-source" maxlength="300" placeholder="Source and date, if known"></label>
@@ -3345,20 +3564,21 @@ const editor=document.getElementById('editor'),bar=document.querySelector('.form
 if(!editor||!bar||!dialog)return;
 const button=document.createElement('button');button.id='dd-insert-image';button.type='button';button.textContent='▧ Image';button.title='Insert photo with caption';bar.appendChild(button);
 const file=document.getElementById('dd-image-file'),caption=document.getElementById('dd-image-caption'),source=document.getElementById('dd-image-source'),msg=document.getElementById('dd-image-error');
-let insertion=null;
-button.addEventListener('click',()=>{
+let insertion=null,clipboardImage=null;
+function showImage(image=null){
  if(editor.contentEditable!=='true'){window.WNEDialogs.notice('Open an editable research document first.');return}
  const sel=getSelection();insertion=sel&&sel.rangeCount&&editor.contains(sel.anchorNode)?sel.getRangeAt(0).cloneRange():null;
- file.value='';caption.value='';source.value='';msg.textContent='';dialog.showModal();
-});
+ clipboardImage=image;file.value='';caption.value='';source.value='';msg.textContent=image?image.name+' ready to insert':'';dialog.showModal();
+}
+button.addEventListener('click',()=>showImage());window.WNEPasteImage=showImage;
 document.getElementById('dd-image-cancel').onclick=()=>dialog.close();
 function loadData(blob){return new Promise((resolve,reject)=>{const reader=new FileReader;reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error('Could not read image'));reader.readAsDataURL(blob)})}
 function loadPicture(src){return new Promise((resolve,reject)=>{const im=new Image;im.onload=()=>resolve(im);im.onerror=()=>reject(new Error('Unsupported image file'));im.src=src})}
 document.getElementById('dd-image-confirm').onclick=async()=>{
  try{
   msg.textContent='';
-  if(!file.files?.[0])throw Error('Choose an image first.');
-  const original=file.files[0];
+  const original=file.files?.[0]||clipboardImage;
+  if(!original)throw Error('Choose an image first.');
   if(!['image/jpeg','image/png','image/webp'].includes(original.type)||original.size>10*1024*1024)throw Error('Please choose a JPG, PNG or WebP under 10 MB.');
   const picture=await loadPicture(await loadData(original));
   const scale=Math.min(1,1000/picture.naturalWidth,1000/picture.naturalHeight);
@@ -3371,9 +3591,10 @@ document.getElementById('dd-image-confirm').onclick=async()=>{
   const fig=document.createElement('figure');fig.className='dd-research-figure';
   const img=document.createElement('img');img.src=result;img.alt=caption.value.trim()||'Research evidence image';fig.appendChild(img);
   const cap=document.createElement('figcaption');cap.textContent=[caption.value.trim(),source.value.trim()?('Source: '+source.value.trim()):''].filter(Boolean).join(' — ');if(cap.textContent)fig.appendChild(cap);
-  editor.focus();const range=insertion&&editor.contains(insertion.commonAncestorContainer)?insertion:null;
-  if(range){range.deleteContents();range.insertNode(fig)}else editor.append(fig);
-  editor.dispatchEvent(new Event('input',{bubbles:true}));dialog.close();
+  const range=insertion&&editor.contains(insertion.commonAncestorContainer)?insertion:null;
+  dialog.close();
+  if(window.WNEWordTools)window.WNEWordTools.insertBlock(range,fig);
+  else{editor.append(fig);editor.dispatchEvent(new Event('input',{bubbles:true}));}
  }catch(e){msg.textContent=e.message||'Could not insert image'}
 };
 })();
@@ -3662,7 +3883,7 @@ refresh(null);
 </style>
 <dialog id="dd-comparison-dialog">
 <h3>Insert evidence comparison</h3><p>Choose archive cases or a comparison saved to an Investigation Board. Preview the evidence before adding it to your report. Board comparisons currently use your local Research Library.</p>
-<div id="dd-compare-sources"><button type="button" id="dd-compare-archive-tab" aria-pressed="false">🌍 Case Archive</button><button type="button" id="dd-compare-boards-tab" aria-pressed="true">📁 Board comparisons</button></div><section id="dd-compare-archive-pane" hidden><label>Search public mapped cases<input id="dd-archive-query" placeholder="Case name, location, year or ID"></label><button type="button" id="dd-archive-search">Search archive</button><p id="dd-archive-status" role="status">Search publicly mapped cases. More records may exist elsewhere in Disclosure Desk.</p><div id="dd-archive-results"></div><p id="dd-archive-selected">0 cases selected</p><button type="button" id="dd-archive-use">Preview selected cases</button></section><div id="dd-saved-comparison-picker"><label>Board containing comparison <select id="dd-compare-board"><option value="">Choose saved Board</option></select></label><label>Saved comparison <select id="dd-compare-item"><option value="">Choose comparison</option></select></label><button type="button" id="dd-load-saved-compare">Preview Board comparison</button><p id="dd-compare-availability" role="status"></p></div><details><summary>Import JSON manually (fallback)</summary><label>Comparison JSON<textarea id="dd-comparison-json" placeholder='{"cases":[{"title":"Case A","location":"UK"},{"title":"Case B","location":"USA"}]}'></textarea></label>
+<div id="dd-compare-sources"><button type="button" id="dd-compare-archive-tab" aria-pressed="false">🌍 Case Archive</button><button type="button" id="dd-compare-boards-tab" aria-pressed="true">📁 Board comparisons</button></div><section id="dd-compare-archive-pane" hidden><label>Search public evidence<input id="dd-archive-query" placeholder="Case name, location, year or ID"></label><label>Collection <select id="dd-archive-collection"><option value="">All public collections</option><option>Case dossiers</option><option>PURSUE releases</option><option>Historical archive</option><option>Video library</option><option>Map records</option><option>FOIA tracker</option></select></label><button type="button" id="dd-archive-search">Search archive</button><p id="dd-archive-status" role="status">Search dossiers, historical archive, PURSUE, videos, map and FOIA records. Search results are catalogue metadata, not proof of an explanation.</p><div id="dd-archive-results"></div><div id="dd-archive-pages" hidden><button type="button" id="dd-archive-prev">Previous</button> <span id="dd-archive-page-label"></span> <button type="button" id="dd-archive-next">Next</button></div><p id="dd-archive-selected">0 cases selected</p><button type="button" id="dd-archive-use">Preview selected records</button> <button type="button" id="dd-archive-clear">Clear selection</button></section><div id="dd-saved-comparison-picker"><label>Board containing comparison <select id="dd-compare-board"><option value="">Choose saved Board</option></select></label><label>Saved comparison <select id="dd-compare-item"><option value="">Choose comparison</option></select></label><button type="button" id="dd-load-saved-compare">Preview Board comparison</button><p id="dd-compare-availability" role="status"></p></div><details><summary>Import JSON manually (fallback)</summary><label>Comparison JSON<textarea id="dd-comparison-json" placeholder='{"cases":[{"title":"Case A","location":"UK"},{"title":"Case B","location":"USA"}]}'></textarea></label>
 <label>Or choose JSON file <input type="file" id="dd-comparison-file" accept=".json,application/json"></label></details>
 <fieldset><legend>Insert format</legend>
 <label><input type="radio" name="dd-comparison-format" value="table" checked> Formatted comparison table</label>
@@ -3740,7 +3961,10 @@ for(const key of fields){const row=element('tr');row.append(element('th',key.rep
 block.append(table);
 }
 if(mode!=='table')block.append(element('p','Comparing '+cases.length+' cases: '+names.join('; ')+'. Assess similarities, differences and evidence strength in your analysis.'));
-const refs=element('p');refs.append(document.createTextNode('Sources: '));cases.forEach((c,i)=>{if(i)refs.append(document.createTextNode(' · '));refs.append(document.createTextNode('['+(i+1)+'] '));const url=String(c.source||c.url||'').trim();if(/^https:\/\//i.test(url)){const a=element('a',url);a.href=url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a)}else refs.append(document.createTextNode(url||'Not supplied'))});block.append(refs);
+const refs=element('p');refs.append(document.createTextNode('Sources: '));cases.forEach((c,i)=>{if(i)refs.append(document.createTextNode(' · '));const url=String(c.url||c.source||'').trim(),api=window.DDWNECitations;
+if(api?.safeURL(url)){const ref=api.register({title:names[i],url,publisher:c.publisher});refs.append(api.anchor(ref),document.createTextNode(' '+names[i]+' '+ref.url))}
+else refs.append(document.createTextNode(names[i]+': '+(url||'No source URL supplied')))});block.append(refs);
+
 editor.append(block);editor.dispatchEvent(new Event('input',{bubbles:true}));dlg.close();msg.textContent='';
 }catch(e){msg.textContent=e.message||'Could not insert comparison'}
 };
@@ -3775,7 +3999,7 @@ function render(){
   content.append(table);
  }
  if(mode!=='table'){const p=document.createElement('p');p.textContent='Comparing '+cases.length+' cases: '+names.join('; ')+'. Assess similarities, differences and evidence strength in your analysis.';content.append(p)}
- const sources=document.createElement('p');sources.textContent='Sources: '+cases.map((c,i)=>'['+(i+1)+'] '+(c?.source||c?.url||'Not supplied')).join(' · ');content.append(sources);
+ const sources=document.createElement('p');sources.textContent='Sources (citation numbers assigned at insertion): '+cases.map((c,i)=>names[i]+': '+(c?.url||c?.source||'Not supplied')).join(' · ');content.append(sources);
 }
 area.addEventListener('input',render);
 dlg.addEventListener('change',e=>{if(e.target.name==='dd-comparison-format')render()});
@@ -3796,29 +4020,44 @@ const pane=document.getElementById('dd-compare-archive-pane'),results=document.g
 if(!pane||!results||!area)return;
 const selected=new Map();
 const count=()=>{
- document.getElementById('dd-archive-selected').textContent=selected.size+' cases selected';
+ document.getElementById('dd-archive-selected').textContent=selected.size+' records selected';
  // Update the preview on every case selection, but never insert automatically.
  area.value=selected.size>=2?JSON.stringify({cases:[...selected.values()]}):'';
  area.dispatchEvent(new Event('input',{bubbles:true}));
 };
-document.getElementById('dd-archive-search').onclick=async()=>{
-const q=document.getElementById('dd-archive-query').value.trim();if(q.length<2){status.textContent='Enter at least two characters';return}
-status.textContent='Searching…';results.replaceChildren();
-try{
-const r=await fetch('/api/research/archive-search?q='+encodeURIComponent(q),{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'Search failed');
-status.textContent=d.total+' matches in '+d.archiveCount+' mapped cases'+(d.total>80?' (first 80 shown)':'');
-for(const c of d.cases){const label=document.createElement('label'),box=document.createElement('input'),copy=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small');
-box.type='checkbox';box.checked=selected.has(c.id);name.textContent=c.title;detail.textContent=[c.year,c.location,c.category].filter(Boolean).join(' · ');
-copy.append(name,detail);label.append(box,copy);box.onchange=()=>{if(box.checked){if(selected.size>=8){box.checked=false;status.textContent='Maximum 8 cases';return}selected.set(c.id,c)}else selected.delete(c.id);count()};results.append(label)}
-}catch(e){status.textContent=e.message}
-};
-document.getElementById('dd-archive-query').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();document.getElementById('dd-archive-search').click()}};
+const query=document.getElementById('dd-archive-query'),collection=document.getElementById('dd-archive-collection'),pages=document.getElementById('dd-archive-pages'),previous=document.getElementById('dd-archive-prev'),next=document.getElementById('dd-archive-next');
+let requestId=0,offset=0;
+async function searchPage(start=0){
+ const seq=++requestId,q=query.value.trim(),group=collection.value;
+ if(q.length<2){status.textContent='Enter at least two characters';results.replaceChildren();pages.hidden=true;return}
+ status.textContent='Searching public evidence…';results.replaceChildren();pages.hidden=true;
+ try{
+ const params=new URLSearchParams({q,collection:group,offset:String(start)});
+ const r=await fetch('/api/research/archive-search?'+params),d=await r.json();
+ if(seq!==requestId||query.value.trim()!==q||collection.value!==group)return;
+ if(!r.ok)throw Error(d.error||'Search failed');
+ offset=d.offset;status.textContent=d.total+' matches in '+d.archiveCount+' mapped records'+(group?' · '+group:'')+(d.total?'':' · Try another term, record ID or collection.');
+ for(const c of d.cases){
+ const label=document.createElement('label'),box=document.createElement('input'),copy=document.createElement('span'),name=document.createElement('strong'),detail=document.createElement('small');
+ box.type='checkbox';box.checked=selected.has(c.id);name.textContent=c.title;detail.textContent=[c.collection,c.year,c.location,c.publisher,c.evidenceStatus].filter(Boolean).join(' · ');
+ copy.append(name,detail);const source=document.createElement('a');source.textContent='Original source ↗';source.href=c.source;source.target='_blank';source.rel='noopener noreferrer';copy.append(source);
+ label.append(box,copy);box.onchange=()=>{if(box.checked){if(selected.size>=8){box.checked=false;status.textContent='Maximum 8 records';return}selected.set(c.id,c)}else selected.delete(c.id);count()};results.append(label);
+ }
+ pages.hidden=d.total<=d.pageSize;previous.disabled=offset===0;next.disabled=offset+d.pageSize>=d.total;
+ document.getElementById('dd-archive-page-label').textContent=d.total?Math.floor(offset/d.pageSize)+1+' / '+Math.ceil(d.total/d.pageSize):'';
+ }catch(e){if(seq===requestId)status.textContent=e.message}
+}
+document.getElementById('dd-archive-search').onclick=()=>searchPage(0);
+query.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();searchPage(0)}};
+collection.onchange=()=>searchPage(0);previous.onclick=()=>searchPage(Math.max(0,offset-30));next.onclick=()=>searchPage(offset+30);
+query.addEventListener('input',()=>{requestId++;if(query.value.trim().length<2){results.replaceChildren();pages.hidden=true;status.textContent='Enter at least two characters'}});
 document.getElementById('dd-archive-use').onclick=()=>{
 if(selected.size<2){status.textContent='Select at least 2 cases';return}
 area.value=JSON.stringify({cases:[...selected.values()]});area.dispatchEvent(new Event('input',{bubbles:true}));
 document.getElementById('dd-comparison-status').textContent='Archive cases loaded. Review the preview before inserting.';
 document.getElementById('dd-comparison-preview').scrollIntoView({block:'nearest'});
 };
+document.getElementById('dd-archive-clear').onclick=()=>{selected.clear();results.querySelectorAll('input').forEach(b=>b.checked=false);count()};
 count();
 })();
 </script>
@@ -3851,13 +4090,15 @@ function add(label,id,url,print){
  b.addEventListener('click',async()=>{
   close();menu.hidden=true;
   document.getElementById('wne-file-button')?.setAttribute('aria-expanded','false');
+  let preview=null;
   try{
+   if(print&&!window.DDWNEAndroid){if(!window.WNEOpenPrintPreview)throw Error('Print preview is unavailable');preview=window.WNEOpenPrintPreview();}
    if(typeof window.wneSaveBeforeNavigation==='function'&&!await window.wneSaveBeforeNavigation('research export')){
-    window.WNEExportNotice?.('Please save your changes before exporting.');return;
+    preview?.close();window.WNEExportNotice?.('Please save your changes before exporting.');return;
    }
-   if(typeof window.WNEHostedExport==='function')await window.WNEHostedExport(url);
+   if(typeof window.WNEHostedExport==='function')await window.WNEHostedExport(url,preview);
    else throw Error('Research export adapter is unavailable. Original files are unchanged.');
-  }catch(e){window.WNEExportNotice?.('Export could not start: '+(e.message||e))}
+  }catch(e){preview?.close();window.WNEExportNotice?.('Export could not start: '+(e.message||e))}
  });
  panel.append(b);
 }
@@ -4049,17 +4290,17 @@ html body #dd-research-insert-trigger{display:inline-flex!important;align-items:
  #wne-spell-panel p{font-size:12px;line-height:1.4}
 }
 </style>
-<script src="./wne-research-live-spelling.js" defer></script>
+<script src="./wne-word-tools.js?v=launch" defer></script><link rel="stylesheet" href="./wne-word-tools.css?v=launch"><script src="./wne-research-live-spelling.js?v=launch" defer></script>
 <link rel="stylesheet" href="./wne-polish-m34.css">
-<script src="./wne-polish-m34.js"></script>
+<script src="./wne-polish-m34.js?v=wne-qa2"></script>
 <link rel="stylesheet" href="./wne-view-m39.css">
 <script src="./wne-view-m39.js"></script>
 <link rel="stylesheet" href="./wne-ui-m40.css?v=m51">
-<script src="./wne-ui-m40.js?v=m51" defer></script>
+<script src="./wne-ui-m40.js?v=launch" defer></script>
 <script src="./google-drive-config.js?v=m52"></script>
 <script src="./google-drive.js?v=researchrc1"></script>
 <script src="../assets/community-test-config.js?v=cr2-live-pilot-1"></script>
 <script src="../assets/community-article.js"></script>
-<script src="./community-article-publish.js?v=cr2-community-icon-1"></script>
+<script src="./community-article-publish.js?v=launch"></script>
 </body>
 </html>

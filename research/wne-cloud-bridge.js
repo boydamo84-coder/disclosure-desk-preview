@@ -5,6 +5,38 @@
  */
 (()=>{
 'use strict';
+const localWriter=Boolean(window.DDWNEAndroid&&new URLSearchParams(location.search).get('dd_offline')==='1');
+if(localWriter){
+ const key='dd-wne-android-offline-draft-v1';
+ const initial={version:2,bookTitle:'Offline draft',active:'offline',chapters:[{id:'offline',title:'Document',html:''}],font:'Georgia',size:12,wne_structure:'single'};
+ let revision=0,doc=structuredClone(initial),loadError=null;
+ try{const raw=localStorage.getItem(key);if(raw){const saved=JSON.parse(raw);doc=saved.doc;revision=saved.revision}}
+ catch{loadError='Could not read the existing offline draft. Its original data was kept.'}
+ const nativeFetch=window.fetch.bind(window);
+ const result=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json'}});
+ document.documentElement.dataset.wneOffline='true';
+ window.fetch=async(input,options)=>{
+  const url=new URL(input instanceof Request?input.url:input,location.href);
+  if(url.origin!==location.origin||!url.pathname.startsWith('/api/'))return nativeFetch(input,options);
+  if(loadError)return result({error:loadError},503);
+  const method=options?.method||'GET';
+  if(url.pathname==='/api/library'&&method==='GET')return result({active_id:'offline',items:[{id:'offline',active:true,mode:'everyday'}]});
+  if(url.pathname==='/api/manuscript'){
+   if(method==='GET')return result({manuscript:doc,revision});
+   try{
+    const payload=JSON.parse(options.body);
+    if(payload.expected_revision!==revision||payload.manuscript?.version!==2)throw Error('Offline draft revision changed.');
+    const next=revision+1;
+    localStorage.setItem(key,JSON.stringify({doc:payload.manuscript,revision:next}));
+    doc=payload.manuscript;revision=next;
+    return result({ok:true,revision,saved:new Date().toISOString()});
+   }catch(error){return result({error:error.message||'Could not save offline draft.'},409)}
+  }
+  return result({error:'Connect and open Research Studio to use this feature.'},503);
+ };
+ window.WNECloudIntegration=Object.freeze({draftKey:()=>key+':unsaved',readSavedDocument:async()=>structuredClone(doc)});
+ return;
+}
 const url='https://omqxizswzcwgzqaczlhe.supabase.co';
 const key='sb_publishable_ed7rP98Oi1_NYNd9hKDFgQ_FC3lan_X';
 if(!window.supabase?.createClient){document.documentElement.dataset.wneBridge='unavailable';return}
@@ -186,15 +218,23 @@ async function researchBoards(path,method){
  if(error)throw error;
  return {board:{...data.content,id:data.id,name:data.name}};
 }
+let archivePromise=null;
+const searchText=v=>String(v??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 async function archiveSearch(search){
- const q=(search.searchParams.get('q')||'').trim().toLocaleLowerCase();
- if(q.length<2)throw Error('Enter at least two characters');
- const response=await originalFetch('./data/curated-public-cases.json',{cache:'no-store'});
- if(!response.ok)throw Error('Public archive index unavailable');
- const data=await response.json();
- if(!Array.isArray(data))throw Error('Invalid public archive index');
- const matched=data.filter(c=>[c.id,c.title,c.year,c.source,c.category,c.description].some(x=>String(x||'').toLocaleLowerCase().includes(q)));
- return {cases:matched.slice(0,80),total:matched.length,archiveCount:data.length,source:'Disclosure Desk curated public case index'};
+ const q=searchText(search.searchParams.get('q'));
+ if(q.length<2||q.length>160)throw Error('Enter a search of 2–160 characters');
+ const collection=search.searchParams.get('collection')||'';
+ const offset=Math.max(0,Math.min(100000,Number.parseInt(search.searchParams.get('offset'),10)||0)),pageSize=30;
+ if(!archivePromise)archivePromise=(async()=>{
+  const response=await originalFetch('./data/public-evidence-index.json',{cache:'default'});
+  if(!response.ok)throw Error('Public evidence index unavailable. Try again when connected.');
+  const rows=await response.json();if(!Array.isArray(rows))throw Error('Invalid public archive index');
+  return rows.map(c=>({c,terms:searchText([c.id,c.title,c.year,c.location,c.category,c.publisher,c.description,c.evidenceStatus,c.dateType].join(' ')),title:searchText(c.title)}));
+ })().catch(e=>{archivePromise=null;throw e});
+ const rows=await archivePromise,tokens=q.split(' '),joined=q.replace(/ /g,'');
+ const matches=rows.filter(({c,terms})=>(!collection||c.collection===collection)&&(tokens.every(t=>terms.includes(t))||terms.replace(/ /g,'').includes(joined)));
+ matches.sort((a,b)=>Number(b.title.includes(q)||b.title.replace(/ /g,'').includes(joined))-Number(a.title.includes(q)||a.title.replace(/ /g,'').includes(joined)));
+ return {cases:matches.slice(offset,offset+pageSize).map(x=>x.c),total:matches.length,archiveCount:rows.length,offset,pageSize,source:'Disclosure Desk public evidence catalogue'};
 }
 async function recovery(path,method,body){
  await ensureLoaded(); // Includes signed-in user and current owner/RLS checks.
@@ -261,6 +301,19 @@ async function route(input,init){
  const method=(init?.method||(input instanceof Request?input.method:'GET')).toUpperCase();
  const supported=['/api/manuscript','/api/library'];
  const boardRoute=path==='/api/research/boards'||path.startsWith('/api/research/boards/');
+ const dictionaryKey=(owner)=>'dd-wne-personal-dictionary-v1:'+owner;
+ const dictionaryWords=owner=>{try{const words=JSON.parse(localStorage.getItem(dictionaryKey(owner))||'[]');return Array.isArray(words)?words.filter(x=>typeof x==='string').slice(0,2000):[]}catch{return []}};
+ if(path==='/api/proofread/dictionary'){
+  if(method!=='POST')return fail('Dictionary changes require POST',405);
+  try{
+   const owner=(await user()).id,raw=init?.body||(input instanceof Request?await input.clone().text():null),body=typeof raw==='string'?JSON.parse(raw):raw||{};
+   const word=typeof body.word==='string'?body.word.trim().normalize('NFKC').toLowerCase():'';
+   if(body.action!=='add'||!word||word.length>80||!/^[\p{L}\p{M}'’-]+$/u.test(word))return fail('Add a single word up to 80 characters',400);
+   const list=dictionaryWords(owner);
+   if(!list.includes(word)){if(list.length>=2000)return fail('Personal dictionary is full',400);localStorage.setItem(dictionaryKey(owner),JSON.stringify([...list,word]));}
+   return json({ok:true,storage:'this signed-in account on this device'});
+  }catch(e){return fail(e.message||'Dictionary could not be saved',400)}
+ }
  if(path==='/api/writer/live-spelling'){
   if(method!=='POST')return fail('Spelling checks require POST',405);
   try{
@@ -277,6 +330,7 @@ async function route(input,init){
      body:JSON.stringify({language:body.language,text:body.text}),cache:'no-store'
    });
    const payload=await upstream.json();
+   if(upstream.ok&&Array.isArray(payload?.matches)){const words=new Set(dictionaryWords(session.user?.id||state.owner));payload.matches=payload.matches.filter(m=>m.category!=='Spelling'||!words.has(String(m.word||'').normalize('NFKC').toLowerCase()));}
    return json(payload,upstream.status);
   }catch(e){return fail(e.message||'Spelling gateway unavailable',503)}
  }
@@ -322,6 +376,14 @@ db.auth.onAuthStateChange((event,session)=>{
   document.documentElement.dataset.wneBridge='signed-out';
  }
 });
-window.WNECloudIntegration=Object.freeze({verifiedOwner:async()=>(await user()).id,getStatus:()=>({authenticated:!!state.owner,activeDocument:state.id,revision:state.revision}),readSavedDocument:async()=>{await ensureLoaded();return structuredClone(state.document)},makeLibraryZip,recoveryList:async()=>recovery('/api/snapshots','GET'),recoveryPreview:async id=>recovery('/api/snapshot/'+encodeURIComponent(id),'GET'),recoveryCopy:async id=>recovery('/api/recovery/copy','POST',{id})});
+async function confirmSaveRevision(expected){
+ await ensureLoaded();
+ const {data,error}=await db.from('research_documents').select('id,revision').eq('id',state.id).single();
+ if(error)throw Error('Research cloud connection is still unavailable.');
+ if(data?.id!==state.id||Number(data.revision)!==expected||state.revision!==expected)
+  throw Error('The cloud revision changed. Use Emergency Copy to keep both versions.');
+ return true;
+}
+window.WNECloudIntegration=Object.freeze({confirmSaveRevision,verifiedOwner:async()=>(await user()).id,draftKey:()=>state.owner&&state.id?'dd-wne-draft-v2:'+state.owner+':'+state.id:null,getStatus:()=>({authenticated:!!state.owner,activeDocument:state.id,revision:state.revision}),readSavedDocument:async()=>{await ensureLoaded();return structuredClone(state.document)},makeLibraryZip,recoveryList:async()=>recovery('/api/snapshots','GET'),recoveryPreview:async id=>recovery('/api/snapshot/'+encodeURIComponent(id),'GET'),recoveryCopy:async id=>recovery('/api/recovery/copy','POST',{id})});
 document.documentElement.dataset.wneBridge='limited';
 })();

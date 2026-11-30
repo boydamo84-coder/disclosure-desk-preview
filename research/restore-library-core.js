@@ -38,6 +38,14 @@ function safeMarkup(html){
     if(!embedded&&!/^https:\/\//i.test(value)&&!(key==='href'&&value.startsWith('#')))return false;
    }else if(key==='data-wne-font-size'){
     if(node.tagName!=='SPAN'||!/^(10|11|12|13|14|15|16|18|20|22|24)$/.test(value))return false;
+   }else if(key==='data-wne-citation'){
+    if(node.tagName!=='A'||!/^(?:[1-9]\d?|[1-4]\d{2}|500)$/.test(value))return false;
+   }else if(key==='data-wne-page-break'||key==='data-wne-toc'||key==='data-wne-table'){
+    const expected={'data-wne-page-break':['HR','true'],'data-wne-toc':['DIV','true'],'data-wne-table':['TABLE','ordinary']}[key];
+    if(node.tagName!==expected[0]||value!==expected[1])return false;
+   }else if(key==='data-wne-comment'||key==='data-wne-change'){
+    const pattern=key==='data-wne-comment'?/^[a-z0-9-]{1,60}$/i:/^[a-z0-9-]{1,60}:(insert|delete)$/i;
+    if(node.tagName!=='SPAN'||!pattern.test(value))return false;
    }else if(key==='style'){
     if(/url\s*\(|expression\s*\(|@import|behavior\s*:|position\s*:|z-index\s*:|--/.test(value.toLowerCase()))return false;
    }else if(!['class','id','title','alt','width','height','colspan','rowspan','align','color','face','size','start'].includes(key)){

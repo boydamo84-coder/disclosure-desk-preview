@@ -45,4 +45,14 @@ form button{margin-top:18px;width:100%}.muted{color:var(--muted)}.small{font-siz
 <div class="actions"><button id="guest" type="button" class="secondary">Preview as Guest</button></div><p class="small muted">View-only sample. No editing, saving, Boards access or personal documents.</p></section>
 </div></div>
 <div class="small muted">Beta preview · New features are tested before general release.</div>
-</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous"></script><script src="./research-entry.js" defer></script><script src="../assets/community-test-config.js" defer></script><script src="./research-site-nav.js?v=20261127-help" defer></script></body></html>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" crossorigin="anonymous"></script><script src="./research-entry.js" defer></script><script src="../assets/community-test-config.js" defer></script><script src="./research-site-nav.js?v=20261127-help" defer></script><script>
+if(window.DDWNEAndroid){
+ const link=document.createElement('a');
+ link.href='./wne.html?dd_offline=1';
+ link.textContent='Open offline draft';
+ link.style.cssText='display:block;margin:16px auto;width:max-content;padding:10px 14px;color:#e4c58b;border:1px solid #8a7251;border-radius:8px';
+ const main=document.querySelector('main');
+ (main||document.body).prepend(link);
+}
+</script>
+</body></html>
