@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-11-30T10:36:06.755323+00:00",
+  "checkedAt": "2026-11-30T23:41:46.392231+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
       "items": 14,
-      "latestArticleAt": "2026-11-29T14:09:34+00:00"
+      "latestArticleAt": "2026-11-30T19:26:36+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
       "items": 5,
-      "latestArticleAt": "2026-11-29T01:40:52+00:00"
+      "latestArticleAt": "2026-11-30T14:02:39+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-11-26T19:35:00+00:00"
+      "items": 2,
+      "latestArticleAt": "2026-11-30T19:26:36+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
@@ -28,8 +28,8 @@
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 8,
-      "latestArticleAt": "2026-11-27T14:15:00+00:00"
+      "items": 7,
+      "latestArticleAt": "2026-11-30T19:26:36+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
@@ -204,5 +204,5 @@
       "latestArticleAt": null
     }
   ],
-  "storiesPublished": 454
+  "storiesPublished": 456
 }
