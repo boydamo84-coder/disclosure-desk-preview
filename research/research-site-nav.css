@@ -31,3 +31,19 @@ body.dd-site-nav-workspace.dd-site-nav-hidden>main{height:calc(100dvh - var(--dd
 .dd-site-dock-head .dd-site-dock-status:empty{display:none}
 .dd-site-dock-tab .dd-site-dock-icon img{width:22px;height:22px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 3px}
 @media(max-width:600px){.dd-site-dock{padding-bottom:calc(8px + env(safe-area-inset-bottom))}.dd-site-dock-tab{min-height:52px}}
+
+/* Public guest dock matches News / Archive / Research / Who's Who / W.NE / More.
+   Existing authenticated document navigation remains unchanged. */
+.dd-site-dock-guest .dd-site-dock-track{max-width:720px;width:100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));overflow:visible;scroll-snap-type:none}
+.dd-site-dock-guest .dd-site-dock-tab{min-width:0;min-height:48px;width:100%;padding:5px 2px;font-size:10px;overflow-wrap:normal}
+.dd-site-dock-guest .dd-site-dock-icon svg{display:block;width:21px;height:21px;margin:0 auto;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.dd-site-dock-guest .dd-site-dock-icon{height:22px;line-height:22px}
+.dd-site-dock-guest .dd-site-dock-tab[aria-current=page]{background:#25394b!important;border-radius:7px!important}
+.dd-site-dock-guest .dd-guest-more-dialog{position:fixed;inset:auto 8px max(12px,env(safe-area-inset-bottom));margin:0 auto;width:min(520px,calc(100% - 16px));max-height:calc(100dvh - 24px);overflow:auto;background:#132332;color:#e6edf2;border:1px solid #51697a;border-radius:13px;padding:12px}
+.dd-guest-more-dialog::backdrop{background:#0009}
+.dd-guest-more-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.dd-guest-more-head h2{font-size:17px;color:#e6c98e;margin:0}
+.dd-guest-more-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dd-site-dock-guest .dd-guest-more-list .dd-site-dock-tab{background:#213747!important;border:1px solid #465e70!important;border-radius:8px!important;display:flex;align-items:center;gap:9px;text-align:left;font-size:12px;padding:9px;min-height:48px}
+.dd-site-dock-guest .dd-guest-more-list .dd-site-dock-icon{height:auto;margin:0;flex:none}
+.dd-site-dock-guest.is-hidden .dd-site-dock-track{display:none}

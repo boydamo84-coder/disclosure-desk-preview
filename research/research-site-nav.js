@@ -21,6 +21,12 @@ if(window.DD_COMMUNITY_FEATURES?.privateChat===true){
  const beforeProfile=TABS.findIndex(row=>row[0]==='profilePage');
  TABS.splice(beforeProfile,0,['chatPage','☏','Chat']);
 }
+const guest=!!document.querySelector('#editor-panel .demo-preview')&&!!document.querySelector('.preview-layout');
+if(guest){
+ TABS.splice(2,0,['originalResearchPage','⌕','Research'],['peopleDirectory','♙','Who’s Who']);
+ if(window.DD_COMMUNITY_FEATURES?.researchPublishing===true)TABS.push(['communityResearchPage','▥','Community Research']);
+}
+const GUEST_PRIMARY=['discover','archivePage','originalResearchPage','peopleDirectory','researchStudio'];
 const STORAGE_KEY='dd-research-nav-hidden-v1';
 const workspace=!!document.getElementById('writer');
 const editor=!!document.getElementById('editor')&&!!document.getElementById('save');
@@ -29,7 +35,7 @@ let busy=false,status=null,nav=null,toggle=null,dock=null;
 function destination(tab){
  // Use an explicit website tab for News too. The bare '/' previously let an
  // older session's remembered W.NE landing page win after leaving the editor.
- return tab==='researchStudio'?'/research/index.html':'/?dd_tab='+encodeURIComponent(tab);
+ return tab==='researchStudio'?'/research/index.html':tab==='peopleDirectory'?'/who-is-who.html':'/?dd_tab='+encodeURIComponent(tab);
 }
 function say(message,error=false){
  if(status){status.textContent=message;status.dataset.error=error?'yes':'no'}
@@ -75,7 +81,7 @@ async function verifySaved(tab){
 async function go(tab){
  if(busy)return false;
  if(!TABS.some(x=>x[0]===tab))return false;
- if(tab==='researchStudio'&&(workspace||editor))return true; // No reload of an open report.
+ if(tab==='researchStudio'&&(workspace||editor||guest))return true; // No reload of an open report.
  busy=true;
  dock?.setAttribute('aria-busy','true');
  try{
@@ -149,10 +155,10 @@ function interceptReturn(e){
 document.addEventListener('click',interceptReturn,true);
 if(isFrame)return; // Parent supplies ONE menu. Do not duplicate within editor/library iframes.
 const sheet=document.createElement('link');
-sheet.rel='stylesheet';sheet.href='./research-site-nav.css?v=cr2-mobile-menu-1';
+sheet.rel='stylesheet';sheet.href='./research-site-nav.css?v=launch-audit-1';
 document.head.appendChild(sheet);
 dock=document.createElement('div');
-dock.className='dd-site-dock';
+dock.className='dd-site-dock'+(guest?' dd-site-dock-guest':'');
 dock.setAttribute('role','region');
 dock.setAttribute('aria-label','Disclosure Desk navigation');
 dock.innerHTML='<div class="dd-site-dock-head"><span class="dd-site-dock-status" role="status" aria-live="polite"></span><button class="dd-site-dock-toggle" type="button" aria-expanded="true">Hide menu</button></div><nav class="dd-site-dock-track" aria-label="Disclosure Desk sections"></nav>';
@@ -160,6 +166,19 @@ document.body.appendChild(dock);
 nav=dock.querySelector('nav');
 status=dock.querySelector('.dd-site-dock-status');
 toggle=dock.querySelector('.dd-site-dock-toggle');
+let guestMore,guestList,guestTrigger;
+if(guest){
+ guestMore=document.createElement('dialog');guestMore.className='dd-guest-more-dialog';guestMore.id='ddGuestMore';guestMore.setAttribute('aria-labelledby','ddGuestMoreTitle');
+ guestMore.innerHTML='<div class="dd-guest-more-head"><h2 id="ddGuestMoreTitle">More destinations</h2><button type="button" data-close-guest-more>Close</button></div><div class="dd-guest-more-list"></div>';
+ guestList=guestMore.querySelector('.dd-guest-more-list');dock.append(guestMore);
+ guestMore.querySelector('[data-close-guest-more]').onclick=()=>guestMore.close();
+ guestMore.addEventListener('click',e=>{if(e.target===guestMore)guestMore.close()});
+ guestMore.addEventListener('close',()=>{guestTrigger?.setAttribute('aria-expanded','false');guestTrigger?.focus({preventScroll:true})});
+}
+function makeDockIcon(button,id,icon){
+ if(guest&&window.DDSiteDock?.addIcon){window.DDSiteDock.addIcon(button,id);const ico=button.querySelector('.ico');if(ico){ico.classList.add('dd-site-dock-icon');return true}}
+ return false;
+}
 for(const [id,icon,label] of TABS){
  const button=document.createElement('button');
  button.type='button';button.className='dd-site-dock-tab';button.dataset.ddTab=id;
@@ -175,13 +194,20 @@ for(const [id,icon,label] of TABS){
   const path=document.createElementNS(ns,'path');path.setAttribute('d','M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4.2-1L3 21l2-5a8.5 8.5 0 1 1 16-4.5Z');
   svg.appendChild(path);ico.appendChild(svg);
  }else ico.textContent=icon;
- button.append(ico,document.createTextNode(label));
- button.addEventListener('click',()=>{void go(id)});
- nav.appendChild(button);
+ button.append(document.createTextNode(label));
+ if(!makeDockIcon(button,id,icon))button.prepend(ico);
+ button.addEventListener('click',()=>{if(guestMore?.open)guestMore.close();void go(id)});
+ (guest&&!GUEST_PRIMARY.includes(id)?guestList:nav).appendChild(button);
+}
+if(guest){
+ guestTrigger=document.createElement('button');guestTrigger.type='button';guestTrigger.className='dd-site-dock-tab dd-guest-more-trigger';guestTrigger.textContent='More';guestTrigger.setAttribute('aria-haspopup','dialog');guestTrigger.setAttribute('aria-expanded','false');guestTrigger.setAttribute('aria-controls','ddGuestMore');
+ if(!makeDockIcon(guestTrigger,'more','…')){const icon=document.createElement('span');icon.className='dd-site-dock-icon';icon.setAttribute('aria-hidden','true');icon.textContent='…';guestTrigger.prepend(icon)}
+ guestTrigger.onclick=()=>{if(guestMore.open){guestMore.close();return}guestMore.showModal();guestTrigger.setAttribute('aria-expanded','true');guestMore.querySelector('[data-close-guest-more]').focus()};
+ nav.append(guestTrigger);
 }
 // Owner-only profile photo in the Research dock, using the same opaque
 // private Storage key as the main website. Never derive a URL from a username.
-const profileIcon=nav.querySelector('[data-dd-tab="profilePage"] .dd-site-dock-icon');
+const profileIcon=dock.querySelector('[data-dd-tab="profilePage"] .dd-site-dock-icon');
 let avatarClient=null,avatarEpoch=0,avatarOwner=null,avatarUrl=null,avatarBusy=false;
 const avatarUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 function resetResearchAvatar(){
@@ -246,6 +272,7 @@ function measure(){
  }
 }
 function setHidden(hidden){
+ if(hidden&&guestMore?.open)guestMore.close();
  dock.classList.toggle('is-hidden',hidden);
  document.body.classList.toggle('dd-site-nav-hidden',hidden);
  document.body.classList.toggle('dd-site-nav-visible',!hidden);

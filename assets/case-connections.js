@@ -8,7 +8,7 @@
  if(root)root.DDCaseConnections=api;
 })(typeof window!=='undefined'?window:null,function(){
  'use strict';
- const stop=new Set(('ufo uap unidentified sighting sightings observed observation observations report reports reported case cases file files project official government archive archives record records history historical investigation investigations incident incidents event events flying object objects unknown unexplained research featured official usaf research source sources released document documents sighted sighting about from with and the for are was were into this that there their what where when near around above below north south east west ministry force national air military records public regional agency agencies state states story stories entry entries sightings recorded years year group data information collection collections documentado informe relato relatos objeto avistamento avistamentos relato anomalous ufos').split(/\s+/));
+ const stop=new Set(('ufo uap unidentified sighting sightings observed observation observations report reports reported case cases file files project official government archive archives record records history historical investigation investigations incident incidents event events flying object objects unknown unexplained research featured official usaf research source sources released document documents sighted sighting about from with and the for are was were into this that there their what where when near around above below north south east west ministry force national air military records public regional agency agencies state states story stories entry entries sightings recorded years year group data information collection collections forest woods woodland area region location documentado informe relato relatos objeto avistamento avistamentos relato anomalous ufos').split(/\s+/));
  const weakPlaces=new Set(['unknown','unknown location','location not verified','not specified','various','worldwide','global','multiple locations','united kingdom','england','united states','usa','brazil','france','canada','ireland','australia','united states of america','n/a']);
  const safeText=x=>String(x==null?'':x);
  function tokens(value){
@@ -40,7 +40,7 @@
   const title=safeText(r.title),desc=safeText(r.description).slice(0,1400);
   const titleSet=tokens(title.replace(/^(featured investigation|official records)\s*[-·:]+/i,''));
   const descriptionSet=tokens(desc);
-  const year=Number.isInteger(r.year)?r.year:Number(r.year);
+  const year=r.pursue?r.documentYear:(Number.isInteger(r.year)?r.year:Number(r.year));
   return {r,id,index,title,titleSet:new Set(titleSet),descriptionSet:new Set(descriptionSet),
    terms:new Set([...titleSet,...descriptionSet].slice(0,75)),
    year:Number.isInteger(year)&&year>=1800&&year<=2100?year:null,

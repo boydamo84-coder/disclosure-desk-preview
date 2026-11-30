@@ -15,8 +15,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .preview-auth a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;border:1px solid #9e875b;background:#d8ba83;color:#142737;text-decoration:none;padding:8px 11px;border-radius:8px;font-weight:700;white-space:nowrap}
 .preview-auth a:first-child{background:#243b4d;color:var(--gold)}
 .preview-layout button{min-height:42px;white-space:nowrap}
-body>.dd-site-dock .dd-site-dock-track{flex-wrap:nowrap;margin:0 auto;width:100%}
-body>.dd-site-dock .dd-site-dock-tab{flex-shrink:0}
+/* Guest uses the same five primary destinations and a More dialog as the public site. */
 .banner{background:#233846;border-bottom:1px solid var(--line);padding:8px 15px;color:#dbe2e8;font-size:12px}
 body>main{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);align-items:start;gap:10px;padding:10px;flex:1 0 auto;width:100%;max-width:1440px;margin:0 auto}
 .panel{border:1px solid var(--line);border-radius:10px;background:var(--panel);min-width:0;overflow:visible}
@@ -115,4 +114,4 @@ for(const button of document.querySelectorAll('[data-layout]'))button.addEventLi
  for(const other of document.querySelectorAll('[data-layout]'))other.setAttribute('aria-pressed',String(other===button));
 });
 })();
-</script><script src="../assets/community-test-config.js" defer></script><script src="./research-site-nav.js?v=20261127-help" defer></script></body></html>
+</script><script src="../assets/community-test-config.js" defer></script><script src="../assets/site-dock.js?v=issue22" defer></script><script src="./research-site-nav.js?v=launch-audit-1" defer></script></body></html>
