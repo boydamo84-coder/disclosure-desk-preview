@@ -292,15 +292,19 @@ document.getElementById('dd-home-download-word')?.addEventListener('click',async
 // the active document is confirmed saved. Keyboard and touch clicks both use
 // the same guarded navigation. No async action can bypass preventDefault.
 dlg.addEventListener('click',async event=>{
- const link=event.target?.closest?.('a[href="./restore-library.html"],a[href="./restore-copy.html"],a[href="./import.html"]');
+ const link=event.target?.closest?.('a[href]');
  if(!link)return;
+ // Netlify's clean-URL processing rewrites authored relative .html links
+ // to absolute extensionless paths. Validate the route, not its spelling.
+ const destination=new URL(link.href,location.href);
+ if(destination.origin!==location.origin||!['/research/restore-library','/research/restore-copy','/research/import'].includes(destination.pathname.replace(/\.html$/i,'')))return;
  event.preventDefault();
  if(switching)return;
  switching=true;
  try{
   msg.textContent='Confirming current document is saved before opening recovery…';
   await requireCurrentSaved('before opening Research recovery');
-  window.top.location.assign(new URL(link.getAttribute('href'),location.href).pathname);
+  window.top.location.assign(destination.pathname+destination.search+destination.hash);
  }catch(e){msg.textContent=e?.message||'Save not confirmed. Stay in Research Studio.'}
  finally{switching=false}
 });
