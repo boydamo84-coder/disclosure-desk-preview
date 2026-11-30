@@ -92,7 +92,7 @@ async function verifyCard(page,width){
       await page.waitForURL(base+sponsorPath);
       await verifyNative(page,width);
       await page.waitForFunction(()=>document.activeElement?.id==='sponsor-us-title');
-      assert.equal(await page.locator('#sponsor-us').getByText('£25 / 30 days:',{exact:false}).count(),1);
+      assert.equal(await page.locator('#sponsor-us').getByText('£25 / 30 days',{exact:false}).count(),1);
       if(process.env.SPONSOR_SCREENSHOT_DIR&&width===393)await page.screenshot({path:path.join(process.env.SPONSOR_SCREENSHOT_DIR,'header-sponsor.png')});
       // A shared/direct URL also opens and scrolls to the existing card.
       await page.goto(base+sponsorPath,{waitUntil:'domcontentloaded'});

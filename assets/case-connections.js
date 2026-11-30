@@ -8,7 +8,7 @@
  if(root)root.DDCaseConnections=api;
 })(typeof window!=='undefined'?window:null,function(){
  'use strict';
- const stop=new Set(('ufo uap unidentified sighting sightings observed observation observations report reports reported case cases file files project official government archive archives record records history historical investigation investigations incident incidents event events flying object objects unknown unexplained research featured official usaf research source sources released document documents sighted sighting about from with and the for are was were into this that there their what where when near around above below north south east west ministry force national air military records public regional agency agencies state states story stories entry entries sightings recorded years year group data information collection collections forest woods woodland area region location documentado informe relato relatos objeto avistamento avistamentos relato anomalous ufos').split(/\s+/));
+ const stop=new Set(('ufo uap unidentified sighting sightings observed observation observations report reports reported case cases file files project official government archive archives record records history historical investigation investigations incident incidents event events flying object objects unknown unexplained research featured official usaf research source sources released document documents sighted sighting about from with and the for are was were into this that there their what where when near around above below north south east west ministry force national air military records public regional agency agencies state states story stories entry entries sightings recorded years year group data information collection collections forest woods woodland area region location personnel disputed reported reporting claimed claims sighting sightings encounter encounters observation observations documentado informe relato relatos objeto avistamento avistamentos relato anomalous ufos').split(/\s+/));
  const weakPlaces=new Set(['unknown','unknown location','location not verified','not specified','various','worldwide','global','multiple locations','united kingdom','england','united states','usa','brazil','france','canada','ireland','australia','united states of america','n/a']);
  const safeText=x=>String(x==null?'':x);
  function tokens(value){
@@ -88,7 +88,7 @@
      (frequency.get(t)||n)<Math.max(15,n*.12)).slice(0,6);
    const sharedDesc=[...target.terms].filter(t=>other.terms.has(t)&&
      (frequency.get(t)||n)<Math.max(12,n*.04)&&!sharedTitle.includes(t)).slice(0,8);
-   const relevantTopic=sharedTitle.length>0||sharedDesc.length>=2;
+   const relevantTopic=sharedTitle.length>=2||(sharedTitle.length===1&&sharedDesc.length>=1)||sharedDesc.length>=3;
    const sameCategory=!!target.category&&target.category===other.category;
    // One nearby report may be interesting even without shared text, but
    // never recommend solely because two records have similar catalogue years.

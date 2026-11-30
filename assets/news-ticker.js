@@ -56,11 +56,11 @@
     try {
       const value = JSON.parse(root.localStorage.getItem(KEY) || '{}');
       return {
-        hub: value.hub !== false,
+        hub: typeof value.hub==='boolean'?value.hub:!root.matchMedia?.('(max-width: 390px)').matches,
         alerts: value.alerts !== false,
         dismissed: Array.isArray(value.dismissed) ? value.dismissed.filter(x => typeof x === 'string').slice(-80) : []
       };
-    } catch { return {hub: true, alerts: true, dismissed: []}; }
+    } catch { return {hub: !root.matchMedia?.('(max-width: 390px)').matches, alerts: true, dismissed: []}; }
   }
   let prefs = readPrefs();
   function store() {
