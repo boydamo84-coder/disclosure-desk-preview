@@ -149,7 +149,7 @@ function interceptReturn(e){
 document.addEventListener('click',interceptReturn,true);
 if(isFrame)return; // Parent supplies ONE menu. Do not duplicate within editor/library iframes.
 const sheet=document.createElement('link');
-sheet.rel='stylesheet';sheet.href='./research-site-nav.css';
+sheet.rel='stylesheet';sheet.href='./research-site-nav.css?v=cr2-mobile-menu-1';
 document.head.appendChild(sheet);
 dock=document.createElement('div');
 dock.className='dd-site-dock';

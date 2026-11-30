@@ -26,12 +26,12 @@
  function action(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;return b;}
  function init(){
   const menu=document.getElementById('wne-file-menu');if(!menu||document.getElementById('dd-community-article-publish'))return;
-  const open=action('Submit to Community Research',()=>void show());open.id='dd-community-article-publish';open.setAttribute('role','menuitem');menu.append(open);
+  const open=action('Submit to Community Research',()=>void show());open.id='dd-community-article-publish';open.setAttribute('role','menuitem');menu.prepend(open);
   dialog=el('dialog');dialog.setAttribute('aria-label','Community Research submission');dialog.style.cssText='width:min(680px,94vw);max-height:86dvh;overflow:auto;padding:18px;border:1px solid #977f55;border-radius:12px;background:var(--paper,#fff);color:var(--ink,#222);overflow-wrap:anywhere';document.body.append(dialog);
   dialog.addEventListener('close',()=>{dialog.replaceChildren();});
   async function show(){
    if(activeAttempt||dialog.open)return;
-   menu.hidden=true;dialog.replaceChildren(el('h2','Submit to Community Research'),el('p','Checking your member account…'));dialog.showModal();
+   menu.hidden=true;document.getElementById('wne-file-button')?.setAttribute('aria-expanded','false');dialog.replaceChildren(el('h2','Submit to Community Research'),el('p','Checking your member account…'));dialog.showModal();
    try{
     const actor=await identity();if(!dialog.open)return;
     const copy=window.wneCaptureDocument();
