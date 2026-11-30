@@ -46,12 +46,13 @@ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'
   await A.getByRole('button',{name:'Next house promotion for NEWS-A'}).click();
  }
  assert.equal(await A.locator('.dd-house-art').getAttribute('data-creative'),'bds');
- // Reverse rotation wraps, and both controls remain outside the paid artwork.
+ // Reverse rotation wraps; tiny arrow glyphs are over the image with usable hit targets.
  await A.getByRole('button',{name:'Previous house promotion for NEWS-A'}).click();
  assert.equal(await A.locator('.dd-house-art').getAttribute('data-creative'),'desk-research');
  await A.getByRole('button',{name:'Next house promotion for NEWS-A'}).click();
  assert.equal(await A.locator('.dd-house-art').getAttribute('data-creative'),'bds');
- assert(await A.evaluate(n=>{const art=n.querySelector('.dd-house-art').getBoundingClientRect(),btns=[...n.querySelectorAll('.dd-house-ad-tools button')].map(e=>e.getBoundingClientRect());return btns.length===2&&btns.every(r=>r.top>=art.bottom-1&&r.width>=44&&r.height>=30)&&btns[0].left<btns[1].left}));
+ assert(await A.evaluate(n=>{const art=n.querySelector('.dd-house-banner').getBoundingClientRect(),btns=[...n.querySelectorAll('.dd-house-ad-tools button')].map(e=>e.getBoundingClientRect()),glyphs=[...n.querySelectorAll('.dd-house-ad-tools button span')].map(e=>e.getBoundingClientRect());return btns.length===2&&btns.every(r=>r.top>=art.top-1&&r.bottom<=art.bottom+1&&r.width>=44&&r.height>=44)&&glyphs.every(r=>r.width<=20&&r.height<=28)&&btns[0].left<=art.left&&btns[1].right>=art.right&&Math.abs((btns[0].top+btns[0].bottom)/2-(art.top+art.bottom)/2)<2}));
+ assert(await A.evaluate(n=>{const r=n.querySelector('.dd-house-banner').getBoundingClientRect(),x=(r.left+r.right)/2,y=(r.top+r.bottom)/2,hit=document.elementFromPoint(x,y);return !!hit?.closest('.dd-house-art')}),'artwork center remains a live link');
  // Deliberate failed image: accessible real text, then normal graphic returns.
  await A.locator('img').evaluate(e=>e.dispatchEvent(new Event('error')));
  assert(await A.locator('.dd-house-caption').isVisible());
