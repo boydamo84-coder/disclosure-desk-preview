@@ -1,6 +1,6 @@
 # W.NE website usability follow-up and actual guest demo — 30 November 2026
 
-**Status:** tested candidate, not deployed. Production remains 7075c1cca3e472c1ecdd9ce76e988c91e4256c1e. Candidate branch feature/wne-usability-round2-20261130. Do not promote without owner approval. No Android app, database schema, private account data, publishing configuration or other site functionality was changed.
+**Status:** DEPLOYED with owner approval on 30 November 2026. Production is dd9dc737f88d233aba99dc76e95d7b40bbabfd74 (exact tested source tree 365f3590fbb38079f4c7afc05ef4c7ae650913c5). Prior production and rollback target: 7075c1cca3e472c1ecdd9ce76e988c91e4256c1e. No Android app, database schema, private account data, publishing configuration or other site functionality was changed.
 
 ## Owner-approved changes
 
@@ -15,13 +15,17 @@
 
 ## Regression results
 
-Production staging: 172 allowlisted files, 172 validated static references. Manifest SHA-256 73fede5313b2d36d7ce57cb37d5ceed4bd300be6c6f0ae9a19256243c428242a. Package and M70 release guard passed; Writer HTML parsed (44 inline scripts), CSS/JS syntax checks passed. No deployment.
+Production staging: 172 allowlisted files, 172 validated static references. Manifest SHA-256 73fede5313b2d36d7ce57cb37d5ceed4bd300be6c6f0ae9a19256243c428242a. Package and M70 release guard passed; Writer HTML parsed (44 inline scripts), CSS/JS syntax checks passed. This tested package was promoted unchanged.
 
 Current exact bundle passed:
 - Mobile, formatting, 85,000-word longform, proofing, recovery suites.
 - QA2 393/1280 px, previous usability release, new round-two regression (all six menu toggles, mixed global/local undo/redo, grouped typing, clipboard paste, dictionary removal, exact cell selection & undo, modal focus, 130.75 CSS px editor visible in short landscape).
 - New export/guest suite: actual generated DOCX round-trip at 336 px (3.5 inches), unequal margins, RTF B/I; actual Chromium PDFs plain and branded, grouped caption; screenshot loaded, guest reflow and read-only navigation.
 - Legacy comparison DOCX table export; inline import copy safety; library ZIP restore. Two-account local JSON recovery also passed on locally served candidate (12 checks). Older tests updated narrowly to support the already-present TXT/RTF/ODT import, current explicit comparison-table marker, versioned assets and installed Chromium. No production writes or public publication attempts.
+
+## Live deployment verification
+
+Owner approved promotion; non-forced production ref update confirmed. Live manifest SHA-256 matched 73fede5313b2d36d7ce57cb37d5ceed4bd300be6c6f0ae9a19256243c428242a. All 20 changed public assets plus four unchanged sentinel files matched the candidate: JS/CSS/PNG/JSON matched byte-for-byte; HTML matched after normalising only hosting clean-URL anchor rewrites. All nine public route checks returned HTTP 200, including the guest preview, screenshot, Writer, sign-in and recovery pages. No production document edits, account actions or Android deployment. Keep the prior production commit and prior staged package as rollback. Guest preview: https://uapdisclosuredesk.com/research/guest-preview.
 
 ## Limits / next acceptance
 
