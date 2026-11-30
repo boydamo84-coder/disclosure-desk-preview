@@ -12,7 +12,7 @@ assert.throws(()=>publicationDraft({...core,sections:[]}),/sections/);
 assert.throws(()=>publicationDraft({...core,citations:[{title:'Bad',url:'javascript:alert(1)'}]}),/HTTPS/);
 assert.throws(()=>publicationDraft({...core,citations:[{title:'Bad',url:'https://127.0.0.1/private'}]}),/HTTPS/);
 assert.deepEqual(publicationDraft({...core,citations:[...core.citations,...core.citations]}).citations,core.citations);
-assert.ok(fs.readFileSync('assets/community-test-config.js','utf8').includes('researchPublishing:false'));
+assert.ok(fs.readFileSync('assets/community-test-config.js','utf8').includes('researchPublishing:production'));
 const payload=publicTextPayload(core,true);
 assert.deepEqual(Object.keys(payload),['title','abstract','category','body_text','references_text','consent']);
 assert.equal(payload.body_text,'Public section\nPublic content');

@@ -11,7 +11,7 @@ assert.match(who,/who-international-programmes-m68\.js/);
 assert.match(who,/source-outreach-digest-m68\.js/);
 assert.doesNotMatch(who,/who-evidence-ballot-m64\.(js|css)/);
 assert.match(config,/whoEvidenceBallots:false/);
-assert.match(config,/researchPublishing:false/);
+assert.match(config,/researchPublishing:production/);
 assert.match(ad,/const RELEASE_ENABLED=false;/);
 assert(!/wixsite\.com/i.test(html),'No obsolete Wix domain in home');
 assert.match(html,/https:\/\/uapdisclosuredesk\.com\//);

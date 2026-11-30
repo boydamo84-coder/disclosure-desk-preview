@@ -187,3 +187,6 @@ Owner wants the website finished and deployed then APK, and confirmed controls s
 
 ### Launch message and Community Research motto — owner approved
 Launch campaign tagline: **SCEPTIC? PROVE IT. BELIEVER? PROVE IT.** Supporting line: *Follow the evidence, not the narrative.* Display the approved community conduct motto **Challenge the claims, not the people.** immediately under the Community Research heading, using the existing navy/gold styling. Keep launch campaign copy separate from the community conduct banner. No social posts or public activation implied.
+
+### Owner-approved website pilot — 30 November 2026
+Final isolated Android WebView publisher passed (46324786344). Owner confirmed twice-daily support and moderation checks, purpose-specific retention review, and activation. `LIVE_PILOT_OPERATIONS_20261130.md` records responsibilities and provisional feature-specific risks. Actual additive Supabase migration 20261130000534_dd_cr2_structured_research_pilot applied with publishing OFF; no production posts, RLS/column/grant/REST checks passed and legacy schema unchanged. Public rules/privacy/terms, site-updates and production-only flags prepared. See RELEASE_GATE for exact evidence; website deploy and switch verification pending. Final full APK is separate.

@@ -26,7 +26,7 @@ assert(home.includes("Who's Who — how to research and assess a claim"));
 assert(home.includes('/world-uap-programmes.html'));
 assert(home.includes('ddWhoArchiveReturn'));
 assert(read('assets/who-archive-return.js').includes('window.sessionStorage'));
-assert(cfg.includes('researchPublishing:false'));
+assert(cfg.includes('researchPublishing:production'));
 assert(!cfg.includes('communityResearchPublishing:true'),'Do not ship Community Research pilot in main curated release');
 assert(!cfg.includes('whoEvidenceBallots:true'),'Do not ship Who community voting');
 assert(!who.includes('who-evidence-ballot-m64.js'),'Disabled voting implementation excluded altogether');

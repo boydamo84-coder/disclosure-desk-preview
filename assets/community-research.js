@@ -797,7 +797,7 @@ function mountPdfPilot(){
   ||!['127.0.0.1','localhost'].includes(location.hostname))return null;
  let panel=null,generation=0;
  function clear(){++generation;panel?.close();panel=null;trigger.disabled=false;trigger.textContent='Upload Research · local PDF review';}
- trigger.disabled=false;trigger.textContent='Upload Research · local PDF review';
+ trigger.hidden=false;trigger.disabled=false;trigger.textContent='Upload Research · local PDF review';
  trigger.onclick=async()=>{
   clear();const gen=generation;trigger.disabled=true;
   try{

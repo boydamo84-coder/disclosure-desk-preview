@@ -23,7 +23,7 @@ const submit=(title='Test research')=>q("insert into public.dd_cr2_submissions(t
  // Simulate the previously deployed, different legacy research pilot. The new
  // namespace must coexist without altering old data or functions.
  await db.exec("create schema dd_cr_private; create table dd_cr_private.pilot_members(user_id uuid primary key); create table public.dd_cr_comments(id uuid primary key,paper_id uuid not null,body text not null); insert into public.dd_cr_comments values('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222','Legacy fixture — do not alter'); create function public.dd_cr_pilot_status() returns text language sql as $$select 'legacy'::text$$;");
- await db.exec(fs.readFileSync('docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql','utf8'));
+ await db.exec(fs.readFileSync('supabase/migrations/20261130000534_dd_cr2_structured_research_pilot.sql','utf8'));
  assert.equal((await q("select body from public.dd_cr_comments")).rows[0].body,'Legacy fixture — do not alter');
  assert.equal((await q("select public.dd_cr_pilot_status() as status")).rows[0].status,'legacy');
  console.log('PASS new research namespace coexists with legacy pilot table, schema and function');

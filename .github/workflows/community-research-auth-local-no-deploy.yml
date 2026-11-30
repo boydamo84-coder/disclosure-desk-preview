@@ -8,6 +8,7 @@ on:
       - 'scripts/test_community_article_android_local.cjs'
       - 'docs/community-research/android-local-qa/**'
       - 'docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql'
+      - 'supabase/migrations/20261130000534_dd_cr2_structured_research_pilot.sql'
       - 'research/community-publication-preview.js'
       - 'assets/community-article.js'
       - 'research/community-article-publish.js'

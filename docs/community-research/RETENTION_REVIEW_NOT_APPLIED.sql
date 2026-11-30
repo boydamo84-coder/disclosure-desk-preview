@@ -19,6 +19,9 @@ union all
 select 'old_flags_on_closed_version_review_only',count(*) from dd_cr2_private.flags f
  join public.dd_cr2_submissions s on s.id=f.report_id
  where s.status in ('withdrawn','rejected') and s.reviewed_at<now()-interval '90 days'
- and f.created_at<now()-interval '90 days';
+ and f.created_at<now()-interval '90 days'
+union all
+select 'resolved_safety_reports_review_90d',count(*) from dd_cr2_private.safety_reports
+ where resolved_at is not null and resolved_at<now()-interval '90 days';
 -- Counts are a review prompt only: no hold/appeal state or dependency closure is inferred.
 rollback;

@@ -72,7 +72,7 @@ function rows(response,expected,label){
  create table public.dd_cr_comments(id uuid primary key,paper_id uuid not null,body text not null);
  insert into public.dd_cr_comments values('11111111-1111-4111-8111-111111111111','22222222-2222-4222-8222-222222222222','Legacy fictional pilot');
  create function public.dd_cr_pilot_status() returns text language sql as $$select 'legacy'::text$$;
- `+fs.readFileSync('docs/community-research/SCHEMA_DRAFT_NOT_APPLIED.sql','utf8'));
+ `+fs.readFileSync('supabase/migrations/20261130000534_dd_cr2_structured_research_pilot.sql','utf8'));
  sql("do $$ begin if (select body from public.dd_cr_comments) <> 'Legacy fictional pilot' or public.dd_cr_pilot_status() <> 'legacy' then raise exception 'Legacy fixture changed'; end if; end $$;");
  console.log('PASS separate article namespace and unchanged legacy fixture');
  // The local SQL admin seeds only synthetic test rows under the fixture identity.

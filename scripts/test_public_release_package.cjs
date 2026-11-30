@@ -24,13 +24,21 @@ for(const f of ['index.html','data/case-dossier-readers.js','assets/site-dock.js
  'assets/community-polish.css','assets/media-submissions.js','assets/community-test-config.js','assets/profile-private-chat.js',
  'assets/community-discussions.js','assets/community-article.js','assets/community-research.js','research/community-article-publish.js','assets/host-recommendations.js','assets/page-help.js','assets/evidence-dna.js','assets/person-case-links.js','assets/people-directory.js','data/public-people-directory.json','data/evidence-dna-claim-drafts.json','data/public-person-case-links.json','data/approved-live-events.json','data/historical-news-archive.json'])
  assert.ok(names.has(f),'Required site dependency missing: '+f);
-// Community publication runtime is staged, but never enabled by this release.
+// Owner-approved text-only pilot. All five runtime gates must be production-only; previews and loopback stay disabled.
 assert.ok(!names.has('research/community-publication-preview.js'),'Local publication fixture must not ship');
 const communityCfg=fs.readFileSync(path.join(out,'assets/community-test-config.js'),'utf8');
 for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools']){
  const entries=[...communityCfg.matchAll(new RegExp('\\b'+flag+'\\s*:\\s*([^,}\\n]+)','g'))];
  assert.equal(entries.length,1,'Expected exactly one feature flag: '+flag);
- assert.equal(entries[0][1].trim().split('//')[0].trim(),'false','Unapproved community flag: '+flag);
+ assert.equal(entries[0][1].trim().split('//')[0].trim(),'production','Unapproved community flag: '+flag);
+}
+const vm=require('node:vm');
+for(const host of ['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app','deploy-preview-1--uap-disclosure-desk.netlify.app','localhost','127.0.0.1','example.invalid','uapdisclosuredesk.com.evil.invalid']){
+ const window={};vm.runInNewContext(communityCfg,{window,location:{hostname:host}},{timeout:1000});
+ const live=['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app'].includes(host);
+ for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools'])
+  assert.equal(window.DD_COMMUNITY_FEATURES[flag],live,host+' '+flag);
+ assert.notEqual(window.DD_COMMUNITY_FEATURES.researchPdfPreview,true,'No file upload in public config');
 }
 assert.doesNotMatch(fs.readFileSync(path.join(out,'research/wne.html'),'utf8'),/community-publication-preview\.js/);
 // R3 public route is an explicit, allowlisted browser interface, never a
