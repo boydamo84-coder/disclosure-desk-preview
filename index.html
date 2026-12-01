@@ -784,11 +784,11 @@
  <button id="ddArchiveCasesTab" type="button" role="tab" aria-selected="true" aria-controls="ddArchiveCasesPanel" tabindex="0">▥ Case files</button>
  <button id="ddArchiveSatelliteTab" type="button" role="tab" aria-selected="false" aria-controls="ddArchiveSatellitePanel" tabindex="-1">🛰 Satellite research</button>
 </div><div id="ddArchiveCasesPanel" role="tabpanel" aria-labelledby="ddArchiveCasesTab">
-<div id="historicalArchive" style="margin:15px 0"><div class="archive-toolbar" aria-label="Persistent archive search and filters"><div class="dd-public-filter-row"><input id="archiveSearch" class="field" type="search" placeholder="Search events, places, publishers, keywords…" aria-label="Search historical archive"><button type="button" class="outline" id="ddArchiveClear">Clear filters</button></div><div class="filters"><select id="archiveYear" aria-label="Filter archive by year"><option value="all">All years</option></select><select id="archiveType" aria-label="Filter archive by type"><option value="all">All types</option></select><select id="archiveCategory" aria-label="Filter archive by subject"><option value="all">All subjects</option></select></div></div><details class="dd-compare" id="ddCompareCases"><summary>⚖ Compare Two Cases</summary><p class="muted small">Compare records side by side; shared features are research leads, not proof of a connection.</p><p class="muted small" id="ddCompareSelection">Choose cases below or use Compare in search results.</p><div class="dd-compare-controls"><input id="ddCompareSearchLeft" class="field" type="search" placeholder="Search first case…" aria-label="Search first comparison case"><input id="ddCompareSearchRight" class="field" type="search" placeholder="Search second case…" aria-label="Search second comparison case"><select id="ddCompareLeft" class="field" aria-label="First case"></select><select id="ddCompareRight" class="field" aria-label="Second case"></select><button id="ddCompareRun" class="action" type="button">Compare cases</button></div><div id="ddCompareResult" role="region" aria-label="Case comparison results"></div></details><button type="button" id="ddArchivePursueShortcut" class="dd-archive-pursue-shortcut" aria-pressed="false"><span class="dd-archive-pursue-icon" aria-hidden="true">▥</span><span><strong>PURSUE Archive</strong><small>521 records · Releases 01–08</small></span><span aria-hidden="true">›</span></button><p id="ddPursueArchiveNotice" class="muted small" hidden role="status"></p>
+<div id="historicalArchive" style="margin:15px 0"><div class="archive-toolbar" aria-label="Persistent archive search and filters"><div class="dd-public-filter-row"><input id="archiveSearch" class="field" type="search" maxlength="160" placeholder="Search events, places, publishers, record IDs…" aria-label="Search historical archive"><button type="button" class="outline" id="ddArchiveClear">Clear filters</button></div><div class="filters"><select id="archiveYear" aria-label="Filter archive by year"><option value="all">All years</option></select><select id="archiveType" aria-label="Filter archive by type"><option value="all">All types</option></select><select id="archiveCategory" aria-label="Filter archive by subject"><option value="all">All subjects</option></select></div></div><details id="ddArchiveAdvancedFilters" class="dd-archive-advanced"><summary>More filters &amp; sort <span id="ddArchiveAdvancedCount" class="muted small"></span></summary><div class="dd-archive-facets"><label>Publisher / catalogue<select id="ddArchivePublisher" class="field"><option value="all">All publishers / catalogues</option></select></label><label>Date meaning<select id="ddArchiveDateMeaning" class="field"><option value="all">All date meanings</option></select></label><label>Explicit release year<select id="ddArchiveReleaseYear" class="field"><option value="all">All release years</option></select></label><label>Sort results<select id="ddArchiveSort" class="field"><option value="all">Featured, then PURSUE</option><option value="newest">Newest record / document year</option><option value="oldest">Oldest record / document year</option><option value="title">Title A–Z</option></select></label></div><p class="muted small">Date meanings come from the record metadata. Release year is not the event year; records without an explicit release date are excluded by a release-year filter.</p></details><p id="ddArchiveDeferredFilters" hidden class="muted small" role="status"></p><details class="dd-compare" id="ddCompareCases"><summary>⚖ Compare Two Cases</summary><p class="muted small">Compare records side by side; shared features are research leads, not proof of a connection.</p><p class="muted small" id="ddCompareSelection">Choose cases below or use Compare in search results.</p><div class="dd-compare-controls"><input id="ddCompareSearchLeft" class="field" type="search" placeholder="Search first case…" aria-label="Search first comparison case"><input id="ddCompareSearchRight" class="field" type="search" placeholder="Search second case…" aria-label="Search second comparison case"><select id="ddCompareLeft" class="field" aria-label="First case"></select><select id="ddCompareRight" class="field" aria-label="Second case"></select><button id="ddCompareRun" class="action" type="button">Compare cases</button></div><div id="ddCompareResult" role="region" aria-label="Case comparison results"></div></details><button type="button" id="ddArchivePursueShortcut" class="dd-archive-pursue-shortcut" aria-pressed="false"><span class="dd-archive-pursue-icon" aria-hidden="true">▥</span><span><strong>PURSUE Archive</strong><small>521 records · Releases 01–08</small></span><span aria-hidden="true">›</span></button><p id="ddPursueArchiveNotice" class="muted small" hidden role="status"></p>
 <details class="dd-archive-discovery-tools" id="ddArchiveSourceTools"><summary>Original releases, PURSUE &amp; evidence guide</summary><details class="dd-evidence-guide"><summary>About the evidence &amp; source labels</summary><p>An archive listing confirms a record exists, not that its claims are proven. Dates may indicate an event or the period covered by a record.</p><dl><dt>Primary source</dt><dd>Original record or direct publication; check what the record actually establishes.</dd><dt>Official records</dt><dd>Government or institutional records are available, but the event explanation may be unresolved.</dd><dt>Publisher report</dt><dd>Reporting attributed to its publisher, not independent verification by UAPDisclosureDesk.</dd><dt>Attributed testimony</dt><dd>An identified witness account, not confirmation of the reported cause.</dd><dt>Research ongoing</dt><dd>Evidence and alternative explanations are still being assessed.</dd></dl><a href="/sources.html">Explore sources and methodology ↗</a></details>
 <section data-baass-release aria-label="New releases" style="margin:12px 0"><a class="dd-archive-pursue-shortcut" href="https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP-D172-BAASS_Ten_Month_Report_July-2009.pdf" target="_blank" rel="noopener noreferrer" style="margin-bottom:8px"><span class="dd-archive-pursue-icon" aria-hidden="true">▤</span><span><strong>New releases · BAASS Ten Month Report</strong><small>Release 08 · Open original PDF · 538 pages</small></span><span aria-hidden="true">↗</span></a><div class="actions" style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="outline" data-baass-share>Share PDF link</button><a class="outline" href="/baass-ten-month-report">Source details</a><a class="outline" href="https://uapreadingroom.com/file/dow-uap-d172/" target="_blank" rel="noopener noreferrer">Alternative source ↗</a></div><p class="muted small" role="status" data-baass-status></p></section>
 <button type="button" class="outline dd-research-help" data-dd-capabilities>ⓘ What can I do with this archive?</button>
-</details><p id="archiveStatus" class="muted small" role="status">Loading historical sources…</p><div id="archiveList" role="region" aria-label="Archive search results"><div class="dd-loading-card" aria-hidden="true"><span></span><span></span><span></span></div></div></div></div>
+</details><p id="archiveStatus" class="muted small" role="status" tabindex="-1">Loading historical sources…</p><nav id="ddArchivePagesTop" class="dd-archive-pagination" aria-label="Archive result pages" hidden></nav><div id="archiveList" role="region" aria-label="Archive search results"><div class="dd-loading-card" aria-hidden="true"><span></span><span></span><span></span></div></div><nav id="ddArchivePagesBottom" class="dd-archive-pagination" aria-label="Archive result pages, bottom" hidden></nav></div></div>
 <section id="ddArchiveSatellitePanel" class="dd-archive-satellite-panel" role="tabpanel" aria-labelledby="ddArchiveSatelliteTab" hidden>
  <h3>Historical satellite research</h3>
  <p class="muted small">Find a case to search historical satellite archives.</p><details class="dd-evidence-guide"><summary>Coverage and date limitations</summary><p>We use the documented event date and approximate town location only when verified in its source. A record year is not an event date, and a viewer link is not proof an image exists.</p></details>
@@ -3233,7 +3233,7 @@ function ddSyncActiveTabUrl(id){
   if(url.searchParams.has('dd_tab'))url.searchParams.set('dd_tab',id);
   if(id!=='mapPage'){url.searchParams.delete('case');Object.values(ddMapPublicFilters).forEach(k=>url.searchParams.delete(k));url.searchParams.delete('map_region')}
   for(const [section,controls] of Object.entries(ddExplorationFilters))if(id!==section)for(const [key] of Object.values(controls))url.searchParams.delete(key);
-  if(id!=='archivePage')['archive_q','archive_year','archive_type','archive_subject','archive_pursue'].forEach(k=>url.searchParams.delete(k));
+  if(id!=='archivePage')[...Object.values(ddArchiveFilterPairs()),'archive_page','archive_pursue'].forEach(k=>url.searchParams.delete(k));
    if(id!=='archivePage'){url.searchParams.delete('dd_archive_case');url.searchParams.delete('dd_evidence');url.searchParams.delete('dd_archive_source');}
   if(id!=='discussionsPage')url.searchParams.delete('dd_thread');
   if(id!=='communityResearchPage')url.searchParams.delete('dd_publication');
@@ -3410,7 +3410,7 @@ function renderArchiveSatelliteCases(){
  }).join('')||'<p class="muted small">No matching public source records. Try a shorter case name, city, or year. Provider links below remain available.</p>';
 }
 let newsArchiveMode=false;
-let archiveDisplayCount=60;
+const ddArchivePageSize=60;let ddArchivePage=1;
 let ddPursueOnly=false,ddPursueRecords=[],ddPursueReady=false;
 function ddPursueDocumentYear(date,title,published){
  const explicit=[...new Set([...date.matchAll(/\b(?:18|19|20)\d{2}\b/g)].map(m=>Number(m[0])))];
@@ -3449,8 +3449,8 @@ function ddPursueArchiveRecords(data){
  });
 }
 $('ddArchivePursueShortcut').onclick=()=>{
- ddPursueOnly=!ddPursueOnly;archiveDisplayCount=60;setArchiveView('cases');
- $('archiveSearch').value='';$('archiveYear').value='all';$('archiveType').value='all';$('archiveCategory').value='all';
+ ddPursueOnly=!ddPursueOnly;ddArchivePage=1;setArchiveView('cases');
+ ddClearArchiveControls();
  ddWriteArchiveFilters();renderHistoricalArchive();
  if(!ddPursueReady&&!ddArchiveLoading)void loadHistoricalArchive();
 };
@@ -3954,8 +3954,10 @@ function archiveCaseOpen(id,evidenceFocus,sourceId){
  body.innerHTML='<div class="dd-archive-card-head"><h2 id="archiveCaseTitle">'+esc(r.title)+'</h2>'+ddArchiveFollowHTML(r,true)+'</div>'+
  '<p class="muted small">'+esc(r.kind||'Archive record')+' · '+esc(ddArchiveDateLabel(r))+'</p>'+
  '<nav class="dd-case-contents chips" aria-label="Case sections"><button type="button" class="outline" data-case-jump="source">Sources &amp; timeline</button><button type="button" class="outline" data-case-jump="graph">Evidence DNA</button><button type="button" class="outline" data-case-jump="accounts">Accounts &amp; explanations</button></nav>'+
- '<p class="dd-case-reader-summary">'+esc(r.description||'No additional description is available in the source metadata.')+'</p>'+
- '<p class="dd-case-reader-source"><strong>Source:</strong> '+esc(r.source||'Archive catalogue')+' · <a class="news-open" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p><p><button type="button" class="outline" data-copy-archive-citation="'+esc(String(r.id))+'">Copy source citation</button></p>'+
+ '<details class="dd-case-section-more"><summary>All case sections</summary><nav class="dd-case-contents chips" aria-label="Additional case sections">'+
+ [['original','Original source'],['dates','Catalogue dates'],['people','Related people'],['provenance','Provenance'],['connections','Case connections'],['media','News & video research leads'],['investigation','Save & investigate']].map(([key,label])=>'<button type="button" class="outline" data-case-jump="'+key+'">'+esc(label)+'</button>').join('')+'</nav></details>'+
+ '<p class="dd-case-reader-summary">' +esc(r.description||'No additional description is available in the source metadata.')+'</p>'+
+ '<p id="ddCaseOriginal" tabindex="-1" class="dd-case-reader-source"><strong>Source:</strong> '+esc(r.source||'Archive catalogue')+' · <a class="news-open" href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">Open original source ↗</a></p><p><button type="button" class="outline" data-copy-archive-citation="'+esc(String(r.id))+'">Copy source citation</button></p>'+
  (r.city?'<p class="meta">Location: '+esc(r.city)+'</p>':'')+
  (r.evidenceStatus?'<p class="dd-case-reader-status"><strong>Evidence status:</strong> '+esc(r.evidenceStatus)+'</p>':'')+
  (String(r.id)==='featured-rendlesham-1980'?'<p><a class="news-open" href="/rendlesham-forest-1980">Read original research: Rendlesham Forest ↗</a></p>':
@@ -3973,7 +3975,7 @@ ddCasePeopleHtml(r.id)+
  '</ol>'+
  archiveEvidencePanel(r)+
  ddEvidenceDNAHtml(r)+
- '<h3>Evidence and provenance</h3>'+
+ '<h3 id="ddCaseProvenance" tabindex="-1">Evidence and provenance</h3>'+
  '<p><strong>Publisher/catalogue:</strong> '+esc(r.source)+'</p>'+
 
  (Array.isArray(r.evidenceNotes)?r.evidenceNotes.filter(Boolean).slice(0,8).map(x=>'<p class="muted small">• '+esc(x)+'</p>').join(''):'')+
@@ -3985,16 +3987,16 @@ ddCasePeopleHtml(r.id)+
  (r.metadataCredit?'<p class="muted small"><strong>Metadata credit:</strong> '+esc(r.metadataCredit)+'</p>':'')+
  '<details class="dd-evidence-guide"><summary>About this evidence</summary><p>A source-linked archive listing establishes that the record was catalogued, not the reported event or its explanation.</p></details>'+
  (Array.isArray(r.sources)&&r.sources.length?'<h3>Original documents and research references</h3>'+r.sources.filter(x=>x&&safePublicUrl(x.url)).map(x=>'<p><a class="news-open" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title||'Source document')+' ↗</a> <span class="muted small">'+esc(x.type||'Reference')+'</span></p>').join(''):'')+
- '<section class="dd-case-connections"><h3>◈ Case Connections</h3>'+
+ '<section class="dd-case-connections"><h3 id="ddCaseConnections" tabindex="-1">◈ Case Connections</h3>'+
  '<p class="muted small">Explore automatically suggested research leads across all loaded archive cases. Shared details or proximity are not proof of the same event, independent witnesses or an extraordinary cause.</p>'+
  '<div class="chips" role="group" aria-label="Filter connected case files">'+
  ['all','nearby','similar','time'].map((mode,i)=>'<button type="button" class="chip'+(i===0?' active':'')+'" data-dd-case-mode="'+mode+'" aria-pressed="'+(i===0?'true':'false')+'">'+({all:'All connections',nearby:'Nearby',similar:'Similar reports',time:'Close in time'}[mode])+'</button>').join('')+'</div>'+
  '<p id="ddCaseConnectionsCoverage" class="muted small" role="status"></p>'+
  '<div id="ddCaseConnectionsResults" aria-live="polite"></div>'+
  '<p class="muted small">Locality comparisons use published place names; distances require coordinates and are approximate. A catalogue year may describe a reporting or document period, not an exact sighting date. Open the original source before treating two records as linked.</p></section>'+
- '<details class="dd-archive-evidence-group"><summary>Automated news research leads</summary><p class="muted small">Search matches may concern different incidents. Check the original source before linking these reports to this case.</p>'+archiveMediaHtml(media.newsMatches,'news')+'</details>'+
+ '<h3 id="ddCaseMedia" tabindex="-1">Supplementary research leads</h3><details class="dd-archive-evidence-group"><summary>Automated news research leads</summary><p class="muted small">Search matches may concern different incidents. Check the original source before linking these reports to this case.</p>'+archiveMediaHtml(media.newsMatches,'news')+'</details>'+
  '<details class="dd-archive-evidence-group"><summary>Automated video research leads</summary>'+archiveMediaHtml(media.videoMatches,'videos')+'</details>'+
- '<h3>Continue your investigation</h3><p class="muted small">Save the original source to a private Investigation Board, then add your own notes and supporting links. Related matches above are automated suggestions, not independently confirmed case associations.</p>'+
+ '<h3 id="ddCaseInvestigate" tabindex="-1">Continue your investigation</h3><p class="muted small">Save the original source to a private Investigation Board, then add your own notes and supporting links. Related matches above are automated suggestions, not independently confirmed case associations.</p>'+
  ddArchiveActionsHTML(r,true)+
  '<div class="dd-news-inline-comments" data-news-comments="archive:'+esc(String(r.id))+'" data-comments-title="'+esc(r.title)+'" data-comments-collapsed="true"></div>';
  let evidenceHost=body.querySelector('[data-archive-evidence-case]');
@@ -4004,9 +4006,11 @@ ddCasePeopleHtml(r.id)+
   const key=button.dataset.caseJump;let target;
   if(key==='source')target=!evidenceHost.hidden?evidenceHost.querySelector('h3'):$('ddCatalogueDates');
   else if(key==='graph'){const graph=body.querySelector('.dd-evidence-dna');if(graph){graph.open=true;target=graph.querySelector('summary');const inner=graph.querySelector('.dd-evidence-graph');if(inner){inner.open=true;target=inner.querySelector('summary');}}}
-  else target=$('ddCaseAccounts');
+  else if(key==='people'){const people=body.querySelector('.dd-case-people');if(people){people.open=true;target=people.querySelector('summary')}}
+  else target=$(({accounts:'ddCaseAccounts',original:'ddCaseOriginal',dates:'ddCatalogueDates',provenance:'ddCaseProvenance',connections:'ddCaseConnections',media:'ddCaseMedia',investigation:'ddCaseInvestigate'})[key]);
   if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:'instant'});}
  }); if(!body.querySelector('.dd-evidence-dna'))body.querySelector('[data-case-jump=graph]').hidden=true;
+ if(!body.querySelector('.dd-case-people'))body.querySelector('[data-case-jump=people]').hidden=true;
  const communityHost=body.querySelector('[data-archive-community-case]');
  if(!freshCase&&priorCommunity) communityHost.replaceWith(priorCommunity);
  else if(window.DDArchiveCommunityEvidence) void window.DDArchiveResearch?.isIndividual(r).then(individual=>{
@@ -4069,31 +4073,79 @@ window.addEventListener('popstate',event=>{
   if(wasCase)ddRestoreArchiveOpener();
  }
 });
-function ddArchiveFilterPairs(){return {archiveSearch:'archive_q',archiveYear:'archive_year',archiveType:'archive_type',archiveCategory:'archive_subject'}}
-function ddWriteArchiveFilters(){if($('archivePage').classList.contains('hidden'))return;try{const u=new URL(location.href);for(const [id,key] of Object.entries(ddArchiveFilterPairs())){const v=$(id).value.trim().slice(0,160);if(v&&v!=='all')u.searchParams.set(key,v);else u.searchParams.delete(key)}if(ddPursueOnly)u.searchParams.set('archive_pursue','1');else u.searchParams.delete('archive_pursue');history.replaceState(history.state,'',u)}catch{}}
-function ddApplyArchiveFilters(){if($('archivePage').classList.contains('hidden'))return;try{const p=new URLSearchParams(location.search);for(const [id,key] of Object.entries(ddArchiveFilterPairs())){const el=$(id),v=p.get(key);if(v!==null&&v.length<=160&&(!el.options||[...el.options].some(o=>o.value===v)))el.value=v;else if(el.options)el.value='all';else el.value=''}ddPursueOnly=p.get('archive_pursue')==='1'}catch{}}
+function ddArchiveFilterPairs(){return {archiveSearch:'archive_q',archiveYear:'archive_year',archiveType:'archive_type',archiveCategory:'archive_subject',ddArchivePublisher:'archive_publisher',ddArchiveDateMeaning:'archive_date',ddArchiveReleaseYear:'archive_release_year',ddArchiveSort:'archive_sort'}}
+function ddArchiveAdvancedIds(){return ['ddArchivePublisher','ddArchiveDateMeaning','ddArchiveReleaseYear','ddArchiveSort']}
+function ddClearArchiveControls(){for(const id of Object.keys(ddArchiveFilterPairs()))$(id).value=$(id).options?'all':''}
+function ddArchiveReleaseYear(r){
+ if(Number.isInteger(r.releaseYear))return r.releaseYear;
+ return /^\d{4}-\d{2}-\d{2}$/.test(r.releaseDate||'')?Number(r.releaseDate.slice(0,4)):null;
+}
+function ddArchiveDateMeaning(r){return r.dateType||'Date meaning not specified'}
+function ddWriteArchiveFilters(){
+ if($('archivePage').classList.contains('hidden'))return;
+ try{const u=new URL(location.href);for(const [id,key] of Object.entries(ddArchiveFilterPairs())){const v=$(id).value.trim().slice(0,160);if(v&&v!=='all')u.searchParams.set(key,v);else u.searchParams.delete(key)}
+ if(ddPursueOnly)u.searchParams.set('archive_pursue','1');else u.searchParams.delete('archive_pursue');
+ if(ddArchivePage>1)u.searchParams.set('archive_page',String(ddArchivePage));else u.searchParams.delete('archive_page');
+ history.replaceState(history.state,'',u)}catch{}
+}
+function ddApplyArchiveFilters(){
+ if($('archivePage').classList.contains('hidden'))return;
+ try{const p=new URLSearchParams(location.search);for(const [id,key] of Object.entries(ddArchiveFilterPairs())){const el=$(id),v=p.get(key);if(v!==null&&v.length<=160&&(!el.options||[...el.options].some(o=>o.value===v)))el.value=v;else el.value=el.options?'all':''}
+ ddPursueOnly=p.get('archive_pursue')==='1';
+ const n=Number(p.get('archive_page'));ddArchivePage=Number.isSafeInteger(n)&&n>0?n:1;
+ if(ddArchiveAdvancedIds().some(id=>p.has(ddArchiveFilterPairs()[id])))$('ddArchiveAdvancedFilters').open=true;
+ }catch{}
+}
+function ddRenderArchivePagination(page,pages){
+ for(const id of ['ddArchivePagesTop','ddArchivePagesBottom']){
+  const nav=$(id);nav.hidden=pages<=1;nav.innerHTML='';
+  if(nav.hidden)continue;
+  const previous=document.createElement('button'),next=document.createElement('button'),label=document.createElement('label'),select=document.createElement('select');
+  previous.type=next.type='button';previous.className=next.className='outline';
+  previous.textContent='Previous';next.textContent='Next';previous.disabled=page<=1;next.disabled=page>=pages;
+  label.textContent='Page ';select.setAttribute('aria-label',id==='ddArchivePagesTop'?'Archive page':'Archive page, bottom');
+  for(let i=1;i<=pages;i++){const option=document.createElement('option');option.value=String(i);option.textContent=i+' of '+pages;select.append(option)}
+  select.value=String(page);label.append(select);
+  const go=n=>{ddArchivePage=n;ddWriteArchiveFilters();renderHistoricalArchive();$('archiveStatus').focus({preventScroll:true});$('archiveStatus').scrollIntoView({block:'start',behavior:'instant'})};
+  previous.onclick=()=>go(page-1);next.onclick=()=>go(page+1);select.onchange=()=>go(Number(select.value));
+  nav.append(previous,label,next);
+ }
+}
 function renderHistoricalArchive(){
  const q=($('archiveSearch').value||'').trim().toLowerCase();
  const selectedYear=$('archiveYear').value,kind=$('archiveType').value,category=$('archiveCategory').value;
+ const publisher=$('ddArchivePublisher').value,dateMeaning=$('ddArchiveDateMeaning').value,releaseYear=$('ddArchiveReleaseYear').value,sort=$('ddArchiveSort').value;
  const matches=historicalRecords.filter(r=>
   (!ddPursueOnly||r.pursue)&&
   (selectedYear==='all'||(selectedYear==='unknown'&&ddArchiveDocumentYear(r)==null)||(ddArchiveDocumentYear(r)!=null&&ddArchiveDocumentYear(r)<=Number(selectedYear)&&Number(selectedYear)<=(r.endYear||ddArchiveDocumentYear(r))))&&
   (kind==='all'||r.kind===kind)&&
   (category==='all'||r.category===category)&&
-  (!q||[r.title,r.source,r.description,r.kind,r.category,ddArchiveDocumentYear(r),r.releaseYear,r.pursueDate,r.city,r.country,r.location,r.keywords,r.eventName].join(' ').toLowerCase().includes(q))
+  (publisher==='all'||r.source===publisher)&&
+  (dateMeaning==='all'||ddArchiveDateMeaning(r)===dateMeaning)&&
+  (releaseYear==='all'||ddArchiveReleaseYear(r)===Number(releaseYear))&&
+  (!q||[r.id,r.title,r.source,r.description,r.kind,r.category,ddArchiveDocumentYear(r),ddArchiveReleaseYear(r),r.pursueDate,r.pursueLocation,r.city,r.country,r.location,r.keywords,r.eventName].join(' ').toLowerCase().includes(q))
  );
- matches.sort((a,b)=>Number(b.kind==='Featured investigation')-Number(a.kind==='Featured investigation')||Number(!!b.pursue)-Number(!!a.pursue));
+ matches.sort((a,b)=>{
+  if(sort==='title')return a.title.localeCompare(b.title)||String(a.id).localeCompare(String(b.id));
+  if(sort==='newest'||sort==='oldest'){
+   const x=ddArchiveDocumentYear(a),y=ddArchiveDocumentYear(b);
+   if(x==null||y==null)return Number(x==null)-Number(y==null)||String(a.id).localeCompare(String(b.id));
+   return (sort==='newest'?y-x:x-y)||a.title.localeCompare(b.title)||String(a.id).localeCompare(String(b.id));
+  }
+  return Number(b.kind==='Featured investigation')-Number(a.kind==='Featured investigation')||Number(!!b.pursue)-Number(!!a.pursue);
+ });
  $('ddArchivePursueShortcut').setAttribute('aria-pressed',String(ddPursueOnly));
  const notice=$('ddPursueArchiveNotice');notice.hidden=!ddPursueOnly;notice.textContent=ddPursueOnly?(ddPursueReady?'PURSUE records · Select the button again to show all archive records.':'PURSUE catalogue loading or unavailable. Retry if necessary.'):'';
+ const pending=new URLSearchParams(location.search),deferred=!ddArchiveFullReady&&Object.entries(ddArchiveFilterPairs()).some(([id,key])=>$(id).options&&pending.has(key)&&pending.get(key)!=='all'&&$(id).value!==pending.get(key));
+ const deferredNotice=$('ddArchiveDeferredFilters');deferredNotice.hidden=!deferred;deferredNotice.textContent=deferred?'One or more shared filters are not available in the starter set. The results below are provisional until the full catalogue loads; Clear filters to start a new search.':'';
+ const advanced=ddArchiveAdvancedIds().filter(id=>$(id).value!=='all').length;
+ $('ddArchiveAdvancedCount').textContent=advanced?'('+advanced+' active)':'';
  $('ddArchiveLoadedCount').textContent=historicalRecords.length.toLocaleString('en-GB')+' RECORDS LOADED'+(ddArchiveFullReady?'':' · STARTER SET');
- $('archiveStatus').textContent=matches.length+' of '+historicalRecords.length+' source-linked archive records · Showing up to '+archiveDisplayCount;
- $('archiveList').innerHTML=matches.slice(0,archiveDisplayCount).map(r=>`<article class="card dd-archive-card" data-archive-id="${esc(String(r.id))}"><div class="card-body"><div class="dd-archive-card-head"><span class="tag">${esc(r.kind)}</span>${ddArchiveFollowHTML(r)}</div><h3><button type="button" class="dd-archive-title-link" data-open-archive="${esc(String(r.id))}" aria-label="Open case file: ${esc(r.title)}">${esc(r.title)}</button></h3><p class="dd-archive-summary">${esc(r.description||'')}</p><p class="meta">${esc(r.source)} · ${esc(ddArchiveDateLabel(r))}</p><a class="dd-archive-source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Original source ↗</a></div>${ddArchiveActionsHTML(r)}<div class="dd-news-inline-comments" data-news-comments="archive:${esc(String(r.id))}" data-comments-title="${esc(r.title)}" data-comments-collapsed="true"></div></article>`).join('')||'<div class="card empty">No matching archive records. Try another search or filter.</div>';
- if(matches.length>archiveDisplayCount){
- const more=document.createElement('button');more.type='button';more.className='outline';
- more.textContent='Load more ('+(matches.length-archiveDisplayCount)+' remaining)';
- more.onclick=()=>{archiveDisplayCount+=60;renderHistoricalArchive()};
- $('archiveList').appendChild(more);
- }
+ const pages=Math.max(1,Math.ceil(matches.length/ddArchivePageSize)),page=Math.min(ddArchivePage,pages),offset=(page-1)*ddArchivePageSize;
+ if(ddArchiveFullReady)ddArchivePage=page;
+ $('archiveStatus').textContent=matches.length+' of '+historicalRecords.length+' source-linked archive records'+(matches.length?' · Showing '+(offset+1)+'–'+Math.min(offset+ddArchivePageSize,matches.length):'')+(!ddArchiveFullReady?' · Starter set; full catalogue not yet available':'');
+ ddRenderArchivePagination(page,pages);
+ $('archiveList').innerHTML=matches.slice(offset,offset+ddArchivePageSize).map(r=>`<article class="card dd-archive-card" data-archive-id="${esc(String(r.id))}"><div class="card-body"><div class="dd-archive-card-head"><span class="tag">${esc(r.kind)}</span>${ddArchiveFollowHTML(r)}</div><h3><button type="button" class="dd-archive-title-link" data-open-archive="${esc(String(r.id))}" aria-label="Open case file: ${esc(r.title)}">${esc(r.title)}</button></h3><p class="dd-archive-summary">${esc(r.description||'')}</p><p class="meta">${esc(r.source)} · ${esc(ddArchiveDateLabel(r))}</p><a class="dd-archive-source-link" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">Original source ↗</a></div>${ddArchiveActionsHTML(r)}<div class="dd-news-inline-comments" data-news-comments="archive:${esc(String(r.id))}" data-comments-title="${esc(r.title)}" data-comments-collapsed="true"></div></article>`).join('')||'<div class="card empty">No matching archive records. Try another search or filter.</div>';
  ddBindArchiveActions($('archiveList'));
  $('archiveList').querySelectorAll('[data-open-archive]').forEach(b=>b.onclick=()=>archiveCaseOpen(b.dataset.openArchive));
  refreshBookmarkStars();
@@ -4230,7 +4282,7 @@ function ddShowArchiveData(records,curated){
   const selected=next.find(record=>String(record.id)===openId);
   if(selected)ddBindCaseConnections($('archiveCaseBody'),selected);
  }
- const savedFilters=['archiveYear','archiveType','archiveCategory'].map(id=>[id,$(id).value]);
+ const savedFilters=Object.keys(ddArchiveFilterPairs()).filter(id=>$(id).options).map(id=>[id,$(id).value]);
  const latestYear=new Date().getFullYear();
  const earliestYear=Math.min(1947,...historicalRecords.map(ddArchiveDocumentYear).filter(Number.isInteger));
  const years=Array.from({length:latestYear-earliestYear+1},(_,i)=>latestYear-i);
@@ -4239,6 +4291,14 @@ function ddShowArchiveData(records,curated){
  $('archiveCategory').innerHTML='<option value="all">All subjects</option>'+categories.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
  const kinds=[...new Set(historicalRecords.map(x=>x.kind))].sort();
  $('archiveType').innerHTML='<option value="all">All types</option>'+kinds.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+ for(const [id,label,values] of [
+  ['ddArchivePublisher','All publishers / catalogues',historicalRecords.map(r=>r.source)],
+  ['ddArchiveDateMeaning','All date meanings',historicalRecords.map(ddArchiveDateMeaning)],
+  ['ddArchiveReleaseYear','All release years',historicalRecords.map(ddArchiveReleaseYear).filter(Number.isInteger)]
+ ]){
+  const list=[...new Set(values.filter(Boolean))].sort((a,b)=>id==='ddArchiveReleaseYear'?b-a:String(a).localeCompare(String(b)));
+  $(id).innerHTML='<option value="all">'+label+'</option>'+list.map(v=>'<option value="'+esc(String(v))+'">'+esc(String(v))+'</option>').join('');
+ }
  for(const [id,value] of savedFilters)if([...$(id).options].some(o=>o.value===value))$(id).value=value;
  ddApplyArchiveFilters();
  renderHistoricalArchive();
@@ -4296,8 +4356,8 @@ async function loadHistoricalArchive(){
    if(!response.ok)throw Error('Full archive HTTP '+response.status);
    const records=await response.json();
    if(!Array.isArray(records))throw Error('Full archive is not a JSON array');
-   ddShowArchiveData(records,curated);
    ddArchiveFullReady=true;
+   try{ddShowArchiveData(records,curated)}catch(e){ddArchiveFullReady=false;throw e}
    if(ddPendingArchiveCase)$('archiveStatus').textContent+=' · Shared case is not in the available public catalogue.';
    retry.hidden=ddPursueReady;
    if(!ddPursueReady)$('archiveStatus').textContent+=' · PURSUE catalogue unavailable. Retry.';
@@ -4382,8 +4442,8 @@ $('newsLatestTab').onclick=()=>{switchNewsView('latest');news();ddWriteNewsUrl('
 $('newsTopTab').onclick=()=>{switchNewsView('top');ddWriteNewsUrl('top','push')};
 $('newsReadTab').onclick=()=>{switchNewsView('read');ddWriteNewsUrl('read','push')};
 $('readSearch').addEventListener('input',()=>{ddNewsPages.read=1;renderReadHistory()});
-for(const id of ['archiveSearch','archiveYear','archiveType','archiveCategory'])$(id).addEventListener(id==='archiveSearch'?'input':'change',()=>{archiveDisplayCount=60;ddWriteArchiveFilters();renderHistoricalArchive()});
-$('ddArchiveClear').onclick=()=>{ddPursueOnly=false;archiveDisplayCount=60;$('archiveSearch').value='';for(const id of ['archiveYear','archiveType','archiveCategory'])$(id).value='all';ddWriteArchiveFilters();renderHistoricalArchive();$('archiveSearch').focus()};
+for(const id of Object.keys(ddArchiveFilterPairs()))$(id).addEventListener(id==='archiveSearch'?'input':'change',()=>{ddArchivePage=1;ddWriteArchiveFilters();renderHistoricalArchive()});
+$('ddArchiveClear').onclick=()=>{ddPursueOnly=false;ddArchivePage=1;ddClearArchiveControls();ddWriteArchiveFilters();renderHistoricalArchive();$('archiveSearch').focus()};
 $('ddArchiveCasesTab').addEventListener('click',()=>setArchiveView('cases'));
 $('ddArchiveSatelliteTab').addEventListener('click',()=>setArchiveView('satellite'));
 $('ddArchiveSatelliteSearch').addEventListener('input',renderArchiveSatelliteCases);
@@ -5023,6 +5083,20 @@ loadLiveNews().finally(()=>{
 #archivePage .dd-archive-discovery-tools{margin:6px 0}
 #archivePage .dd-archive-discovery-tools>summary{cursor:pointer;color:#e6c98e;min-height:44px;align-content:center}
 #archivePage .archive-toolbar{min-width:0}
+.dd-archive-advanced{margin-top:8px;border:1px solid #3b4b59;border-radius:8px;padding:0 10px}
+.dd-archive-advanced summary{min-height:44px;align-content:center;cursor:pointer}
+.dd-archive-facets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+.dd-archive-facets label{display:grid;gap:4px;font-size:.85rem;min-width:0}
+.dd-archive-facets select{width:100%;min-width:0;min-height:44px}
+.dd-archive-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dd-archive-pagination[hidden]{display:none}
+.dd-archive-pagination button,.dd-archive-pagination select{min-height:44px}
+.dd-archive-pagination label{display:flex;align-items:center;gap:4px}
+#archiveStatus{scroll-margin-top:calc(var(--dd-header-height,78px) + 155px)}
+.dd-case-section-more{margin:6px 0 14px}
+.dd-case-section-more summary{min-height:44px;align-content:center;cursor:pointer}
+.dd-case-section-more .chips{flex-wrap:wrap}
+.dd-case-section-more button{min-height:44px}
 #archivePage .archive-toolbar .filters{flex-wrap:wrap;overflow:visible}
 #archivePage .archive-toolbar .filters select{min-width:0;max-width:100%;flex:1 1 105px}
 .dd-explore-results-heading{font-size:15px;margin:8px 0;color:#d6e1e8}.dd-explore-source-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.dd-explore-source-actions a{padding:9px 0}.dd-explore-source-actions button{min-height:44px}.dd-public-filter-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
