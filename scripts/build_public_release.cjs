@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const discovery=require('./build_public_discovery.cjs');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'.release-staging','public-site');
 if(fs.existsSync(out))throw Error('Refusing to overwrite existing release staging folder');
-const top=['index.html','first-investigation.html','site-updates.html','guide.html','sources.html','research-collaborations.html','pursue.html','baass-ten-month-report.html','foia-tracker.html','discussion-hosts.html','investigations.html','rendlesham-forest-1980.html','roswell-1947.html','who-is-who.html','world-uap-programmes.html','community-rules.html','privacy.html','terms.html','research-edition.html',
+const top=['index.html','search.html','first-investigation.html','site-updates.html','guide.html','sources.html','research-collaborations.html','pursue.html','baass-ten-month-report.html','foia-tracker.html','discussion-hosts.html','investigations.html','rendlesham-forest-1980.html','roswell-1947.html','who-is-who.html','world-uap-programmes.html','community-rules.html','privacy.html','terms.html','research-edition.html',
  'cloud-boards.js','manifest.webmanifest','robots.txt','sitemap.xml','ads.txt','app-ads.txt','50507f47f60a45d58bc76a952ea17474.txt'];
 const data=['approved-live-events.json','curated-historical-cases.json','evidence-dna-claim-drafts.json','public-people-directory.json','public-people-directory-additions-m58.json','public-source-verification.json','pursue-index.json','who-editorial-handoff-m29.json','public-person-case-links.json','programmes-places-m58.json','curated-official-videos.json',
  'disclosure-clips.json','disclosure-map.json','historical-news-archive.json',
@@ -37,6 +37,7 @@ function copy(rel){
 // must never silently make it publicly accessible on a subsequent deploy.
 const approvedWeb=Object.freeze({
  assets:[
+  'universal-search.js','universal-search.css','news-source-type.js',
   'archive-research.js','archive-research.css','archive-community-evidence.js','baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','research-snapshots.js','research-graph-view.js','research-graph-view.css','research-board-integration.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
   'community-test-config.js','community-article.js','community-research.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',
   'discussions-admin.js','historical-satellite.js','inline-news-comments.js','unified-action-rails.js',
@@ -86,6 +87,10 @@ addGenerated('news.html',require('./build_news_page.cjs')(root));
 const archiveResearch=require('./archive_research.cjs')(root,Object.keys(discovery.pages));
 fs.mkdirSync(path.join(out,'data','archive-research'),{recursive:true});
 addGenerated('data/archive-research/index.json',JSON.stringify(archiveResearch.index)+'\n');
+const searchBuilder=require('./build_universal_search.cjs');
+const searchIndex=JSON.stringify(searchBuilder.pack(searchBuilder(root,archiveResearch).rows))+'\n';
+if(Buffer.byteLength(searchIndex)>6000000)throw Error('Public search index exceeds size budget');
+addGenerated('data/public-search-index.json',searchIndex);
 for(const dossier of archiveResearch.cases)
  addGenerated('data/archive-research/'+dossier.id+'.json',JSON.stringify(dossier)+'\n');
 for(const [slug,definition] of Object.entries({...discovery.pages,...discovery.extraPages(root)}))addGenerated(slug+'.html',discovery.pageHtml(slug,definition));

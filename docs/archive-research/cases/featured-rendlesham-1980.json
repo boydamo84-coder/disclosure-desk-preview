@@ -52,6 +52,18 @@
       "url": "https://www.forestryengland.uk/sites/default/files/documents/WEB%20VERSION%20OF%20UFO%20TRAIL.pdf",
       "locator": "Trail guide discussion of the Orford Ness lighthouse",
       "context": "The guide presents the lighthouse as one proposed source of lights. Testing that proposal requires the geometry, timing and witness position for each particular observation."
+    },
+    {
+      "id": "archives-police-lighthouse",
+      "section": "analysis",
+      "basis": "archive-guide",
+      "title": "National Archives UFO files podcast transcript — Suffolk police correspondence",
+      "publisher": "The National Archives (UK)",
+      "date": null,
+      "attribution": "National Archives summary of a Suffolk police inspector’s letter to Georgina Bruni in summer 1999",
+      "url": "https://cdn.nationalarchives.gov.uk/documents/podcast-transcript.pdf#page=5",
+      "locator": "PDF page 5, paragraph beginning “One file also includes a letter”",
+      "context": "The officer described strong Orfordness lighthouse beams and unusual visual effects in some weather conditions. This retrospective attributed explanation is a hypothesis to test against sightline, timing and witness positions, not a determination of every reported light."
     }
   ],
   "timeline": [

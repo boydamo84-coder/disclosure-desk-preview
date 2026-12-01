@@ -50,6 +50,8 @@
   const hint=el('p',S.CAUTION+' Solid lines: checked reference in saved source data. Dashed: draft/context. Verified cross-case connections: 0.');
   const count=el('p',g.nodes.length+' nodes · '+g.edges.length+' relationships'+(g.savedAt?' · Snapshot '+g.savedAt.slice(0,10):'')+(g.truncated?' · Source graph bounded':''));
   const toolbar=el('div',null,'dd-graph-toolbar'),viewport=el('div',null,'dd-graph-viewport');
+  const views=el('div',null,'dd-graph-toolbar'),graphBtn=button('Graph view',()=>selectView(true)),listBtn=button('Readable list',()=>selectView(false));
+  views.setAttribute('role','group');views.setAttribute('aria-label','Evidence DNA display');views.append(graphBtn,listBtn);
   viewport.tabIndex=0;viewport.setAttribute('aria-label','Scrollable graph canvas; use scroll or swipe to pan');
   const {svg,width}=draw(g);let zoom=.85;
   function setZoom(v){zoom=Math.max(.25,Math.min(2,v));svg.style.width=Math.round(width*zoom)+'px';svg.style.maxWidth='none';level.textContent=Math.round(zoom*100)+'%'}
@@ -71,7 +73,13 @@
    if(!rows.length)list.append(el('li','No listed relationships for this node.'));
   }
   select.onchange=render;render();
-  dlg.append(header,hint,count,toolbar,viewport,el('h3','Node details and readable citation relationships'),select,detail,list);document.body.append(dlg);
+  const relationships=el('section');relationships.setAttribute('aria-label','Readable citation relationships');relationships.append(el('h3','Node details and readable citation relationships'),select,detail,list);
+  function selectView(graph){
+   graphBtn.setAttribute('aria-pressed',String(graph));listBtn.setAttribute('aria-pressed',String(!graph));
+   viewport.hidden=!graph;toolbar.querySelectorAll('button,span').forEach(n=>{if(/^(?:Zoom|Fit width|\d+%)/.test(n.textContent))n.hidden=!graph});
+  }
+  dlg.append(header,hint,count,views,toolbar,viewport,relationships);document.body.append(dlg);
+  selectView(!matchMedia('(max-width:600px)').matches);
   dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();close.focus();return dlg;
  }
  window.DDResearchGraphView=Object.freeze({open,png});

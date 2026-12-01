@@ -126,8 +126,8 @@ function pageHtml(slug, info) {
 <meta name="twitter:image" content="${image}"><meta name="twitter:image:alt" content="${alt}">
 <script type="application/ld+json">${schema}</script>
 <link rel="icon" href="/assets/disclosure-desk-mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/research-public.css"><link rel="stylesheet" href="/assets/secondary-editorial-nav.css?v=issue22">
-<script src="/assets/site-dock.js?v=issue22" defer></script><script src="/assets/secondary-editorial-nav.js?v=issue22" defer></script>
+<link rel="stylesheet" href="/assets/research-public.css"><link rel="stylesheet" href="/assets/secondary-editorial-nav.css?v=search1">
+<script src="/assets/site-dock.js?v=search1" defer></script><script src="/assets/secondary-editorial-nav.js?v=issue22" defer></script>
 ${info.personId?'<script defer src="/assets/research-public.js?v=ux2"></script>':''}
 </head><body><a class="skip" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/disclosure-desk-mark.svg" alt="">UAPDisclosureDesk</a>

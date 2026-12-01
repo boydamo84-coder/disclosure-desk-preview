@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10212e">
+<title>Search UAPDisclosureDesk | Cases, people and evidence</title>
+<meta name="description" content="Search UAPDisclosureDesk's public case dossiers, historical archives, people, government documents, video library and source-linked news in one place.">
+<meta name="robots" content="noindex,follow">
+<link rel="canonical" href="https://uapdisclosuredesk.com/search">
+<link rel="icon" type="image/svg+xml" href="/assets/disclosure-desk-mark.svg">
+<meta property="og:title" content="Search UAPDisclosureDesk">
+<meta property="og:description" content="Find cases, public profiles, official files, videos and news.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="UAPDisclosureDesk">
+<meta property="og:url" content="https://uapdisclosuredesk.com/search">
+<meta property="og:image" content="https://uapdisclosuredesk.com/assets/share-desk.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Search UAPDisclosureDesk">
+<meta name="twitter:description" content="Find cases, people, documents and source-linked reporting.">
+<meta name="twitter:image" content="https://uapdisclosuredesk.com/assets/share-desk.jpg">
+<link rel="stylesheet" href="/assets/secondary-editorial-nav.css?v=search1">
+<link rel="stylesheet" href="/assets/universal-search.css?v=1">
+<script defer src="/assets/site-dock.js?v=search1"></script>
+<script defer src="/assets/secondary-editorial-nav.js?v=search1"></script>
+<script defer src="/assets/news-source-type.js?v=1"></script>
+<script defer src="/assets/universal-search.js?v=1"></script>
+</head>
+<body class="dd-search-page">
+<a class="dd-search-skip" href="#search-main">Skip to search</a>
+<header class="dd-search-header"><a href="/"><img src="/assets/disclosure-desk-mark.svg" alt=""><span><strong>UAPDisclosureDesk</strong><small>INDEPENDENT INVESTIGATIONS</small></span></a><a class="dd-search-secondary" href="/">Home</a></header>
+<main id="search-main" class="dd-search-main" tabindex="-1">
+<div class="dd-search-kicker">RESEARCH DISCOVERY</div>
+<h1>Search the Desk</h1>
+<p>Find a case, a person, an original record, a video or a news report.</p>
+<form id="ddUniversalForm" class="dd-universal-form" action="/search" method="get" role="search" aria-label="Search public catalogue">
+<label for="ddUniversalQuery">Search the public catalogue</label>
+<div class="dd-universal-input"><input id="ddUniversalQuery" type="search" name="q" maxlength="160" placeholder="e.g. Rendlesham, David Fravor, 25-F-3215" autocomplete="off"><button type="submit">Search</button></div>
+</form>
+<div id="ddSearchBrowse" class="dd-search-intro"><p>Try a search:</p><div class="dd-search-examples"><a href="/search?q=Rendlesham">Rendlesham</a><a href="/search?q=David+Fravor">David Fravor</a><a href="/search?q=25-F-3215">25-F-3215</a><a href="/search?q=Project+Blue+Book">Project Blue Book</a><a href="/search?q=GoFast">GoFast</a></div><p>Results are source-linked catalogue entries, not independent findings or verified incidents. Private Boards, drafts, private chat and individual community posts are not included.</p><nav aria-label="Browse without search"><a href="/investigations">Investigations</a> · <a href="/who-is-who">Who’s Who</a> · <a href="/pursue">PURSUE</a> · <a href="/news">Latest News</a></nav></div>
+<section aria-label="Search results" id="ddSearchResultsSection" hidden>
+<div id="ddSearchTabs" class="dd-search-tabs" role="group" aria-label="Result category"></div>
+<div class="dd-search-filters">
+<label>Source type<select id="ddSearchFormat"><option value="">All source types</option><option value="official">Official / archival records</option><option value="science">Scientific sources</option><option value="media">Media / reporting</option><option value="editorial">Editorial guides / dossiers</option><option value="other">Other / unclassified</option></select></label>
+<label>Sort by<select id="ddSearchSort"><option value="relevance">Relevance</option><option value="newest">Newest supplied year</option><option value="az">Title A–Z</option></select></label>
+<button type="button" id="ddSearchClear" class="dd-search-secondary">Reset filters</button>
+</div>
+<p id="ddSearchStatus" role="status" aria-live="polite"></p>
+<p id="ddSearchCoverage" class="dd-search-note"></p>
+<button id="ddSearchRetry" type="button" class="dd-search-secondary" hidden>Retry unavailable sources</button>
+<ol id="ddSearchList" class="dd-search-results" aria-label="Matching results"></ol>
+<nav id="ddSearchPager" class="dd-search-pager" aria-label="Search result pages" hidden><button id="ddSearchPrev" type="button">‹ Previous</button><span id="ddSearchPageInfo" aria-live="polite"></span><button id="ddSearchNext" type="button">Next ›</button></nav>
+<p class="dd-search-note">Search matches catalogue metadata, not full document text or video transcripts. Related entries are not automatically independent corroboration. Follow original sources for context.</p>
+</section>
+<noscript><p class="dd-search-note">Interactive search needs JavaScript. You can still browse our public case dossiers, profiles, original files and latest news using the links above.</p></noscript>
+<footer><a href="/guide">How to research</a> · <a href="/sources">Sources &amp; Archives</a> · <a href="/privacy">Privacy</a></footer>
+</main>
+</body></html>
