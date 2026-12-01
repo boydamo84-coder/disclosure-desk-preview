@@ -11,6 +11,7 @@ const client=()=>window.supabase?(db||(db=window.supabase.createClient(config.ur
  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}))):null;
 function say(message){
  if(!notice)return;
+ page()?.classList?.toggle?.('dd-chat-guest',!ownerId);
  notice.textContent=String(message);
  notice.hidden=message==='Private chat requests updated.';const sign=$('ddChatSignIn');if(sign)sign.hidden=!!ownerId;
 }
@@ -95,7 +96,7 @@ function newChat(){
 }
 function clear(){
  ++epoch;++identityRevision;
- rows=[];currentId=null;ownerId=null;myUsername='You';drafts=Object.create(null);previews=Object.create(null);chatViewState=Object.create(null);inboxMode='all';
+ rows=[];currentId=null;ownerId=null;page()?.classList?.add?.('dd-chat-guest');myUsername='You';drafts=Object.create(null);previews=Object.create(null);chatViewState=Object.create(null);inboxMode='all';
  showInbox();
  const search=$('ddChatInboxSearch');if(search)search.value='';
  if(inviteSection){
@@ -156,7 +157,7 @@ async function refresh(forceConversation=false){
   if(error||!data?.user||data.user.is_anonymous){clear();say('Sign in to use one-to-one Chat.');return}
   if($('ddChatSignIn'))$('ddChatSignIn').hidden=true;
   if(ownerId!==data.user.id){
-   clear();ownerId=data.user.id;stamp=epoch;
+   clear();ownerId=data.user.id;page()?.classList?.remove?.('dd-chat-guest');stamp=epoch;
    if(typeof c.from==='function'){
     try{const name=await c.from('dd_public_names').select('display_name').eq('user_id',ownerId).maybeSingle();
      if(ownerId===data.user.id&&stamp===epoch)myUsername=String(name?.data?.display_name||'You').slice(0,24);
@@ -450,7 +451,7 @@ function init(){
  host.append(notice);const sign=button(host,'Sign in or create account',()=>goSignIn());sign.id='ddChatSignIn';sign.hidden=!!ownerId;
  const grid=mk('div',undefined,'dd-chat-layout');
  const list=mk('div',undefined,'dd-chat-side'),view=mk('div',undefined,'dd-chat-view');
- page()?.classList?.add?.('dd-chat-designed');
+ page()?.classList?.add?.('dd-chat-designed');page()?.classList?.add?.('dd-chat-guest');
  const sidebarHead=mk('div',undefined,'dd-chat-sidebar-head');
  sidebarHead.append(mk('h2','Chats'));
  if(externalNew){externalNew.textContent='＋';externalNew.setAttribute('aria-label','Start a new chat');sidebarHead.append(externalNew)}
