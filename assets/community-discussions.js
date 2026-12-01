@@ -153,10 +153,17 @@ function photo(parent,row){
  }
  if(!url)fallback('Image link unavailable');
  else{
-  const img=mk('img');img.src=url;img.loading='lazy';img.decoding='async';
-  img.referrerPolicy='no-referrer';img.alt='Community-supplied image · source unverified';
-  img.addEventListener?.('error',()=>fallback('Image preview unavailable'));
-  frame.append(img,mk('small','Member-supplied image · verify the original source','muted small'));
+  const note=mk('small','Member-supplied image · loading it contacts an external host. Verify the original source.','muted small');
+  const button=mk('button','Load external image','outline');button.type='button';
+  button.addEventListener('click',()=>{
+   const img=mk('img');img.decoding='async';img.referrerPolicy='no-referrer';
+   img.alt='Community-supplied image · source unverified';
+   img.addEventListener('error',()=>{if(frame.contains(img)){fallback('Image preview unavailable');frame.querySelector('a')?.focus()}},{once:true});
+   const hide=mk('button','Hide external image','outline');hide.type='button';
+   hide.addEventListener('click',()=>{frame.replaceChildren(note,button);button.focus()});
+   frame.replaceChildren(img,note,hide);img.src=url;hide.focus();
+  });
+  frame.append(note,button);
  }
  parent.append(frame);
 }

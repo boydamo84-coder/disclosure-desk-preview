@@ -1133,6 +1133,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
   <button class="button wne-legacy-toolbar" id="import" type="button" tabindex="-1" aria-hidden="true">Restore JSON</button>
   <button class="button wne-legacy-toolbar" id="wne-kindle-toolbar" type="button" tabindex="-1" aria-hidden="true">📨 Kindle</button>
   </div></header>
+  <div id="wne-draft-storage-warning" role="alert" hidden style="padding:8px 12px;background:#fff1c5;color:#603b00;border:1px solid #a66b16;font:600 13px/1.4 system-ui;overflow-wrap:anywhere">Browser draft backup unavailable. Unsaved text is only in this tab. Keep W.NE open and save or use File → Emergency Copy.</div>
   <div id="wne-file-menu" hidden role="menu" aria-label="File actions">
    <p class="wne-file-section">DOCUMENT</p>
    <button type="button" data-file-action="new" role="menuitem">📄 New Document<small>Create a research document</small></button>
@@ -1539,7 +1540,16 @@ function renderNav(){
 function setStyle(){const f=allowedFonts.includes(data.font)?data.font:'Georgia';$('font').value=f;$('size').value=String(data.size);$('editor').style.fontFamily=`"${f}",serif`;const viewScale=typeof window.wneEditorViewScale==='function'?window.wneEditorViewScale():1;const wneGeorgiaPx=Math.round((data.size+(document.body.classList.contains('tv')?tvBoost:0))*viewScale);$('editor').style.fontSize=`${f==='Georgia'&&wneGeorgiaPx===10?11:wneGeorgiaPx}px`;document.body.style.setProperty('--wne-tv-text',`${data.size+tvBoost}px`)}
 function render(){if(!data)return;$('book').value=data.bookTitle;$('chapter-title').value=active().title;$('editor').innerHTML=sanitizeHtml(active().html);renderNav();updateStructureUI();count();setStyle();window.WNEWordTools?.applyLayout();window.WNEWordTools?.resetHistory();savedSelection=null;savedSelectionChapter=null;}
 function syncEditor(){if(!blocked&&!phoneLocked&&data)active().html=sanitizeHtml($('editor').innerHTML)}
-function draftStore(){try{const key=window.WNECloudIntegration?.draftKey();if(!key)return;localStorage.setItem(key,JSON.stringify({revision,manuscript:data,updated:new Date().toISOString()}))}catch(e){}}
+let draftStorageFailed=false;
+function setDraftStorageWarning(failed){
+ draftStorageFailed=failed;
+ const warning=$('wne-draft-storage-warning');if(warning)warning.hidden=!failed;
+}
+function draftStore(){
+ try{const key=window.WNECloudIntegration?.draftKey();if(!key)return true;localStorage.setItem(key,JSON.stringify({revision,manuscript:data,updated:new Date().toISOString()}));setDraftStorageWarning(false);return true}
+ catch(e){setDraftStorageWarning(true);return false}
+}
+function unsavedStatus(){status(draftStorageFailed?'Unsaved — draft backup unavailable':'Unsaved…',draftStorageFailed)}
 function clearDraft(){try{const key=window.WNECloudIntegration?.draftKey();if(key)localStorage.removeItem(key)}catch(e){}}
 // A browser draft belongs to a specific owner, document AND base revision.
 // Never replay a stale draft against a newer saved version on startup.
@@ -1597,8 +1607,8 @@ $('wne-discard-browser-draft').onclick=async()=>{
   localStorage.removeItem(pending.key);unlockBrowserDraft();render();
  }catch(error){window.WNEDialogs.notice(error.message)}
 };
-function dirty(){if(blocked||phoneLocked){if(phoneLocked)toast('Phone is editing · controls are on your phone');return;}gen++;data.modified=new Date().toISOString();draftStore();status('Unsaved…');clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow(),750)}
-async function saveNow(reason='autosave'){if(blocked)return false;clearTimeout(saveTimer);syncEditor();if(saving){await saving;return gen===savedGen?true:saveNow(reason)}if(gen===savedGen){status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);return true}const submittedGen=gen;const snapshot=structuredClone(data);const oldRev=revision;status('Saving…');saving=(async()=>{try{const x=await api('/api/manuscript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:oldRev,remote_seq:remoteSeq,reason,manuscript:snapshot})});revision=x.revision;remoteSeq=x.remote_seq;savedGen=submittedGen;if(gen===savedGen){clearDraft();status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true)}else{draftStore();status('Unsaved…')}return true}catch(e){
+function dirty(){if(blocked||phoneLocked){if(phoneLocked)toast('Phone is editing · controls are on your phone');return;}gen++;data.modified=new Date().toISOString();draftStore();unsavedStatus();clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveNow(),750)}
+async function saveNow(reason='autosave'){if(blocked)return false;clearTimeout(saveTimer);syncEditor();if(saving){await saving;return gen===savedGen?true:saveNow(reason)}if(gen===savedGen){status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true);return true}const submittedGen=gen;const snapshot=structuredClone(data);const oldRev=revision;status('Saving…');saving=(async()=>{try{const x=await api('/api/manuscript',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({expected_revision:oldRev,remote_seq:remoteSeq,reason,manuscript:snapshot})});revision=x.revision;remoteSeq=x.remote_seq;savedGen=submittedGen;if(gen===savedGen){clearDraft();setDraftStorageWarning(false);status(document.documentElement.dataset.wneOffline==='true'?'Saved on this device':'Saved to cloud',false,true)}else{draftStore();unsavedStatus()}return true}catch(e){
  if(!wneLockedCaret){const editor=$('editor'),selected=getSelection(),range=selected?.rangeCount?selected.getRangeAt(0):null;
  const caret=range&&editor.contains(range.commonAncestorContainer)?range:savedSelectionChapter===data?.active&&savedSelection&&editor.contains(savedSelection.commonAncestorContainer)?savedSelection:null;
  if(caret)wneLockedCaret={section:data?.active,range:caret.cloneRange()}}

@@ -16,7 +16,7 @@ const safeExternal=s=>{try{const u=new URL(s);return /^https?:$/.test(u.protocol
 const safeLocal=s=>typeof s==='string'&&/^\/(?!\/)[^\s<>"'\\]{1,500}$/.test(s)?s:'';
 const dateCmp=(a,b)=>(Number(b.year)||0)-(Number(a.year)||0);
 const cmp=(a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base',numeric:true});
-let index=null,news=null,loading=null,failedIndex=false,newsState='',newsDate='',state,prepared=[],queryCache=null;
+let index=null,news=null,loading=null,failedIndex=false,newsState='',newsDate='',state,prepared=[],queryCache=null,titleVocabulary=new Map();
 function parseState(){
  const p=new URLSearchParams(location.search),n=Number(p.get('page'));
  return {q:(p.get('q')||'').trim().slice(0,160),type:types.includes(p.get('type'))?p.get('type'):'All',format:Object.hasOwn(formats,p.get('source'))?p.get('source'):'',sort:['relevance','newest','az'].includes(p.get('sort'))?p.get('sort'):'relevance',page:Number.isSafeInteger(n)&&n>0?Math.min(n,100000):1};
@@ -78,7 +78,12 @@ function newsRows(value){
  return result;
 }
 function prep(rows){
- return rows.map(r=>({...r,nt:norm(r.title),nk:norm(r.keywords),nb:norm([r.publisher,r.year,r.dateLabel,r.description,r.status,r.keywords,r.href].join(' '))}));
+ titleVocabulary=new Map();
+ return rows.map(r=>{
+  const nt=norm(r.title);
+  for(const word of new Set(nt.split(' ')))if(/^[\p{L}]{4,32}$/u.test(word))titleVocabulary.set(word,(titleVocabulary.get(word)||0)+1);
+  return {...r,nt,nk:norm(r.keywords),nb:norm([r.publisher,r.year,r.dateLabel,r.description,r.status,r.keywords,r.href].join(' '))};
+ });
 }
 async function load(force=false){
  if(loading)return loading;
@@ -97,6 +102,36 @@ async function load(force=false){
  loading=Promise.all(tasks).then(()=>{prepared=prep([...(index||[]),...(news||[])]);queryCache=null;loading=null;render(false);});
  render(false);return loading;
 }
+// Damerau-style bounded distance; only offer an explicit alternative on empty
+// results. Never silently search for a different entity or alter source filters.
+function distance(a,b){
+ const d=Array.from({length:a.length+1},(_,i)=>[i]);
+ for(let j=1;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+Number(a[i-1]!==b[j-1]));
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+ }
+ return d[a.length][b.length];
+}
+function suggestion(q){
+ const words=norm(q).split(' ');
+ if(words.length>5||/[0-9]/.test(q))return '';
+ let changed=false;
+ const replacement=words.map(word=>{
+  if(word.length<4||word.length>32||titleVocabulary.has(word))return word;
+  const max=word.length>=8?2:1;let best=null;
+  for(const [candidate,count] of titleVocabulary){
+   if(Math.abs(candidate.length-word.length)>max)continue;
+   const edit=distance(word,candidate);if(edit>max)continue;
+   if(!best||edit<best.edit||edit===best.edit&&count>best.count||edit===best.edit&&count===best.count&&candidate.localeCompare(best.candidate)<0)best={candidate,count,edit};
+  }
+  if(best){changed=true;return best.candidate}return word;
+ }).join(' ');
+ if(!changed)return '';
+ // Do not propose a correction that has no matching catalogue title.
+ return prepared.some(r=>(state.type==='All'||r.type===state.type)&&(!state.format||r.format===state.format)&&replacement.split(' ').every(w=>r.nt.includes(w)))?replacement:'';
+}
+const hasWord=(text,w)=>w.length<=3?(' '+text+' ').includes(' '+w+' '):text.includes(w);
 function getMatches(){
  const q=norm(state.q);if(queryCache?.q===q&&queryCache?.source===state.format)return queryCache.matches;
  const words=q.split(' ').filter(Boolean);
@@ -104,12 +139,14 @@ function getMatches(){
  if(words.length)for(const r of prepared){
   if(state.format&&r.format!==state.format)continue;
   let score=0;
-  if(r.nt===q)score=125;else if(r.nt.startsWith(q+' '))score=95;else if(r.nt.includes(q))score=75;
-  else if(words.every(w=>r.nt.includes(w)))score=60;
-  else if(words.every(w=>r.nt.includes(w)||r.nk.includes(w)))score=43;
-  else if(words.every(w=>r.nt.includes(w)||r.nb.includes(w)))score=20;
+  if(r.nt===q)score=125;else if(r.nt.startsWith(q+' '))score=95;else if((' '+r.nt+' ').includes(' '+q+' '))score=82;else if(q.length>3&&r.nt.includes(q))score=75;
+  else if(words.every(w=>hasWord(r.nt,w)))score=60;
+  else if(words.every(w=>hasWord(r.nt,w)||hasWord(r.nk,w)))score=43;
+  else if(words.every(w=>hasWord(r.nt,w)||hasWord(r.nb,w)))score=20;
   else continue;
   score+=r.featured?9:0;
+  if(r.type==='People'&&r.nt===q)score+=20;
+  if(r.format==='official'&&(r.type==='Documents'||r.type==='Archive')&&score>=75)score+=6;
   if(r.type==='Cases')score+=5;else if(r.type==='Documents'&&r.format==='official')score+=6;
   matches.push({r,score});
  }
@@ -139,6 +176,11 @@ function render(focus){
   if(r.description)li.append(make('p',r.description));if(r.status)li.append(make('p',r.status,'dd-search-meta'));
   const url=safeExternal(r.source);if(url){const source=make('a','Original source ↗','dd-search-original');source.href=url;source.target='_blank';source.rel='noopener noreferrer';li.append(source)}
   list.append(li);
+ }
+ const hint=$('ddSearchSuggestion');hint.replaceChildren();hint.hidden=true;
+ if(!loading&&index&&!matches.length){
+  const proposed=suggestion(state.q);
+  if(proposed){const b=make('button','Search for “'+proposed+'”','dd-search-secondary');b.type='button';b.onclick=()=>{query.value=proposed;state={...state,q:proposed,page:1};writeState(true);render(true)};hint.append(document.createTextNode('Did you mean: '),b);hint.hidden=false}
  }
  const partial=!!loading||failedIndex||!index||!news||newsState==='release news snapshot';
  status.textContent=loading?(matches.length?matches.length.toLocaleString()+' matches so far · loading remaining public catalogues…':'Searching public catalogues…'):matches.length?(matches.length.toLocaleString()+' '+(partial?'available ':'')+'matches · showing '+((state.page-1)*pageSize+1)+'–'+Math.min(state.page*pageSize,matches.length)):(partial?'No matches in the available catalogues. Some sources may be unavailable.':'No matches. Try a different name, case, identifier or clear the filters.');
