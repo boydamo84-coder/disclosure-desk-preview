@@ -99,7 +99,7 @@ assert(/src="\/assets\/secondary-editorial-nav\.js\?v=[^"]+"/.test(page)&&
  'Standalone Who\'s Who must load versioned shared navigation resources');
 assert(bundle.includes("'secondary-editorial-nav.js'")&&bundle.includes("'secondary-editorial-nav.css'"),
  'Premium navigation files must be explicitly website-only allowlisted');
-for(const id of ['discover','archivePage','originalResearchPage','peopleDirectory','researchStudio','mapPage',
+for(const id of ['homePage','discover','archivePage','originalResearchPage','peopleDirectory','researchStudio','mapPage',
  'clips','livePage','boards','witness','discussionsPage','watchRead','chatPage','profilePage','hub'])
  assert(editorialNav.includes("['"+id+"',"),'Editorial dock preserves '+id);
 const sharedDock=fs.readFileSync('assets/site-dock.js','utf8');

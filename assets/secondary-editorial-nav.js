@@ -10,7 +10,7 @@
   const rail = document.createElement('div');
   rail.className = 'nav-inner';
   const tabs = [
-    ['discover', 'News'], ['archivePage', 'Archive'], ['originalResearchPage', 'Research'],
+    ['homePage', 'Home'], ['discover', 'News'], ['archivePage', 'Archive'], ['originalResearchPage', 'Research'],
     ['peopleDirectory', 'Who’s Who'], ['researchStudio', 'W.NE'], ['mapPage', 'Map'],
     ['clips', 'Videos'], ['livePage', 'LIVE'], ['boards', 'Boards'], ['witness', 'Witness'],
     ['discussionsPage', 'Discussions'], ['watchRead', 'Watch & Read'], ['chatPage', 'Chat'],

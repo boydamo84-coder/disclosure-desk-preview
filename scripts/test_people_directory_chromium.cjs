@@ -24,7 +24,7 @@ const BASE='http://127.0.0.1:4173';
    const dock=page.locator('#ddWebSecondaryNav');
    await dock.waitFor({state:'visible'});
    const dockIds=await dock.locator('.nav-inner [data-tab]').evaluateAll(nodes=>nodes.map(n=>n.dataset.tab));
-   assert.deepEqual(dockIds,['discover','archivePage','originalResearchPage','peopleDirectory','researchStudio'],
+   assert.deepEqual(dockIds,['homePage','discover','archivePage','originalResearchPage','peopleDirectory','researchStudio'],
     "Standalone Who's Who presents all five primary destinations");
    assert.equal(await dock.locator('.tab.active[aria-current="page"]').getAttribute('data-tab'),
     'peopleDirectory',"Who's Who must remain highlighted in the dock");

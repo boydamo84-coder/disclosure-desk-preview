@@ -1,0 +1,17 @@
+# Home and News split — 1 December 2026
+Prior production 3f8d8b9992ceaef3768a1623cff51bb8f51bd088; previous live release manifest 26bb1ef16db299f79ce6b1f5ade6d125291c1678844a9e596ebf18d8d1476db3.
+
+## Implemented
+- `/` is a dedicated editorial Home, with introduction, research spotlight, first investigation, quick-start features, direct original-record links and three latest source-linked headlines. No fabricated stories; the preview uses the existing News source. Legacy `/?dd_tab=discover`, `/?page=2` and `/?dd_news=...` open News; the original full feed and pagination, search, filters, alerts and article links remain intact.
+- Default web dock: Home, News, Archive, Research, Who's Who, W.NE, More. More > Customise tabs selects and reorders five middle positions, with move buttons, reset and cancel. Home and More are fixed; displaced destinations remain in More. Browser-local preference shared with standalone public editorial pages and W.NE guest entrance; independent W.NE workspace/editor retains its guarded navigation with Home added. No changes to native APK or account settings.
+- Sponsor placements HOME-A and HOME-B provide house examples alongside HEADER-P. News now has NEWS-A, NEWS-B and feed-inserted NEWS-C, distinct from Home. Existing rotation, reduced motion, exclusions, guide/pricing and disclosure retained; external promotional links marked sponsored. No invented paying advertisers or paid tracking.
+- SEO: homepage URL canonical unchanged; descriptive title, description, visible UAP/UFO introduction, a single homepage H1, OG/Twitter metadata, WebSite and Organization schema, crawlable original-record links, explicit index/follow and sitemap lastmod. Private research boundaries unchanged. Search Console prior to deployment showed homepage submitted/indexed, Google and user canonical both `/`, last crawl 30 Nov 2026 22:26 UTC. New crawl not yet confirmed. OpenSEO holds 400 saved keyword targets, not HTML meta keywords; use high-level terms on Home and case-specific terms on relevant sourced pages, not all on Home.
+- Guard delayed playlist dialog close against clearing newly opened playlist state; existing Video behaviour preserved. No discussion/chat functionality changes; no news mirror/DB schema changes.
+
+## Verification
+- Synthetic Chromium at 320, 393 and 1280: Home/News routes, preview, legacy pagination, article browser Back, both Home sponsorship placements, move/replace tabs, saved preference across reload/static Who's Who, reset, 44px+ dock touch targets, no fatal browser errors.
+- Existing Home, experience discovery, news pagination, sponsoring, video usability and community Round 5 tests previously passed after the relevant changes; original Video usability regression suite passed twice after delayed-dialog guard (320/393/1280). SEO key-pages and indexing static checks passed. Production public bundle allowlist passes with 192 files and 176 validated references.
+- Legacy W.NE integration assertion (W.NE third/Profile last) fails identically at prior production and candidate; historical ordering contract is obsolete, not a newly introduced functional failure. Full real-world screen-reader, device, account and fresh Google crawl verification remains outside these isolated checks.
+
+## Open scope
+Issue #29 W.NE timeline integration and saving evidence DNA graphs to boards remain planned separately. Issue #28 remaining community research and moderation scope unchanged. No blanket keyword tagging, native UI changes or claims of improved Google rank.

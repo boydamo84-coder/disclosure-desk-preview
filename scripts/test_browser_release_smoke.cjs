@@ -49,17 +49,18 @@ async function selected(page,id){
   });
   await page.goto(BASE+'/',{waitUntil:'domcontentloaded',timeout:35000});
   await page.locator('#ddHomeDock .dd-dock-more').waitFor();
-  assert.equal(await page.locator('#ddHomeDock .nav-inner .tab').count(),6);
+  assert.equal(await page.locator('#ddHomeDock .nav-inner .tab').count(),7);
   assert.equal(await page.locator('#ddHomeDock [data-tab="peopleDirectory"]').count(),1);
-  assert.equal(await selected(page,'discover'),'page');
-  assert.equal(await hasVisibleSection(page,'discover'),true);
+  assert.equal(await selected(page,'homePage'),'page');
+  assert.equal(await hasVisibleSection(page,'homePage'),true);
   await page.locator('#ddHomeDock .dd-dock-more').click();
   await page.locator('#ddDockMore [data-tab="profilePage"]').waitFor();
   assert.equal(await page.locator('#ddDockMore [data-tab="profilePage"]').evaluate(el=>getComputedStyle(el).flexDirection),'row','More Profile matches horizontal menu rows');
   await page.keyboard.press('Escape');
   await page.locator('#ddDockMore').waitFor({state:'hidden'});
-  assert.equal(await selected(page,'discover'),'page');
-  pass('primary dock and More keep all approved destinations; Escape returns to News');
+  assert.equal(await selected(page,'homePage'),'page');
+  pass('primary dock and More keep all approved destinations; Escape returns to Home');
+  await page.locator('#ddHomeDock [data-tab="discover"]').click();
   // Synthetic-only broadcast feed. No requests to the real backend or publisher.
   await page.waitForSelector('#ddNewsTickerHub:not([hidden])',{timeout:10000});
   await page.evaluate(()=>{
@@ -138,7 +139,7 @@ async function selected(page,id){
   await page.screenshot({path:path.join(OUTPUT,'mobile-explore-393px.png'),fullPage:false});
   await page.goto(BASE+'/?dd_tab=discussionsPage',{waitUntil:'domcontentloaded',timeout:35000});
   await page.waitForSelector('.nav .tab[data-tab="discover"]');
-  assert.equal(await page.locator('#ddHomeDock .nav-inner .tab').count(),6);
+  assert.equal(await page.locator('#ddHomeDock .nav-inner .tab').count(),7);
   assert.equal(await page.locator('nav.nav .tab[data-tab="peopleDirectory"]').count(),1,
    "R2 adds exactly one Who's Who navigation tab");
   await page.waitForFunction(()=>!document.getElementById('discussionsPage').classList.contains('hidden'),
@@ -405,7 +406,7 @@ async function selected(page,id){
   await first.locator('#appTourDialog[open]').waitFor({state:'attached'});
   await first.keyboard.press('Escape');
   await first.locator('#appTourDialog[open]').waitFor({state:'detached'});
-  assert.equal(await selected(first,'discover'),'page');
+  assert.equal(await selected(first,'homePage'),'page');
   pass('new visitor remains on Home; optional native tour opens and returns via Escape');
   await fresh.close();
 

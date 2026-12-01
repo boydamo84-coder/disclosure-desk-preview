@@ -16,8 +16,8 @@ body:has(#ddAndroidEditorialNav) #ddWebSecondaryNav { display: none; }
 
 .dd-site-dock .nav-inner {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  max-width: 720px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  max-width: 800px;
   overflow: visible;
   padding: 0;
   margin: auto;
@@ -105,3 +105,20 @@ body:has(#ddAndroidEditorialNav) #ddWebSecondaryNav { display: none; }
   border-radius: .35rem;
 }
 .dd-public-skip:focus { transform: none; }
+
+/* Account-independent web dock preferences: always keep Home and More reachable. */
+.dd-site-dock .dd-dock-customize{display:block;width:100%;min-height:44px;margin:8px 0;padding:8px 11px;border:1px solid #657d89;border-radius:8px;background:#213647;color:#f1d5a2;text-align:left;font:650 13px system-ui}
+.dd-dock-customize-panel[hidden],.dd-dock-links[hidden]{display:none!important}
+.dd-dock-customize-panel{padding:6px 2px}.dd-dock-customize-help{font:400 13px/1.5 system-ui;color:#b8cad7}
+.dd-dock-slot-list{list-style:none;margin:8px 0;padding:0;display:grid;gap:6px}
+.dd-dock-slot-list li{display:flex;align-items:center;gap:6px;min-height:44px;min-width:0}
+.dd-dock-slot-list .dd-dock-fixed-slot{padding:8px 10px;background:#152938;border:1px solid #354d60;border-radius:8px;color:#e8d4ab;font-weight:650}
+.dd-dock-slot-list label{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.dd-dock-slot-list select{min-width:0;width:100%;min-height:44px;padding:7px 5px;color:#eef3f6;background:#182b3b;border:1px solid #587186;border-radius:7px;font:600 13px system-ui}
+.dd-dock-slot-list button,.dd-dock-customize-actions button{min-width:44px;min-height:44px;background:#26394a;color:#f0dfb9;border:1px solid #677d8b;border-radius:7px;padding:6px 9px}
+.dd-dock-slot-list button:disabled{opacity:.35}
+.dd-dock-customize-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dd-dock-customize-actions [data-dd-save]{background:#dfc18b;color:#122231;font-weight:700}
+.dd-dock-save-status{color:#b8cad7;font-size:12px}
+@media(max-width:359px){.dd-site-dock .nav-inner{gap:0!important}.dd-site-dock .tab{font-size:9px;padding-inline:0;min-height:48px}}
+.dd-site-dock .nav-inner > .tab:last-child{margin-right:0}

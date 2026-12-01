@@ -6,7 +6,7 @@
 (()=>{
 'use strict';
 const TABS=[
- ['discover','◈','News'],['archivePage','▥','Archive'],['researchStudio','✎','W.NE'],
+ ['homePage','⌂','Home'],['discover','◈','News'],['archivePage','▥','Archive'],['researchStudio','✎','W.NE'],
  ['mapPage','◎','Map'],['clips','▶','Videos'],['livePage','●','LIVE'],
  ['boards','▣','Boards'],['witness','◉','Witness'],
  ['watchRead','♫','Watch & Read'],['profilePage','👤','Profile'],['hub','☷','Help']
@@ -23,10 +23,10 @@ if(window.DD_COMMUNITY_FEATURES?.privateChat===true){
 }
 const guest=!!document.querySelector('#editor-panel .demo-preview')&&!!document.querySelector('.preview-layout');
 if(guest){
- TABS.splice(2,0,['originalResearchPage','⌕','Research'],['peopleDirectory','♙','Who’s Who']);
+ TABS.splice(3,0,['originalResearchPage','⌕','Research'],['peopleDirectory','♙','Who’s Who']);
  if(window.DD_COMMUNITY_FEATURES?.researchPublishing===true)TABS.push(['communityResearchPage','▥','Community Research']);
 }
-const GUEST_PRIMARY=['discover','archivePage','originalResearchPage','peopleDirectory','researchStudio'];
+const GUEST_PRIMARY=window.DDSiteDock?.availableOrder?.(TABS.map(row=>row[0]))||['homePage','discover','archivePage','originalResearchPage','peopleDirectory','researchStudio'];
 const STORAGE_KEY='dd-research-nav-hidden-v1';
 const workspace=!!document.getElementById('writer');
 const editor=!!document.getElementById('editor')&&!!document.getElementById('save');
@@ -146,11 +146,11 @@ function interceptReturn(e){
  e.stopPropagation();
  try{
   if(isFrame&&typeof window.parent.ddResearchNavigateTo==='function'){
-   void window.parent.ddResearchNavigateTo('discover');
+   void window.parent.ddResearchNavigateTo('homePage');
    return;
   }
  }catch(_){}
- void go('discover');
+ void go('homePage');
 }
 document.addEventListener('click',interceptReturn,true);
 if(isFrame)return; // Parent supplies ONE menu. Do not duplicate within editor/library iframes.
@@ -200,6 +200,7 @@ for(const [id,icon,label] of TABS){
  (guest&&!GUEST_PRIMARY.includes(id)?guestList:nav).appendChild(button);
 }
 if(guest){
+ for(const id of GUEST_PRIMARY){const node=nav.querySelector('[data-dd-tab="'+id+'"]');if(node)nav.append(node)}
  guestTrigger=document.createElement('button');guestTrigger.type='button';guestTrigger.className='dd-site-dock-tab dd-guest-more-trigger';guestTrigger.textContent='More';guestTrigger.setAttribute('aria-haspopup','dialog');guestTrigger.setAttribute('aria-expanded','false');guestTrigger.setAttribute('aria-controls','ddGuestMore');
  if(!makeDockIcon(guestTrigger,'more','…')){const icon=document.createElement('span');icon.className='dd-site-dock-icon';icon.setAttribute('aria-hidden','true');icon.textContent='…';guestTrigger.prepend(icon)}
  guestTrigger.onclick=()=>{if(guestMore.open){guestMore.close();return}guestMore.showModal();guestTrigger.setAttribute('aria-expanded','true');guestMore.querySelector('[data-close-guest-more]').focus()};

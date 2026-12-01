@@ -2,8 +2,9 @@
 (() => {
   'use strict';
 
-  const primary = ['discover', 'archivePage', 'originalResearchPage', 'peopleDirectory', 'researchStudio'];
+  const primary = ['homePage', 'discover', 'archivePage', 'originalResearchPage', 'peopleDirectory', 'researchStudio'];
   const icons = {
+    homePage: 'M3 11 12 3l9 8M5 10v10h5v-6h4v6h5V10',
     discover: 'M4 5h16v14H4zM8 9h3v4H8zM14 9h3m-3 4h3m-9 3h9',
     archivePage: 'M4 8h16v12H4zM3 4h18v4H3zM9 12h6',
     originalResearchPage: 'M16 16l4 4M11 17a6 6 0 1 1 0-12 6 6 0 0 1 0 12z',
@@ -31,7 +32,19 @@
     ['podcasts', 'Podcasts'], ['about', 'About'],
   ];
 
-  function addIcon(button, id) {
+  const key='dd-web-dock-order-v1';
+  const labels={homePage:'Home',discover:'News',archivePage:'Archive',originalResearchPage:'Research',peopleDirectory:'Who’s Who',researchStudio:'W.NE',mapPage:'Map',clips:'Videos',livePage:'LIVE',boards:'Boards',witness:'Witness',discussionsPage:'Discussions',watchRead:'Watch & Read',chatPage:'Chat',profilePage:'Profile',hub:'Help',cases:'Case Files',rabbitHole:'Rabbit Hole',resources:'Documents',podcasts:'Podcasts',communityResearchPage:'Community Research',about:'About'};
+  function sanitize(value){
+    const chosen=Array.isArray(value)?value.filter((id,index,array)=>id!=='homePage'&&Object.prototype.hasOwnProperty.call(labels,id)&&array.indexOf(id)===index).slice(0,5):[];
+    return ['homePage',...chosen,...primary.filter(id=>id!=='homePage'&&!chosen.includes(id))].slice(0,6);
+  }
+  function readOrder(){try{return sanitize(JSON.parse(localStorage.getItem(key)||'null'))}catch{return primary.slice()}}
+  function availableOrder(available,order=readOrder()){
+    const ids=new Set(available);
+    return [...new Set([...order,...primary,...available])].filter(id=>ids.has(id)).slice(0,6);
+  }
+  function saveOrder(order){try{localStorage.setItem(key,JSON.stringify(sanitize(order)));return true}catch{return false}}
+    function addIcon(button, id) {
     const glyph = icons[id];
     if (!glyph) return;
     const ns = 'http://www.w3.org/2000/svg';
@@ -42,7 +55,7 @@
     const path = document.createElementNS(ns, 'path');
     path.setAttribute('d', glyph);
     svg.append(path);
-    const icon = button.querySelector('.ico') || document.createElement('span');
+    const icon = button.querySelector('.ico') || (button.dataset.homeIcon&&button.querySelector(':scope > span')) || document.createElement('span');
     icon.className = 'ico';
     icon.setAttribute('aria-hidden', 'true');
     icon.replaceChildren(svg);
@@ -75,30 +88,62 @@
     dialog.className = 'dd-dock-dialog';
     dialog.setAttribute('aria-labelledby', 'ddDockMoreTitle');
     trigger.setAttribute('aria-controls', dialog.id);
-    dialog.innerHTML = '<div class="dd-dock-panel"><div class="dd-dock-heading"><h2 id="ddDockMoreTitle">More destinations</h2><button type="button">Close</button></div><div class="dd-dock-links"></div></div>';
-    const destinations = dialog.querySelector('.dd-dock-links');
-    const close = dialog.querySelector('.dd-dock-heading button');
-    function syncSelected() {
-      trigger.classList.toggle('dd-dock-current', !!destinations.querySelector('[aria-current="page"]'));
-    }
-    function placeTabs() {
-      for (const tab of rail.querySelectorAll('[data-tab]')) {
-        addIcon(tab, tab.dataset.tab);
-        if (!primary.includes(tab.dataset.tab)) destinations.append(tab);
-      }
+    dialog.innerHTML = '<div class="dd-dock-panel"><div class="dd-dock-heading"><h2 id="ddDockMoreTitle">More destinations</h2><button type="button" data-dd-dock-close>Close</button></div><button type="button" class="dd-dock-customize" aria-expanded="false" aria-controls="ddDockCustomize">⚙ Customise tabs</button><div id="ddDockCustomize" class="dd-dock-customize-panel" hidden><p class="dd-dock-customize-help">Home stays first. Choose five more tabs, and move them up or down to change their order. Other destinations remain in More.</p><ol class="dd-dock-slot-list" aria-label="Visible navigation order"></ol><p class="dd-dock-save-status" role="status"></p><div class="dd-dock-customize-actions"><button type="button" data-dd-reset>Reset defaults</button><button type="button" data-dd-cancel>Cancel</button><button type="button" data-dd-save>Save tabs</button></div></div><div class="dd-dock-links"></div></div>';
+    const destinations=dialog.querySelector('.dd-dock-links'),close=dialog.querySelector('[data-dd-dock-close]');
+    const customize=dialog.querySelector('.dd-dock-customize'),panel=dialog.querySelector('#ddDockCustomize'),slots=panel.querySelector('.dd-dock-slot-list'),saveStatus=panel.querySelector('.dd-dock-save-status');
+    const seen=new WeakSet();let order=readOrder(),editing=null;
+    function allTabs(){return [...rail.querySelectorAll(':scope > [data-tab]'),...destinations.querySelectorAll(':scope > [data-tab]')]}
+    function available(){return allTabs().filter(t=>!t.hidden&&!t.classList.contains('hidden')).map(t=>t.dataset.tab)}
+    function syncSelected(){trigger.classList.toggle('dd-dock-current',!!destinations.querySelector('[aria-current="page"]'))}
+    function placeTabs(){
+      const tabs=allTabs(),map=new Map(tabs.map(tab=>[tab.dataset.tab,tab]));
+      for(const tab of tabs)if(!seen.has(tab)){addIcon(tab,tab.dataset.tab);seen.add(tab)}
+      const visible=availableOrder(available(),order);
+      const extra=tabs.filter(tab=>!visible.includes(tab.dataset.tab));
+      for(const tab of extra)if(tab.parentElement!==destinations)destinations.append(tab);
+      const desired=visible.map(id=>map.get(id)).filter(Boolean);
+      for(let i=0;i<desired.length;i++){const current=rail.children[i];if(current!==desired[i])rail.insertBefore(desired[i],current||trigger)}
+      if(trigger.parentElement!==rail||rail.lastElementChild!==trigger)rail.append(trigger);
       syncSelected();
     }
-    placeTabs();
-    for (const [id, label] of additional) {
-      const tab = makeTab(id, label, () => action(id));
-      addIcon(tab, id);
-      destinations.append(tab);
+    function renderEditor(focusIndex,focusControl){
+      const ids=available().filter(id=>id!=='homePage'),choices=editing.filter(id=>ids.includes(id));
+      editing=[...new Set([...choices,...primary.filter(id=>id!=='homePage'&&ids.includes(id)),...ids])].slice(0,5);
+      slots.replaceChildren();
+      const fixed=document.createElement('li');fixed.className='dd-dock-fixed-slot';fixed.textContent='1. Home · fixed';slots.append(fixed);
+      for(const [i,id] of editing.entries()){
+        const li=document.createElement('li'),label=document.createElement('label'),sel=document.createElement('select');
+        label.textContent=String(i+2)+'.';sel.setAttribute('aria-label','Tab position '+(i+2));sel.dataset.position=String(i);
+        for(const optionId of ids){const opt=document.createElement('option');opt.value=optionId;opt.textContent=labels[optionId]||optionId;opt.disabled=optionId!==id&&editing.includes(optionId);sel.append(opt)}
+        sel.value=id;sel.onchange=()=>{editing[i]=sel.value;renderEditor(i,'select')};label.append(sel);li.append(label);
+        for(const [direction,step] of [['Up',-1],['Down',1]]){
+          const b=document.createElement('button');b.type='button';b.textContent=step<0?'↑':'↓';b.setAttribute('aria-label','Move '+(labels[id]||id)+' '+direction.toLowerCase());b.dataset.move=direction;b.disabled=i+step<0||i+step>=editing.length;
+          b.onclick=()=>{const j=i+step;[editing[i],editing[j]]=[editing[j],editing[i]];renderEditor(j,direction)};
+          li.append(b);
+        }
+        slots.append(li);
+      }
+      if(focusIndex!==undefined){const row=slots.children[focusIndex+1];const focus=focusControl==='select'?row?.querySelector('select'):row?.querySelector('[data-move="'+focusControl+'"]:not(:disabled)')||row?.querySelector('select');focus?.focus()}
     }
-    rail.append(trigger);
-    nav.append(dialog);
-    nav.classList.add('dd-site-dock');
-    new MutationObserver(placeTabs).observe(rail, {childList: true});
-    new MutationObserver(syncSelected).observe(destinations, {childList: true, subtree: true, attributes: true, attributeFilter: ['aria-current']});
+    function endEdit(){editing=null;panel.hidden=true;destinations.hidden=false;customize.setAttribute('aria-expanded','false');customize.focus({preventScroll:true})}
+    customize.onclick=()=>{
+      if(editing){endEdit();return}
+      editing=availableOrder(available(),order).filter(id=>id!=='homePage');saveStatus.textContent='';panel.hidden=false;destinations.hidden=true;customize.setAttribute('aria-expanded','true');renderEditor();slots.querySelector('select')?.focus();
+    };
+    panel.querySelector('[data-dd-reset]').onclick=()=>{editing=primary.filter(id=>id!=='homePage');renderEditor();saveStatus.textContent='Default order restored. Save tabs to apply.'};
+    panel.querySelector('[data-dd-cancel]').onclick=endEdit;
+    panel.querySelector('[data-dd-save]').onclick=()=>{order=sanitize(editing);const saved=saveOrder(order);placeTabs();endEdit();if(!saved){customize.textContent='⚙ Customise tabs (saved for this visit)'}else customize.textContent='⚙ Customise tabs'};
+    for(const [id,label] of additional){
+      if(allTabs().some(tab=>tab.dataset.tab===id))continue;
+      const tab=makeTab(id,label,()=>action(id));destinations.append(tab);
+    }
+    rail.append(trigger);nav.append(dialog);nav.classList.add('dd-site-dock');
+    placeTabs();
+    let pending=false;const schedule=()=>{if(pending)return;pending=true;queueMicrotask(()=>{pending=false;placeTabs()})};
+    const observer=new MutationObserver(records=>{if(records.some(r=>r.type==='childList'||r.target.matches?.('[data-tab]')))schedule();syncSelected()});
+    observer.observe(rail,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']});
+    observer.observe(destinations,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-current']});
+    window.addEventListener('storage',event=>{if(event.key===key){order=readOrder();placeTabs()}});
     trigger.addEventListener('click', () => {
       if (dialog.open) return;
       dialog.showModal();
@@ -112,13 +157,16 @@
       dialog.close();
     });
     dialog.addEventListener('close', () => {
+      if(dialog.open)return;
       trigger.setAttribute('aria-expanded', 'false');
+      editing=null;panel.hidden=true;destinations.hidden=false;customize.setAttribute('aria-expanded','false');
       if (document.activeElement === document.body || dialog.contains(document.activeElement)) trigger.focus({preventScroll: true});
     });
     window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });
   }
 
-  window.DDSiteDock = {mount, makeTab, addIcon};
+  window.DDSiteDock = {mount, makeTab, addIcon, readOrder, availableOrder};
+  document.querySelectorAll('[data-home-icon]').forEach(button=>addIcon(button,button.dataset.homeIcon));
   const home = document.querySelector('#ddHomeDock');
   if (home) mount(home, id => window.ddUserNavigateTo?.(id));
 })();

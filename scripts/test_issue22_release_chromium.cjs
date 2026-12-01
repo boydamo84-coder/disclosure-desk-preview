@@ -22,7 +22,7 @@ const server = http.createServer((request,response) => {
 });
 let local;
 const canonicalOrigin = 'https://uapdisclosuredesk.com';
-const primary = ['discover', 'archivePage', 'originalResearchPage', 'peopleDirectory', 'researchStudio'];
+const primary = ['homePage', 'discover', 'archivePage', 'originalResearchPage', 'peopleDirectory', 'researchStudio'];
 const sitemap = fs.readFileSync('.release-staging/public-site/sitemap.xml','utf8');
 const routes = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
 const widthList = [320, 393, 820, 1280];
@@ -48,7 +48,7 @@ async function checkDock(page, selector, width) {
     const r = node.getBoundingClientRect();
     return {width:r.width,height:r.height,inside:r.left>=0&&r.right<=innerWidth,icon:!!node.querySelector('svg[aria-hidden="true"]')};
   }));
-  assert.equal(dimensions.length,6);
+  assert.equal(dimensions.length,7);
   assert.ok(dimensions.every(d => d.width>=44&&d.height>=44&&d.inside&&d.icon),width+' px dock '+JSON.stringify(dimensions));
   const {trigger,dialog} = await openMore(page,root);
   for(const label of ['Map','Videos','LIVE','Boards','Witness','Discussions','Watch & Read','Profile','Help','Case Files','Rabbit Hole','Documents','Podcasts','About']){
@@ -114,7 +114,7 @@ async function checkDock(page, selector, width) {
       await page.waitForFunction(() => document.querySelector('.dd-dock-more')?.getAttribute('aria-expanded') === 'false');
       assert.ok(await more.trigger.evaluate(el=>el.classList.contains('dd-dock-current')));
       await page.goBack();
-      await page.locator('#discover').waitFor();
+      await page.locator('#homePage').waitFor();
 
       await page.locator('#ddHomeDock [data-tab="originalResearchPage"]').click();
       assert.equal(await page.locator('#ddSiteBack').isVisible(),false,'Research root has no redundant header Back');

@@ -13,7 +13,7 @@ rows[64].relatedCoverage=[{...rows[64],id:'qa-alt-65',url:'https://fixture.inval
 const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(['/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))),args:['--no-sandbox','--disable-dev-shm-usage']});
- async function make(width,path='/'){
+ async function make(width,path='/?dd_tab=discover'){
   const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
   await ctx.addInitScript(read=>{
    Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{window.__sharedNews=value}});

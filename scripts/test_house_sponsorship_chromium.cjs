@@ -18,7 +18,7 @@ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'
  assert(headerBounds.padding<=10,'unnecessary header top gap: '+JSON.stringify(headerBounds));
  if(width<=393)assert(headerBounds.height<=94,'oversized mobile header: '+JSON.stringify(headerBounds));
  assert.equal(await p.locator('#discover .dd-house-ad').count(),3);
- assert.equal(await A.evaluate(n=>n.previousElementSibling.classList.contains('dd-investigator-start')),true);
+ assert.equal(await A.evaluate(n=>n.previousElementSibling.classList.contains('head')),true);
  assert.equal(await B.evaluate(n=>n.previousElementSibling.id),'ddLatestNewsPager');
  assert.equal(await C.evaluate(n=>Array.from(n.parentNode.children).filter(x=>x.matches('article[data-news-id]')&&x.compareDocumentPosition(n)&Node.DOCUMENT_POSITION_FOLLOWING).length),6);
  for(const n of [A,B,C]){assert(await n.evaluate(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1}));assert(await n.getByRole('link',{name:/Enquire NEWS-/}).getAttribute('href').then(h=>h.includes('support@uapdisclosuredesk.com')&&h.includes('NEWS-')))}

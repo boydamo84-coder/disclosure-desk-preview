@@ -42,7 +42,7 @@ for(const [route,file] of publicRoutes){
   assert.ok(meta(prefix+':image:alt',attribute)?.includes('Disclosure Desk'),file+' image alt');
  }
  assert.equal(meta('twitter:card','name'),'summary_large_image');
- assert.equal(meta('og:site_name'),'Disclosure Desk');
+ assert.equal(meta('og:site_name'),route==='/'?'UAPDisclosureDesk':'Disclosure Desk');
  assert.equal(meta('og:image:width'),'1200');
  assert.equal(meta('og:image:height'),'630');
  const schema=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

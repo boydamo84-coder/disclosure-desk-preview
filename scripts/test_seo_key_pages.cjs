@@ -39,7 +39,7 @@ for (const target of ['/investigations','/rendlesham-forest-1980','/roswell-1947
   '/project-blue-book','/pentagon-navy-video-referral','/guide#glossary','/research-edition']) {
   assert.ok(more.includes('href="'+target+'"'), 'Crawlable, discoverable '+target);
 }
-assert.match(home, /<h2>Latest UAP &amp; UFO news<\/h2>/);
+assert.match(home, /<h2 id="ddNewsHeading">Latest UAP &amp; UFO news<\/h2>/);
 assert.match(read('guide.html'), /<h2>What is a UAP\? UFO and UAP meanings<\/h2>/);
 assert.match(read('guide.html'), /UAP means Unidentified Anomalous Phenomena; UFO means Unidentified Flying Object/);
 assert.match(read('rendlesham-forest-1980.html'), /<h1>Rendlesham Forest UFO incident \(1980\)/);

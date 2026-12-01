@@ -11,7 +11,7 @@ const catalogue=Object.freeze([
 const ROTATION_MS=4000;
 const labels={A:'Top',B:'Bottom',C:'Middle'},prices={A:'£99',B:'£25',C:'£49'};
 // Explicit public allowlist. No placements in archive, W.NE, profile, Help, private Boards/chat/witness, evidence reader or private documents.
-const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#discover .dd-investigator-start',mode:'after'},
+const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#ddLatestNews > .head',mode:'after'},
  {tab:'discover',code:'NEWS',pos:'C',feed:'#newsGrid',after:6},
  {tab:'discover',code:'NEWS',pos:'B',anchor:'#ddLatestNewsPager',mode:'after'},
  {tab:'originalResearchPage',code:'RESEARCH',pos:'A',anchor:'#originalResearchPage .head',mode:'after'},
@@ -22,24 +22,27 @@ const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#discover .dd-investiga
  {tab:'discussionsPage',code:'COMMUNITY',pos:'A',anchor:'#ddForumGlobalFeed > .dd-forum-post-card',fallback:'#ddForumGlobalFeed',mode:'after',optin:true},
  {tab:'communityResearchPage',code:'COMMUNITY-RESEARCH',pos:'A',anchor:'#communityResearchPage .dd-cr-motto',mode:'after',optin:true},
  {tab:'directoryPage',code:'PEOPLE',pos:'A',anchor:'#directoryPage > p',mode:'after',optin:true},
- {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'}];
+ {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'},
+ {tab:'homePage',code:'HOME',pos:'A',anchor:'#homePage .dd-investigator-start',mode:'after'},
+ {tab:'homePage',code:'HOME',pos:'B',anchor:'#homePage .dd-home-news-preview',mode:'after'}];
 const states=new Map(),reduce=matchMedia('(prefers-reduced-motion: reduce)'),canHover=matchMedia('(hover: hover)');
 let masthead=null;
 function syncMasthead(){
  const header=document.querySelector('header.top');
  if(!header)return;
- const eligible=areas.filter(a=>a.tab!=='directoryPage').some(a=>{const n=document.getElementById(a.tab);return n&&!n.hidden&&!n.classList.contains('hidden')&&n.getClientRects().length});
+ const home=document.getElementById('homePage');
+ const eligible=!!(home&&!home.classList.contains('hidden')&&home.getClientRects().length)||areas.filter(a=>a.tab!=='directoryPage').some(a=>{const n=document.getElementById(a.tab);return n&&!n.hidden&&!n.classList.contains('hidden')&&n.getClientRects().length});
  const reader=document.getElementById('ddOriginalReader');
  const show=eligible&&!document.querySelector('dialog[open]')&&!(reader&&!reader.hidden&&!reader.closest('.hidden')&&reader.getClientRects().length);
  if(!masthead){masthead=make('aside');masthead.id='dd-placement-HEADER-P';masthead.hidden=true;masthead.setAttribute('aria-label','Premium header house promotion, placement HEADER-P');masthead.tabIndex=-1;
- const brand=make('a','dd-masthead-brand');brand.href='https://boyddigitalstudios.com/';brand.target='_blank';brand.rel='noopener noreferrer';brand.append(make('span','','Presented with support from BDS'),make('span','dd-masthead-label','· House example'));
+ const brand=make('a','dd-masthead-brand');brand.href='https://boyddigitalstudios.com/';brand.target='_blank';brand.rel='sponsored noopener noreferrer';brand.append(make('span','','Presented with support from BDS'),make('span','dd-masthead-label','· House example'));
  brand.setAttribute('aria-label','Boyd Digital Studios, house promotion');const book=make('a','dd-masthead-book','HEADER-P · Enquire');book.href=mailFor('HEADER-P');masthead.append(brand,book);header.append(masthead)}
  if(masthead.hidden===show){masthead.hidden=!show;header.classList.toggle('dd-masthead-active',show);requestAnimationFrame(()=>window.ddSyncStickyHeaderHeight?.())}
 }
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 function mailFor(code){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Disclosure Desk sponsorship enquiry – '+code)+'&body='+encodeURIComponent('Hello, I am interested in placement '+code+'.\nOrganisation: \nWebsite: \nPreferred dates: \n')}
 function copyEmail(button){const address=MAIL;async function run(){try{await navigator.clipboard.writeText(address);button.textContent='Copied';}catch{const field=make('input');field.readOnly=true;field.value=address;field.setAttribute('aria-label','Sponsorship email to copy');button.after(field);field.focus();field.select()}}button.addEventListener('click',run)}
-function render(st){const cr=catalogue[st.index];st.art.dataset.creative=cr.id;st.art.href=cr.href;st.art.target=cr.external?'_blank':'_self';st.art.rel=cr.external?'noopener noreferrer':'';st.art.setAttribute('aria-label',cr.brand+' — '+cr.title+' '+cr.cta);st.kicker.textContent=cr.brand;st.title.textContent=cr.title;st.desc.textContent=cr.description;st.cta.textContent=cr.cta;delete st.art.dataset.imageFailed;st.image.src=cr.image;st.next.setAttribute('aria-label','Next house promotion for '+st.key);}
+function render(st){const cr=catalogue[st.index];st.art.dataset.creative=cr.id;st.art.href=cr.href;st.art.target=cr.external?'_blank':'_self';st.art.rel=cr.external?'sponsored noopener noreferrer':'';st.art.setAttribute('aria-label',cr.brand+' — '+cr.title+' '+cr.cta);st.kicker.textContent=cr.brand;st.title.textContent=cr.title;st.desc.textContent=cr.description;st.cta.textContent=cr.cta;delete st.art.dataset.imageFailed;st.image.src=cr.image;st.next.setAttribute('aria-label','Next house promotion for '+st.key);}
 function create(area,i){const key=area.code+'-'+area.pos;const node=make('aside','dd-house-ad');node.dataset.ddHousePlacement=key;node.id='dd-placement-'+key;node.setAttribute('aria-label','House promotion, placement '+key);node.tabIndex=-1;
  const meta=make('div','dd-house-ad-meta'),enquire=make('a','dd-house-placement-code',key+' · '+labels[area.pos]+(area.optin?' · opt-in':''));enquire.href=mailFor(key);enquire.setAttribute('aria-label','Enquire '+key);enquire.title='Enquire about placement '+key;meta.append(make('span','','House promotion · advertising example'),enquire);
  const art=make('a','dd-house-art'),image=make('img','dd-house-banner'),caption=make('span','dd-house-caption'),copy=make('span','dd-house-copy'),kicker=make('span','dd-house-kicker'),title=make('strong','dd-house-title'),desc=make('span','dd-house-description'),cta=make('span','dd-house-cta');image.alt='';image.width=1440;image.height=480;image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.addEventListener('error',()=>{art.dataset.imageFailed='true'});image.addEventListener('load',()=>{delete art.dataset.imageFailed});caption.setAttribute('aria-hidden','true');copy.append(kicker,title,desc);caption.append(copy,cta);art.append(image,caption);

@@ -101,7 +101,7 @@
   // Only fetch compact, build-generated public data when home is actually visible.
   function load(){if(data||loading)return;loading=true;win.fetch('/data/research-spotlight.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Spotlight unavailable');return r.json();}).then(value=>{data=value;refreshBatch();schedule();}).catch(()=>{}).finally(()=>{loading=false;});}
   let loading=false;
-  const home=doc.getElementById('discover');
+  const home=doc.getElementById('homePage');
   if(!home.classList.contains('hidden'))load();
   new win.MutationObserver(()=>{if(!home.classList.contains('hidden')){load();refreshBatch();schedule();}else stop();}).observe(home,{attributes:true,attributeFilter:['class']});
  }
