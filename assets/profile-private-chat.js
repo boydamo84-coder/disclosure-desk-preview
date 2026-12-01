@@ -7,6 +7,7 @@ const enabled=flags.privateChat===true&&['production','test'].includes(config.en
 const $=id=>document.getElementById(id),mk=(tag,content,cls='')=>{
  const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=String(content);return x};
 let db,host,notice,received,accepted,conversation,currentId=null,lastPaintedPairId=null,lastConversationSignature='',ownerId=null,rows=[],epoch=0,identityRevision=0,myUsername='You',drafts=Object.create(null),inviteSection=null,drawerToggle=null,drawerOpen=false,inboxMode='all',previews=Object.create(null),chatViewState=Object.create(null);
+let activeHistory=null,activeReport=null;
 const client=()=>window.supabase?(db||(db=window.supabase.createClient(config.url,config.publishableKey,
  {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}))):null;
 function say(message){
@@ -20,9 +21,24 @@ function button(target,label,fn){
  b.onclick=()=>{void fn(b)};target.append(b);return b;
 }
 function entry(target,text){const p=mk('p',text,'muted small');target.append(p);return p}
-function reportReason(){const choice=prompt('Report reason: spam, abuse, privacy, harassment, threats or other');
- const reason=String(choice||'').trim().toLowerCase();
- return ['spam','abuse','privacy','harassment','threats','other'].includes(reason)?reason:null}
+function reportReason(){
+ const identity=identityRevision,owner=ownerId,origin=document.activeElement;
+ if(activeReport?.open)return Promise.resolve(null);
+ return new Promise(resolve=>{
+  const dialog=mk('dialog',undefined,'dd-chat-report-dialog');activeReport=dialog;
+  dialog.setAttribute('aria-labelledby','ddChatReportTitle');
+  const heading=mk('h3','Report to moderation');heading.id='ddChatReportTitle';
+  const help=mk('p','Choose the reason. Only the selected message or invitation is reported for owner review.','muted small');
+  const label=mk('label','Reason');const select=mk('select');select.setAttribute('aria-label','Report reason');
+  for(const [value,title] of [['spam','Spam'],['abuse','Abuse'],['privacy','Privacy'],['harassment','Harassment'],['threats','Threats'],['other','Other']]){const opt=mk('option',title);opt.value=value;select.append(opt)}
+  label.append(select);const row=mk('div',undefined,'dd-chat-report-actions');
+  let chosen=null;button(row,'Cancel',()=>dialog.close());button(row,'Submit report',()=>{chosen=select.value;dialog.close()});
+  dialog.append(heading,help,label,row);document.body.append(dialog);
+  dialog.addEventListener('close',()=>{if(activeReport===dialog)activeReport=null;dialog.remove();if(origin?.isConnected)origin.focus?.({preventScroll:true});resolve(owner===ownerId&&identity===identityRevision?chosen:null)},{once:true});
+  if(!dialog.showModal){dialog.remove();activeReport=null;resolve(null);say('Report dialog unavailable. Please try a supported browser.');return}
+  dialog.showModal();select.focus();
+ });
+}
 async function auth(){
  const c=client();if(!c)throw Error('Account service unavailable');
  const {data,error}=await c.auth.getUser();
@@ -42,6 +58,7 @@ async function mutate(control,fn,success,feedback){
   await fn(c);
   if(ownerId!==expectedOwner||identityRevision!==expectedRevision)return;
   await refresh(true);
+  if(ownerId!==expectedOwner||identityRevision!==expectedRevision)return;
   if(feedback){feedback.textContent=success;feedback.dataset.state='success'}
   say(success);
  }catch(e){
@@ -78,7 +95,7 @@ function renderInbox(){
  for(const b of modes){const selected=b.dataset.ddInboxMode===inboxMode;b.setAttribute('aria-pressed',String(selected));b.textContent=b.dataset.ddInboxMode==='unread'?'Unread'+(unread?' ('+unread+')':''):'All chats'}if(focusPair)host?.querySelector?.('[data-pair-id="'+String(focusPair).replace(/[^a-zA-Z0-9_-]/g,'')+'"]')?.focus?.({preventScroll:true})
 }
 function showInbox(){
- const previous=currentId;currentId=null;lastPaintedPairId=null;lastConversationSignature='';conversation?.replaceChildren();
+ const previous=currentId;currentId=null;lastPaintedPairId=null;lastConversationSignature='';activeHistory=null;conversation?.replaceChildren();
  if(conversation){const empty=mk('div',undefined,'dd-chat-empty');empty.append(mk('strong','Your conversations'),mk('p','Choose a chat from the list, or start a new conversation using a public username.'));conversation.append(empty)}
  if(host&&typeof host.className==='string')host.className=host.className.replace(/\s*dd-chat-conversation-open\b/g,'');
  page()?.classList?.remove?.('dd-chat-is-conversation');
@@ -96,6 +113,7 @@ function newChat(){
 }
 function clear(){
  ++epoch;++identityRevision;
+ if(activeReport?.open)activeReport.close();activeHistory=null;
  rows=[];currentId=null;ownerId=null;page()?.classList?.add?.('dd-chat-guest');myUsername='You';drafts=Object.create(null);previews=Object.create(null);chatViewState=Object.create(null);inboxMode='all';
  showInbox();
  const search=$('ddChatInboxSearch');if(search)search.value='';
@@ -174,7 +192,12 @@ async function refresh(forceConversation=false){
   const active=rows.find(x=>x.pair_id===currentId);
   // Polling must never rebuild the message editor and keyboard when nothing changed.
   // A send/accept action explicitly requests a forced redraw; unread changes redraw as needed.
-  if(active&&(forceConversation||conversationSignature(active)!==lastConversationSignature))await openConversation(active);
+  if(active&&(forceConversation||conversationSignature(active)!==lastConversationSignature)){
+   if(activeHistory?.pairId===currentId&&activeHistory.compatible(active)){
+    const updated=await activeHistory.sync(active,forceConversation);
+    if(updated&&stamp===epoch)lastConversationSignature=conversationSignature(active);
+   }else await openConversation(active);
+  }
   else if(currentId&&!active)showInbox();
   else if(!currentId)showInbox();
   if(stamp!==epoch)return;
@@ -192,6 +215,7 @@ function messageText(value){
 }
 async function openConversation(row,fromUser=false){
  const conversationOwner=ownerId,conversationRevision=identityRevision;
+ activeHistory=null;
  lastConversationSignature=conversationSignature(row);
  const sameConversation=lastPaintedPairId===row.pair_id;
  const previous=sameConversation?conversation.querySelector?.('.dd-chat-history'):null;
@@ -259,7 +283,7 @@ async function openConversation(row,fromUser=false){
     const sent=m.sent_at?new Date(m.sent_at):null;
     const day=sent&&!Number.isNaN(sent.getTime())?sent.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
     if(day&&day!==previousDay){history.append(mk('div',day,'dd-chat-day'));previousDay=day}
-    const item=mk('article',undefined,'dd-chat-bubble '+(m.mine?'dd-chat-bubble-mine':'dd-chat-bubble-other'));
+    const item=mk('article',undefined,'dd-chat-bubble '+(m.mine?'dd-chat-bubble-mine':'dd-chat-bubble-other'));item.dataset.ddChatMessageId=String(m.message_id||'');
     item.append(mk('small',m.mine?(myUsername||'You'):(row.other_username||'Researcher')));
     if(m.quote_body)item.append(mk('blockquote','Replying to: '+m.quote_body,'dd-chat-quote'));
     item.append(messageText(m.body||''));
@@ -273,39 +297,54 @@ async function openConversation(row,fromUser=false){
      }
     }
     if(!m.deleted)button(msgTools,'Copy message',async()=>{try{await navigator.clipboard.writeText(String(m.body||''));say('Message copied.')}catch{say('Copy unavailable. Select the message text to copy.')}});
-    button(msgTools,'Report message',b=>{const reason=reportReason();if(!reason)return;return mutate(b,async client=>{const {error}=await client.rpc('dd_chat_report',{p_pair_id:pairId,p_reason:reason,p_message_id:m.message_id});if(error)throw error},'Selected message reported for owner review.')});
+    button(msgTools,'Report message',async b=>{const reason=await reportReason();if(!reason)return;await mutate(b,async client=>{const {error}=await client.rpc('dd_chat_report',{p_pair_id:pairId,p_reason:reason,p_message_id:m.message_id});if(error)throw error},'Selected message reported for owner review.');
+     if(current()&&(!document.activeElement||document.activeElement===document.body||history.contains(document.activeElement))){
+      const updated=[...history.querySelectorAll?.('[data-dd-chat-message-id]')||[]].find(el=>el.dataset.ddChatMessageId===String(m.message_id||''));
+      (updated?.querySelector('summary')||search).focus?.({preventScroll:true});
+     }
+    });
     item.append(msgTools);history.append(item);
    }
    count.textContent=state.query?display.length+' matching messages'+(state.modern?' loaded':' in loaded history'):(state.modern?display.length+' messages loaded':'Search limited to loaded history.');
    search.placeholder=state.modern?'Search all messages…':'Search loaded messages…';
    search.setAttribute('aria-label',state.modern?'Search all messages in this conversation':'Search loaded messages in this conversation');
   }
-  async function loadHistory(older=false){
+  async function loadHistory(older=false,background=false){
    const mark=++request,query=state.query,oldHeight=history.scrollHeight,oldTop=history.scrollTop;
-   more.disabled=true;count.textContent='Loading messages…';
+   const atBottom=oldHeight-oldTop-history.clientHeight<80;
+   more.disabled=true;if(!background)count.textContent='Loading messages…';
    try{
     if(row.contact_unavailable)throw Error('Conversation blocked');
     const c=await auth();if(!current())return;
     const limit=older?50:Math.min(100,Math.max(50,state.limit)),cursor=older?state.messages.at(-1)?.message_id:null;
     let result=await c.rpc('dd_chat_history_v2',{p_pair_id:pairId,p_limit:limit,p_before_id:cursor||null,p_search:query});
     let modern=true;if(missingRpc(result.error)){modern=false;result=await c.rpc('dd_chat_history',{p_pair_id:pairId,p_limit:100})}
-    if(!current()||mark!==request)return;
+    if(!current()||mark!==request)return false;
     if(result.error)throw result.error;
     const batch=Array.isArray(result.data)?result.data:[];state.modern=modern;state.messages=older&&modern?[...state.messages,...batch.filter(m=>!state.messages.some(x=>x.message_id===m.message_id))]:batch;state.limit=state.messages.length;
     more.hidden=!modern||batch.length<limit;drawHistory();
     if(older)history.scrollTop=history.scrollHeight-oldHeight+oldTop;
-    else if(!query)history.scrollTop=nearBottom?history.scrollHeight:scrollTop;
+    else if(!query)history.scrollTop=background?(atBottom?history.scrollHeight:oldTop):(nearBottom?history.scrollHeight:scrollTop);
     if(!older&&!query&&batch[0]){previews[pairId]=(batch[0].mine?'You: ':'')+String(batch[0].body||'').replace(/\s+/g,' ').slice(0,100);renderInbox()}
-    if(!older&&!query&&batch[0]?.message_id&&Number(row.unread_count)>0&&current()){
+    if(!older&&!query&&batch[0]?.message_id&&Number(row.unread_count)>0&&current()&&document.visibilityState!=='hidden'&&(!background||atBottom)){
      const seen=await c.rpc('dd_chat_mark_read',{p_pair_id:pairId,p_last_message_id:batch[0].message_id});
      if(!seen.error&&seen.data===true&&current()){row.unread_count=0;lastConversationSignature=conversationSignature(row);renderInbox()}
     }
-   }catch(e){if(current()&&mark===request){history.replaceChildren();entry(history,'History unavailable. '+String(e?.message||'').slice(0,100));count.textContent='Unable to load messages.';more.hidden=true}}
+    return true;
+   }catch(e){if(current()&&mark===request){if(!background){history.replaceChildren();entry(history,'History unavailable. '+String(e?.message||'').slice(0,100));more.hidden=true}count.textContent=background?'Could not refresh messages. Retrying automatically.':'Unable to load messages.'}return false}
    finally{if(mark===request)more.disabled=false}
   }
   search.addEventListener('input',()=>{state.query=search.value.trim();++request;clearTimeout(timer);timer=setTimeout(()=>loadHistory(),250)});
   await loadHistory();
   if(!current())return;
+  const compatible=next=>current()&&row.status===next.status&&row.other_username===next.other_username&&Boolean(row.contact_unavailable)===Boolean(next.contact_unavailable);
+  activeHistory={pairId,compatible,sync:async(next,force)=>{
+   if(!compatible(next)||activeReport?.open||(!force&&history.querySelector?.('details[open]')))return false;
+   // Keep the textarea, quote, selection and keyboard mounted. Never mark read while searching or scrolled away.
+   if(!force&&!state.query&&history.scrollHeight-history.scrollTop-history.clientHeight>=80){count.textContent='Updates available · scroll to the newest message to refresh.';return false}
+   row=next;return loadHistory(false,true)
+  }};
+  history.addEventListener('scroll',()=>{if(current()&&history.scrollHeight-history.scrollTop-history.clientHeight<80&&count.textContent.startsWith('Updates available'))void window.DDPrivateChat.refresh()},{passive:true});
   if(row.contact_unavailable)entry(conversation,'This conversation is blocked. Messages and history are unavailable.');
   else {
    const form=mk('form',undefined,'dd-chat-compose');
@@ -320,23 +359,29 @@ async function openConversation(row,fromUser=false){
    send.setAttribute('aria-label','Send private message');
    const quoteBox=mk('div',undefined,'dd-chat-quote');
    updateQuote=()=>{quoteBox.replaceChildren();quoteBox.hidden=!state.quote;if(state.quote){quoteBox.append(mk('span','Replying to: '+state.quote.body));button(quoteBox,'Cancel reply',()=>{state.quote=null;updateQuote()})}};updateQuote();
-   bar.append(label,send);form.append(quoteBox,bar);conversation.append(form);
+   const delivery=mk('small','','dd-chat-delivery');delivery.setAttribute('role','status');delivery.setAttribute('aria-live','polite');delivery.hidden=true;
+   bar.append(label,send);form.append(quoteBox,bar,delivery);conversation.append(form);
    if(composerFocused)body.focus?.({preventScroll:true});
 
    autoGrow(body);
    form.onsubmit=event=>{event.preventDefault();
     const message=body.value.trim();if(!message||message.length>2000)return;
+    const sentDraft=body.value,sentQuote=state.quote;
+    delivery.hidden=false;send.textContent='Sending…';
     void mutate(send,async c=>{
-     const {error}=await c.rpc(state.quote?'dd_chat_send_message_v2':'dd_chat_send_message',state.quote?{p_pair_id:pairId,p_body:message,p_reply_to_id:state.quote.id}:{p_pair_id:pairId,p_body:message});
-     if(error)throw error;delete drafts[pairId];state.quote=null;state.query='';body.value='';
+     const {data,error}=await c.rpc(sentQuote?'dd_chat_send_message_v2':'dd_chat_send_message',sentQuote?{p_pair_id:pairId,p_body:message,p_reply_to_id:sentQuote.id}:{p_pair_id:pairId,p_body:message});
+     if(error)throw error;if(data===false)throw Error('Message not sent. Please retry.');
+     if(!current())return;
+     if(body.value===sentDraft){delete drafts[pairId];body.value='';autoGrow(body)}
+     if(state.quote===sentQuote){state.quote=null;updateQuote()}
+    },'Message sent. Server accepted it; no read receipt.',delivery).finally(()=>{send.textContent='Send';if(delivery.dataset.state==='success')delivery.textContent='Sent · accepted by server';else if(delivery.dataset.state==='error')delivery.textContent='Not sent · '+delivery.textContent});
 
-    },'Message sent.');
    };
   }
  }
  if(row.status!=='declined'){
-  button(actions,'Report invitation',b=>{
-   const reason=reportReason();if(!reason)return;
+  button(actions,'Report invitation',async b=>{
+   const reason=await reportReason();if(!reason)return;
    return mutate(b,async c=>{
     const {error}=await c.rpc('dd_chat_report',{p_pair_id:pairId,p_reason:reason,p_message_id:null});
     if(error)throw error;

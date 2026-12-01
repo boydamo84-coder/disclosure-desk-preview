@@ -17,6 +17,32 @@ let drawerRequest=0,drawerTimer=null;
 let sectionReturnId=null,threadReturnId=null;
 let discussionView='feed',follows=new Set(),followAvailable=true,collapsedReplies=new Set(),postDraft=null;
 const DD_FORUM_VIEW_KEY='dd-forum-overview-tab-v1:';
+const DRAFT_KEY='dd-forum-post-draft-v1:';
+const DRAFT_FIELDS={subject:64,title:150,post_tone:8,body:5000,image_url:1000,link_url:1000,source2:500,source3:500};
+let draftOwner=null;
+function draftStatus(message){const status=$('ddForumDraftStatus');if(status)status.textContent=message;const discard=$('ddForumDraftDiscard');if(discard)discard.hidden=!postDraft}
+function readDraft(id){
+ if(!isId(id))return null;
+ try{const parsed=JSON.parse(localStorage.getItem(DRAFT_KEY+id)||'null');if(!parsed||typeof parsed!=='object')return null;
+  const result={};for(const [key,max] of Object.entries(DRAFT_FIELDS))if(typeof parsed[key]==='string')result[key]=parsed[key].slice(0,max);
+  return result;
+ }catch{return null}
+}
+function saveDraft(form){
+ if(!draftOwner||draftOwner!==viewerId)return;
+ const values={};for(const [key,max] of Object.entries(DRAFT_FIELDS))values[key]=String(form.elements.namedItem(key)?.value||'').slice(0,max);
+ postDraft=Object.keys(values).some(k=>!['subject','post_tone'].includes(k)&&values[k].trim())?values:null;
+ try{if(postDraft)localStorage.setItem(DRAFT_KEY+draftOwner,JSON.stringify(postDraft));else localStorage.removeItem(DRAFT_KEY+draftOwner);
+  draftStatus(postDraft?'Draft saved on this device for this account. Not encrypted or synced.':'Unpublished drafts are stored on this device, not encrypted or synced.');
+ }catch{draftStatus(postDraft?'Draft kept for this visit; device storage is unavailable.':'Draft cleared.')}
+}
+function discardDraft(form){
+ if(!draftOwner||draftOwner!==viewerId)return;
+ postDraft=null;try{localStorage.removeItem(DRAFT_KEY+draftOwner)}catch{}
+ form.reset();if(section&&$('ddForumPostSubject'))$('ddForumPostSubject').value=section.id;
+ if($('ddForumPostPreview')){$('ddForumPostPreview').replaceChildren();$('ddForumPostPreview').hidden=true}
+ draftStatus('Draft cleared.');
+}
 
 const DD_FORUM_FAV_KEY='dd-forum-favourite-sections-v1:';
 const DD_FORUM_ORDER_KEY='dd-forum-subject-order-v1';
@@ -917,7 +943,7 @@ function onIdentityChange(session){
  const next=session?.user?.id||null;
  if(viewerId===next)return; // Token refresh should not discard an open public discussion.
  closeSubjectsDrawer();
- viewerId=next;$('ddForumPostCreate')?.reset();$('ddForumReplyCreate')?.reset();if($('ddForumPostPreview')){$('ddForumPostPreview').replaceChildren();$('ddForumPostPreview').hidden=true}replyRows=[];replyThread=null;follows.clear();postDraft=null;collapsedReplies.clear();if($('ddForumUpdatesButton'))$('ddForumUpdatesButton').hidden=true;if($('ddForumUpdatesPanel'))$('ddForumUpdatesPanel').hidden=true;$('ddForumUpdatesList')?.replaceChildren();identityRevision++;epoch++;++globalRequest;globalLoading=false;globalRows=[];globalTotal=0;globalLoadedSort=null;globalReturn=false;section=null;thread=null;ownerSectionIds=new Set();flaggedThisSession=new Set();setCreateButtons();sections=[];feedPage=0;feedQuery='';deepLinkHandled=false;
+ viewerId=next;$('ddForumPostCreate')?.reset();$('ddForumReplyCreate')?.reset();if($('ddForumPostPreview')){$('ddForumPostPreview').replaceChildren();$('ddForumPostPreview').hidden=true}replyRows=[];replyThread=null;follows.clear();postDraft=null;draftOwner=null;draftStatus('Unpublished drafts are stored on this device.');collapsedReplies.clear();if($('ddForumUpdatesButton'))$('ddForumUpdatesButton').hidden=true;if($('ddForumUpdatesPanel'))$('ddForumUpdatesPanel').hidden=true;$('ddForumUpdatesList')?.replaceChildren();identityRevision++;epoch++;++globalRequest;globalLoading=false;globalRows=[];globalTotal=0;globalLoadedSort=null;globalReturn=false;section=null;thread=null;ownerSectionIds=new Set();flaggedThisSession=new Set();setCreateButtons();sections=[];feedPage=0;feedQuery='';deepLinkHandled=false;
  showDiscussionView(savedDiscussionView(),false,false);
  for(const id of ['ddForumSectionDialog','ddForumPostDialog','ddForumActionDialog','ddForumMoreDialog','ddForumAdminDialog']){const dialog=$(id);if(dialog?.open)dialog.close()}
  updateCommunityContext();
@@ -974,12 +1000,15 @@ async function refresh(){
 }
 function setCreateButtons(){const button=$('ddForumNewPost');if(button)button.hidden=!section||!!thread}
 async function openComposer(id,opener){
- try{await registered()}catch(e){say(e?.message||'Sign in to publish.');return}
+ const revision=identityRevision;let actor;try{actor=await registered()}catch(e){say(e?.message||'Sign in to publish.');return}
+ if(revision!==identityRevision||(viewerId!==undefined&&actor.id!==viewerId)){say('Account changed. Try again.');return}
+ if(viewerId===undefined)viewerId=actor.id; // Verified user before initial auth event.
  const dialog=$(id);if(!dialog||dialog.open)return;
  if(id==='ddForumPostDialog'){
   const chooser=$('ddForumPostSubject'),label=$('ddForumPostSubjectLabel');if(chooser&&label){label.hidden=!!section;chooser.required=!section;chooser.replaceChildren();for(const item of sections){const option=mk('option',item.title||'Discussion subject');option.value=item.id;chooser.append(option)}if(section)chooser.value=section.id}
  }
  if(!dialog.showModal){say('Your browser does not support this form window.');return}
+ if(id==='ddForumPostDialog'){if(draftOwner!==actor.id){draftOwner=actor.id;postDraft=readDraft(actor.id)}draftStatus(postDraft?'Unpublished draft restored on this device.':'Unpublished drafts are stored on this device, not encrypted or synced.')}
  if(id==='ddForumPostDialog'&&postDraft){const f=$('ddForumPostCreate');for(const [name,value] of Object.entries(postDraft)){const el=f.elements.namedItem(name);if(el&&(name!=='subject'||!section))el.value=value}}
  clearDialogFeedback(dialog);
  dialog.dataset.returnFocus=opener?.id||'';dialog.showModal();
@@ -1007,7 +1036,7 @@ function init(){
  wireComposer('ddForumSectionDialog');wireComposer('ddForumPostDialog');wireComposer('ddForumActionDialog');
  $('ddForumUpdatesButton')?.addEventListener('click',()=>{const panel=$('ddForumUpdatesPanel');panel.hidden=!panel.hidden;if(!panel.hidden)void refreshFollows()});
  $('ddForumUpdatesSeen')?.addEventListener('click',e=>{void change(e.currentTarget,()=>rpc('dd_forum_mark_seen'),'Updates marked read.',()=>refreshFollows())});
- const postForm=$('ddForumPostCreate');postForm?.addEventListener('input',()=>{postDraft=Object.fromEntries(new FormData(postForm));if($('ddForumPostPreview'))$('ddForumPostPreview').hidden=true});
+ const postForm=$('ddForumPostCreate');const onDraftInput=()=>{saveDraft(postForm);if($('ddForumPostPreview'))$('ddForumPostPreview').hidden=true};postForm?.addEventListener('input',onDraftInput);postForm?.addEventListener('change',onDraftInput);$('ddForumDraftDiscard')?.addEventListener('click',()=>{if(confirm('Discard this unpublished draft from this device?'))discardDraft(postForm)});
  $('ddForumPreviewButton')?.addEventListener('click',()=>{const preview=$('ddForumPostPreview');preview.replaceChildren(mk('h4',postForm.elements.namedItem('title').value||'Untitled post'),mk('small',postForm.elements.namedItem('post_tone').value==='fun'?'Fun':'Serious','muted'),mk('p',postForm.elements.namedItem('body').value||'No post text yet.','dd-forum-body'));for(const [i,key] of ['link_url','source2','source3'].entries()){const url=safeLink(postForm.elements.namedItem(key)?.value);if(url)link(preview,url,'Source '+(i+1)+' · '+url)}preview.hidden=!preview.hidden});
  $('ddForumFeedCreate')?.addEventListener('click',e=>{void openComposer('ddForumPostDialog',e.currentTarget)});
  $('ddForumSignIn')?.addEventListener('click',()=>{if(typeof window.ddUserNavigateTo==='function')window.ddUserNavigateTo('profilePage');else document.querySelector('[data-tab="profilePage"]')?.click()});
@@ -1135,10 +1164,11 @@ function init(){
    ||(url&&!safeLink(url))||(image&&!safeImage(image))){
    dialogFeedback(b,'Check title, post, Serious/Fun tag and optional direct HTTPS image URL.',true);return
   }
+  const submittedRevision=identityRevision,submittedDraft=JSON.stringify(Object.fromEntries(new FormData(form)));
   const saved=await change(b,()=>rpc('dd_discussions_create_thread_v2',{
    p_section_id:targetSection,p_title:title,p_body:body,p_url:url||null,p_tone:tone,p_image_url:image||null
   }),'Your discussion was published.');
-  if(saved){postDraft=null;form.reset();$('ddForumPostPreview').hidden=true;$('ddForumPostDialog').close()}
+  if(saved&&submittedRevision===identityRevision){if(submittedDraft===JSON.stringify(Object.fromEntries(new FormData(form)))){discardDraft(form);$('ddForumPostDialog').close()}else{saveDraft(form);dialogFeedback(b,'Post published. Your newer draft edits have been kept.')}}
  };
  $('ddForumReplyCreate').onsubmit=event=>{
   event.preventDefault();if(!thread)return;

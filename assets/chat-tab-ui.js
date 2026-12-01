@@ -36,11 +36,10 @@ async function poll(){
   const rows=Array.isArray(answer.data)?answer.data:[];
   setBadge(countUnread(rows));
   const fingerprint=rows.map(p=>[p.pair_id,p.status,p.unread_count,p.contact_unavailable].join(':')).join('|');
-  const composerFocused=!!document.activeElement?.closest?.('.dd-chat-compose');
-  if(isOpen()&&fingerprint!==previousFingerprint&&!composerFocused){
+  if(isOpen()){
    previousFingerprint=fingerprint;
-   window.DDPrivateChat?.refresh?.();
-  }else if(!isOpen())previousFingerprint=fingerprint;
+   await window.DDPrivateChat?.refresh?.();
+  }else previousFingerprint=fingerprint;
  }catch(e){/* Retain last rendered state during transient network loss. */}
  finally{inFlight=false}
 }
@@ -93,7 +92,7 @@ function init(){
   Promise.resolve().then(()=>{void poll()});
  });
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void poll()});
- window.setInterval(()=>{void poll()},15000);
+ window.setInterval(()=>{void poll()},10000);
  void poll();
 }
 window.DDChatTab=Object.freeze({isOpen,poll});
