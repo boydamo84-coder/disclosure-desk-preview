@@ -106,3 +106,11 @@
  .gap-review-controls button{width:100%}
  .gap-head{flex-direction:column;align-items:start}
 }
+
+/* The isolated prototype keeps its disabled swipe rail. Only hosted builds mount the shared site dock. */
+#ddWebSecondaryNav:not(.dd-site-dock){display:flex;align-items:center;gap:4px}
+#ddWebSecondaryNav:not(.dd-site-dock) .nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;flex:1;gap:4px}
+#ddWebSecondaryNav:not(.dd-site-dock) .tab{flex:0 0 68px;min-height:48px;border:0;background:transparent;color:#b7cad8;font:600 10px system-ui}
+#ddWebSecondaryNav:not(.dd-site-dock) .tab .ico{display:block;font-size:19px}
+#ddWebSecondaryNav:not(.dd-site-dock) .tab .ico svg{width:21px;height:21px;stroke:currentColor;fill:none}
+#ddWebSecondaryNav:not(.dd-site-dock) .dd-nav-swipe-hint{border:1px solid #40566a;background:#162c3e;color:#e1c58c;border-radius:6px;padding:8px 4px}

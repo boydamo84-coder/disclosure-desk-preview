@@ -32,7 +32,7 @@ a:hover { color: #ffe5bb; }
 .skip:not(:focus) { clip-path: inset(50%); }
 main { padding-block: clamp(26px, 5vw, 58px) 48px; }
 h1, h2, h3 { line-height: 1.16; margin: 0 0 12px; }
-h1 { max-width: 20ch; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -.045em; }
+h1 { overflow-wrap:anywhere; max-width: 20ch; font-size: clamp(2.4rem, 6vw, 4.6rem); letter-spacing: -.045em; }
 h2 { font-size: clamp(1.32rem, 3vw, 1.85rem); }
 h3 { font-size: 1.15rem; }
 p { margin: 0 0 15px; }

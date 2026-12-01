@@ -43,14 +43,14 @@ assert.match(newsTemplate,/\$\{newsRabbitHole\(s,i\)\}<\/div><div class="dd-news
  'News bar must follow body across full article width');
 console.log('PASS M34: consistent full-width News actions, arrow voting and parent-linked comment replies');
 
-assert.match(home,/id="mapItems" hidden aria-hidden="true"/);
+assert.match(home,/id="mapItems" role="region" aria-labelledby="ddMapCatalogueTitle"/);
 assert.match(home,/id="ddMapArchiveShortcut"/);
 assert.match(home,/id="mapArchiveResults" hidden aria-hidden="true"/);
-assert.match(home,/#mapItems,#mapArchiveResults\{display:none!important\}/);
+assert.match(home,/#mapArchiveResults\{display:none!important\}/);
 assert.match(home,/function renderArchiveMapResults\(\)\{[\s\S]*?panel\.hidden=true;/);
 
 assert.match(live,/https:\/\/docs\.house\.gov\/Committee\/Calendar\/ByWeek\.aspx/);
-console.log('PASS M34: Map pins retained, duplicate card list hidden, official House link');
+console.log('PASS M34: Map pins retained, matching results list accessible, official House link');
 
 assert.match(writer,/restore-library-core\.js/);
 assert.match(writer,/result\?\.verified_copy/);

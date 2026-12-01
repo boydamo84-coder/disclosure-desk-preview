@@ -42,12 +42,13 @@
   // Same 14 IDs, labels and glyphs as approved R2 secondary-editorial-nav.js;
   // links remain disabled because this is an isolated localhost prototype.
   const tabs=[
+   ...(hosted?[['homePage','⌂','Home'],['originalResearchPage','⌕','Research']]:[]),
    ['discover','◈','News'],['archivePage','▥','Archive'],
    ['peopleDirectory','♙','Who’s Who'],['researchStudio','✎','W.NE'],
    ['mapPage','◎','Map'],['clips','▶','Videos'],['livePage','●','LIVE'],
    ['boards','▣','Boards'],['witness','◉','Witness'],
    ['discussionsPage','☷','Discussions'],['watchRead','♫','Watch & Read'],
-   ['chatPage','','Chat'],['profilePage','👤','Profile'],['hub','☷','Explore']
+   ['chatPage','','Chat'],['profilePage','👤','Profile'],['hub','☷',hosted?'Help':'Explore']
   ];
   const rail=$('dockScroll'),prev=$('dockPrev'),next=$('dockNext');
   const chatGlyph=()=>{
@@ -62,17 +63,19 @@
    p.setAttribute('d','M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4.2-1L3 21l2-5a8.5 8.5 0 1 1 16-4.5Z');
    svg.appendChild(p);return svg;
   };
+  const visit=async id=>{
+   if(!$('editorForm').hidden&&!(await confirmAction({
+    title:'Leave unfinished research?',message:'Your editor has unsaved text. Save a revision before navigating or these edits will be lost.',
+    confirmText:'Leave editor',cancelText:'Keep editing',destructive:true
+   })))return;
+   // Preserve the existing loss warning and explicit leave decision.
+   location.assign(id==='homePage'?'/':id==='discover'?'/news':id==='peopleDirectory'?'/who-is-who':'/?dd_tab='+encodeURIComponent(id));
+  };
   for(const [id,symbol,label] of tabs){
    const btn=elt('button','tab');btn.type='button';btn.dataset.tab=id;
    btn.disabled=!hosted;
    btn.title=hosted?label:label+' — not available in the offline prototype';
-   if(hosted)btn.addEventListener('click',async()=>{
-    if(!$('editorForm').hidden&&!(await confirmAction({
-     title:'Leave unfinished research?',message:'Your editor has unsaved text. Save a revision before navigating or these edits will be lost.',
-     confirmText:'Leave editor',cancelText:'Keep editing',destructive:true
-    })))return;
-    location.assign('/?dd_tab='+encodeURIComponent(id));
-   });
+   if(hosted)btn.addEventListener('click',()=>void visit(id));
    btn.setAttribute('aria-label',hosted?label:label+' (design preview only)');
    if(id==='boards'){btn.classList.add('active');btn.setAttribute('aria-current','page');}
    const icon=elt('span','ico');icon.setAttribute('aria-hidden','true');
@@ -125,7 +128,12 @@
    observer.observe(document.body,{childList:true});
    suppress();
   }
-  requestAnimationFrame(update);
+  if(hosted&&window.DDSiteDock){
+   prev.remove();next.remove();
+   $('ddWebSecondaryNav').setAttribute('aria-label','App navigation');
+   rail.removeAttribute('aria-label');
+   window.DDSiteDock.mount($('ddWebSecondaryNav'),visit);
+  }else requestAnimationFrame(update);
  }
  function confirmAction({title,message,confirmText='Continue',
    cancelText='Keep working',destructive=false,verifyDelete=false,icon}){

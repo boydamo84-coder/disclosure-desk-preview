@@ -12,6 +12,8 @@ const enabled=feature.witnessPublic===true&&['test','production'].includes(cfg.e
 const make=(tag,cls,content)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(content!==undefined)x.textContent=content;return x;};
 const reportKey=/^[0-9a-f]{8}-[0-9a-f-]{27,36}$/i;
 let db=null,publicRows=[],busy=false,refreshTimer=null,detail=null;
+let sampleState=enabled?'loading':'disabled',sampleRead=false,loadingSample=false;
+function setSampleState(value){sampleState=value;const count=document.getElementById('ddWitnessPublicCount');if(count&&value!=='ready')count.textContent=value==='loading'?'Checking published witness reports…':value==='stale'?'Last loaded witness sample; refresh unavailable.':value==='disabled'?'Public witness reports are not enabled.':'Public witness reports unavailable — count unknown.';window.ddWitnessRefreshMap?.()}
 const pendingWitnessId=(()=>{try{return new URLSearchParams(location.search).get('dd_witness')||''}catch{return ''}})();
 let publicDeepLinkOpened=false;
 const client=()=>db||(db=window.supabase?.createClient(cfg.url,cfg.publishableKey,{
@@ -55,22 +57,31 @@ function clean(raw){
   created_at:String(raw.created_at||''),lat,lon};
 }
 async function load(){
- if(!enabled||!client())return;
- const {data,error}=await client().from('dd_public_witness_reports')
-  .select('id,category,event_date,approximate_time,city,country,story,anonymous,lat,lon,created_at')
-  .order('created_at',{ascending:false}).limit(500);
- if(error){
-  note('Public witness reports are not available yet. Private draft saving still works.',true);
-  return;
- }
- publicRows=(data||[]).map(clean).filter(Boolean);
- if(!publicDeepLinkOpened&&reportKey.test(pendingWitnessId)&&publicRows.some(row=>row.id===pendingWitnessId)){
-  publicDeepLinkOpened=true;open(pendingWitnessId);
- }
- const count=document.getElementById('ddWitnessPublicCount');
- if(count)count.textContent=publicRows.length+' published report'+(publicRows.length===1?'':'s')+' in the latest map sample';
- window.ddWitnessRefreshMap?.();
+ if(!enabled){setSampleState('disabled');return}
+ if(loadingSample)return;
+ loadingSample=true;
+ try{
+  const active=client();
+  if(!active){setSampleState(sampleRead?'stale':'unavailable');return}
+  if(!sampleRead)setSampleState('loading');
+  const {data,error}=await active.from('dd_public_witness_reports')
+   .select('id,category,event_date,approximate_time,city,country,story,anonymous,lat,lon,created_at')
+   .order('created_at',{ascending:false}).limit(500);
+  if(error||!Array.isArray(data))throw error||Error('Invalid witness response');
+  publicRows=data.map(clean).filter(Boolean);
+  sampleRead=true;
+  if(!publicDeepLinkOpened&&reportKey.test(pendingWitnessId)&&publicRows.some(row=>row.id===pendingWitnessId)){
+   publicDeepLinkOpened=true;open(pendingWitnessId);
+  }
+  const count=document.getElementById('ddWitnessPublicCount');
+  if(count)count.textContent=publicRows.length+' published report'+(publicRows.length===1?'':'s')+' in the latest map sample';
+  setSampleState('ready');
+ }catch(error){
+  setSampleState(sampleRead?'stale':'unavailable');
+  note('Public witness reports could not be refreshed. Private draft saving still works.',true);
+ }finally{loadingSample=false}
 }
+
 function mountVotes(){
  if(!window.DDCommunityVotes)return;
  document.querySelectorAll('[data-dd-witness-vote]').forEach(host=>{
@@ -247,6 +258,6 @@ function init(){
  refreshTimer=setInterval(()=>{if(document.visibilityState==='visible')void load()},3*60*1000);
  window.addEventListener('pagehide',()=>{if(refreshTimer)clearInterval(refreshTimer);hideDetail()},{once:true});
 }
-window.DDWitnessReports=Object.freeze({cases,open,mountVotes,refresh:load});
+window.DDWitnessReports=Object.freeze({cases,open,mountVotes,refresh:load,loadState:()=>sampleState});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();

@@ -230,7 +230,8 @@ async function accessibility(page,route,width) {
         const before=page.url();
         await shortcut.click();
         await page.waitForFunction(()=>document.querySelector('#archiveStatus').textContent.startsWith('521 of '));
-        assert.equal(page.url(),before);
+        assert.equal(new URL(page.url()).pathname,new URL(before).pathname);
+        assert.equal(new URL(page.url()).searchParams.get('archive_pursue'),'1');
         assert.equal(await shortcut.getAttribute('aria-pressed'),'true');
         const cards=page.locator('#archiveList .dd-archive-card');
         assert.ok(await cards.count()>0);

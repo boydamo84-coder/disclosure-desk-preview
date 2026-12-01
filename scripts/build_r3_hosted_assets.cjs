@@ -49,6 +49,7 @@ module.exports=function buildHostedR3(root,out,manifestFiles){
   '<script defer src="../../assets/community-test-config.js"></script>\n'+
   ' <script defer crossorigin="anonymous" integrity="sha384-uteMfOloLDGt042uDz+xHGF3ym63/WQ6rFq7murQRG8Ih7QrXGEGNtWd8688sb4O" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>\n'+
   ' <script defer src="./hypothesis-cloud.js?v='+id+'"></script>\n'+
+  ' <script defer src="../../assets/site-dock.js?v=remaining-ux-r1"></script>\n'+
   ' <script defer src="./hypothesis-ui.js?v='+id+'"></script>'+(
    production?'':'\n <script defer src="./hypothesis-session-qa.js?v='+id+'"></script>'));
  const securityNote=/<p class="security-note" id="privacyWarning">[\s\S]*?<\/p>/;

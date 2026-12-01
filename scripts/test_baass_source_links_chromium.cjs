@@ -20,6 +20,7 @@ const source = 'https://www.war.gov/medialink/ufo/docs-112026-release-08/DOW-UAP
       assert.equal(await page.evaluate(()=>navigator.clipboard.readText()),url);
     }
     await page.goto(origin+'/?dd_tab=archivePage');
+    await page.locator('#ddArchiveSourceTools > summary').click();
     await check(page.locator('[data-baass-release]'));
     await page.goto(origin+'/pursue#record-r08-dow-uap-d172');
     await check(page.locator('section[data-baass-release]'));
