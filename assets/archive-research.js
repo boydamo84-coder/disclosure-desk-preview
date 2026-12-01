@@ -89,7 +89,7 @@
    ? '<a href="/?dd_tab=discover&amp;dd_news='+esc(encodeURIComponent(newsId))+'">Open News record</a>' : '';
   const video = id(source.videoId) ? '<a href="'+esc(videoUrl(source.videoId))+'">Open video library record</a>' : '';
   return '<article class="dd-archive-evidence-source" id="dd-case-source-'+esc(source.id)+'">'+
-   '<h4>'+esc(source.title)+'</h4>'+
+   '<h4 tabindex="-1">'+esc(source.title)+'</h4>'+
    '<p class="meta">'+esc(source.publisher)+' · '+dated(source.date)+' · '+esc(bases[source.basis])+
    (source.language==='fr'?' · French-language source':'')+'</p>'+
    '<p>'+esc(source.attribution)+'</p><p>'+esc(source.context)+'</p>'+
@@ -127,12 +127,7 @@
   host.addEventListener('click', event => {
    const reference = event.target.closest('[data-evidence-source-link]');
    if (reference) {
-    const target = document.getElementById('dd-case-source-'+reference.dataset.evidenceSourceLink);
-    if (target) {
-     event.preventDefault();
-     target.closest('details').open = true;
-     target.querySelector('a').focus();
-    }
+    if (revealSource(host,reference.dataset.evidenceSourceLink)) event.preventDefault();
     return;
    }
    const button = event.target.closest('button[data-evidence-action]');
@@ -151,6 +146,16 @@
    }
   });
  }
+ function revealSource(host,sourceId) {
+  if(!id(sourceId))return false;
+  const target=host.querySelector('#dd-case-source-'+sourceId);
+  if(!target)return false;
+  target.closest('details').open=true;
+  const heading=target.querySelector('h4');
+  heading.focus({preventScroll:true});
+  requestAnimationFrame(()=>{if(heading.isConnected){heading.focus({preventScroll:true});heading.scrollIntoView({block:'start',behavior:'instant'});}});
+  return true;
+ }
  async function mount(host, options) {
   const recordId = host.dataset.archiveEvidenceCase;
   try {
@@ -161,7 +166,10 @@
     host.hidden = false;
     host.innerHTML = '<p role="status">Loading source-checked case research…</p>';
     const data = await loadCase(caseId);
-    if (host.isConnected) renderCase(host,data,options);
+    if (host.isConnected) {
+     renderCase(host,data,options);
+     if(options.sourceId)revealSource(host,options.sourceId);
+    }
    } else {
     const related = Object.hasOwn(index.collections,recordId) ? caseLinks(index.collections[recordId]) : '';
     if (related) {

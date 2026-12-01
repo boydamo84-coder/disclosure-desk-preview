@@ -24,7 +24,7 @@
 <script defer src="/assets/site-dock.js?v=search1"></script>
 <script defer src="/assets/secondary-editorial-nav.js?v=search1"></script>
 <script defer src="/assets/news-source-type.js?v=1"></script>
-<script defer src="/assets/universal-search.js?v=1"></script>
+<script defer src="/assets/universal-search.js?v=launch-acceptance"></script>
 </head>
 <body class="dd-search-page">
 <a class="dd-search-skip" href="#search-main">Skip to search</a>
@@ -48,8 +48,9 @@
 <p id="ddSearchStatus" role="status" aria-live="polite"></p>
 <p id="ddSearchCoverage" class="dd-search-note"></p>
 <button id="ddSearchRetry" type="button" class="dd-search-secondary" hidden>Retry unavailable sources</button>
+<p id="ddSearchPageJump" hidden><a href="#ddSearchPager">Jump to result pages</a></p>
 <ol id="ddSearchList" class="dd-search-results" aria-label="Matching results"></ol>
-<nav id="ddSearchPager" class="dd-search-pager" aria-label="Search result pages" hidden><button id="ddSearchPrev" type="button">‹ Previous</button><span id="ddSearchPageInfo" aria-live="polite"></span><button id="ddSearchNext" type="button">Next ›</button></nav>
+<nav id="ddSearchPager" class="dd-search-pager" aria-label="Search result pages" tabindex="-1" hidden><button id="ddSearchPrev" type="button">‹ Previous</button><span id="ddSearchPageInfo" aria-live="polite"></span><button id="ddSearchNext" type="button">Next ›</button></nav>
 <p class="dd-search-note">Search matches catalogue metadata, not full document text or video transcripts. Related entries are not automatically independent corroboration. Follow original sources for context.</p>
 </section>
 <noscript><p class="dd-search-note">Interactive search needs JavaScript. You can still browse our public case dossiers, profiles, original files and latest news using the links above.</p></noscript>

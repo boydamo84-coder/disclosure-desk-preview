@@ -19,6 +19,7 @@ async function test(name,fn){try{results.push({name,ok:true,detail:await fn()})}
    await page.setViewportSize({width:852,height:393});await page.waitForTimeout(300);assert(await page.locator('body.mode-writer').count());
    await page.locator('#bothBtn').click();await page.setViewportSize({width:393,height:640});await page.waitForTimeout(250);assert(await page.locator('body.mode-both').count());
    await page.locator('#writerBtn').click();
+   if(await page.locator('#editorHeaderTools').getAttribute('aria-expanded')==='false')await page.locator('#editorHeaderTools').click();
    return layout;
   });
   await test('Page guides do not enter document data; explicit break precedes heading',async()=>{

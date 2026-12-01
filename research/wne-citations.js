@@ -69,21 +69,68 @@ function insert(ref,style,saved){
  ed.dispatchEvent(new Event('input',{bubbles:true}));
 }
 function bibliography(){
+ const refs=documentReferences();
+ if(!refs.length)throw Error('No linked citations in this document yet. Insert saved sources or a comparison first; older plain-text citations must be reviewed manually.');
+ const range=position(),ed=restore(range),html='<h2>References</h2>'+refs.map(r=>'<p>['+r.number+'] '+escape(r.title)+' — <a href="'+escape(r.url)+'">'+escape(r.url)+'</a></p>').join('');
+ if(!document.execCommand('insertHTML',false,html))throw Error('Bibliography could not be inserted.');
+ ed.dispatchEvent(new Event('input',{bubbles:true}));
+ return refs.length;
+}
+function documentReferences(){
  const doc=window.wneCaptureDocument(),refs=new Map(),urls=new Map();
+ const saved=new Map(ledger().map(r=>[safeURL(r?.url),r]));
  for(const chapter of doc.chapters){
   const parsed=new DOMParser().parseFromString(chapter.html,'text/html');
   for(const a of parsed.querySelectorAll('a[data-wne-citation]')){
    const url=safeURL(a.getAttribute('href')),n=Number(a.dataset.wneCitation),title=a.getAttribute('title')||url;
    if(!url||!Number.isInteger(n)||n<1||n>500)continue;
    if((refs.has(n)&&refs.get(n).url!==url)||(urls.has(url)&&urls.get(url)!==n))throw Error('Conflicting citation numbers detected. Check the document’s reference collection before generating a bibliography.');
-   refs.set(n,{url,title,number:n});urls.set(url,n);
+   refs.set(n,{...saved.get(url),url,title,number:n});urls.set(url,n);
   }
  }
- if(!refs.size)throw Error('No linked citations in this document yet. Insert saved sources or a comparison first; older plain-text citations must be reviewed manually.');
- const range=position(),ed=restore(range),html='<h2>References</h2>'+[...refs.values()].sort((a,b)=>a.number-b.number).map(r=>'<p>['+r.number+'] '+escape(r.title)+' — <a href="'+escape(r.url)+'">'+escape(r.url)+'</a></p>').join('');
- if(!document.execCommand('insertHTML',false,html))throw Error('Bibliography could not be inserted.');
- ed.dispatchEvent(new Event('input',{bubbles:true}));
- return refs.size;
+ return [...refs.values()].sort((a,b)=>a.number-b.number);
+}
+const line = value => typeof value==='string' ? value.replace(/[\u0000-\u001f\u007f-\u009f]+/g,' ').trim() : '';
+const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function sourceDate(value){
+ const date=line(value);
+ if(!/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(date))return '';
+ const full=(date+'-01-01').slice(0,10),parsed=new Date(full+'T00:00:00Z');
+ return Number.isFinite(parsed.valueOf())&&parsed.toISOString().slice(0,10)===full ? date : '';
+}
+const texChars={'\\':'\\textbackslash{}','{':'\\{','}':'\\}','#':'\\#','$':'\\$','%':'\\%','&':'\\&','_':'\\_','~':'\\textasciitilde{}','^':'\\textasciicircum{}'};
+const tex=value=>value.replace(/[\\{}#$%&_~^]/g,ch=>texChars[ch]);
+function exportReferences(format,scope){
+ if(!['apa','bibtex','ris'].includes(format)||!['document','collection'].includes(scope))throw Error('Choose a reference format and scope.');
+ const refs=scope==='collection'?ledger():documentReferences(),seen=new Set(),records=[];
+ for(const ref of refs){
+  const url=safeURL(ref?.url),title=line(ref?.title);
+  if(!url||!title||seen.has(url))continue;
+  seen.add(url);
+  const publisher=line(ref.publisher);
+  records.push({title,url,date:sourceDate(ref.date),publisher:publisher===new URL(url).hostname?'':publisher,
+   locator:line(ref.locator),attribution:line(ref.attribution),basis:line(ref.basis)});
+ }
+ if(!records.length)throw Error(scope==='document'?'This document has no linked citations to export.':'This reference collection is empty.');
+ if(format==='apa'){
+  records.sort((a,b)=>a.title.localeCompare(b.title,'en'));
+  return records.map(r=>{
+   const [year,month,day]=r.date.split('-');
+   const date=year+(month?', '+months[Number(month)-1]:'')+(day?' '+Number(day):'');
+   const title=/[.!?]$/.test(r.title)?r.title:r.title+'.';
+   return [title,'('+(date||'n.d.')+').',r.publisher?r.publisher.replace(/\.$/,'')+'.':'',r.url].filter(Boolean).join(' ');
+  }).join('\n\n')+'\n';
+ }
+ return records.map((r,i)=>{
+  const note=[r.locator,r.attribution,r.basis].filter(Boolean).join(' · ');
+  if(format==='ris'){
+   return [['TY','ELEC'],['TI',r.title],['PY',r.date.slice(0,4)],['DA',r.date.replace(/-/g,'/')],['PB',r.publisher],['UR',r.url],['N1',note]]
+    .filter(([,value])=>value).map(([tag,value])=>tag+'  - '+value).join('\r\n')+'\r\nER  - ';
+  }
+  const fields=[['title',tex(r.title)],['year',r.date.slice(0,4)],['date',r.date],['howpublished',tex(r.publisher)],
+   ['url',r.url.replace(/[{}\\]/g,ch=>'%'+ch.charCodeAt(0).toString(16).toUpperCase())],['note',tex(note)]];
+  return '@misc{wne'+(i+1)+',\n'+fields.filter(([,value])=>value).map(([key,value])=>'  '+key+' = {'+value+'}').join(',\n')+'\n}';
+ }).join(format==='ris'?'\r\n\r\n':'\n\n')+(format==='ris'?'\r\n':'\n');
 }
 function publicCandidates(){
  let used=new Map();try{used=numbering().existing()}catch{}
@@ -92,5 +139,5 @@ function publicCandidates(){
   return title&&url?[{title,url,number:used.get(url)||null}]:[];
  });
 }
-window.DDWNECitations=Object.freeze({project,ledger,safeURL,register,anchor,insert,position,bibliography,publicCandidates,numbering,numberFor});
+window.DDWNECitations=Object.freeze({project,ledger,safeURL,register,anchor,insert,position,bibliography,exportReferences,publicCandidates,numbering,numberFor});
 })();

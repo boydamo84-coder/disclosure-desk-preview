@@ -197,7 +197,7 @@
   function attachProfileActions(){
     const back=find('ddProfileDirectoryReturn'),p=new URLSearchParams(location.search);
     if(back){const url=new URL('/who-is-who',location.origin);for(const key of ['people_q','people_role','people_scope','people_sort','people_case','people_year','people_initial']){const v=p.get(key);if(v&&v.length<=80)url.searchParams.set(key,v)}back.href=url.pathname+url.search;const interactive=find('ddProfileInteractive');if(interactive){url.searchParams.set('person',interactive.dataset.person);interactive.href=url.pathname+url.search}}
-    document.querySelectorAll('[data-profile-copy]').forEach(btn=>btn.addEventListener('click',()=>{const source=btn.closest('li')?.querySelector('a[href]');const status=btn.closest('li')?.querySelector('[role=status]');if(source&&status)copyCitation(document.querySelector('h1').textContent+' — '+(btn.closest('li').querySelector('strong')?.textContent||source.textContent)+' · '+source.href,btn,status)}));
+    document.querySelectorAll('[data-profile-copy]').forEach(btn=>btn.addEventListener('click',()=>{const source=btn.closest('li')?.querySelector('a[href]');const status=btn.closest('li')?.querySelector('[role=status]');if(source&&status)copyCitation(document.querySelector('h1').textContent+' — '+(btn.dataset.citationDetail||btn.closest('li').querySelector('strong')?.textContent||source.textContent)+' · '+source.href,btn,status)}));
   }
 
   async function setupArchive() {

@@ -11,7 +11,7 @@ const catalogue=Object.freeze([
 const ROTATION_MS=4000;
 const labels={A:'Top',B:'Bottom',C:'Middle'},prices={A:'£99',B:'£25',C:'£49'};
 // Explicit public allowlist. No placements in archive, W.NE, profile, Help, private Boards/chat/witness, evidence reader or private documents.
-const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#ddLatestNews > .head',mode:'after'},
+const areas=[{tab:'discover',code:'NEWS',pos:'A',feed:'#newsGrid',after:1},
  {tab:'discover',code:'NEWS',pos:'C',feed:'#newsGrid',after:6},
  {tab:'discover',code:'NEWS',pos:'B',anchor:'#ddLatestNewsPager',mode:'after'},
  {tab:'originalResearchPage',code:'RESEARCH',pos:'A',anchor:'#originalResearchPage .head',mode:'after'},
@@ -25,6 +25,7 @@ const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#ddLatestNews > .head',
  {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'},
  {tab:'homePage',code:'HOME',pos:'A',anchor:'#homePage .dd-discovery-start',mode:'after'},
  {tab:'homePage',code:'HOME',pos:'B',anchor:'#homePage .dd-home-news-preview',mode:'after'}];
+const placementLabel=key=>key==='HEADER-P'?'Header sponsorship':key.split('-').slice(0,-1).join(' ').toLowerCase()+' '+(labels[key.split('-').at(-1)]||'')+' sponsorship';
 const states=new Map(),reduce=matchMedia('(prefers-reduced-motion: reduce)'),canHover=matchMedia('(hover: hover)');
 let masthead=null;
 function syncMasthead(){
@@ -34,19 +35,19 @@ function syncMasthead(){
  const eligible=!!(home&&!home.classList.contains('hidden')&&home.getClientRects().length)||areas.filter(a=>a.tab!=='directoryPage').some(a=>{const n=document.getElementById(a.tab);return n&&!n.hidden&&!n.classList.contains('hidden')&&n.getClientRects().length});
  const reader=document.getElementById('ddOriginalReader');
  const show=eligible&&!document.querySelector('dialog[open]')&&!(reader&&!reader.hidden&&!reader.closest('.hidden')&&reader.getClientRects().length);
- if(!masthead){masthead=make('aside');masthead.id='dd-placement-HEADER-P';masthead.hidden=true;masthead.setAttribute('aria-label','Premium header house promotion, placement HEADER-P');masthead.tabIndex=-1;
+ if(!masthead){masthead=make('aside');masthead.id='dd-placement-HEADER-P';masthead.hidden=true;masthead.setAttribute('aria-label','Header house promotion');masthead.tabIndex=-1;
  const brand=make('a','dd-masthead-brand');brand.href='https://boyddigitalstudios.com/';brand.target='_blank';brand.rel='sponsored noopener noreferrer';brand.append(make('span','','Boyd Digital Studios'),make('span','dd-masthead-label','· House promotion'));
  brand.setAttribute('aria-label','Boyd Digital Studios, house promotion');const book=make('a','dd-masthead-book','Sponsor us');book.href=mailFor('HEADER-P');masthead.append(brand,book);header.append(masthead)}
  if(masthead.hidden===show){masthead.hidden=!show;header.classList.toggle('dd-masthead-active',show);requestAnimationFrame(()=>window.ddSyncStickyHeaderHeight?.())}
 }
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
-function mailFor(code){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('UAPDisclosureDesk sponsorship enquiry – '+code)+'&body='+encodeURIComponent('Hello, I am interested in placement '+code+'.\nOrganisation: \nWebsite: \nPreferred dates: \n')}
+function mailFor(code){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('UAPDisclosureDesk sponsorship enquiry – '+placementLabel(code))+'&body='+encodeURIComponent('Hello, I am interested in '+placementLabel(code)+'.\nOrganisation: \nWebsite: \nPreferred dates: \n')}
 function copyEmail(button){const address=MAIL;async function run(){try{await navigator.clipboard.writeText(address);button.textContent='Copied';}catch{const field=make('input');field.readOnly=true;field.value=address;field.setAttribute('aria-label','Sponsorship email to copy');button.after(field);field.focus();field.select()}}button.addEventListener('click',run)}
-function render(st){const cr=catalogue[st.index];st.art.dataset.creative=cr.id;st.art.href=cr.href;st.art.target=cr.external?'_blank':'_self';st.art.rel=cr.external?'sponsored noopener noreferrer':'';st.art.setAttribute('aria-label',cr.brand+' — '+cr.title+' '+cr.cta);st.kicker.textContent=cr.brand;st.title.textContent=cr.title;st.desc.textContent=cr.description;st.cta.textContent=cr.cta;delete st.art.dataset.imageFailed;st.image.src=cr.image;st.next.setAttribute('aria-label','Next house promotion for '+st.key);}
-function create(area,i){const key=area.code+'-'+area.pos;const node=make('aside','dd-house-ad');node.dataset.ddHousePlacement=key;node.id='dd-placement-'+key;node.setAttribute('aria-label','House promotion, placement '+key);node.tabIndex=-1;
- const meta=make('div','dd-house-ad-meta'),enquire=make('a','dd-house-placement-code','Sponsor us');enquire.href=mailFor(key);enquire.setAttribute('aria-label','Enquire '+key);enquire.title='Enquire about placement '+key;meta.append(make('span','','House promotion'),enquire);
+function render(st){const cr=catalogue[st.index];st.art.dataset.creative=cr.id;st.art.href=cr.href;st.art.target=cr.external?'_blank':'_self';st.art.rel=cr.external?'sponsored noopener noreferrer':'';st.art.setAttribute('aria-label',cr.brand+' — '+cr.title+' '+cr.cta);st.kicker.textContent=cr.brand;st.title.textContent=cr.title;st.desc.textContent=cr.description;st.cta.textContent=cr.cta;delete st.art.dataset.imageFailed;st.image.src=cr.image;st.next.setAttribute('aria-label','Next promotion · '+placementLabel(st.key));}
+function create(area,i){const key=area.code+'-'+area.pos;const node=make('aside','dd-house-ad');node.dataset.ddHousePlacement=key;node.id='dd-placement-'+key;node.setAttribute('aria-label','House promotion · '+placementLabel(key));node.tabIndex=-1;
+ const meta=make('div','dd-house-ad-meta'),enquire=make('a','dd-house-placement-code','Sponsor us');enquire.href=mailFor(key);enquire.setAttribute('aria-label','Enquire about '+placementLabel(key));enquire.title='Enquire about '+placementLabel(key);meta.append(make('span','','House promotion'),enquire);
  const art=make('a','dd-house-art'),image=make('img','dd-house-banner'),caption=make('span','dd-house-caption'),copy=make('span','dd-house-copy'),kicker=make('span','dd-house-kicker'),title=make('strong','dd-house-title'),desc=make('span','dd-house-description'),cta=make('span','dd-house-cta');image.alt='';image.width=1440;image.height=480;image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.addEventListener('error',()=>{art.dataset.imageFailed='true'});image.addEventListener('load',()=>{delete art.dataset.imageFailed});caption.setAttribute('aria-hidden','true');copy.append(kicker,title,desc);caption.append(copy,cta);art.append(image,caption);
- const visual=make('div','dd-house-visual'),tools=make('div','dd-house-ad-tools'),previous=make('button','dd-house-prev'),next=make('button','dd-house-next');previous.append(make('span','','‹'));next.append(make('span','','›'));previous.type=next.type='button';previous.setAttribute('aria-label','Previous house promotion for '+key);previous.title='Previous promotion (manual mode)';next.title='Next promotion (manual mode)';for(const button of [previous,next])button.setAttribute('aria-description','Switches this banner to manual rotation.');tools.append(previous,next);visual.append(art,tools);node.append(meta,visual);
+ const visual=make('div','dd-house-visual'),tools=make('div','dd-house-ad-tools'),previous=make('button','dd-house-prev'),next=make('button','dd-house-next');previous.append(make('span','','‹'));next.append(make('span','','›'));previous.type=next.type='button';previous.setAttribute('aria-label','Previous promotion · '+placementLabel(key));previous.title='Previous promotion (manual mode)';next.title='Next promotion (manual mode)';for(const button of [previous,next])button.setAttribute('aria-description','Switches this banner to manual rotation.');tools.append(previous,next);visual.append(art,tools);node.append(meta,visual);
  const st={key,area,node,art,image,kicker,title,desc,cta,next,index:i%catalogue.length,manual:false,visible:false};
  function choose(step){st.manual=true;st.index=(st.index+step+catalogue.length)%catalogue.length;render(st)}
  previous.addEventListener('click',()=>choose(-1));next.addEventListener('click',()=>choose(1));render(st);return st;}

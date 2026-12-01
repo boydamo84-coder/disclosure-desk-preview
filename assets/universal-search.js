@@ -86,7 +86,7 @@ async function load(force=false){
  const tasks=[];
  const update=()=>{prepared=prep([...(index||[]),...(news||[])]);queryCache=null;render(false)};
  failedIndex=false;
- if(!index||force)tasks.push(json('/data/public-search-index.json?v=1').then(data=>{index=unpack(data);update()}).catch(()=>{failedIndex=!index}));
+ if(!index||force)tasks.push(json('/data/public-search-index.json?v=launch-acceptance').then(data=>{index=unpack(data);update()}).catch(()=>{failedIndex=!index}));
  if(!news||force)tasks.push((async()=>{
   let candidates=await Promise.allSettled([json('/data/news-alerts.json').then(newsRows),...newsFeeds.map(([url])=>json(url,8000).then(newsRows))]);
   const choices=candidates.map((r,i)=>r.status==='fulfilled'&&r.value.length?{rows:r.value,i}:null).filter(Boolean).sort((a,b)=>(b.rows[0].dateLabel.localeCompare(a.rows[0].dateLabel))||(b.i-a.i));
@@ -110,6 +110,7 @@ function getMatches(){
   else if(words.every(w=>r.nt.includes(w)||r.nb.includes(w)))score=20;
   else continue;
   score+=r.featured?9:0;
+  if(r.type==='Cases')score+=5;else if(r.type==='Documents'&&r.format==='official')score+=6;
   matches.push({r,score});
  }
  queryCache={q,source:state.format,matches};return matches;
@@ -144,6 +145,7 @@ function render(focus){
  coverage.textContent=[index?index.length.toLocaleString()+' public catalogue entries':loading?'Catalogue loading':'Public catalogue unavailable',news?news.length.toLocaleString()+' news entries · '+newsState+' · latest dated '+newsDate:loading?'Checking public news':'News unavailable',partial&&!loading?'Results may be incomplete.':''].filter(Boolean).join(' · ');
  retry.hidden=!!loading||!partial;
  pager.hidden=pages<=1;
+ $('ddSearchPageJump').hidden=pager.hidden;
  $('ddSearchPrev').disabled=state.page<=1;$('ddSearchNext').disabled=state.page>=pages;$('ddSearchPageInfo').textContent='Page '+Math.min(state.page,pages)+' of '+pages;
  if(focus){status.tabIndex=-1;status.focus({preventScroll:true});status.scrollIntoView({block:'start',behavior:'instant'})}
 }
@@ -153,6 +155,7 @@ format.addEventListener('change',()=>{state.format=format.value;state.page=1;wri
 sort.addEventListener('change',()=>{state.sort=sort.value;state.page=1;writeState(true);render(false)});
 $('ddSearchClear').onclick=()=>{state={...state,type:'All',format:'',sort:'relevance',page:1};writeState(true);render(false)};
 $('ddSearchPrev').onclick=()=>changePage(-1);$('ddSearchNext').onclick=()=>changePage(1);
+$('ddSearchPageJump').querySelector('a').onclick=event=>{event.preventDefault();pager.focus();};
 retry.onclick=()=>void load(true);
 window.addEventListener('popstate',()=>{state=parseState();query.value=state.q;if(state.q)void load();render(false)});
 state=parseState();query.value=state.q;if(state.q)void load();render(false);

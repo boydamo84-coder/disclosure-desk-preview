@@ -254,17 +254,48 @@ function insertCitation(){
 
  }catch(e){if(!d.open)d.showModal();output.textContent=e.message||'Citation not inserted';button.disabled=false}
 }
+let referenceExportDialog;
+function showReferenceExport(){
+ if(!referenceExportDialog){
+  const d=make('dialog',undefined,'dd-m40-citation-dialog');
+  d.setAttribute('aria-labelledby','dd-reference-export-title');
+  d.innerHTML=`<div class="dd-m40-cite-head"><h2 id="dd-reference-export-title">Export references</h2></div>
+   <form><div class="dd-m40-cite-scroll">
+    <label>References<select name="scope"><option value="document">Citations linked in this document</option><option value="collection">Saved references in the linked collection</option></select></label>
+    <label>Format<select name="format"><option value="apa">APA-style plain text (.txt)</option><option value="bibtex">BibTeX (.bib)</option><option value="ris">RIS (.ris)</option></select></label>
+    <p class="dd-m40-help">Exports use the source details available in W.NE. Check author, publication date and source type in your reference manager before submitting academic work.</p>
+   </div><div class="dd-m40-cite-footer"><p role="status"></p><button type="button">Close</button><button type="submit">Download references</button></div></form>`;
+  document.body.append(d);referenceExportDialog=d;
+  const status=d.querySelector('[role="status"]');
+  d.querySelector('button[type="button"]').onclick=()=>d.close();
+  d.querySelector('form').addEventListener('submit',event=>{
+   event.preventDefault();
+   const options=new FormData(event.currentTarget),format=options.get('format');
+   const extensions={apa:'txt',bibtex:'bib',ris:'ris'};
+   try{
+    const text=window.DDWNECitations.exportReferences(format,options.get('scope'));
+    const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    const link=make('a');link.href=url;link.download='WNE-references.'+extensions[format];
+    d.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
+    status.textContent='Download prepared. Check your downloads.';
+   }catch(error){status.textContent=error.message||'References could not be exported.'}
+  });
+ }
+ referenceExportDialog.querySelector('[role="status"]').textContent='';
+ referenceExportDialog.showModal();
+}
 function showCitationsTab(){
  window.WNERibbon.closeFile();
  const close=document.body.dataset.ddRibbonView==='citations'&&!panel.hidden;
  window.WNERibbon.mark('citations',!close);
  if(close){panel.hidden=true;return}
  panel.replaceChildren();panel.hidden=false;
- const choose=make('button','📚 Insert saved citation'),add=make('button','＋ Add source to citation list'),bib=make('button','Insert bibliography'),library=make('button','Research Library');
- [choose,add,bib,library].forEach(b=>{b.type='button';b.classList.add('dd-m40-ribbon-action');panel.append(b)});
+ const choose=make('button','📚 Insert saved citation'),add=make('button','＋ Add source to citation list'),bib=make('button','Insert bibliography'),download=make('button','Export references'),library=make('button','Research Library');
+ [choose,add,bib,download,library].forEach(b=>{b.type='button';b.classList.add('dd-m40-ribbon-action');panel.append(b)});
  choose.onclick=()=>showCitationDialog('saved');
  add.onclick=()=>showCitationDialog('new');
  bib.onclick=()=>{try{const n=window.DDWNECitations.bibliography();window.WNEExportNotice?.('Inserted '+n+' linked references at the cursor. Review older manual citations separately.')}catch(e){window.WNEExportNotice?.(e.message)}};
+ download.onclick=showReferenceExport;
  library.onclick=()=>{if(!openLibrary())window.WNEExportNotice?.('Open Research Library from the Research Studio header.')};
 }
 tabs.addEventListener('click',event=>{

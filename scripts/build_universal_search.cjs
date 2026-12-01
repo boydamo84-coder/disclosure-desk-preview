@@ -36,8 +36,8 @@ module.exports=function build(root,archiveResearch){
  }
  for(const d of archiveResearch.cases)for(const r of d.sources){
   if(!validId(d.id)||!external(r.url))continue;
-  const format=/newspaper|press|broadcast|television|media|journalis/i.test(r.section||'')?'media':/official|government|archive/i.test(r.section||'')?'official':'other';
-  add({type:'Documents',title:r.title,href:route('archivePage','dd_archive_case',d.id),publisher:r.publisher,year:r.date,dateLabel:r.date?'Source date '+r.date:'Source date not available',description:d.label+' · '+r.context,status:'Source attribution reviewed; claim requires separate evaluation',source:r.url,format,keywords:d.label+' '+r.section});
+  const format=(d.id==='featured-rendlesham-1980'&&r.id==='halt-memo')||/^official-|^archive-guide$/.test(r.basis)||r.section==='official'?'official':r.basis==='research-analysis'?'science':['press','media'].includes(r.section)?'media':'other';
+  add({type:'Documents',title:r.title,href:route('archivePage','dd_archive_case',d.id)+'&dd_archive_source='+encodeURIComponent(r.id),publisher:r.publisher,year:r.date,dateLabel:r.date?'Source date '+r.date:'Source date not available',description:d.label+' · '+r.context,status:'Source attribution reviewed; claim requires separate evaluation',source:r.url,format,keywords:d.label+' '+r.section});
  }
  for(const r of load('pursue-index').records){
   if(!validId(r.key))continue;

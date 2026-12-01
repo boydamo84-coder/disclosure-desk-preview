@@ -69,12 +69,12 @@ body.library-only>main{grid-template-columns:1fr}body.library-only #editor-panel
 </style><style id="dd-guest-site-return-v1">
 a.dd-return-to-site{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #927d59;border-radius:8px;background:#213747;color:#ebd1a0;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
 a.dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
-</style></head>
-<body class="editor-only"><header><div class="logo">W.NE<small>Research Edition</small></div>
+</style><style>.dd-reading-skip{position:absolute;top:8px;left:8px;z-index:9999;padding:10px;background:#102634;color:#fff;border:2px solid #e9cd98;border-radius:6px;transform:translateY(-180%)}.dd-reading-skip:focus{transform:none}</style></head>
+<body class="editor-only"><a class="dd-reading-skip" href="#ddReadingContent">Skip to guest research preview</a><header><div class="logo">W.NE<small>Research Edition</small></div>
 <nav class="preview-layout" aria-label="Preview layout"><button type="button" data-layout="editor-only" aria-pressed="true">Editor</button><button type="button" data-layout="library-only" aria-pressed="false">Research Library</button><button type="button" data-layout="both" aria-pressed="false">Side by side</button></nav>
 <div class="preview-auth"><a href="./index.html">Sign in</a><a href="/?dd_tab=profilePage">Create account</a></div></header>
 <div class="banner" role="status"><strong>Guest demo</strong> · Read-only fictional sample. Sign in to write and save your own research. <a href="#research-workflow">Try timeline &amp; Evidence DNA demo</a>.</div>
-<main>
+<main id="ddReadingContent" tabindex="-1">
 <section class="panel" id="editor-panel" aria-label="Example report">
 <div class="panel-title">Research document · Example investigation <span class="note">· Preview only</span></div>
 <figure class="demo-preview">
