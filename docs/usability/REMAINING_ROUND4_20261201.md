@@ -1,0 +1,18 @@
+# Remaining usability round 4 – 1 December 2026
+
+Scope: My Investigation Boards organisation/discovery, and private Witness drafts/public-review workflow. Preserve existing account-partitioned Board storage, server authorisation, rate limits, five-distinct-member flag threshold, rounded town/city projection, no uploads and no publication without explicit consent. No edits to the W.NE authenticated editor, database schema, public-news branch, Videos, Discussions or Chat.
+
+## Investigation Boards
+- Search collection names, source titles/URLs/notes, timeline dates/citations, graph labels/nodes/locators, video sources, comparisons and private connections. Type/tag filters, name and item-count sort, clear, counts and direct focused result jumps. Search stays in memory on this device and is cleared on account switch, not embedded in public URLs.
+- Eight optional private tags per Board, at most 24 characters each, case-insensitive deduplication. Normalised tags travel with user-confirmed portable file, email restore and manual cloud copies, using existing JSON content; no database migration or changes to RLS. No tags in public-link shares. Old files without tags remain valid.
+- Keep collections open after saves; keyboard focus returns to the fresh Edit tags button; clear old dialog fields on account switch. Direct graph-save-to-Board navigation and duplicate name check. Manual source link duplicates rejected. Existing timelines, graph citations, links and notes preserved.
+
+## Witness
+- Save incomplete notes with exact known day, month, year or unknown date; no invented day. Drafts editable, duplicable and downloadable. Optional private duration/context never included in public submission. Shared-browser scope explicitly labelled; drafts remain separate from published reports. No auto-publication or autosave of sensitive notes.
+- Public review is a separate modal showing only exact public payload fields. Known past/present day, broad town/region and at least 25 characters required for review. Anonymous defaults on and explicit checkbox resets each time. Register/sign-in verified before enabling final confirmation; identity rechecked at submission. Only existing payload fields, explicit consent and anonymity sent; no coordinates or local ID/private notes. A failed or uncertain submit leaves editable form intact, requires renewed consent and does not claim publication. Successful receipt clears form but does not delete any previously saved private draft.
+- Existing validated public Edge function, moderation and projection unchanged. Zero real account writes or reports in QA.
+
+## Evidence
+- Six independent simulated users tested first candidate, four independent follow-up users tested refined candidate at mobile/desktop widths. Follow-up mean **9.325/10** (Boards 9.325, Witness 9.325). Fix initial concerns about mobile entry, focus, count wording and incomplete-review feedback; a later regression also clears account-specific dialog fields and deduplicates source-note search results. These scores are not real customer or production-authentication ratings.
+- Actual loopback Chromium tests 320/393/1280px: tags/filter/source search and target focus; open-state persistence; board portable export/import/old collections; account isolation; unfinished month/date unknown, editing/duplicate; public review allowlist; isolated synthetic server failure, success and account-race checks; no real requests.
+- Prior Board-to-W.NE timeline/graph plus Word/PDF regressions on isolated own-account data, rounds 1–3, 309 canonical page/viewport checks, public-release packaging and search-indexing. Existing witness static privacy, geocoding and moderation tests.

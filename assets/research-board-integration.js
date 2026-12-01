@@ -8,7 +8,7 @@
  function selectBoard(graph,viewer){
   const key=ddActiveBoardKey,dlg=elem('dialog');activePicker=dlg;dlg.className='dd-research-graph-dialog';dlg.setAttribute('aria-label','Save graph to private Investigation Board');
   const selector=elem('select');selector.setAttribute('aria-label','Investigation Board');
-  selector.append(new Option('Choose an existing Board',''));investigationBoards.forEach((b,i)=>selector.add(new Option(b.name,String(i))));selector.add(new Option('Create a new private Board','new'));
+  selector.append(new Option('Choose an existing Board',''));investigationBoards.forEach((b,i)=>selector.add(new Option(ddBoardDisplayName(b),String(i))));selector.add(new Option('Create a new private Board','new'));
   const name=elem('input');name.placeholder='New Board name';name.setAttribute('aria-label','New Board name');name.maxLength=60;name.hidden=true;selector.onchange=()=>{name.hidden=selector.value!=='new';if(!name.hidden)name.focus()};
   const status=elem('p');status.setAttribute('role','status');
   const save=button('Save graph',()=>{
@@ -16,12 +16,13 @@
    const isNew=selector.value==='new',idx=Number(selector.value),old=investigationBoards[idx];
    if(!selector.value||(!isNew&&!old)){status.textContent='Choose a Board.';return}
    if(isNew&&(!name.value.trim()||investigationBoards.length>=40)){status.textContent='Enter a name and ensure a Board slot is available.';return}
+   if(isNew&&ddBoardNameTaken(name.value)){status.textContent='A collection with this name already exists. Choose a different name.';return}
    const snapshots=S.graphs(old?.graphs);
    if(!isNew&&snapshots.some(g=>S.fingerprint(g)===S.fingerprint(graph))){status.textContent='This graph is already saved in '+old.name+'.';return}
    if(snapshots.length>=S.LIMIT){status.textContent='This Board has '+S.LIMIT+' graphs. Choose another Board.';return}
    const saved={...graph,savedAt:new Date().toISOString()},updated=isNew?{id:crypto.randomUUID?.()||String(Date.now()),name:name.value.trim().slice(0,60),links:[],notes:[],graphs:[saved]}:{...old,graphs:[...snapshots,saved]};
    const next=[...investigationBoards];if(isNew)next.push(updated);else next[idx]=updated;
-   try{localStorage.setItem(key,JSON.stringify(next));investigationBoards=next;renderBoards();refreshBookmarkStars();status.textContent='Saved privately to '+updated.name+'.';save.disabled=true;ddShowBoardToast('✓ Evidence DNA saved privately');}
+   try{localStorage.setItem(key,JSON.stringify(next));investigationBoards=next;renderBoards();refreshBookmarkStars();status.textContent='Saved privately to '+updated.name+'.';save.disabled=true;ddShowBoardToast('✓ Evidence DNA saved privately');dlg.insertBefore(button('Open saved Board',()=>{dlg.close();if(viewer?.open)viewer.close();ddOpenSavedBoard(updated)}),save.nextSibling);}
    catch(e){status.textContent='Could not save on this device. Nothing was changed.'}
   });
   dlg.append(elem('h2','Save Evidence DNA snapshot'),elem('p','This saves the displayed public source map, scope, citations and review labels to your private Board. It does not publish your investigation.'),selector,name,status,save,button('Close',()=>dlg.close()));document.body.append(dlg);dlg.addEventListener('close',()=>dlg.remove(),{once:true});dlg.showModal();

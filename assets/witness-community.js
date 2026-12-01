@@ -187,54 +187,53 @@ async function submissionError(error){
  }catch(_){}
  return String(error?.message||'Please try again.');
 }
-async function publish(){
- if(!enabled){note('Public witness submissions are not available yet. Your private draft is safe.',true);return;}
+let reviewBody=null,reviewOwner=null,reviewGeneration=0;
+const byId=id=>document.getElementById(id);
+function updateReviewConfirm(){byId('ddWitnessConfirmPublish').disabled=busy||!reviewBody||!reviewOwner||!byId('witnessPublicConsent').checked}
+function reviewStatus(text,signIn=false){const status=byId('ddWitnessReviewStatus');status.replaceChildren(document.createTextNode(text));if(signIn){const a=make('a','outline','Sign in or create an account');a.href='/?dd_tab=profilePage';status.append(document.createElement('br'),a)}}
+async function openReview(){
+ if(!enabled){note('Public witness submissions are not available yet. Your private draft is safe.',true);return}
  if(busy)return;
- const form=document.getElementById('witnessForm');
- const consent=document.getElementById('witnessPublicConsent');
- if(!form?.reportValidity()||!consent?.checked){
-  note('Review the report, tick the public-sharing agreement and confirm a town and country.',true);return;
- }
- const country=document.getElementById('reportCountry')?.value.trim()||'';
- if(country.length<2||country.length>80){
-  note('Enter the broad country or region for your town. No postcode or address.',true);return;
- }
- const c=client();
- if(!c){note('Publishing service unavailable. Save as a private draft instead.',true);return}
- const {data:{user},error:loginError}=await c.auth.getUser();
- if(loginError||!user||user.is_anonymous){
-  note('Sign in with a registered Disclosure Desk account under Boards → My Account before publishing.',true);
-  return;
- }
- const body={
-  category:document.getElementById('reportType').value,
-  event_date:document.getElementById('reportDate').value,
-  approximate_time:document.getElementById('reportTime').value,
-  city:document.getElementById('reportCity').value.trim(),
-  country,
-  story:document.getElementById('reportStory').value.trim(),
-  anonymous:document.getElementById('anonymous').checked,
-  publicConsent:true
- };
- // Browser never sends latitude or longitude, even when the user knows a precise address.
- busy=true;
- const button=document.getElementById('ddWitnessPublish');
- button.disabled=true;note('Verifying account and broad town location…');
+ const d=ddWitnessFields(),missing=ddWitnessMissing(d);
+ const invalid=ddWitnessPrivacyError({...d,context:'',duration:''});
+ if(invalid){note(invalid,true);byId('reportStory').focus();return}
+ if(missing.length){const message='Your private draft can be saved now. Public review still needs: '+missing.join(', ')+'.';note(message,true);byId('formStatus').textContent=message;const validation=byId('ddWitnessValidation');validation.textContent=message;validation.hidden=false;
+  byId(missing[0].startsWith('known')?'ddWitnessDatePrecision':missing[0].startsWith('town')?'reportCity':missing[0].startsWith('country')?'reportCountry':'reportStory').focus();return}
+ // Only the exact reviewed public fields are sent. No private draft ID, context,
+ // duration, address, coordinates or stored consent can enter this payload.
+ reviewBody={category:d.type,event_date:d.date,approximate_time:d.time,city:d.city,country:d.country,story:d.story};
+ reviewOwner=null;const generation=++reviewGeneration;
+ const dlg=byId('ddWitnessReviewDialog'),preview=byId('ddWitnessReviewPreview');
+ preview.replaceChildren(make('p','','Category: '+d.type),make('p','','Date: '+d.date+(d.time?' · Approximate time: '+d.time:'')),make('p','','Approximate location: '+d.city+', '+d.country),make('h3','','Public description'),make('p','',d.story));
+ byId('anonymous').checked=true;byId('witnessPublicConsent').checked=false;updateReviewConfirm();reviewStatus('Checking registered-account access…');
+ dlg.showModal();byId('ddWitnessReviewCancel').focus();
+ const c=client();if(!c){reviewStatus('Publishing service unavailable. Nothing has been sent; keep a private draft.');return}
+ try{const {data,error}=await c.auth.getUser();if(generation!==reviewGeneration||!dlg.open)return;if(error||!data?.user||data.user.is_anonymous){reviewStatus('A registered account is required to publish. Your report has not been sent.',true);return}
+  reviewOwner=data.user.id;reviewStatus('Review the exact public fields and tick the agreement when you are ready.');updateReviewConfirm()
+ }catch{if(generation===reviewGeneration&&dlg.open)reviewStatus('Could not check your account. Nothing has been sent; try again or save privately.',true)}
+}
+async function publish(){
+ const dlg=byId('ddWitnessReviewDialog'),consent=byId('witnessPublicConsent'),button=byId('ddWitnessConfirmPublish'),cancel=byId('ddWitnessReviewCancel');
+ if(!enabled||busy||!dlg.open||!reviewBody||!reviewOwner||!consent.checked)return;
+ const generation=reviewGeneration,owner=reviewOwner,body={...reviewBody,anonymous:byId('anonymous').checked,publicConsent:true};
+ busy=true;button.disabled=true;cancel.disabled=true;consent.disabled=true;byId('anonymous').disabled=true;
+ reviewStatus('Verifying account and broad town location…');
  try{
+  const c=client();if(!c)throw Error('Publishing service unavailable. Save privately instead.');
+  const {data:auth,error:loginError}=await c.auth.getUser();
+  if(generation!==reviewGeneration||!dlg.open||loginError||!auth?.user||auth.user.is_anonymous||auth.user.id!==owner){reviewOwner=null;throw Error('Account changed or could not be verified. Close and reopen the review before publishing.')}
   const {data,error}=await c.functions.invoke('dd-witness-submit',{body});
   if(error)throw error;
   if(!data?.ok||!reportKey.test(String(data.id||'')))throw Error(data?.error||'Unable to confirm public submission.');
-  note('Published to the community map. Your approximate location is '+data.city+', '+data.country+'.');
-  form.reset();
-  document.getElementById('anonymous').checked=true;
-  await load();
-  document.getElementById('mapViewMode').value='witness';
-  document.getElementById('mapViewMode').dispatchEvent(new Event('change',{bubbles:true}));
+  note(data.status==='approved'?'Published to the community map. Your approximate location is '+data.city+', '+data.country+'.':'Submission accepted. Check the public map for its current review status.');
+  // Keep any existing saved private draft; only clear the editable form.
+  ddCancelDraftEdit();dlg.close();await load();
+  byId('mapViewMode').value='witness';byId('mapViewMode').dispatchEvent(new Event('change',{bubbles:true}));
  }catch(error){
   const msg=await submissionError(error);
-  // Do not clear or overwrite the report on error. The form remains editable.
-  note('Not published. Your form has not been cleared. '+String(msg).slice(0,190),true);
- }finally{button.disabled=false;busy=false}
+  // No draft deletion or reset on failure. A retry requires a fresh checkbox.
+  consent.checked=false;reviewStatus('Not published. Your form has not been cleared. '+String(msg).slice(0,190));
+ }finally{busy=false;cancel.disabled=false;consent.disabled=false;byId('anonymous').disabled=false;updateReviewConfirm()}
 }
 function init(){
  const form=document.getElementById('witnessForm'),btn=document.getElementById('ddWitnessPublish');
@@ -242,12 +241,18 @@ function init(){
  const count=make('p','muted small');count.id='ddWitnessPublicCount';
  count.textContent='Checking published witness reports…';
  const countHost=document.getElementById('myDrafts')?.parentElement;
- countHost?.prepend(count);
+ countHost?.insertBefore(count,document.getElementById('ddPrivateDraftsHeading'));
  const status=make('p','muted small');status.id='ddWitnessPublicStatus';
  status.setAttribute('role','status');
  btn.parentElement?.append(status);
  if(!enabled){btn.hidden=true;count.textContent='Public submission is not yet enabled. Private drafts remain on this device.';return}
- btn.addEventListener('click',()=>void publish());
+ const dlg=byId('ddWitnessReviewDialog');
+ btn.addEventListener('click',()=>void openReview());
+ byId('witnessPublicConsent').addEventListener('change',updateReviewConfirm);
+ byId('ddWitnessConfirmPublish').addEventListener('click',()=>void publish());
+ byId('ddWitnessReviewCancel').addEventListener('click',()=>{if(!busy)dlg.close()});
+ dlg.addEventListener('cancel',event=>{if(busy)event.preventDefault()});
+ dlg.addEventListener('close',()=>{reviewGeneration++;reviewBody=null;reviewOwner=null;byId('witnessPublicConsent').checked=false;updateReviewConfirm();if(btn.isConnected)btn.focus({preventScroll:true})});
  document.addEventListener('click',e=>{
   const opener=e.target.closest('[data-dd-witness-open]');
   if(opener){e.preventDefault();open(opener.dataset.ddWitnessOpen);return}
