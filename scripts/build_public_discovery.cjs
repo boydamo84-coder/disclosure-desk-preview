@@ -128,15 +128,19 @@ function pageHtml(slug, info) {
 <link rel="icon" href="/assets/disclosure-desk-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/research-public.css"><link rel="stylesheet" href="/assets/secondary-editorial-nav.css?v=issue22">
 <script src="/assets/site-dock.js?v=issue22" defer></script><script src="/assets/secondary-editorial-nav.js?v=issue22" defer></script>
+${info.personId?'<script defer src="/assets/research-public.js?v=ux2"></script>':''}
 </head><body><a class="skip" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/disclosure-desk-mark.svg" alt="">UAPDisclosureDesk</a>
 <nav class="navigation" aria-label="Research navigation"><a href="/investigations">Original Research</a><a href="/sources">Sources &amp; Archives</a><a href="/guide">Help</a></nav></div></header>
 <main class="wrap" id="main-content" tabindex="-1"><article><p class="record-id">${escape(info.tag)}</p>
+${info.personId?'<p class="actions"><a class="action" id="ddProfileDirectoryReturn" href="/who-is-who">‹ Back to directory</a><a class="action" id="ddProfileInteractive" data-person="'+escape(info.personId)+'" href="/who-is-who?person='+escape(info.personId)+'">Open interactive profile</a></p>':''}
 <h1>${escape(info.heading)}</h1><p class="intro">${description}</p>
 <p class="muted">${info.profile ? 'Public profile summary · Editorial review ongoing' : 'Source summary'} · 1 December 2026</p>
-${info.sections.map(([heading, paragraph]) => '<section class="panel block"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
-<section id="primary-sources" class="panel block"><h2>Sources and attribution</h2>${links(info.sources)}</section>
-<section class="block"><h2>Continue researching</h2>${links(info.related)}</section>
+${info.personId?'<nav class="panel block dd-summary-toc" aria-label="Profile contents"><strong>On this profile</strong><ul>'+info.sections.map(([h],i)=>'<li><a href="#profile-section-'+i+'">'+escape(h)+'</a></li>').join('')+(info.milestones.length?'<li><a href="#profile-timeline">Attributed involvement timeline</a></li>':'')+'<li><a href="#primary-sources">Sources &amp; attribution</a></li><li><a href="#continue-researching">Related research</a></li></ul></nav>':''}
+${info.sections.map(([heading, paragraph],i) => '<section class="panel block" id="profile-section-'+i+'"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
+${info.personId&&info.milestones.length?'<section id="profile-timeline" class="panel block"><h2>Attributed involvement timeline</h2><p class="muted">Dates and statements are attributed to the linked source or existing editorial notes. They do not independently verify the underlying event. Editorial review remains ongoing.</p><ol class="timeline">'+info.milestones.map(m=>'<li><strong>'+escape(m.date)+' · '+escape(m.title)+'</strong><p>'+escape(m.detail||'')+'</p><a href="'+escape(m.source)+'">Read cited source</a> <div class="actions"><button type="button" data-profile-copy>Copy citation</button><span role="status" class="muted small"></span></div></li>').join('')+'</ol></section>':''}
+<section id="primary-sources" class="panel block"><h2>Sources and attribution</h2>${info.personId?'<ol class="dd-profile-citations">'+info.sources.map(([label,url])=>'<li><a href="'+escape(url)+'">'+escape(label)+'</a><div class="actions"><button type="button" data-profile-copy>Copy citation</button><span role="status" class="muted"></span></div></li>').join('')+'</ol>':links(info.sources)}</section>
+<section class="block" id="continue-researching"><h2>Continue researching</h2>${links(info.related)}</section>
 </article></main><footer><div class="wrap"><a href="/investigations">Original Research</a> · <a href="/sources">Sources &amp; Archives</a> · <a href="/site-updates">Site Updates</a> · <a href="/privacy">Privacy</a></div></footer>
 </body></html>\n`;
 }

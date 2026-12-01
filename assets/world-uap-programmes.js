@@ -44,20 +44,22 @@ function makeCard(item){
  }
  return card;
 }
+const country=$('programmeCountry'),state=$('programmeState'),controls=[[search,'programme_q',''],[group,'programme_type','all'],[country,'programme_country','all'],[state,'programme_state','all']];
 function render(){
- const q=search.value.trim().toLocaleLowerCase(),selected=group.value;
+ const q=search.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean),selected=group.value;
  const chosen=records.filter(x=>(selected==='all'||x.category===selected)&&
-  [x.name,x.country,x.description,x.period,x.kind,...(x.featuredCases||[]).map(y=>y.title)].join(' ').toLocaleLowerCase().includes(q));
+  (country.value==='all'||x.country===country.value)&&(state.value==='all'||x.institutionalStatus===state.value)&&q.every(term=>[x.name,x.country,x.description,x.period,x.kind,...(x.featuredCases||[]).map(y=>y.title)].join(' ').toLocaleLowerCase().includes(term)));
  result.replaceChildren(...chosen.map(makeCard));
- count.textContent=chosen.length+' source-linked entries · '+new Set(chosen.map(x=>x.country)).size+' jurisdictions · '+records.length+' entries total';
- if(!chosen.length)result.append(el('p','empty','No matching entries. Try another search or type.'));
+ count.textContent=chosen.length+' source-linked '+(chosen.length===1?'entry':'entries')+' · '+new Set(chosen.map(x=>x.country)).size+' '+(new Set(chosen.map(x=>x.country)).size===1?'jurisdiction':'jurisdictions')+' · '+records.length+' entries total';
+ if(!chosen.length)result.append(el('p','empty','No matching entries. Change your search or clear filters.'));
 }
 fetch('/data/programmes-places-m58.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Catalogue could not be loaded');return r.json()}).then(data=>{
  if(!Array.isArray(data.records)||data.records.length<20)throw Error('Incomplete international catalogue');
  records=data.records;leads=Array.isArray(data.internationalResearchLeads)?data.internationalResearchLeads:[];
  const types=[...new Set(records.map(x=>x.category).filter(Boolean))].sort();
  types.forEach(type=>{const opt=el('option','',type.replaceAll('_',' '));opt.value=type;group.append(opt)});
- render();
+ for(const [control,key] of [[country,'country'],[state,'institutionalStatus']])for(const v of [...new Set(records.map(r=>r[key]).filter(Boolean))].sort())control.add(new Option(v.replaceAll('_',' '),v));
+ restore();
  const queue=$('researchLeads');queue.replaceChildren(...leads.map(x=>{
   const li=el('li','',x.country+' — '+x.next);
   if(x.url){li.append(document.createTextNode(' · '));addLink(li,'Institutional context',x.url)}
@@ -65,5 +67,9 @@ fetch('/data/programmes-places-m58.json',{cache:'no-store'}).then(r=>{if(!r.ok)t
  }));
  $('leadsCount').textContent=String(leads.length);
 }).catch(err=>{result.replaceChildren(el('p','empty','Catalogue unavailable: '+err.message));count.textContent='Offline catalogue unavailable'});
-search.addEventListener('input',render);group.addEventListener('change',render);
+function restore(){const p=new URLSearchParams(location.search);for(const [control,key,def] of controls){const v=p.get(key);control.value=v&&v.length<=150&&(!control.options||[...control.options].some(o=>o.value===v))?v:def}render()}
+function change(){const u=new URL(location.href);for(const [control,key,def] of controls){const v=control.value.trim().slice(0,150);if(v&&v!==def)u.searchParams.set(key,v);else u.searchParams.delete(key)}history.replaceState(history.state,'',u);render()}
+for(const [control] of controls)control.addEventListener(control===search?'input':'change',change);
+$('programmeClear').addEventListener('click',()=>{for(const [control,,def] of controls)control.value=def;change();search.focus()});
+window.addEventListener('popstate',restore);
 })();

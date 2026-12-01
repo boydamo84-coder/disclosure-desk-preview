@@ -21,7 +21,7 @@ const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#ddLatestNews > .head',
  {tab:'watchRead',code:'MEDIA',pos:'A',anchor:'#watchRead .head',mode:'after',optin:true},
  {tab:'discussionsPage',code:'COMMUNITY',pos:'A',anchor:'#ddForumGlobalFeed > .dd-forum-post-card',fallback:'#ddForumGlobalFeed',mode:'after',optin:true},
  {tab:'communityResearchPage',code:'COMMUNITY-RESEARCH',pos:'A',anchor:'#communityResearchPage .dd-cr-motto',mode:'after',optin:true},
- {tab:'directoryPage',code:'PEOPLE',pos:'A',anchor:'#directoryPage > p',mode:'after',optin:true},
+ {tab:'directoryPage',code:'PEOPLE',pos:'A',anchor:'#peopleCards > article:nth-of-type(4)',fallback:'#peopleCards',mode:'after',optin:true},
  {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'},
  {tab:'homePage',code:'HOME',pos:'A',anchor:'#homePage .dd-discovery-start',mode:'after'},
  {tab:'homePage',code:'HOME',pos:'B',anchor:'#homePage .dd-home-news-preview',mode:'after'}];

@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const {chromium}=require('playwright-core');
 const base='http://127.0.0.1:4173';
 (async()=>{
- const browser=await chromium.launch({executablePath:'/usr/bin/google-chrome',
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',
   headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  try{
   for(const width of [320,393,820,1280]){
@@ -62,12 +62,13 @@ const base='http://127.0.0.1:4173';
      'Tracker card fits viewport at '+width);
    // Who's Who retains public claim-review safety and links to the dated log.
    await page.goto(base+'/who-is-who.html',{waitUntil:'domcontentloaded'});
+   await page.locator('a[href="#ddWhoMethodology"]').click();
    const a=page.locator('#ddWhoSourceTracker a[href="/sources#sourceVerification"]').first();
    await a.waitFor({state:'visible'});
    assert.equal(await a.getAttribute('href'),'/sources#sourceVerification');
    const callout=await page.locator('#ddWhoSourceTracker').innerText();
-   assert.match(callout,/Washington Headquarters Services has replied/i);
-   assert.equal(await page.locator('#ddWebSecondaryNav .tab').count(),14,
+   assert.match(callout,/WHS issued a final administrative response on 19 November/i);
+   assert.equal(await page.locator('#ddWebSecondaryNav .nav-inner > .tab').count(),7,
      'Keep premium navigation, do not add a dock tab');
    assert.deepEqual(errors,[], 'No JavaScript errors '+width);
    await ctx.close();

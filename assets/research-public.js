@@ -139,7 +139,7 @@
     } else {
       const notice = transferActions(record, record.key, actions);
       actions.append(link('Record link', '#' + card.id));
-      card.append(actions, element('small', 'W.NE references are stored on this device. Cloud Boards require sign-in.'), notice);
+      card.append(actions, element('small', 'W.NE references are stored on this device. Private Board collections and W.NE references stay on this device unless you use a separate backup workflow.'), notice);
     }
     if (record.related?.length) {
       const list = element('ul');
@@ -181,10 +181,31 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  // Store only intentionally public catalogue selectors in the URL; never notes or account data.
+  function filterState(controls, write=false, removeHash=false) {
+    const url = new URL(location.href);
+    for(const [control,key,defaultValue] of controls){
+      if(write){const value=control.value.trim().slice(0,150);if(value&&value!==defaultValue)url.searchParams.set(key,value);else url.searchParams.delete(key)}
+      else {const value=url.searchParams.get(key);control.value=value!==null&&value.length<=150&&(!control.options||[...control.options].some(o=>o.value===value))?value:defaultValue}
+    }
+    if(write){if(removeHash)url.hash='';history.replaceState(history.state,'',url)}
+  }
+  async function copyCitation(text, trigger, status) {
+    try {await navigator.clipboard.writeText(text);status.textContent='Citation copied.';}
+    catch {let field=trigger.parentElement.querySelector('[data-copy-fallback]');if(!field){field=element('textarea');field.dataset.copyFallback='';field.readOnly=true;field.setAttribute('aria-label','Citation text to copy');trigger.parentElement.append(field)}field.value=text;field.focus();field.select();status.textContent='Select and copy the citation text.';}
+  }
+  function attachProfileActions(){
+    const back=find('ddProfileDirectoryReturn'),p=new URLSearchParams(location.search);
+    if(back){const url=new URL('/who-is-who',location.origin);for(const key of ['people_q','people_role','people_scope','people_sort','people_case','people_year','people_initial']){const v=p.get(key);if(v&&v.length<=80)url.searchParams.set(key,v)}back.href=url.pathname+url.search;const interactive=find('ddProfileInteractive');if(interactive){url.searchParams.set('person',interactive.dataset.person);interactive.href=url.pathname+url.search}}
+    document.querySelectorAll('[data-profile-copy]').forEach(btn=>btn.addEventListener('click',()=>{const source=btn.closest('li')?.querySelector('a[href]');const status=btn.closest('li')?.querySelector('[role=status]');if(source&&status)copyCitation(document.querySelector('h1').textContent+' — '+(btn.closest('li').querySelector('strong')?.textContent||source.textContent)+' · '+source.href,btn,status)}));
+  }
+
   async function setupArchive() {
     const search = find('archive-search');
     const release = find('archive-release');
     const kind = find('archive-kind');
+    const agency=find('archive-agency'), sort=find('archive-sort');
+    const controls=[[search,'pursue_q',''],[release,'pursue_release',''],[kind,'pursue_kind',''],[agency,'pursue_agency',''],[sort,'pursue_sort','release-desc']];
     const count = find('archive-status');
     const results = find('archive-records');
     const more = find('archive-more');
@@ -205,6 +226,9 @@
       link('Catalogue snapshot and checksums', data.sourceSnapshot), document.createTextNode('.'));
     for (const [number] of [...dates].reverse()) release.add(new Option(label(number), number));
     for (const value of [...new Set(data.records.map(record => record.kind))].sort()) kind.add(new Option(value, value));
+    for (const value of [...new Set(data.records.map(record=>record.agency).filter(Boolean))].sort()) agency.add(new Option(value,value));
+    filterState(controls);
+    if(controls.slice(1).some(([el,,def])=>el.value!==def))find('archive-advanced').open=true;
     let matching = [];
     let shown = 0;
     const pageSize = 24;
@@ -214,9 +238,10 @@
       shown += chunk.length;
       more.hidden = shown >= matching.length;
       count.textContent = matching.length
-        ? 'Showing ' + shown + ' of ' + matching.length + ' records.'
-        : 'No records match these filters.';
+        ? 'Showing ' + shown + ' of ' + matching.length + ' matching records · ' + data.records.length + ' catalogue records total.'
+        : 'No records match these filters · '+data.records.length+' catalogue records total. Change the query or Clear filters.';
       download.disabled = !matching.length;
+      const active=controls.slice(1).filter(([el,,def])=>el.value!==def).length;find('archive-advanced-heading').textContent='Release, file type, agency & sort'+(active?' · '+active+' active':'');
     }
     function applyFilters(prioritiseKey = '') {
       const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -224,8 +249,9 @@
         const haystack = [record.title, record.identifier, record.agency, record.virin,
           record.date, record.location].join(' ').toLowerCase();
         return (!release.value || Number(release.value) === record.release) &&
-          (!kind.value || kind.value === record.kind) && terms.every(term => haystack.includes(term));
+          (!kind.value || kind.value === record.kind) && (!agency.value || record.agency===agency.value) && terms.every(term => haystack.includes(term));
       });
+      matching.sort((a,b)=>sort.value==='release-asc'?a.release-b.release:sort.value==='title-az'?a.title.localeCompare(b.title):sort.value==='agency-az'?(a.agency||'').localeCompare(b.agency||'')||a.title.localeCompare(b.title):b.release-a.release);
       if (prioritiseKey) {
         const index = matching.findIndex(record => record.key === prioritiseKey);
         if (index > 0) matching.unshift(...matching.splice(index, 1));
@@ -234,20 +260,21 @@
       results.replaceChildren();
       appendResults();
     }
-    function showLinkedRecord() {
+    function showLinkedRecord(prioritise=false) {
       const key = location.hash.slice('#record-'.length);
       if (!location.hash.startsWith('#record-') || !keyPattern.test(key) ||
           !data.records.some(record => record.key === key)) return;
-      search.value = ''; release.value = ''; kind.value = '';
-      applyFilters(key);
+      if(!matching.some(record=>record.key===key)){for(const [el,,def] of controls)el.value=def;filterState(controls,true);applyFilters(key);}
+      else if(prioritise||!find('record-'+key))applyFilters(key);
       const card = find('record-' + key);
       card.tabIndex = -1;
       card.focus();
       card.scrollIntoView({block: 'start'});
     }
-    search.addEventListener('input', () => applyFilters());
-    release.addEventListener('change', () => applyFilters());
-    kind.addEventListener('change', () => applyFilters());
+    const change=()=>{filterState(controls,true,true);applyFilters()};
+    for(const [el] of controls)el.addEventListener(el===search?'input':'change',change);
+    find('archive-clear').addEventListener('click',()=>{for(const [el,,def] of controls)el.value=def;change();search.focus()});
+    window.addEventListener('popstate',()=>{filterState(controls);applyFilters();showLinkedRecord()});
     more.addEventListener('click', () => {
       const firstNew = shown;
       appendResults();
@@ -258,9 +285,9 @@
       }
     });
     download.addEventListener('click', () => downloadRecords(matching, dates));
-    window.addEventListener('hashchange', showLinkedRecord);
+    window.addEventListener('hashchange',()=>showLinkedRecord());
     applyFilters();
-    showLinkedRecord();
+    showLinkedRecord(true);
   }
 
   async function setupBoard(mount) {
@@ -283,25 +310,29 @@
 
   function setupFoia(search) {
     const statusFilter = find('foia-status-filter');
+    const controls=[[search,'foia_q',''],[statusFilter,'foia_status','']];
+    const standalone=/^\/foia-tracker(?:\.html|\/)?$/.test(location.pathname);if(standalone)filterState(controls);
     const cards = [...find('foia-records').children];
     function filter() {
       const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
       for (const card of cards) card.hidden = (!!statusFilter.value && card.dataset.status !== statusFilter.value) ||
         !terms.every(term => card.textContent.toLowerCase().includes(term));
       const count = cards.filter(card => !card.hidden).length;
-      find('foia-status').textContent = count ? count + (count === 1 ? ' request.' : ' requests.') : 'No requests match these filters.';
+      find('foia-status').textContent = count ? count+' of '+cards.length+' tracked requests match.' : 'No requests match these filters · '+cards.length+' tracked requests. Clear filters to start again.';
     }
     function revealLinkedRequest() {
       if (!cards.some(card => '#' + card.id === location.hash)) return;
-      search.value = ''; statusFilter.value = '';
-      filter();
       const card = find(location.hash.slice(1));
+      if(card.hidden){search.value='';statusFilter.value='';if(standalone)filterState(controls,true);filter();}
       card.tabIndex = -1;
       card.focus();
       card.scrollIntoView({block: 'start'});
     }
-    search.addEventListener('input', filter);
-    statusFilter.addEventListener('change', filter);
+    const change=()=>{if(standalone)filterState(controls,true,true);filter()};
+    search.addEventListener('input', change);
+    statusFilter.addEventListener('change', change);
+    find('foia-clear')?.addEventListener('click',()=>{search.value='';statusFilter.value='';change();search.focus()});
+    if(standalone)window.addEventListener('popstate',()=>{filterState(controls);filter();revealLinkedRequest()});
     window.addEventListener('hashchange', revealLinkedRequest);
     filter();
     revealLinkedRequest();
@@ -326,6 +357,7 @@
     const actions = element('div', null, 'actions');
     mount.append(actions, transferActions(firstPartySources[key], key, actions));
   }
+  if (find('ddProfileDirectoryReturn')) attachProfileActions();
   if (find('archive-records')) setupArchive();
   if (find('foia-search')) setupFoia(find('foia-search'));
   if (find('dd-research-board-source')) setupBoard(find('dd-research-board-source'));

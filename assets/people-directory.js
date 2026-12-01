@@ -1118,34 +1118,65 @@ function backToDirectory(){
   ?anchor:{personId,firstCard:true});return true;
 }
 window.DDPeopleDirectoryBack=backToDirectory;
+const directoryFilters={peopleSearch:['people_q',''],peopleCategory:['people_role','all'],peopleScope:['people_scope','all'],peopleSort:['people_sort','az'],peopleCase:['people_case',''],peopleYear:['people_year',''],peopleInitial:['people_initial','']};
+const normalizeSearch=value=>String(value||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const profileYears=p=>[...new Set((p.milestones||[]).flatMap(m=>String(m.date||'').match(/\b(?:18|19|20)\d{2}\b/g)||[]))];
+function directoryUrl(write=false){
+ const u=new URL(location.href);
+ for(const [id,[key,def]] of Object.entries(directoryFilters)){
+  const el=$(id);
+  if(write){const value=el.value.trim().slice(0,80);if(value&&value!==def)u.searchParams.set(key,value);else u.searchParams.delete(key)}
+  else {const v=u.searchParams.get(key);el.value=v!==null&&v.length<=80&&(!el.options||[...el.options].some(o=>o.value===v))?v:def}
+ }
+ if(write)history.replaceState(history.state,'',u);
+ return u;
+}
+function initialiseDirectoryOptions(){
+ const add=(id,values)=>{const el=$(id);for(const [v,label] of values)if(![...el.options].some(o=>o.value===v))el.add(new Option(label,v))};
+ add('peopleCategory',[...new Set(people.flatMap(p=>p.category||[]))].sort().map(x=>[x,x]));
+ add('peopleCase',[...new Map(caseLinks.links.map(l=>[l.caseId,l.caseLabel])).entries()].sort((a,b)=>a[1].localeCompare(b[1])));
+ add('peopleYear',[...new Set(people.flatMap(profileYears))].sort().reverse().map(x=>[x,x]));
+ add('peopleInitial',[...new Set(people.map(p=>normalizeSearch(p.name)[0]?.toUpperCase()).filter(Boolean))].sort().map(x=>[x,x]));
+}
 function renderCards(){
- const query=$('peopleSearch').value.trim().toLocaleLowerCase();
- const kind=$('peopleCategory').value;
+ const query=normalizeSearch($('peopleSearch').value),terms=query.split(' ').filter(Boolean);
+ const kind=$('peopleCategory').value,scope=$('peopleScope').value,caseId=$('peopleCase').value,year=$('peopleYear').value,initial=$('peopleInitial').value,sort=$('peopleSort').value;
+ const directMatch=p=>terms.every(t=>normalizeSearch(p.name).includes(t));
  const results=people.filter(p=>{
   if(kind!=='all'&&!(p.category||[]).includes(kind))return false;
-  const searchable=[p.name,p.short,p.role,p.position,...(p.category||[]),...(p.biography||[]),...(p.milestones||[]).map(m=>m.title||''),...(p.podcastEpisodes||[]).map(e=>e.title+' '+e.show),...(p.filmCredits||[]).map(f=>f.title)].join(' ').toLocaleLowerCase();
-  return !query||searchable.includes(query);
- });
- $('peopleStatus').textContent=results.length+' people match · Source-linked editorial profiles';
+  if(caseId&&!caseLinks.links.some(l=>l.personId===p.id&&l.caseId===caseId))return false;
+  if(year&&!profileYears(p).includes(year))return false;
+  if(initial&&normalizeSearch(p.name)[0]?.toUpperCase()!==initial)return false;
+  if(scope==='name')return directMatch(p);
+  const searchable=normalizeSearch([p.name,p.short,p.role,p.position,...(p.category||[]),...(p.biography||[]),...(p.milestones||[]).map(m=>[m.date,m.title,m.detail].join(' ')),...(p.podcastEpisodes||[]).map(e=>e.title+' '+e.show),...(p.filmCredits||[]).map(f=>f.title),...caseLinks.links.filter(l=>l.personId===p.id).map(l=>l.caseLabel)].join(' '));
+  return terms.every(t=>searchable.includes(t));
+ }).sort((a,b)=>((query?Number(directMatch(b))-Number(directMatch(a)):0)||((sort==='za'?-1:1)*a.name.localeCompare(b.name))));
+ const active=[caseId,year,initial,sort!=='az'].filter(Boolean).length;$('peopleAdvancedSummary').textContent='More filters'+(active?' · '+active+' active':'');
+ const direct=query?results.filter(directMatch).length:0;
+ $('peopleStatus').textContent=results.length+' of '+people.length+' public profiles match'+(query?' · '+direct+' name match'+(direct===1?'':'es')+' · '+(results.length-direct)+' context match'+(results.length-direct===1?'':'es'):'')+' · editorial review ongoing';
  const host=$('peopleCards');host.replaceChildren();
+ const u=new URL(location.href);
  for(const person of results){
-  const card=document.createElement('article');card.className='card';
-  card.dataset.personId=person.id;
+  const card=document.createElement('article');card.className='card';card.dataset.personId=person.id;
   card.innerHTML='<div class="person-head"><span aria-hidden="true" class="avatar"></span><div><h3>'+esc(person.name)+'</h3><p class="muted small compact">'+esc(person.role)+'</p></div></div>'+
+   (query?'<p class="dd-people-match">'+(directMatch(person)?'Name match':'Profile context match · not evidence of a relationship')+'</p>':'')+
    '<div class="pills">'+(person.category||[]).map(c=>'<span class="pill">'+esc(c)+'</span>').join('')+'</div>'+
-   '<p>'+esc(person.short)+'</p><button type="button" class="btn">Read detailed profile</button>';
+   '<p>'+esc(person.short)+'</p><div class="dd-people-card-actions"><button type="button" class="btn">Read detailed profile</button><a>Source summary ↗</a></div>';
+  const summary=new URL('/people/'+person.id,location.origin);
+  for(const [key] of Object.values(directoryFilters)){const value=u.searchParams.get(key);if(value)summary.searchParams.set(key,value)}
+  const sourceLink=card.querySelector('.dd-people-card-actions a');sourceLink.href=summary.pathname+summary.search;sourceLink.setAttribute('aria-label',person.name+' — public source summary');
   paintPortrait(card.querySelector('.avatar'),person);
   if(person.photo&&safeUrl(person.photo.source)&&person.photo.credit){
    const credit=document.createElement('span');credit.className='card-photo-credit';
-   if(appendPortraitCredit(credit,person.photo))
-    card.querySelector('.person-head > div').appendChild(credit);
+   if(appendPortraitCredit(credit,person.photo))card.querySelector('.person-head > div').appendChild(credit);
   }
   card.querySelector('button').addEventListener('click',()=>openPerson(person));
   host.appendChild(card);
  }
- if(!results.length)host.innerHTML='<div class="card"><h3>No matching profiles yet</h3><p>Try another search or category. More public profiles can be added after checking their original sources.</p></div>';
+ if(!results.length)host.innerHTML='<div class="card"><h3>No matching profiles</h3><p>Clear filters or change your search. A context match is not proof of a relationship.</p></div>';
 }
 function fromLocation(){
+ directoryUrl();renderCards();
  const id=new URL(location.href).searchParams.get('person');
  const record=people.find(p=>p.id===id);
  if(record)openPerson(record,false);
@@ -1156,7 +1187,7 @@ $('directoryBack').addEventListener('click',backToDirectory);
 // A Back-to-directory return scroll is scheduled over two animation frames.
 // If the visitor immediately types or changes filters, their new interaction wins:
 // never let the stale return animation refocus an old card or jump the list.
-function onDirectoryFilterChanged(){++restoreSequence;renderCards();}
+function onDirectoryFilterChanged(){++restoreSequence;directoryUrl(true);renderCards();}
 // Additional source-linked profiles require explicit editorial activation and complete provenance.
 function appendStagedProfiles(base,additions){
  const result=base.slice(),ids=new Set(base.map(p=>p.id));
@@ -1179,8 +1210,8 @@ function appendStagedProfiles(base,additions){
  }
  return result;
 }
-$('peopleSearch').addEventListener('input',onDirectoryFilterChanged);
-$('peopleCategory').addEventListener('change',onDirectoryFilterChanged);
+for(const id of Object.keys(directoryFilters))$(id).addEventListener(id==='peopleSearch'?'input':'change',onDirectoryFilterChanged);
+$('peopleClear').addEventListener('click',()=>{for(const [id,[,def]] of Object.entries(directoryFilters))$(id).value=def;onDirectoryFilterChanged();$('peopleSearch').focus()});
 window.addEventListener('popstate',fromLocation);
 Promise.all([
  fetch('/data/public-people-directory.json',{cache:'no-store'}).then(resp=>{
@@ -1211,7 +1242,7 @@ Promise.all([
  const reviewerDockets=parseM29EditorialQueue(reviewQueue,people);
  m29Dockets=reviewerDockets?.dockets||new Map();
  m29Rubric=reviewerDockets?.rubric||null;
- renderCards();fromLocation();
+ initialiseDirectoryOptions();fromLocation();
 }).catch(error=>{
  $('peopleStatus').textContent='The public profile directory is temporarily unavailable. The research pages and source links above remain accessible.';
  console.warn('Who’s Who public editorial profiles not loaded:',error);

@@ -167,7 +167,7 @@ function extraPages(root){
   if(p.id==='sean-kirkpatrick')related.push(['AARO official reports and case resolutions','/aaro-uap-reports']);
   if(p.id==='david-fravor')related.push(['Congressional testimony','/david-fravor-hearing']);
   if(p.id==='mike-gold')related.push(['NASA study team role','/nasa-mike-gold']);
-  pages['people/'+p.id]={profile:p.name,title:p.name+' – UAP role and sources',heading:p.name+': public UAP role and sources',description,tag:'Who’s Who · Source-linked public profile · Editorial review ongoing',sections:sections.filter(([,v])=>v?.length),sources,related};
+  pages['people/'+p.id]={profile:p.name,title:p.name+' – UAP role and sources',heading:p.name+': public UAP role and sources',description,tag:'Who’s Who · Source-linked public profile · Editorial review ongoing',sections:sections.filter(([,v])=>v?.length),sources,related,personId:p.id,milestones:(p.milestones||[]).filter(m=>m.date&&m.title&&sourceUrl(m.source))};
  }
  return pages;
 }

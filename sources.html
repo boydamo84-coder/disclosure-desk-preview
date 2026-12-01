@@ -23,7 +23,7 @@ a{color:#e9cc91}a:focus-visible,button:focus-visible,input:focus-visible,select:
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .tools label{font-size:11px;color:#bdcbd7;font-weight:700;display:block;margin-bottom:7px}
 .tools>div{flex:1 1 180px}.tools>div:first-child{flex:2 1 290px}
-.tools input,.tools select{width:100%;background:#101e2b;color:#f1f5f7;border:1px solid #496073;border-radius:11px;padding:12px 13px;min-height:45px;font:inherit;font-size:13px}
+.tools button{align-self:end;min-height:45px;background:#101e2b;color:#ecd29d;cursor:pointer}.tools input,.tools select{width:100%;background:#101e2b;color:#f1f5f7;border:1px solid #496073;border-radius:11px;padding:12px 13px;min-height:45px;font:inherit;font-size:13px}
 .count{font-size:12px;color:#a9bece;margin:10px 0 16px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .entry{background:#13202d;border:1px solid #354859;border-radius:16px;padding:18px;min-width:0}
@@ -72,6 +72,7 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
 .dd-verification-disclaimer{margin:14px 0 24px;padding:13px 16px;border-left:3px solid #d9c18e;background:#172938;border-radius:0 10px 10px 0;font-size:12px;color:#c9d6df;line-height:1.7}
 .dd-verification-error{padding:16px;border:1px dashed #78644a;border-radius:10px;color:#e9d09b;font-size:13px}
 @media(max-width:730px){.dd-verification-grid{grid-template-columns:1fr}.dd-verification-card{padding:16px}}
+@media(max-width:600px){.hero{padding:15px 0 4px}.hero h1{font-size:clamp(26px,7.5vw,36px);margin:6px 0 8px}.hero p{font-size:14px;line-height:1.45;margin:8px 0}.tools{margin:8px 0;gap:8px}.tools>div{flex:1 1 120px;min-width:0}.tools>div:first-child{flex:1 1 100%}.tools label{margin-bottom:4px}.header{padding-bottom:8px}.count{margin:6px 0 8px}}
 </style>
 
 <link rel="canonical" href="https://uapdisclosuredesk.com/sources">
@@ -86,7 +87,7 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Government UFO Files & UAP Archives by Country | UAPDisclosureDesk","description":"Find original national archives and declassified UFO files from the US, UK, Canada, Brazil, France and elsewhere. Follow source links and reuse guidance.","url":"https://uapdisclosuredesk.com/sources","isPartOf":{"@type":"WebSite","name":"UAPDisclosureDesk","url":"https://uapdisclosuredesk.com/"}}</script>
 </head>
 <body><a class="dd-public-skip" href="#main-content">Skip to content</a>
-<main class="wrap" id="main-content">
+<main class="wrap" id="main-content" tabindex="-1">
   <header class="header">
     <a class="brand" href="/">UAPDisclosureDesk<span class="subbrand">INDEPENDENT INVESTIGATIONS · EVIDENCE ARCHIVE</span></a>
     <a href="/" class="back">← Back to UAPDisclosureDesk</a>
@@ -97,29 +98,13 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
     <p>Trace UFO/UAP reporting and research to original government catalogues, official investigation agencies and independently maintained collections. Search by country, organisation or source type.</p>
     <p><a href="/research-collaborations">Research &amp; Collaborations</a> · <a href="/pursue">PURSUE Archive</a> · <a href="/foia-tracker">FOIA Tracker</a> · <a href="/investigations">Explore independent evidence reviews</a> · <a href="/rendlesham-forest-1980">Rendlesham Forest</a> · <a href="/roswell-1947">Roswell 1947</a></p>
   </section>
-  <p class="standards"><strong>NEW WORLDWIDE RESEARCH INDEX:</strong> <a href="/world-uap-programmes.html">Explore international UAP programmes, military UFO archives and original major case records ↗</a>. Dedicated investigators are distinguished from historical files and countries awaiting verification.</p>
-  <aside class="standards" aria-label="Source transparency statement"><strong>Our sourcing standards.</strong> A documented report is not proof of an extraordinary explanation. Government records, independent research and first-person accounts are clearly distinguished. We link to original publishers, acknowledge archival references and respect copyright, privacy and corrections. Listing an organisation does not mean it endorses or partners with UAPDisclosureDesk.</aside>
-
-  <section id="sourceVerification" aria-labelledby="verificationTitle">
-    <div class="dd-verification-heading">
-      <div><span class="eyebrow">Independent research · Open source trail</span>
-        <h2 id="verificationTitle">Data Requests &amp; Source Verification</h2></div>
-      <a class="back" href="/who-is-who">Explore Who’s Who</a>
-    </div>
-    <p class="dd-verification-intro">We document our direct data-access, copyright and public-record enquiries with source organisations and government archives worldwide. A reply confirms correspondence, not a FOIA decision, release permission, official endorsement or an extraordinary UAP conclusion. Read what we asked, what was actually answered and what remains unresolved.</p>
-    <p id="ddVerificationUpdated" class="dd-verification-updated">Research log updated 19 November 2026 · Manually maintained; correspondence dates are marked if unverified.</p>
-    <div id="ddVerificationList" class="dd-verification-grid" aria-live="polite">
-      <p class="dd-verification-intro">Loading five public archive and government research enquiries…</p>
-    </div>
-    <noscript><p class="dd-verification-intro">The public tracker requires JavaScript. The log includes correspondence with Germany’s GEP, Brazil’s Arquivo Nacional, Library and Archives Canada, Washington Headquarters Services and the US National Archives. For dated status details, enable JavaScript or use the original archive links below.</p></noscript>
-    <p class="dd-verification-disclaimer"><strong>How to read these statuses:</strong> “Enquiry sent” records an outgoing message but does <strong>not</strong> establish delivery, an agency acknowledgement or a formal FOIA filing. “Reply received” documents an answer, not an approval, released record or completed FOIA review. Exact send/reply dates are not invented when source correspondence has not been rechecked. Statuses are manual, with a dated research trail. No fees have been authorised. Government or independent archive correspondence does not validate extraordinary claims. We do not publish private emails or requester details.</p>
-  </section>
   <div class="tools" role="search" aria-label="Find archival sources">
     <div><label for="archiveSearch">Search sources</label><input id="archiveSearch" type="search" placeholder="Search country, collection, organisation…" autocomplete="off"></div>
     <div><label for="countryFilter">Country</label><select id="countryFilter"><option value="">All countries</option></select></div>
-    <div><label for="typeFilter">Source type</label><select id="typeFilter"><option value="">All source types</option></select></div>
+    <div><label for="typeFilter">Source type</label><select id="typeFilter"><option value="">All source types</option></select></div><button type="button" class="back" id="sourceClear">Clear filters</button>
   </div>
-  <p class="count" id="resultCount" role="status" aria-live="polite">Showing 13 sources</p>
+  <p class="count" id="resultCount" role="status" aria-live="polite">Showing 13 sources</p><p id="noMatches" class="empty" role="status">No matching sources. Try a different keyword or filter.</p>
+  <p class="count"><a href="#sourceVerification">Verification log</a> · <a href="#additional-original-records">Case and document guides</a></p>
   <section class="grid" id="sourceGrid" aria-label="Archive directory">
 <article class="entry" data-country="Canada" data-type="Government archive" data-search="canada library and archives canada canada’s ufos: the search for the unknown government archive canadian ufo files and catalogue entries from national defence, transport, the national research council and the rcmp. credit library and archives canada, the originating agency, and each record’s own catalogue identifier.">
   <div class="entry-top"><span class="flag" aria-hidden="true">🇨🇦</span><div class="entry-heading"><span class="eyebrow">Canada · Government archive</span><h2>Canada’s UFOs: The Search for the Unknown</h2><p class="organisation">Library and Archives Canada</p></div></div>
@@ -200,7 +185,26 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
   <details><summary>Citation &amp; reuse guidance</summary><p><strong>Attribution:</strong> Clearly mark MUFON as an independent organisation and attribute each report to its available source.</p><p><strong>Before reuse:</strong> Individual witness reports can contain personal information. Never scrape, republish or map private details without rights and privacy review.</p></details>
 </article>
   </section>
-  <p id="noMatches" class="empty" role="status">No matching sources. Try a different keyword or filter.</p>
+  <p class="standards"><strong>NEW WORLDWIDE RESEARCH INDEX:</strong> <a href="/world-uap-programmes.html">Explore international UAP programmes, military UFO archives and original major case records ↗</a>. Dedicated investigators are distinguished from historical files and countries awaiting verification.</p>
+  <aside class="standards" aria-label="Source transparency statement"><strong>Our sourcing standards.</strong> A documented report is not proof of an extraordinary explanation. Government records, independent research and first-person accounts are clearly distinguished. We link to original publishers, acknowledge archival references and respect copyright, privacy and corrections. Listing an organisation does not mean it endorses or partners with UAPDisclosureDesk.</aside>
+
+  <nav aria-label="Source directory contents" class="standards"><a href="#sourceGrid">Browse source directory</a> · <a href="#sourceVerification">Data requests &amp; verification</a> · <a href="#additional-original-records">Case and document guides</a></nav>
+
+  <section id="sourceVerification" aria-labelledby="verificationTitle">
+    <div class="dd-verification-heading">
+      <div><span class="eyebrow">Independent research · Open source trail</span>
+        <h2 id="verificationTitle">Data Requests &amp; Source Verification</h2></div>
+      <a class="back" href="/who-is-who">Explore Who’s Who</a>
+    </div>
+    <p class="dd-verification-intro">We document our direct data-access, copyright and public-record enquiries with source organisations and government archives worldwide. A reply confirms correspondence, not a FOIA decision, release permission, official endorsement or an extraordinary UAP conclusion. Read what we asked, what was actually answered and what remains unresolved.</p>
+    <p id="ddVerificationUpdated" class="dd-verification-updated">Research log updated 19 November 2026 · Manually maintained; correspondence dates are marked if unverified.</p>
+    <div id="ddVerificationList" class="dd-verification-grid" aria-live="polite">
+      <p class="dd-verification-intro">Loading five public archive and government research enquiries…</p>
+    </div>
+    <noscript><p class="dd-verification-intro">The public tracker requires JavaScript. The log includes correspondence with Germany’s GEP, Brazil’s Arquivo Nacional, Library and Archives Canada, Washington Headquarters Services and the US National Archives. For dated status details, enable JavaScript or use the original archive links below.</p></noscript>
+    <p class="dd-verification-disclaimer"><strong>How to read these statuses:</strong> “Enquiry sent” records an outgoing message but does <strong>not</strong> establish delivery, an agency acknowledgement or a formal FOIA filing. “Reply received” documents an answer, not an approval, released record or completed FOIA review. Exact send/reply dates are not invented when source correspondence has not been rechecked. Statuses are manual, with a dated research trail. No fees have been authorised. Government or independent archive correspondence does not validate extraordinary claims. We do not publish private emails or requester details.</p>
+  </section>
+
   <h2 class="section-title">Using archived material responsibly</h2>
   <aside class="standards">This is a curated directory of collection-level entry points, not a claim that every record is copied into UAPDisclosureDesk or independently verified. Always use the individual document’s identifier, credit the originating archive and check access, reuse, privacy and image rights before republishing. For Brazil’s <em>Objeto Voador Não Identificado</em> fonds, Arquivo Nacional specifically requests the archive name, fonds name and the <strong>correct individual reference code</strong> on every reference or use. Titles in other languages should retain their original wording alongside any English explanation.</aside>
   <footer class="footer">Directory curated by Boyd Digital Studios for UAPDisclosureDesk · Source links reviewed November 2026 · Independent of the institutions listed.<br>Suggest a primary source or report an incorrect link: <a href="mailto:support@uapdisclosuredesk.com?subject=Sources%20and%20Archives%20correction">Contact our research team</a>.</footer>
@@ -221,9 +225,9 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
   options(country,Array.from(new Set(entries.map(function(node){return node.dataset.country}))));
   options(type,Array.from(new Set(entries.map(function(node){return node.dataset.type}))));
   function update(){
-    var query=search.value.toLocaleLowerCase('en-GB').trim(),shown=0;
+    var query=search.value.toLocaleLowerCase('en-GB').trim().split(/\s+/).filter(Boolean),shown=0;
     entries.forEach(function(item){
-      var match=(!query||item.dataset.search.indexOf(query)!==-1)&&(!country.value||country.value===item.dataset.country)&&(!type.value||type.value===item.dataset.type);
+      var match=query.every(function(term){return item.dataset.search.includes(term)})&&(!country.value||country.value===item.dataset.country)&&(!type.value||type.value===item.dataset.type);
       item.hidden=!match;
       item.style.display=match?'':'none';
       if(match)shown++;
@@ -231,10 +235,12 @@ details p{font-size:12px;color:#b9c9d3;line-height:1.7;margin:9px 0}details stro
     count.textContent='Showing '+shown+' of '+entries.length+' sources';
     empty.style.display=shown?'none':'block';
   }
-  search.addEventListener('input',update);
-  country.addEventListener('change',update);
-  type.addEventListener('change',update);
-  update();
+  const inputs=[[search,'source_q'],[country,'source_country'],[type,'source_type']];
+  function restore(){const p=new URLSearchParams(location.search);for(const [el,k] of inputs){const v=p.get(k);el.value=v&&v.length<=150&&(!el.options||[...el.options].some(o=>o.value===v))?v:''}update()}
+  function change(){const u=new URL(location.href);for(const [el,k] of inputs){const v=el.value.trim().slice(0,150);if(v)u.searchParams.set(k,v);else u.searchParams.delete(k)}history.replaceState(history.state,'',u);update()}
+  for(const [el] of inputs)el.addEventListener(el===search?'input':'change',change);
+  document.getElementById('sourceClear').addEventListener('click',()=>{for(const [el] of inputs)el.value='';change();search.focus()});
+  window.addEventListener('popstate',restore);restore();
 })();
 </script>
 <script defer src="/assets/page-help.js?v=r2-m10-help01"></script>
