@@ -93,38 +93,57 @@ function init(){
  window.DDMediaSubmissions?.mount?.(section);
  const toolbar=node('div');toolbar.style.cssText='display:flex;gap:7px;flex-wrap:wrap;margin:12px 0';
  const list=node('div'),msg=node('p','Saved titles stay on this device. Added titles and links are public; optional notes stay private.');msg.className='muted small';
- let category='documentaries',viewAll=false,sort='picks',podcastSearch='';
+ let category='all',limit=10,sort='picks',query='',savedOnly=false,sourceFilter='all';
+ const search=node('input');search.type='search';search.className='field';search.placeholder='Search titles, people or years…';search.setAttribute('aria-label','Search all Watch and Read titles');search.style.width='100%';
+ const filters=node('div');filters.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0';
+ const savedButton=node('button','My list');savedButton.type='button';savedButton.className='outline';savedButton.setAttribute('aria-pressed','false');
+ const source=node('select');source.className='field';source.style.maxWidth='100%';source.setAttribute('aria-label','Filter catalogue by source');
+ for(const [v,l] of [['all','All sources'],['editorial','Editorial catalogue'],['member','Community additions']]){const o=node('option',l);o.value=v;source.append(o)}
+ const clear=node('button','Clear filters');clear.type='button';clear.className='outline';
+ const count=node('p');count.className='muted small';count.setAttribute('role','status');
+ function resetPaging(){pendingShare=null;limit=10;render()}
+ search.oninput=()=>{query=search.value;resetPaging()};
+ savedButton.onclick=()=>{savedOnly=!savedOnly;resetPaging()};
+ source.onchange=()=>{sourceFilter=source.value;resetPaging()};
+ clear.onclick=()=>{query='';search.value='';savedOnly=false;sourceFilter='all';source.value='all';sort='picks';category='all';resetPaging()};
+ filters.append(savedButton,source,clear);
  let pendingShare=new URLSearchParams(location.search).get('dd_media'),sharedFocused=false;
  if(!/^[A-Za-z0-9_-]{1,150}$/.test(pendingShare||''))pendingShare=null;
  function render(){
   const target=pendingShare&&catalogue.find(item=>item.id===pendingShare);
-  if(target){category=target.category;podcastSearch='';}
+  if(target){category=target.category;query='';search.value='';savedOnly=false;sourceFilter='all';source.value='all';}
+  const focused=toolbar.contains(document.activeElement)?document.activeElement.dataset.mediaControl:null;
   toolbar.replaceChildren();
-  for(const [cat,label] of [['documentaries','Documentaries'],['movies','Movies'],['books','Books'],['podcasts','Podcasts']]){
-   const b=node('button',label);b.type='button';b.className=category===cat?'chip active':'chip';b.onclick=()=>{pendingShare=null;category=cat;viewAll=false;render()};toolbar.append(b);
+  for(const [cat,label] of [['all','All titles'],['documentaries','Documentaries'],['movies','Movies'],['books','Books'],['podcasts','Podcasts']]){
+   const b=node('button',label);b.type='button';b.className=category===cat?'chip active':'chip';b.dataset.mediaControl=cat;b.setAttribute('aria-pressed',String(category===cat));b.onclick=()=>{category=cat;resetPaging()};toolbar.append(b);
   }
   list.replaceChildren();
   if(catalogueState!=='ready'){
    const note=node('p',catalogueState==='loading'?'Loading catalogue…':'Catalogue temporarily unavailable. Please retry to see the current moderated list.');note.setAttribute('role','status');list.append(note);
-   if(catalogueState==='unavailable'){const retry=node('button','Retry catalogue');retry.type='button';retry.className='outline';retry.onclick=()=>void loadCatalogue();list.append(retry)}
+   if(catalogueState==='unavailable'){const retry=node('button','Retry catalogue');retry.type='button';retry.className='outline';retry.dataset.mediaRetry='true';retry.onclick=async()=>{await loadCatalogue();if(!document.getElementById('watchRead')?.classList.contains('hidden')&&(document.activeElement===document.body||document.activeElement===retry))(list.querySelector('[data-media-retry]')||search).focus({preventScroll:true})};list.append(retry);
+    const fallback=node('p','Your saved list needs the current moderated catalogue. While it is unavailable, browse publicly published source listings instead: ');const podcasts=node('a','Podcasts & Interviews');podcasts.href='/?dd_tab=podcasts';const videos=node('a','Disclosure videos');videos.href='/?dd_tab=clips';fallback.append(podcasts,document.createTextNode(' · '),videos);list.append(fallback)}
   }
-  if(category==='podcasts'){
-   const info=node('p','Explore podcast episodes, guests and original publisher links. Community ratings reflect member votes.');info.className='muted small';list.append(info);
-   const search=node('input');search.type='search';search.className='field';search.placeholder='Search episode, guest or podcast…';search.value=podcastSearch;search.setAttribute('aria-label','Search podcast episode recommendations');search.oninput=()=>{podcastSearch=search.value;render();const next=list.querySelector('input[type="search"]');next?.focus();next?.setSelectionRange(podcastSearch.length,podcastSearch.length)};list.append(search);
-  }
+  savedButton.setAttribute('aria-pressed',String(savedOnly));
+  savedButton.textContent=savedOnly?'✓ My list':'My list';
+  if(category==='podcasts'){const info=node('p','Browse recommended episodes, or discover source-linked interviews in Podcasts & Interviews.');info.className='muted small';const link=node('a','Open Podcasts & Interviews');link.href='/?dd_tab=podcasts';list.append(info,link);}
   const order=node('select');order.setAttribute('aria-label','Sort Watch and Read titles');
-  for(const [v,l] of [['picks','Catalogue'],['newest','Newest additions'],['score','Community rating'],['recommended','Most recommended']]){
-    const opt=node('option',l);opt.value=v;order.append(opt);
+  for(const [v,l] of [['picks','Catalogue'],['newest','Newest additions'],['title','Title A–Z'],['score','Community rating'],['recommended','Most recommended']]){
+    const opt=node('option',l);opt.value=v;opt.disabled=!available&&['score','recommended'].includes(v);order.append(opt);
   }
-  order.value=sort;order.onchange=()=>{sort=order.value;render()};toolbar.append(order);
-  const candidates=catalogue.filter(v=>v.category===category&&(!podcastSearch||category!=='podcasts'||[v.title,v.creator,v.year].join(' ').toLowerCase().includes(podcastSearch.toLowerCase()))).slice(0,category==='podcasts'?100:1000);
+  if(!available&&['score','recommended'].includes(sort))sort='picks';order.dataset.mediaControl='sort';order.value=sort;order.onchange=()=>{sort=order.value;resetPaging()};toolbar.append(order);if(focused)[...toolbar.querySelectorAll('[data-media-control]')].find(el=>el.dataset.mediaControl===focused)?.focus({preventScroll:true});
+  const terms=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const candidates=catalogue.filter(v=>(category==='all'||v.category===category)&&(!savedOnly||saved[v.id])&&(sourceFilter==='all'||(sourceFilter==='member'?v.source_kind==='member':v.source_kind!=='member'))&&terms.every(term=>[v.title,v.creator,v.year].join(' ').toLowerCase().includes(term)));
+  if(sort==='title')candidates.sort((a,b)=>a.title.localeCompare(b.title));
   if(sort==='newest')candidates.sort((a,b)=>Date.parse(b.created_at)-Date.parse(a.created_at));
   if(available&&['score','recommended'].includes(sort))candidates.sort((a,b)=>{
     const x=scores[a.id]||{},y=scores[b.id]||{};
     const value=t=>sort==='score'?(Number(t.ratings)>=5?Number(t.average_score)||0:0):Number(t.recommendations)||0;
     return value(y)-value(x)||a.title.localeCompare(b.title);
   });
-  const visible=candidates.slice(0,viewAll?100:10);
+  const visible=candidates.slice(0,limit);
+  count.textContent=catalogueState==='ready'?('Showing '+visible.length+' of '+candidates.length+' matching titles · '+catalogue.length+' public titles'+(savedOnly?' · Saved on this device':'')):'';
+  if(catalogueState==='ready'&&!candidates.length){const note=node('p',savedOnly?'No saved titles match these filters. Save a title using its + button.':'No titles match. Try another search or clear the filters.');list.append(note);}
+
   // An older catalogue item may be outside the first 10: show it first.
   if(target){const i=visible.findIndex(item=>item.id===target.id);if(i>=0)visible.splice(i,1);visible.unshift(target);}
   if(pendingShare&&catalogueState==='ready'&&!target){const note=node('p','Shared title is not in the currently available public catalogue.');note.setAttribute('role','status');list.append(note);}
@@ -132,10 +151,12 @@ function init(){
    const card=node('article');card.className='card dd-media-card';card.dataset.mediaId=item.id;
    const content=node('div');content.className='dd-media-content';card.append(content);
    const rail=node('div');rail.className='dd-media-actions dd-action-rail';rail.setAttribute('role','group');rail.setAttribute('aria-label','Title actions');
-   const name=item.url?node('a',item.title):node('strong',item.title);if(item.url){name.href=item.url;name.target='_blank';name.rel=item.source_kind==='member'?'noopener noreferrer nofollow ugc':'noopener noreferrer';name.style.cssText='display:block;font-weight:750;color:#e7c58a;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px'}content.append(name,node('p',item.year+' · '+item.creator));
+   const name=item.url?node('a',item.title):node('strong',item.title);if(item.url){name.href=item.url;name.target='_blank';name.rel=item.source_kind==='member'?'noopener noreferrer nofollow ugc':'noopener noreferrer';name.style.cssText='display:block;font-weight:750;color:#e7c58a;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px'}content.append(name,node('p',[item.year,item.creator].filter(Boolean).join(' · ')),node('p',item.source_kind==='member'?'Community addition · Not independently verified':'Editorial catalogue · Recommendation, not evidence'));
+   if(!item.url){const note=node('p','No source link listed for this title.');note.className='muted small';content.append(note);}
+   else{const note=node('p','External link · '+new URL(item.url).hostname);note.className='muted small';content.append(note);}
    const save=node('button',saved[item.id]?'✓':'＋');save.type='button';save.className='dd-media-save';
    save.setAttribute('aria-label',(saved[item.id]?'Remove ':'Add ')+item.title+(saved[item.id]?' from my list':' to my list'));save.title=saved[item.id]?'On my list · Remove':'Add to my list';save.setAttribute('aria-pressed',String(!!saved[item.id]));
-   save.onclick=()=>{if(saved[item.id])delete saved[item.id];else saved[item.id]=true;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render()};
+   save.onclick=()=>{if(saved[item.id])delete saved[item.id];else saved[item.id]=true;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render();const replacement=[...list.querySelectorAll('.dd-media-card')].find(card=>card.dataset.mediaId===item.id)?.querySelector('.dd-media-save');(replacement||savedButton).focus({preventScroll:true})};
    rail.append(save);
    const share=node('button','Share');share.type='button';share.className='dd-action-share';share.setAttribute('aria-label','Share '+item.title);share.title='Share';
    share.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.4 6.6-3.8 M8.7 13.6l6.6 3.8"/></svg>';
@@ -146,7 +167,7 @@ function init(){
    share.onclick=()=>{const url=window.DDPublicRecordLink?.('media',item.id)||discussionLink.href;window.DDSharePublicLink?.(item.title,url)};rail.append(board,share);window.DDMediaSubmissions?.attachReport?.(rail,item);card.append(rail);
    const comments=node('div');comments.className='dd-news-inline-comments';comments.dataset.newsComments='media:'+item.id;comments.dataset.commentsTitle=item.title;comments.dataset.commentsCollapsed='true';card.append(comments);
    const summary=node('p',available
-     ?((scores[item.id]?.ratings||0)+' ratings · '+(scores[item.id]?.ratings?Number(scores[item.id].average_score).toFixed(1)+'/10':'Not yet rated')+' · '+(scores[item.id]?.recommendations||0)+' recommendations')
+     ?((scores[item.id]?.ratings||0)+' ratings · '+(Number(scores[item.id]?.ratings)>=5&&scores[item.id]?.average_score!=null?Number(scores[item.id].average_score).toFixed(1)+'/10':scores[item.id]?.ratings?'Average shown after 5 ratings':'Not yet rated')+' · '+(scores[item.id]?.recommendations||0)+' recommendations')
      :'Community ratings coming soon · no votes displayed yet');
    summary.className='muted small';content.append(summary);
    const rating=node('select');rating.setAttribute('aria-label','Rate '+item.title);
@@ -163,13 +184,77 @@ function init(){
    rail.prepend(rate,recommend);card.append(ratings);list.append(card);
    if(target&&item.id===target.id){card.style.outline='2px solid #e4c58b';if(!sharedFocused){sharedFocused=true;requestAnimationFrame(()=>card.scrollIntoView({block:'center',behavior:'smooth'}));}}
   }
-  if(candidates.length>10){const more=node('button',viewAll?'Show Top Picks':'View all titles');more.type='button';more.className='outline';more.onclick=()=>{viewAll=!viewAll;render()};list.append(more)}
+  if(candidates.length>limit){const more=node('button','Show '+Math.min(20,candidates.length-limit)+' more titles');more.type='button';more.className='outline';more.onclick=()=>{limit+=20;render();list.querySelectorAll('.dd-media-card')[Math.max(0,limit-20)]?.scrollIntoView({block:'start'})};list.append(more)}
  }
- section.append(toolbar,list,msg);host.append(section);window.ddRenderWatchRead=render;render();loadVotes().then(render);void loadCatalogue();
- window.addEventListener('dd-media-catalogue-changed',event=>{if(event.detail?.category)category=event.detail.category;if(event.detail?.newest)sort='newest';void loadCatalogue();void loadVotes().then(render)});
+ section.append(search,filters,toolbar,count,list,msg);host.append(section);window.ddRenderWatchRead=render;render();loadVotes().then(render);void loadCatalogue();
+ window.addEventListener('dd-media-catalogue-changed',event=>{if(event.detail?.category){category=event.detail.category;query='';search.value='';savedOnly=false;sourceFilter='all';source.value='all';limit=10;}if(event.detail?.newest)sort='newest';void loadCatalogue();void loadVotes().then(render)});
  window.setInterval(()=>{const page=document.getElementById('watchRead');if(page&&!page.classList.contains('hidden')&&document.visibilityState==='visible')void loadCatalogue()},15000);
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void loadCatalogue()});
  const c=db();c?.auth.onAuthStateChange(()=>{mine={};scores={};available=false;render();setTimeout(()=>loadVotes().then(render),0)});
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+/* Read-only podcast discovery: source-linked public-directory entries, never voting or playback telemetry. */
+function initEpisodeDirectory(){
+ const host=document.getElementById('ddPodcastEpisodes');if(!host)return;
+ let rows=[],limit=12,state='loading',requested=false;
+ const params=new URLSearchParams(location.search);let wantedShow=(params.get('podcast_show')||'').slice(0,160);
+ const search=node('input');search.type='search';search.className='field';search.style.width='100%';search.placeholder='Search guest, title, show or year…';search.setAttribute('aria-label','Search podcast interviews');search.value=(params.get('podcast_q')||'').slice(0,160);
+ const show=node('select');show.className='field';show.style.maxWidth='100%';show.setAttribute('aria-label','Filter by podcast show');
+ const sort=node('select');sort.className='field';sort.setAttribute('aria-label','Sort podcast interviews');
+ for(const [v,l] of [['recent','Newest dated first'],['old','Oldest dated first'],['title','Title A–Z']]){const o=node('option',l);o.value=v;sort.append(o)}
+ sort.value=['recent','old','title'].includes(params.get('podcast_sort'))?params.get('podcast_sort'):'recent';
+ const clear=node('button','Clear filters');clear.type='button';clear.className='outline';
+ const filters=node('div');filters.style.cssText='display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0';filters.append(show,sort,clear);
+ const status=node('p');status.className='muted small';status.setAttribute('role','status');
+ const list=node('div');host.replaceChildren(search,filters,status,list);
+ function setShows(){show.replaceChildren();for(const [value,label] of [['','All shows'],...[...new Set(rows.map(r=>r.show))].sort().map(v=>[v,v])]){const o=node('option',label);o.value=value;show.append(o)}if([...show.options].some(o=>o.value===wantedShow))show.value=wantedShow;}
+ function render(){
+  list.replaceChildren();const terms=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const filtered=rows.filter(r=>(!show.value||r.show===show.value)&&terms.every(t=>[r.title,r.show,r.date,...r.people.map(p=>p.name)].join(' ').toLowerCase().includes(t)));
+  filtered.sort((a,b)=>sort.value==='title'?a.title.localeCompare(b.title):!a.date&&b.date?1:a.date&&!b.date?-1:sort.value==='old'?a.date.localeCompare(b.date):b.date.localeCompare(a.date));
+  status.textContent=state==='loading'?'Loading public episode listings…':state==='unavailable'?'Episode listings unavailable. Curated show links remain below.':('Showing '+Math.min(limit,filtered.length)+' of '+filtered.length+' matching episodes · '+rows.length+' source-linked listings'+(state==='partial'?' · Some listings could not load':''));
+  if(state==='unavailable'||state==='partial'){const retry=node('button','Retry episode listings');retry.type='button';retry.className='outline';retry.onclick=()=>void load();list.append(retry);}
+  if(!filtered.length&&state!=='loading'&&state!=='unavailable')list.append(node('p','No episodes match these filters. Try another search or clear filters.'));
+  for(const r of filtered.slice(0,limit)){
+   const card=node('article');card.className='card resource-card';const content=node('div');content.className='card-body';
+   const title=node('h3',r.title),meta=node('p',r.show+' · '+(r.date||'Date not listed'));meta.className='muted small';
+   const a=node('a',r.date?'Open episode listing ↗':'Open source listing ↗');a.href=r.url;a.target='_blank';a.rel='noopener noreferrer';
+   const people=node('p','Related public profiles: ');r.people.forEach((p,i)=>{if(i)people.append(document.createTextNode(' · '));const link=node('a',p.name);link.href='/who-is-who?person='+encodeURIComponent(p.id);people.append(link)});
+   const board=node('button','☆ Add source to Board');board.type='button';board.className='outline';board.onclick=()=>window.DDSavePublicLinkToBoard?.(r.title,r.url);
+   const actions=node('div');actions.className='source-links';actions.append(a,board);
+   content.append(title,meta,people,actions);card.append(content);list.append(card);
+  }
+  if(filtered.length>limit){const more=node('button','Show '+Math.min(12,filtered.length-limit)+' more episodes');more.type='button';more.className='outline';more.onclick=()=>{const previous=limit;limit+=12;render();list.querySelectorAll('article')[previous]?.scrollIntoView({block:'start'})};list.append(more)}
+ }
+ async function load(){
+  if(requested)return;requested=true;state='loading';render();
+  const files=['/data/public-people-directory.json','/data/public-people-directory-additions-m58.json'];
+  const results=await Promise.allSettled(files.map(async path=>{const r=await fetch(path,{cache:'no-store'});if(!r.ok)throw Error('Unavailable');const data=await r.json();if(!Array.isArray(data.people))throw Error('Invalid catalogue');return data}));
+  const byUrl=new Map();
+  for(const [i,result] of results.entries()){
+   if(result.status!=='fulfilled')continue;
+   const d=result.value;if(i===1&&!Array.isArray(d.enabledProfileIds))continue;
+   for(const p of d.people){if(i===1&&!d.enabledProfileIds.includes(p.id))continue;if(typeof p.id!=='string'||typeof p.name!=='string')continue;
+    for(const ep of Array.isArray(p.podcastEpisodes)?p.podcastEpisodes:[]){
+     const url=window.DDMediaSubmissions?.publicUrl(ep.url);if(!url||typeof ep.title!=='string'||typeof ep.show!=='string')continue;
+     const u=new URL(url);let key=url;
+     if(u.hostname==='podcasts.apple.com'&&u.searchParams.has('i'))key='apple:'+u.searchParams.get('i');
+     if(u.hostname==='www.youtube.com'&&u.searchParams.has('v'))key='youtube:'+u.searchParams.get('v');
+     if(!byUrl.has(key))byUrl.set(key,{url,title:ep.title,show:/^(?:the )?joe rogan experience$/i.test(ep.show)?'Joe Rogan Experience':ep.show,date:/^\d{4}(?:-\d{2}(?:-\d{2})?)?$/.test(ep.date||'')?ep.date:'',people:[]});
+     const entry=byUrl.get(key);if(!entry.people.some(x=>x.id===p.id))entry.people.push({id:p.id,name:p.name});
+    }
+   }
+  }
+  rows=[...byUrl.values()];state=results.every(r=>r.status==='fulfilled')?'ready':results.some(r=>r.status==='fulfilled')?'partial':'unavailable';requested=false;setShows();render();
+ }
+ function filter(){limit=12;wantedShow=show.value;const url=new URL(location.href);
+  for(const [key,value] of [['podcast_q',search.value.trim().slice(0,160)],['podcast_show',wantedShow],['podcast_sort',sort.value==='recent'?'':sort.value]]){if(value)url.searchParams.set(key,value);else url.searchParams.delete(key)}
+  history.replaceState(history.state,'',url);render()}
+ search.oninput=filter;show.onchange=filter;sort.onchange=filter;clear.onclick=()=>{search.value='';show.value='';sort.value='recent';filter();search.focus()};
+ setShows();render();
+ const podcastSection=document.getElementById('podcasts');
+ if(!podcastSection||!podcastSection.classList.contains('hidden'))void load();
+ else{const observer=new MutationObserver(()=>{if(!podcastSection.classList.contains('hidden')){observer.disconnect();void load()}});observer.observe(podcastSection,{attributes:true,attributeFilter:['class']});}
+}
+function start(){init();initEpisodeDirectory()}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();

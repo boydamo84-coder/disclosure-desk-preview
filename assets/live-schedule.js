@@ -130,10 +130,11 @@ function render(){
  head.append(el('h2','', '📅 Upcoming UAP hearings'));
  const msg=el('p','muted small',upcoming.length?'Officially scheduled events; times displayed in UK and US Eastern local time.':'No upcoming UAP hearing has been confirmed by an official source yet. The next countdown will appear here after a dated hearing is verified.');
  head.append(msg);
+ const jump=el('button','outline','Browse recorded hearings ↓');jump.type='button';jump.onclick=()=>{const target=document.getElementById('ddLiveEvents');target?.scrollIntoView({block:'start'});target?.querySelector('input[type="search"]')?.focus({preventScroll:true})};head.append(jump);
  const links=el('div','dd-live-sources');
  links.append(link('Official House committee calendar ↗','https://docs.house.gov/Committee/Calendar/ByWeek.aspx'),
               link('House Oversight hearings ↗','https://oversight.house.gov/hearing/'));
- head.append(links);container.append(head);
+ if(upcoming.length)head.append(links);else{const official=el('details');official.append(el('summary','Official hearing calendars'),links);head.append(official)}container.append(head);
  if(!upcoming.length)return;
  for(const event of upcoming){
   const card=el('article','dd-upcoming-card');

@@ -80,7 +80,7 @@ footer a{margin:0 7px}
 .hero-search{max-width:1120px;margin:0 auto 22px;padding:17px 20px;border:1px solid #415d70;border-radius:15px;background:#0f2637}
 .hero-search .tools{margin:7px 0 8px}
 .hero-search .tools label{font-weight:700;color:#e3d4ae}
-.hero-search .search-count{margin:3px 0}
+.hero-search .search-count{margin:3px 0}.hero .hero-search{margin:14px 0;padding:12px 14px}.hero-search #helpClear{cursor:pointer}.hero-search #helpResults{max-height:240px;overflow:auto;padding-left:20px;margin:8px 0}.hero-search #helpResults li{margin:7px 0} .hero-search #helpResults a{color:#f2d9a3}
 @media(max-width:790px){.hero-search{margin:0 12px 16px}}
 @media(max-width:790px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;display:flex;flex-wrap:wrap;gap:4px}.sidebar h2{width:100%;margin-bottom:4px}.sidebar a{padding:6px 9px;border:1px solid #354f63}.card{padding:18px}.hero{padding-top:28px}}
 @media(max-width:530px){.quickgrid{grid-template-columns:1fr}.top{gap:10px}.brand strong{letter-spacing:2px}.hero{padding-bottom:12px}.layout{padding:0 12px 26px;gap:15px}.card{padding:16px}.legend{gap:7px}}
@@ -118,17 +118,17 @@ footer a{margin:0 7px}
 </div></header>
 <div class="hero">
 <div class="kicker">Your field guide to the unexplained</div>
-<h1>How to research with UAPDisclosureDesk</h1>
+<h1>How to research with UAPDisclosureDesk</h1><div class="hero-search" aria-label="Find help"><div class="kicker">Find what you need</div>
+<div class="tools"><label for="helpSearch">Search the guide and FAQ</label><input type="search" id="helpSearch" placeholder="Search help topics and questions" autocomplete="off" aria-describedby="helpCount"><button type="button" class="actionlink" id="helpClear">Clear search</button></div>
+<p class="search-count" id="helpCount" role="status" aria-live="polite">All help topics and questions shown.</p>
+<p class="note" id="noMatches" hidden>No matching questions or topics. Try a broader word, such as "case", "privacy", "satellite" or "research".</p>
+<ul id="helpResults" hidden aria-label="Matching guide sections"></ul><noscript><p class="note">Searching requires JavaScript, but all guide sections and FAQs remain available to read below.</p></noscript>
+</div>
+
 <p class="lead">Start with a report, follow the original evidence, compare the historical record, build your own investigation and keep track of what is confirmed, uncertain or simply alleged. This guide explains the tools, the steps and the limits — without assuming every claim is true.</p>
 <p><strong>What is a UAP?</strong> UAP means Unidentified Anomalous Phenomena; UFO means Unidentified Flying Object. Both terms describe something not yet identified. <a href="#glossary">Read the research glossary.</a></p>
 <p class="updated">Guide updated 1 December 2026. Phone beta labels identify Android features under test. Eligible signed-in members can use Discussions and private Chat on the website.</p>
 <div class="legend"><span class="tag">Public site</span> Available visitor tools <span class="tag beta">Phone beta</span> Testing only <span class="tag limited">Conditional</span> Requires a login, permission or enabled feature</div>
-</div>
-<div class="hero-search" aria-label="Find help"><div class="kicker">Find what you need</div>
-<div class="tools"><label for="helpSearch">Search the guide and FAQ</label><input type="search" id="helpSearch" placeholder="Search help topics and questions" autocomplete="off" aria-describedby="helpCount"></div>
-<p class="search-count" id="helpCount" role="status" aria-live="polite">All help topics and questions shown.</p>
-<p class="note" id="noMatches" hidden>No matching questions or topics. Try a broader word, such as "case", "privacy", "satellite" or "research".</p>
-<noscript><p class="note">Searching requires JavaScript, but all guide sections and FAQs remain available to read below.</p></noscript>
 </div>
 <div class="layout" id="main">
 <aside class="sidebar" aria-label="Guide contents">
@@ -256,9 +256,9 @@ footer a{margin:0 7px}
 <section class="card guide-topic" id="videos" data-help-search>
 <span class="tag">Public site</span><h2>Videos, LIVE and Watch &amp; Read</h2>
 <h3>Videos</h3><p>Use the Videos tab to browse credited footage and video links. Switch between browsing and swipe mode when available. Check who first released the footage, whether its date is established and whether clips have been edited.</p>
-<h3>LIVE</h3><p>LIVE is for verified scheduled hearings and their associated official recordings or moderated chat where available. If nothing is scheduled, there may be no active countdown or conversation. Archived hearing chat, where published, is read-only and must not be mistaken for a live event.</p>
-<h3>Watch &amp; Read</h3><p>Explore documentaries, films, books and podcasts as leads for further research. Inclusion is not an endorsement of the views expressed by creators or authors. To recommend something, open <strong>Add a link</strong>, choose its type and enter a public link and title. A registered account is required. Valid additions appear immediately unless the same title or link is already listed. Use <strong>Report</strong> for inappropriate content: five reports from different registered members hide an item for owner review. An optional note is private; the title and link are public.</p>
-<div class="linkrow"><a class="actionlink" href="/?dd_tab=clips">Videos</a><a class="actionlink" href="/?dd_tab=livePage">LIVE</a><a class="actionlink" href="/?dd_tab=watchRead">Watch &amp; Read</a></div>
+<h3>LIVE</h3><p>Search recorded hearing titles or years and sort by date. Open the official source to read the original hearing material. LIVE is for verified scheduled hearings and their associated official recordings or moderated chat where available. If nothing is scheduled, there may be no active countdown or conversation. Archived hearing chat, where published, is read-only and must not be mistaken for a live event.</p>
+<h3>Watch &amp; Read</h3><p>Explore documentaries, films, books and podcasts as leads for further research. Inclusion is not an endorsement of the views expressed by creators or authors. Search all titles, filter by type or editorial/community source, and use My list to see titles saved on this device. Removed or hidden titles are not resurfaced in My list. To recommend something, open <strong>Add a link</strong>, choose its type and enter a public link and title. A registered account is required. Valid additions appear immediately unless the same title or link is already listed. Use <strong>Report</strong> for inappropriate content: five reports from different registered members hide an item for owner review. An optional note is private; the title and link are public.</p>
+<h3>Podcasts &amp; Interviews</h3><p>Search source-linked public profile episode listings by guest, show, title or date. Open the original publisher or listening platform, or save the source to a Board. Listing dates and interview claims should be checked against the original.</p><div class="linkrow"><a class="actionlink" href="/?dd_tab=podcasts">Podcasts &amp; Interviews</a><a class="actionlink" href="/?dd_tab=clips">Videos</a><a class="actionlink" href="/?dd_tab=livePage">LIVE</a><a class="actionlink" href="/?dd_tab=watchRead">Watch &amp; Read</a></div>
 </section>
 
 <section class="card guide-topic" id="studio" data-help-search>
@@ -395,20 +395,24 @@ const search=document.getElementById('helpSearch'),count=document.getElementById
 const searchable=[...document.querySelectorAll('[data-help-search]')];
 if(!search||!count||!empty)return;
 const normalize=s=>String(s||'').toLocaleLowerCase().normalize('NFKD');
-const update=()=>{
- const q=normalize(search.value.trim());
- let visible=0;
- for(const item of searchable){
-  const found=!q||normalize(item.textContent).includes(q);
-  item.hidden=!found;if(found)visible++;
+const links=document.getElementById('helpResults'),clear=document.getElementById('helpClear');
+function update(persist=true){
+ const q=normalize(search.value.trim()),terms=q.split(/\s+/).filter(Boolean);
+ let visible=0;links.replaceChildren();
+ for(const [i,item] of searchable.entries()){
+  const found=terms.every(term=>normalize(item.textContent).includes(term));
+  item.hidden=!found;if(!found)continue;visible++;
+  if(q){if(!item.id)item.id='guide-match-'+i;const heading=item.querySelector('h2,h3,summary,strong');const li=document.createElement('li'),a=document.createElement('a');a.textContent=(heading?.textContent||item.textContent).trim().slice(0,110);a.href='#'+item.id;a.onclick=()=>{if(item.tagName==='DETAILS')item.open=true};li.append(a);links.append(li);}
  }
- empty.hidden=visible!==0;
+ empty.hidden=visible!==0;links.hidden=!q||visible===0;
  count.textContent=q?(visible+' matching '+(visible===1?'topic or question':'topics and questions')+'.'):'All '+searchable.length+' help topics and questions shown.';
-};
-search.addEventListener('input',update);
-update();
+ if(persist){const url=new URL(location.href);if(q)url.searchParams.set('guide_q',search.value.trim().slice(0,160));else url.searchParams.delete('guide_q');history.replaceState(history.state,'',url);}
+}
+search.value=(new URLSearchParams(location.search).get('guide_q')||'').slice(0,160);
+search.addEventListener('input',()=>update());clear.onclick=()=>{search.value='';update();search.focus()};
+update(false);
 })();
 </script>
-<script defer src="/assets/page-help.js?v=20261127-help"></script>
+<script defer src="/assets/page-help.js?v=ux3"></script>
 </body>
 </html>

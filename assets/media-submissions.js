@@ -41,7 +41,11 @@ function mount(host){
  if(!host||host.querySelector('.dd-link-submission'))return;
  const details=node('details');details.className='dd-link-submission';details.append(node('summary','＋ Add a link'));
  details.append(node('p','Add a documentary, film, book or podcast. Valid links appear immediately unless the title or link is already listed. Five reports from different members hide an item for review. Your optional note stays private.'));
- const form=node('form');
+ const account=node('p','Checking account access…');account.className='muted small';account.setAttribute('aria-live','polite');
+ const signIn=node('a','Sign in or create an account');signIn.href='/?dd_tab=profilePage';signIn.hidden=true;
+ details.append(account,signIn);
+ const form=node('form');form.hidden=true;form.style.display='none';
+ function access(allowed,message,signInNeeded=false){form.hidden=!allowed;form.style.display=allowed?'':'none';account.textContent=message;signIn.hidden=!signInNeeded;}
  function field(label,el){const wrapper=node('label',label);wrapper.append(el);form.append(wrapper);return el}
  const category=field('What is it?',node('select'));category.className='field';
  for(const [value,label] of categories){const o=node('option',label);o.value=value;category.append(o)}
@@ -71,8 +75,15 @@ function mount(host){
   }catch(e){if(stamp===identity){adminList.replaceChildren();adminStatus.textContent=errorText(e)}}
  }
  refresh.onclick=()=>void loadQueue();admin.addEventListener('toggle',()=>{if(admin.open)void loadQueue()});
- async function syncOwner(){const c=db();if(!c)return;const stamp=identity;const auth=await c.auth.getUser();if(stamp!==identity)return;lastOwner=auth?.data?.user?.id||null;if(!lastOwner||auth.data.user.is_anonymous)return;const result=await c.rpc('dd_discussions_is_owner');if(stamp===identity)admin.hidden=!!result.error||result.data!==true;}
- db()?.auth.onAuthStateChange((event,session)=>{const next=session?.user?.id||null;if(event==='TOKEN_REFRESHED'||next===lastOwner)return;if(lastOwner&&next!==lastOwner)form.reset();lastOwner=next;identity++;status.textContent='';admin.hidden=true;admin.open=false;adminList.replaceChildren();if(dialog?.open)dialog.close();Promise.resolve().then(syncOwner)});
+ async function syncOwner(){
+  const c=db(),stamp=identity;if(!c){access(false,'Link submissions are temporarily unavailable. Browse the public catalogue when it is available.');return;}
+  try{const auth=await c.auth.getUser();if(stamp!==identity)return;lastOwner=auth?.data?.user?.id||null;
+   if(!lastOwner||auth.data.user.is_anonymous){access(false,'A registered account is needed to add public links.',true);return;}
+   access(true,'Your title and link will be public; your optional note is private.');
+   const result=await c.rpc('dd_discussions_is_owner');if(stamp===identity)admin.hidden=!!result.error||result.data!==true;
+  }catch{if(stamp===identity)access(false,'Account access could not be checked. Please sign in or try again.',true);}
+ }
+ db()?.auth.onAuthStateChange((event,session)=>{const next=session?.user?.id||null;if(event==='TOKEN_REFRESHED'||next===lastOwner)return;if(lastOwner&&next!==lastOwner)form.reset();lastOwner=next;identity++;status.textContent='';access(false,next?'Checking account access…':'A registered account is needed to add public links.',!next);admin.hidden=true;admin.open=false;adminList.replaceChildren();if(dialog?.open)dialog.close();Promise.resolve().then(syncOwner)});
  void syncOwner();
 }
 window.DDMediaSubmissions=Object.freeze({mount,publicUrl,attachReport});

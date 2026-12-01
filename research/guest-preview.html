@@ -65,6 +65,7 @@ body.library-only>main{grid-template-columns:1fr}body.library-only #editor-panel
  .demo-preview{margin:6px auto;padding:8px}
  .demo-preview h2{font-size:20px;margin-bottom:6px}
 }
+ .workflow-steps,.workflow-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.workflow-steps button{min-height:44px;flex:1 1 108px;color:#ebd1a0;background:#1b3143;border:1px solid #927d59;border-radius:8px;padding:10px;font:inherit;font-weight:700;cursor:pointer}.workflow-steps button[aria-pressed=true]{background:#e9ca8c;color:#10202b}.workflow-steps button:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}.workflow-stage{padding:14px;border:1px solid #445968;border-radius:10px;overflow-wrap:anywhere}.workflow-stage h3{margin-top:0}.workflow-stage li{margin:8px 0}.workflow-stage svg{display:block;width:100%;max-width:420px;height:auto;margin:12px auto}.workflow-actions a{min-height:44px}
 </style><style id="dd-guest-site-return-v1">
 a.dd-return-to-site{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid #927d59;border-radius:8px;background:#213747;color:#ebd1a0;text-decoration:none;font-size:12px;font-weight:700;white-space:nowrap}
 a.dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
@@ -72,7 +73,7 @@ a.dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
 <body class="editor-only"><header><div class="logo">W.NE<small>Research Edition</small></div>
 <nav class="preview-layout" aria-label="Preview layout"><button type="button" data-layout="editor-only" aria-pressed="true">Editor</button><button type="button" data-layout="library-only" aria-pressed="false">Research Library</button><button type="button" data-layout="both" aria-pressed="false">Side by side</button></nav>
 <div class="preview-auth"><a href="./index.html">Sign in</a><a href="/?dd_tab=profilePage">Create account</a></div></header>
-<div class="banner" role="status"><strong>Guest demo</strong> · Read-only fictional sample. Sign in to write and save your own research.</div>
+<div class="banner" role="status"><strong>Guest demo</strong> · Read-only fictional sample. Sign in to write and save your own research. <a href="#research-workflow">Try timeline &amp; Evidence DNA demo</a>.</div>
 <main>
 <section class="panel" id="editor-panel" aria-label="Example report">
 <div class="panel-title">Research document · Example investigation <span class="note">· Preview only</span></div>
@@ -84,6 +85,18 @@ a.dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
 <ul class="feature-list" aria-label="Available in signed-in W.NE"><li>Everyday writing &amp; formatting</li><li>Tables &amp; images</li><li>Sections &amp; citations</li><li>Writing checks</li><li>Undo &amp; redo</li><li>Word &amp; PDF export</li></ul>
 <a class="action" href="./index.html">Sign in to create your own document</a> <a class="action" href="/?dd_tab=profilePage">Create a Disclosure Desk account</a>
 <p class="sample-heading">Try the read-only sample sections below, or select Research Library to explore the other side of the workspace.</p></figure>
+<section class="demo-preview" id="research-workflow" aria-labelledby="workflow-title" style="scroll-margin-top:130px">
+<h2 id="workflow-title">Try the research workflow</h2><p class="note">Fictional example only · Read-only · No account or private data required.</p>
+<p>See how dated events and a source graph become a cited report. In the signed-in editor these are real tools; the controls here only switch the example.</p>
+<div class="workflow-steps" role="group" aria-label="Example workflow stages">
+<button type="button" data-workflow="0" aria-pressed="true">1 · Collect</button>
+<button type="button" data-workflow="1" aria-pressed="false">2 · Trace</button>
+<button type="button" data-workflow="2" aria-pressed="false">3 · Write</button>
+<button type="button" data-workflow="3" aria-pressed="false">4 · Export</button>
+</div>
+<div id="workflow-stage" aria-live="polite" class="workflow-stage"><h3>1. Collect a dated event</h3><p>Example incident log · March 2024 (month only)</p><p>An observer described an unidentified light. The fictional log records a report, not independent confirmation.</p><p><strong>In the real Archive:</strong> Research timeline → Add to my timeline → choose a private Board.</p></div>
+<div class="workflow-actions"><a class="action" href="/?dd_tab=archivePage">Open Archive</a><a class="action" href="/?dd_tab=boards">My Boards</a><a class="action" href="./index.html">Sign in to W.NE</a><a class="action" href="/guide#studio">Read the guide</a></div>
+</section>
 <div class="writer">
 <aside class="sidebar"><h2>Sections</h2><button type="button" data-section="0" aria-pressed="true">1. Overview</button><button type="button" data-section="1" aria-pressed="false">2. Evidence</button><button type="button" data-section="2" aria-pressed="false">3. Analysis</button></aside>
 <div class="paper-wrap"><article class="paper" aria-label="Read-only sample research document"><span class="demo-tag">DEMONSTRATION</span><h1>Sample Investigation Report</h1><div id="sample" aria-live="polite">
@@ -104,6 +117,16 @@ const samples=[
 '<h2>2. Evidence</h2><p>Reference A: an example document note. Reference B: an example observation entry.</p><p>In your own workspace, keep a record of where information came from and distinguish firsthand evidence from secondhand reporting.</p>',
 '<h2>3. Analysis</h2><p>Compare claims, identify gaps and separate verified details from possibilities.</p><p>The signed-in Research Edition includes the real research workspace and your own saved documents.</p>'
 ];
+const workflow=[
+ '<h3>1. Collect a dated event</h3><p>Example incident log · March 2024 (month only)</p><p>An observer described an unidentified light. The fictional log records a report, not independent confirmation.</p><p><strong>In the real Archive:</strong> Research timeline → Add to my timeline → choose a private Board.</p>',
+ '<h3>2. Trace the source relationship</h3><svg viewBox="0 0 300 100" role="img" aria-label="Fictional log linked to an example reported observation by a dashed contextual relationship"><rect x="5" y="22" width="110" height="55" rx="8" fill="#213d50" stroke="#eacb90"/><text fill="#fff" x="60" y="45" text-anchor="middle" font-size="12">Example log</text><text fill="#d8e5ed" x="60" y="62" text-anchor="middle" font-size="10">Fictional source</text><path d="M115 50 H185" stroke="#eacb90" stroke-dasharray="5 4" stroke-width="2"/><rect x="185" y="22" width="110" height="55" rx="8" fill="#213d50" stroke="#eacb90"/><text fill="#fff" x="240" y="45" text-anchor="middle" font-size="12">Observation</text><text fill="#d8e5ed" x="240" y="62" text-anchor="middle" font-size="10">Draft context</text></svg><p>Example log → reported observation (context only). Verified incident connections: none.</p><p><strong>In the real Archive:</strong> Evidence DNA → Evidence Relationship Graph → Save to Board; select the graph scope first.</p>',
+ '<h3>3. Bring the research into W.NE</h3><ol><li>Insert → Timeline: March 2024 — fictional observation. Month precision retained.</li><li>Insert → Evidence DNA: select a saved Board graph; include its graphic and readable source relationships.</li><li>Write your own analysis and distinguish the record from the claim.</li></ol><p>The signed-in workspace supports editable research timelines and up to three saved graph snapshots per insertion.</p>',
+ '<h3>4. Review and make an independent copy</h3><p>Check each date, source and relationship label. Save the report and verify a downloaded Word or PDF copy opens correctly.</p><p>The real editor has File → Download Word copy and backup/recovery tools. This guest example cannot save or export a report.</p>'
+];
+for(const button of document.querySelectorAll('[data-workflow]'))button.addEventListener('click',()=>{
+ document.getElementById('workflow-stage').innerHTML=workflow[Number(button.dataset.workflow)];
+ for(const other of document.querySelectorAll('[data-workflow]'))other.setAttribute('aria-pressed',String(other===button));
+});
 for(const button of document.querySelectorAll('[data-section]'))button.addEventListener('click',()=>{
  const idx=Number(button.dataset.section);document.getElementById('sample').innerHTML=samples[idx];
  for(const other of document.querySelectorAll('[data-section]'))other.setAttribute('aria-pressed',String(other===button));

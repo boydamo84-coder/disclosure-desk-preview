@@ -35,7 +35,16 @@ function init(){
  const host=h('section');host.id='ddLiveEvents';host.className='section';
  const title=h('h2','▶ Previous Congressional UAP hearings');host.append(title);
  const caption=h('p','Official recordings and archived discussions. Upcoming verified hearings and live chat appear above; comments are community opinion, not verified testimony.');caption.className='muted small';host.append(caption);
- const list=h('div');host.append(list);
+ const params=new URLSearchParams(location.search);const search=h('input');search.type='search';search.className='field';search.placeholder='Search hearing title or year…';search.setAttribute('aria-label','Search archived hearings');search.style.width='100%';search.value=(params.get('hearing_q')||'').slice(0,160);
+ const sort=h('select');sort.className='field';sort.setAttribute('aria-label','Sort archived hearings');
+ for(const [v,l] of [['new','Newest first'],['old','Oldest first']]){const o=h('option',l);o.value=v;sort.append(o)}
+ sort.value=params.get('hearing_sort')==='old'?'old':'new';
+ const reset=h('button','Clear filters');reset.type='button';reset.className='outline';
+ const controls=h('div');controls.style.cssText='display:flex;gap:8px;flex-wrap:wrap;margin:8px 0';controls.append(sort,reset);
+ const count=h('p');count.className='muted small';count.setAttribute('role','status');
+ const list=h('div');host.append(search,controls,count,list);
+ function applyFilters(){const url=new URL(location.href);for(const [k,v] of [['hearing_q',search.value.trim().slice(0,160)],['hearing_sort',sort.value==='old'?'old':'']]){if(v)url.searchParams.set(k,v);else url.searchParams.delete(k)}history.replaceState(history.state,'',url);render()}
+ search.oninput=applyFilters;sort.onchange=applyFilters;reset.onclick=()=>{search.value='';sort.value='new';applyFilters();search.focus()};
  const root=document.getElementById('ddLiveMount');
  if(!root)return;root.append(host);
  // Comments use the shared case-discussion backend, but render directly below
@@ -135,9 +144,13 @@ function init(){
  function render(){
   const active=document.getElementById('ddCaseDiscussionDialog');
   if(active&&list.contains(active))window.ddCloseInlineCaseDiscussion?.();
-  list.replaceChildren();
-  if(!events.length){const msg=h('p','No archived hearing recordings listed yet. We publish only verified sources.');msg.className='muted small';list.append(msg);return}
-  for(const [sectionTitle,filtered] of [['▶ Past Hearings · Official Recordings',events.filter(e=>e.status==='ended')]]){
+  activePlayback=null;list.replaceChildren();
+  const past=events.filter(e=>e.status==='ended');
+  const terms=search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matching=past.filter(e=>terms.every(t=>(e.title+' '+e.date).toLowerCase().includes(t))).sort((a,b)=>sort.value==='old'?String(a.date).localeCompare(String(b.date)):String(b.date).localeCompare(String(a.date)));
+  count.textContent=matching.length+' of '+past.length+' archived hearings';
+  if(!matching.length){const msg=h('p',past.length?'No hearings match. Try a title, year or clear filters.':'No archived hearing recordings listed yet. We publish only verified sources.');msg.className='muted small';list.append(msg);return}
+  for(const [sectionTitle,filtered] of [['▶ Past Hearings · Official Recordings',matching]]){
    if(!filtered.length)continue;
    const heading=h('h3',sectionTitle);heading.style.margin='18px 0 10px';list.append(heading);
    for(const event of filtered){
