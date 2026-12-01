@@ -135,7 +135,7 @@ function pageHtml(slug, info) {
 <h1>${escape(info.heading)}</h1><p class="intro">${description}</p>
 <p class="muted">${info.profile ? 'Public profile summary · Editorial review ongoing' : 'Source summary'} · 1 December 2026</p>
 ${info.sections.map(([heading, paragraph]) => '<section class="panel block"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
-<section id="primary-sources" class="panel block"><h2>${info.profile ? 'Sources and attribution' : 'Primary sources'}</h2>${links(info.sources)}</section>
+<section id="primary-sources" class="panel block"><h2>Sources and attribution</h2>${links(info.sources)}</section>
 <section class="block"><h2>Continue researching</h2>${links(info.related)}</section>
 </article></main><footer><div class="wrap"><a href="/investigations">Original Research</a> · <a href="/sources">Sources &amp; Archives</a> · <a href="/site-updates">Site Updates</a> · <a href="/privacy">Privacy</a></div></footer>
 </body></html>\n`;

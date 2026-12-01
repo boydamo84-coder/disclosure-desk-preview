@@ -1,0 +1,52 @@
+{
+  "id": "featured-vandenberg-2005",
+  "label": "Jeffrey Nuccetelli’s reported light observation (2005)",
+  "reviewedOn": "2026-12-01",
+  "summary": "Nuccetelli recounts his own observation of a light separately from other reported base incidents.",
+  "sources": [
+    {
+      "id": "nuccetelli-statement",
+      "section": "witness",
+      "basis": "retrospective-firsthand",
+      "title": "Jeffrey Nuccetelli written congressional statement",
+      "publisher": "U.S. House Oversight Committee",
+      "date": "2025-09-09",
+      "attribution": "Jeffrey Nuccetelli",
+      "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf",
+      "locator": "PDF p. 2, passage beginning his own encounter",
+      "context": "Nuccetelli says he and two friends observed a light that appeared to change position and altitude. The statement presents earlier base reports by other personnel separately. Those reports are not his direct observation."
+    },
+    {
+      "id": "nuccetelli-hearing",
+      "section": "official",
+      "basis": "official-record",
+      "title": "9 September 2025 House hearing record",
+      "publisher": "U.S. Government Publishing Office",
+      "date": "2025-09-09",
+      "attribution": "House Task Force",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+      "locator": "Statement of Jeffrey Nuccetelli and questioning",
+      "context": "The hearing records his testimony; the described underlying records and other witnesses’ accounts have not been independently inspected."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2005",
+      "text": "The statement places his personal observation after other base reports in its 2005 chronology; no precise date supplied.",
+      "sources": [
+        "nuccetelli-statement"
+      ]
+    },
+    {
+      "date": "2025-09-09",
+      "text": "Nuccetelli testifies and supplies written statement.",
+      "sources": [
+        "nuccetelli-statement",
+        "nuccetelli-hearing"
+      ]
+    }
+  ],
+  "questions": [
+    "Identify publicly attributable independent accounts and original records, while keeping each reported base incident separate."
+  ]
+}

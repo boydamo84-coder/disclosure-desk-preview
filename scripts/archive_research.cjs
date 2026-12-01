@@ -98,6 +98,7 @@ function validateSource(source, caseId, videos) {
   }
 }
 function build(root, extraPages = []) {
+  extraPages = [...extraPages,...Object.keys(require('./build_editorial_pages.cjs').extraPages(root))];
   const ledger = read(root, 'docs/archive-research/ledger.json');
   assert(ledger.version === 1, 'unsupported editorial ledger version');
   const records = archiveRecords(root, ledger);

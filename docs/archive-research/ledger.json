@@ -24,6 +24,13 @@
       "status": "inaccessible",
       "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_2/733667-02-001/733667-02-001.pdf",
       "note": "This candidate NARA URL did not resolve in review. The identified archival clipping is accessible through The Black Vault and attributed to Anchorage Daily News."
+    },
+    {
+      "caseId": "featured-rendlesham-1980",
+      "title": "Penniston and Burroughs early witness statement scans",
+      "status": "inaccessible",
+      "url": "https://www.ianridpath.com/ufo/rendlesham2c.html",
+      "note": "Direct reproduction could not be fetched in this review. No content or original date asserted; National Archives interview locator is available separately."
     }
   ],
   "profiles": {
@@ -32,11 +39,17 @@
       "william-brazel",
       "kenju-terauchi",
       "sam-rich",
-      "lonnie-zamora"
+      "lonnie-zamora",
+      "jim-penniston",
+      "alexandro-wiggins",
+      "jeffrey-nuccetelli",
+      "dylan-borland",
+      "joe-spielberger"
     ],
     "expanded": [
       "david-fravor",
-      "alex-dietrich"
+      "alex-dietrich",
+      "lonnie-zamora"
     ]
   }
 }

@@ -1,0 +1,59 @@
+{
+  "id": "featured-go-fast-2015",
+  "label": "Go Fast Navy infrared video (2015)",
+  "reviewedOn": "2026-12-01",
+  "summary": "The publicly released Navy clip and AARO analysis are distinct records.",
+  "sources": [
+    {
+      "id": "navy-release",
+      "section": "official",
+      "basis": "official-record",
+      "title": "DoD release of historical Navy videos",
+      "publisher": "U.S. Department of Defense",
+      "date": "2020-04-27",
+      "attribution": "Department of Defense",
+      "url": "https://www.defense.gov/News/Releases/release/article/2165713/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/",
+      "locator": "Release statement covering two January 2015 videos and one November 2004 video",
+      "context": "The release confirms Navy video provenance, not the object’s identity or performance."
+    },
+    {
+      "id": "aaro-analysis",
+      "section": "analysis",
+      "basis": "official-analysis",
+      "title": "Go Fast case resolution and methodology",
+      "publisher": "All-domain Anomaly Resolution Office",
+      "date": "2025-02-06",
+      "attribution": "AARO",
+      "url": "https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_GoFast_Case_Resolution_Card_Methodology_Final.pdf",
+      "locator": "PDF pp. 1–4: assessed altitude, wind-adjusted speeds, parallax and data limitations",
+      "context": "AARO estimates an altitude near 13,000 ft and speed relative to wind of about 5–92 mph, with high confidence against anomalous speed. Original file and metadata were unavailable; the exact aircraft heading is unknown and object identity remains undetermined."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2015-01",
+      "text": "Navy aircraft records the infrared clip off Florida; only month precision is supported here.",
+      "sources": [
+        "aaro-analysis"
+      ]
+    },
+    {
+      "date": "2020-04-27",
+      "text": "DoD officially releases historical Navy videos.",
+      "sources": [
+        "navy-release"
+      ]
+    },
+    {
+      "date": "2025-02-06",
+      "text": "AARO issues its analysis of the clip.",
+      "sources": [
+        "aaro-analysis"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate original recording metadata if released; independently test geometry, wind assumptions and range readout."
+  ],
+  "page": "/go-fast-2015"
+}

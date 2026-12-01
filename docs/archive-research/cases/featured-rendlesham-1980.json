@@ -38,8 +38,8 @@
       "date": "2011-08",
       "attribution": "The National Archives research guide",
       "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
-      "locator": "“The ‘Rendlesham Forest Incident’” section; references DEFE 24/1948/1, 24/1995/1 and 24/1983",
-      "context": "Use the file references to locate the memo, later interview transcripts and the MoD position statement. The guide distinguishes the earlier release of the memo file from publication of later files."
+      "locator": "Page 13; DEFE 24/1948/1, DEFE 24/1995/1 (Jim Penniston and Charles Halt interview transcripts), DEFE 24/1983",
+      "context": "The guide distinguishes the memo file from DEFE 24/1995/1, opened August 2010, which it identifies as containing interviews with Penniston and Halt. The individual interview transcripts still require inspection; a finding aid is not the testimony itself."
     },
     {
       "id": "forestry-lighthouse",
@@ -68,6 +68,13 @@
       "text": "Halt dates a memorandum to the British authorities.",
       "sources": [
         "halt-memo"
+      ]
+    },
+    {
+      "date": "2010-08",
+      "text": "The archive opens DEFE 24/1995/1, which the later research guide identifies as containing interviews with Penniston and Halt.",
+      "sources": [
+        "mod-file-guide"
       ]
     },
     {

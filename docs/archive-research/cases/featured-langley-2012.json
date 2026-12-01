@@ -1,0 +1,52 @@
+{
+  "id": "featured-langley-2012",
+  "label": "Dylan Borland’s reported Langley observation (2012)",
+  "reviewedOn": "2026-12-01",
+  "summary": "A former US Air Force imagery analyst describes a reported triangular object in his 2025 testimony.",
+  "sources": [
+    {
+      "id": "borland-statement",
+      "section": "witness",
+      "basis": "retrospective-firsthand",
+      "title": "Dylan Borland written congressional statement",
+      "publisher": "U.S. House Oversight Committee",
+      "date": "2025-09-09",
+      "attribution": "Dylan Borland",
+      "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf",
+      "locator": "PDF p. 1, paragraph describing summer 2012 observation",
+      "context": "Borland recounts seeing a triangular object while stationed at Langley. His separate allegations about classified programmes and reprisals are not evidence of this specific observation."
+    },
+    {
+      "id": "borland-hearing",
+      "section": "official",
+      "basis": "official-record",
+      "title": "9 September 2025 House hearing record",
+      "publisher": "U.S. Government Publishing Office",
+      "date": "2025-09-09",
+      "attribution": "House Task Force",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+      "locator": "Statement of Dylan Borland and questioning",
+      "context": "Public testimony is documented; no underlying original imagery or independent witness statements are established by this entry."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2012",
+      "text": "Borland places his reported observation in summer 2012; exact date not given.",
+      "sources": [
+        "borland-statement"
+      ]
+    },
+    {
+      "date": "2025-09-09",
+      "text": "Borland submits a written statement and testifies before Congress.",
+      "sources": [
+        "borland-statement",
+        "borland-hearing"
+      ]
+    }
+  ],
+  "questions": [
+    "Seek separately attributable contemporaneous records before assigning any performance measurement or identity."
+  ]
+}

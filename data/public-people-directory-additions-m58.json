@@ -4,7 +4,7 @@
   "edition": "2026-11-17-m60-six-profile-source-enrichment",
   "status": "source_linked_profiles_staged_not_deployed",
   "basePublicDirectoryCount": 50,
-  "additionalPeopleCount": 12,
+  "additionalPeopleCount": 17,
   "people": [
     {
       "id": "sean-kirkpatrick",
@@ -1963,7 +1963,8 @@
         "Lonnie Zamora was a police officer in Socorro, New Mexico. His duty account is preserved in the Project Blue Book file in the U.S. National Archives.",
         "He reported an unusual observation on 24 April 1964. The case folder includes his written account, which describes a loud sound and an object close to the ground.",
         "The U.S. Air Force Foreign Technology Division assessed possible explanations. Its May correspondence records the scope of its helicopter inquiry.",
-        "NICAP’s June 1964 bulletin summarises the account. Reading the original statement alongside such reporting helps distinguish what the witness reported from what investigators tested."
+        "NICAP’s June 1964 bulletin summarises the account. Reading the original statement alongside such reporting helps distinguish what the witness reported from what investigators tested.",
+        "The 28 April 1964 El Defensor Chieftain reported the observation and site marks. A later historical article reproduces part of the original page and excerpts; the complete issue remains to be examined."
       ],
       "milestones": [
         {
@@ -1971,6 +1972,12 @@
           "title": "Socorro observation reported",
           "detail": "The Blue Book file preserves the officer’s account.",
           "source": "https://catalog.archives.gov/id/302532129?objectPage=59"
+        },
+        {
+          "date": "28 April 1964",
+          "title": "Local newspaper reporting",
+          "detail": "The Chieftain publishes coverage; consult the reproduced front-page portion and excerpts, not an independent eyewitness account.",
+          "source": "https://socorro-history.org/HISTORY/PH_History/200808_socorro_ufo.pdf#page=2"
         },
         {
           "date": "28 May 1964",
@@ -1997,6 +2004,10 @@
         {
           "label": "NICAP Special Bulletin: summary of the Socorro report",
           "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55"
+        },
+        {
+          "label": "El Defensor Chieftain, 28 April 1964 (archival reproduction)",
+          "url": "https://socorro-history.org/HISTORY/PH_History/200808_socorro_ufo.pdf#page=2"
         }
       ],
       "articles": [
@@ -2017,6 +2028,12 @@
           "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55",
           "publisher": "National Investigations Committee on Aerial Phenomena",
           "date": "1964-06-08"
+        },
+        {
+          "label": "Evidence of UFO Landing Here Observed (partial reproduction)",
+          "url": "https://socorro-history.org/HISTORY/PH_History/200808_socorro_ufo.pdf#page=2",
+          "publisher": "El Defensor Chieftain / Socorro historical society site",
+          "date": "1964-04-28"
         }
       ],
       "media": [],
@@ -2074,9 +2091,610 @@
         "detail": "No portrait selected for this edition.",
         "finalRightsApproval": false
       }
+    },
+    {
+      "id": "jim-penniston",
+      "name": "Jim Penniston",
+      "category": [
+        "Historical witness"
+      ],
+      "role": "US Air Force witness identified in the Rendlesham archive guide",
+      "short": "The National Archives identifies Penniston as a key witness in its guide to Ministry of Defence files.",
+      "position": "The guide locates interview transcripts in DEFE 24/1995/1; it does not reproduce their testimony.",
+      "context": "The interview transcripts and contemporaneous statements need individual examination before comparing details.",
+      "biography": [
+        "The National Archives briefing identifies Jim Penniston in connection with the 1980 Rendlesham Forest reports at RAF Woodbridge/Bentwaters.",
+        "DEFE 24/1995/1, opened in August 2010, is listed as containing interview transcripts with Penniston and Charles Halt. The archive finding aid does not itself establish the events they describe.",
+        "Nick Pope’s public bibliography lists Penniston as a coauthor of a later book about the incident. That publication is a distinct retrospective source, not contemporary testimony.",
+        "The archive guide supplies a file-level locator for later interview transcripts; the individual transcripts and original statement copies still require inspection."
+      ],
+      "milestones": [
+        {
+          "date": "1980-12",
+          "title": "Reported Rendlesham event",
+          "detail": "The later archive guide concerns the 1980 reported incident.",
+          "source": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13"
+        },
+        {
+          "date": "2010-08",
+          "title": "Interview file opened",
+          "detail": "The guide identifies DEFE 24/1995/1.",
+          "source": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13"
+        },
+        {
+          "date": "2014",
+          "title": "Later book",
+          "detail": "Nick Pope’s archive identifies coauthorship.",
+          "source": "https://www.nickpope.net/archive"
+        }
+      ],
+      "sources": [
+        {
+          "label": "National Archives briefing, p. 13: DEFE 24/1995/1",
+          "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13"
+        },
+        {
+          "label": "Nick Pope public bibliography",
+          "url": "https://www.nickpope.net/archive"
+        }
+      ],
+      "articles": [
+        {
+          "label": "National Archives briefing, p. 13: DEFE 24/1995/1",
+          "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
+          "publisher": "The National Archives",
+          "date": "2011-08"
+        },
+        {
+          "label": "Nick Pope public bibliography",
+          "url": "https://www.nickpope.net/archive",
+          "publisher": "Nick Pope official archive",
+          "date": "2014"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "source-expansion-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public role and attributable statements; no event verification.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected.",
+        "finalRightsApproval": false
+      },
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "historical_public_work",
+        "title": "Documented source trail for Jim Penniston",
+        "period": "1980–2014",
+        "description": "The archive guide supplies a file-level locator for later interview transcripts; the individual transcripts and original statement copies still require inspection.",
+        "openQuestions": "Obtain and compare the individual interview transcripts with dated written witness statements and original local reporting, preserving their different dates and provenance.",
+        "sources": [
+          {
+            "title": "National Archives briefing, p. 13: DEFE 24/1995/1",
+            "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
+            "locator": "The National Archives research guide, PDF page 13, DEFE 24/1995/1",
+            "note": "The finding aid identifies Penniston and Halt as interview subjects; it does not provide the transcripts themselves.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Nick Pope public bibliography",
+            "url": "https://www.nickpope.net/archive",
+            "locator": "Bibliography entry for Encounter in Rendlesham Forest (2014)",
+            "note": "The bibliography establishes listed authorship, not independent confirmation of any report in the book.",
+            "sourceClass": "first_party",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "relatedCases": [
+        {
+          "label": "Rendlesham Forest: source dossier",
+          "url": "/rendlesham-forest-1980"
+        }
+      ]
+    },
+    {
+      "id": "alexandro-wiggins",
+      "name": "Alexandro Wiggins",
+      "category": [
+        "Hearing witness"
+      ],
+      "role": "US Navy senior chief at the time of 2025 testimony",
+      "short": "Described a reported encounter while aboard USS Jackson in 2023.",
+      "position": "His 2025 statement recounts direct visual observations and sensor displays, and calls for improved reporting.",
+      "context": "His testimony expressly represents his personal views, not the official position of the Navy. No original synchronized sensor logs inspected.",
+      "biography": [
+        "In written testimony dated 9 September 2025, Wiggins identified himself as a US Navy Senior Chief Petty Officer and operations specialist. He described duties involving sensor tracks and navigation safety.",
+        "He described an encounter on 15 February 2023 off Southern California, involving an observed light, other reported objects and shipboard displays. The public statement is retrospective rather than a release of original sensor data.",
+        "He discussed the encounter with WEAPONIZED in April 2025 and later appeared before the House task force. His public accounts are multiple publications of one witness’s account.",
+        "Wiggins describes his own observation and shipboard displays; the recordings cited by publishers and later testimony require separate provenance review."
+      ],
+      "milestones": [
+        {
+          "date": "2023-02-15",
+          "title": "Reported USS Jackson encounter",
+          "detail": "Date supplied in his written statement.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf"
+        },
+        {
+          "date": "2025-04-15",
+          "title": "Published interview",
+          "detail": "WEAPONIZED episode 73.",
+          "source": "https://www.weaponizedpodcast.com/episodes-3/episode-73"
+        },
+        {
+          "date": "2025-09-09",
+          "title": "Congressional testimony",
+          "detail": "Written statement and appearance.",
+          "source": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Written testimony, pp. 2–4",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf"
+        },
+        {
+          "label": "Original publisher interview",
+          "url": "https://www.weaponizedpodcast.com/episodes-3/episode-73"
+        },
+        {
+          "label": "Official hearing materials",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Written testimony, pp. 2–4",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf",
+          "publisher": "US House Oversight",
+          "date": "2025-09-09"
+        },
+        {
+          "label": "Original publisher interview",
+          "url": "https://www.weaponizedpodcast.com/episodes-3/episode-73",
+          "publisher": "WEAPONIZED",
+          "date": "2025-04-15"
+        },
+        {
+          "label": "Official hearing materials",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+          "publisher": "US House Oversight",
+          "date": "2025-09-09"
+        }
+      ],
+      "media": [
+        {
+          "label": "Official House hearing recording",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+          "type": "Testimony (not incident footage)",
+          "context": "Committee-hosted hearing, not original event footage."
+        }
+      ],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [
+        {
+          "title": "WEAPONIZED episode 73: Alex Wiggins interview",
+          "youtubeId": "YKFmK-NSnKI",
+          "type": "Interview (not independently authenticated incident footage)",
+          "publisher": "WEAPONIZED",
+          "date": "2025-04-15",
+          "context": "Same witness as the later House testimony; full publisher interview, not independent evidence of the reported object."
+        }
+      ],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "source-expansion-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public role and attributable statements; no event verification.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected.",
+        "finalRightsApproval": false
+      },
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Alexandro Wiggins",
+        "period": "2023–2025",
+        "description": "Wiggins describes his own observation and shipboard displays; the recordings cited by publishers and later testimony require separate provenance review.",
+        "openQuestions": "Seek the original full unprocessed footage, synchronized radar records, independent witness statements and sensor calibration before quantifying performance or linking to other incidents.",
+        "sources": [
+          {
+            "title": "Written testimony, pp. 2–4",
+            "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf",
+            "locator": "Written statement, PDF pp. 2–4, chronology and collection",
+            "note": "The witness’s written account explicitly does not represent an official Navy finding.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Original publisher interview",
+            "url": "https://www.weaponizedpodcast.com/episodes-3/episode-73",
+            "locator": "Episode 73, original interview, 15 April 2025",
+            "note": "The interview is another account from the same witness, not a second witness.",
+            "sourceClass": "publisher",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Official hearing materials",
+            "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+            "locator": "Witness list, written testimony and video for 9 September 2025",
+            "note": "The official hearing page documents participation and provides links to the original materials.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jeffrey-nuccetelli",
+      "name": "Jeffrey Nuccetelli",
+      "category": [
+        "Hearing witness"
+      ],
+      "role": "Former US Air Force military police officer, as described in 2025 testimony",
+      "short": "Testified about reported Vandenberg-area events and his own reported observation.",
+      "position": "His written testimony distinguishes an event he says he personally witnessed from other incidents he investigated or learned about.",
+      "context": "The individual reports, original records and independent witness accounts require separate inspection.",
+      "biography": [
+        "Nuccetelli identified himself as a former military police officer with sixteen years of Air Force service in written testimony submitted to the House task force.",
+        "He described a series of reported events between 2003 and 2005. His statement says he personally observed one event and was involved in investigating others, rather than witnessing all of them.",
+        "In his own account he described a light changing position and altitude. He asked Congress to improve independent research, transparency and protection for people making reports.",
+        "Nuccetelli recounts one personal observation and other reported incidents that he says he investigated. Review them as separate accounts."
+      ],
+      "milestones": [
+        {
+          "date": "2003",
+          "title": "Other reported base incidents",
+          "detail": "Nuccetelli relays reports from other people.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf"
+        },
+        {
+          "date": "2005",
+          "title": "Own reported observation",
+          "detail": "Chronology in statement; exact date not given.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf"
+        },
+        {
+          "date": "2025-09-09",
+          "title": "Congressional testimony",
+          "detail": "Original statement and hearing materials.",
+          "source": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Written testimony, pp. 1–3",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Written testimony, pp. 1–3",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf",
+          "publisher": "US House Oversight",
+          "date": "2025-09-09"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+          "publisher": "US Government Publishing Office",
+          "date": "2025-09-09"
+        }
+      ],
+      "media": [
+        {
+          "label": "Official House hearing recording",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+          "type": "Testimony (not incident footage)",
+          "context": "Committee-hosted hearing, not original event footage."
+        }
+      ],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "source-expansion-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public role and attributable statements; no event verification.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected.",
+        "finalRightsApproval": false
+      },
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Jeffrey Nuccetelli",
+        "period": "2003–2025",
+        "description": "Nuccetelli recounts one personal observation and other reported incidents that he says he investigated. Review them as separate accounts.",
+        "openQuestions": "Find public primary records and independently attributable accounts for each specific incident. Avoid combining the separate events or inferring that any one object explains them all.",
+        "sources": [
+          {
+            "title": "Written testimony, pp. 1–3",
+            "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf",
+            "locator": "Written statement, PDF pp. 1–3, own account on page 2",
+            "note": "The written narrative attributes some reports to other personnel, and explicitly describes only one event as personally observed.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Official hearing record",
+            "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+            "locator": "Hearing transcript, Statement of Jeffrey Nuccetelli",
+            "note": "The record establishes public testimony and questions; no independent corroboration follows from repeating the account.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dylan-borland",
+      "name": "Dylan Borland",
+      "category": [
+        "Hearing witness"
+      ],
+      "role": "Former US Air Force geospatial intelligence specialist, as described in 2025 testimony",
+      "short": "Testified about a reported 2012 observation and separate allegations concerning government programmes.",
+      "position": "His statement distinguishes a claimed observation at Langley from later claimed exposure to classified information.",
+      "context": "The underlying object, programme allegations and alleged retaliation are not independently established by his public testimony.",
+      "biography": [
+        "Borland identified himself in written testimony as a former US Air Force geospatial intelligence specialist who served on active duty from 2010 to 2013 and later worked as an analyst.",
+        "He recounted a reported triangular object at Langley Air Force Base in summer 2012. No exact encounter date or original independently inspectable sensor data is provided in that statement.",
+        "He also described contacting AARO and the intelligence community inspector general in 2023 and alleged reprisals. These claims remain attributed to him; the recorded testimony does not independently establish them.",
+        "Borland’s written account describes a personal observation and separate allegations about classified work and reprisals. Their evidentiary scopes differ."
+      ],
+      "milestones": [
+        {
+          "date": "2012",
+          "title": "Reported Langley observation",
+          "detail": "Summer 2012, according to his statement.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf"
+        },
+        {
+          "date": "2023-08",
+          "title": "Reported inspector general contact",
+          "detail": "Attributed to Borland’s own statement.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf"
+        },
+        {
+          "date": "2025-09-09",
+          "title": "Congressional testimony",
+          "detail": "Original statement and hearing materials.",
+          "source": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Written testimony, pp. 1–2",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Written testimony, pp. 1–2",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf",
+          "publisher": "US House Oversight",
+          "date": "2025-09-09"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+          "publisher": "US Government Publishing Office",
+          "date": "2025-09-09"
+        }
+      ],
+      "media": [
+        {
+          "label": "Official House hearing recording",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+          "type": "Testimony (not incident footage)",
+          "context": "Committee-hosted hearing, not original event footage."
+        }
+      ],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "source-expansion-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public role and attributable statements; no event verification.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected.",
+        "finalRightsApproval": false
+      },
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Dylan Borland",
+        "period": "2012–2025",
+        "description": "Borland’s written account describes a personal observation and separate allegations about classified work and reprisals. Their evidentiary scopes differ.",
+        "openQuestions": "Locate independent evidence of the reported 2012 event and separately assess programme or retaliation allegations against publicly inspectable documentary evidence.",
+        "sources": [
+          {
+            "title": "Written testimony, pp. 1–2",
+            "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf",
+            "locator": "Written statement, PDF pp. 1–2; observation on p. 1",
+            "note": "The document records the witness’s own reported observation, and distinct allegations about his professional experiences.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Official hearing record",
+            "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+            "locator": "Hearing transcript, Statement of Dylan Borland",
+            "note": "The congressional record establishes testimony and questioning, not an independent finding on those allegations.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      }
+    },
+    {
+      "id": "joe-spielberger",
+      "name": "Joe Spielberger",
+      "category": [
+        "Hearing witness"
+      ],
+      "role": "Project On Government Oversight senior policy counsel at September 2025 hearing",
+      "short": "Appeared as a policy witness on UAP transparency and whistleblower protection.",
+      "position": "Submitted policy testimony to the House task force on whistleblower protections and oversight.",
+      "context": "His documented role is policy and accountability testimony, not an eyewitness case account.",
+      "biography": [
+        "The House task force roster identifies Joe Spielberger as a senior policy counsel at the Project On Government Oversight and as the minority witness for the September 2025 hearing.",
+        "His written testimony addresses transparency and whistleblower protection in the context of legislative oversight. This is policy evidence rather than testimony describing an observed object.",
+        "Researchers can use his statement alongside the other witnesses’ statements to distinguish policy proposals and reporting mechanisms from claims about particular incidents.",
+        "The hearing roster and written testimony establish Spielberger’s policy role on transparency and whistleblower protection, not an observation of a reported object."
+      ],
+      "milestones": [
+        {
+          "date": "2025-09-09",
+          "title": "Written policy testimony",
+          "detail": "Prepared statement supplied to the task force.",
+          "source": "https://oversight.house.gov/wp-content/uploads/2025/09/Spielberger-Written-Testimony.pdf"
+        },
+        {
+          "date": "2025-09-09",
+          "title": "Hearing appearance",
+          "detail": "House committee roster and hearing recording.",
+          "source": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/"
+        },
+        {
+          "date": "9 September 2025",
+          "title": "Printed hearing record",
+          "detail": "Oral testimony and questioning are preserved in the published record of the hearing.",
+          "source": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Written policy testimony",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Spielberger-Written-Testimony.pdf"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Written policy testimony",
+          "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Spielberger-Written-Testimony.pdf",
+          "publisher": "US House Oversight",
+          "date": "2025-09-09"
+        },
+        {
+          "label": "Official hearing record",
+          "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+          "publisher": "US Government Publishing Office",
+          "date": "2025-09-09"
+        }
+      ],
+      "media": [
+        {
+          "label": "Official House hearing recording",
+          "url": "https://oversight.house.gov/hearing/restoring-public-trust-through-uap-transparency-and-whistleblower-protection/",
+          "type": "Testimony (not incident footage)",
+          "context": "Committee-hosted hearing, not original event footage."
+        }
+      ],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "source-expansion-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public role and attributable statements; no event verification.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected.",
+        "finalRightsApproval": false
+      },
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "public_official_statements",
+        "title": "Documented source trail for Joe Spielberger",
+        "period": "9 September 2025",
+        "description": "The hearing roster and written testimony establish Spielberger’s policy role on transparency and whistleblower protection, not an observation of a reported object.",
+        "openQuestions": "Compare the proposed policy mechanisms with relevant legislative text and actual agency procedures; do not treat policy testimony as verification of any particular UAP event.",
+        "sources": [
+          {
+            "title": "Written policy testimony",
+            "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Spielberger-Written-Testimony.pdf",
+            "locator": "Prepared written policy statement, 9 September 2025",
+            "note": "This is policy testimony from the Project On Government Oversight senior policy counsel, not an eyewitness report.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Official hearing record",
+            "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+            "locator": "Hearing transcript and questioning, 9 September 2025",
+            "note": "The printed record establishes his participation and allows his statements and questions to be cited accurately.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      }
     }
   ],
-  "editorialCaution": "Six public-source profiles are staged without publishing scores, unverifiable social IDs, images, unsupported case links or claims of intentional dishonesty.",
+  "editorialCaution": "Public-source profiles are enabled only with explicit reviewed source trails, without publishing scores, unverifiable social IDs, unlicensed images, unsupported case links or allegations as fact.",
   "enabledProfileIds": [
     "sean-kirkpatrick",
     "robert-bigelow",
@@ -2089,6 +2707,11 @@
     "william-brazel",
     "kenju-terauchi",
     "sam-rich",
-    "lonnie-zamora"
+    "lonnie-zamora",
+    "jim-penniston",
+    "alexandro-wiggins",
+    "jeffrey-nuccetelli",
+    "dylan-borland",
+    "joe-spielberger"
   ]
 }

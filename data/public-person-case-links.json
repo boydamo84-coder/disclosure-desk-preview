@@ -192,6 +192,63 @@
       },
       "reviewStatus": "editorial-draft",
       "eventVerified": false
+    },
+    {
+      "id": "alexandro-wiggins-case-testimony-2025",
+      "personId": "alexandro-wiggins",
+      "personName": "Alexandro Wiggins",
+      "caseId": "featured-uss-jackson-2023",
+      "caseLabel": "USS Jackson reported encounter (2023)",
+      "role": "retrospective-claim",
+      "roleLabel": "Retrospective personal account in congressional testimony",
+      "statement": "Described a reported encounter while aboard USS Jackson in 2023.",
+      "context": "His testimony expressly represents his personal views, not the official position of the Navy. No original synchronized sensor logs inspected.",
+      "source": {
+        "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf",
+        "locator": "PDF pp. 2–4; personal account and sensor descriptions",
+        "publisher": "US House Oversight Committee",
+        "date": "2025-09-09"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "jeffrey-nuccetelli-case-testimony-2025",
+      "personId": "jeffrey-nuccetelli",
+      "personName": "Jeffrey Nuccetelli",
+      "caseId": "featured-vandenberg-2005",
+      "caseLabel": "Jeffrey Nuccetelli’s reported light observation (2005)",
+      "role": "retrospective-claim",
+      "roleLabel": "Retrospective personal account in congressional testimony",
+      "statement": "Testified about reported Vandenberg-area events and his own reported observation.",
+      "context": "The individual reports, original records and independent witness accounts require separate inspection.",
+      "source": {
+        "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf",
+        "locator": "PDF p. 2; personal observation",
+        "publisher": "US House Oversight Committee",
+        "date": "2025-09-09"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "dylan-borland-case-testimony-2025",
+      "personId": "dylan-borland",
+      "personName": "Dylan Borland",
+      "caseId": "featured-langley-2012",
+      "caseLabel": "Dylan Borland’s reported Langley observation (2012)",
+      "role": "retrospective-claim",
+      "roleLabel": "Retrospective personal account in congressional testimony",
+      "statement": "Testified about a reported 2012 observation and separate allegations concerning government programmes.",
+      "context": "The underlying object, programme allegations and alleged retaliation are not independently established by his public testimony.",
+      "source": {
+        "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf",
+        "locator": "PDF p. 1; summer 2012 observation",
+        "publisher": "US House Oversight Committee",
+        "date": "2025-09-09"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
     }
   ]
 }

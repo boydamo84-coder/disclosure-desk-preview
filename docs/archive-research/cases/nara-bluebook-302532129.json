@@ -51,6 +51,20 @@
       "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55",
       "locator": "PDF p. 55, 8 June 1964 bulletin, entry for 24 April, Socorro, N.M.",
       "context": "This contemporary organisation newsletter summarises Zamora’s reported observation. It repeats the witness account and should not be counted as a second observer."
+    },
+    {
+      "id": "chieftain-1964",
+      "section": "press",
+      "basis": "contemporary-reporting",
+      "title": "Evidence of UFO Landing Here Observed",
+      "publisher": "El Defensor Chieftain (Socorro, New Mexico)",
+      "date": "1964-04-28",
+      "attribution": "Local newspaper staff; reproduced by historian Paul Harden",
+      "url": "https://socorro-history.org/HISTORY/PH_History/200808_socorro_ufo.pdf#page=2",
+      "locator": "Vol. 98, no. 34; partial front-page reproduction and article excerpts on pp. 2–3 of the 2008 historical retrospective",
+      "context": "The local newspaper interviewed Zamora and others and reported marks at the site. The reproduced story also relays an unnamed traveller’s account through an intermediary; it is not an independently identified second eyewitness. The complete original issue has not been inspected.",
+      "host": "Socorro historical society site; 2008 retrospective reproducing newspaper material",
+      "access": "archive-excerpt"
     }
   ],
   "timeline": [
@@ -60,6 +74,13 @@
       "sources": [
         "zamora-blue-book",
         "nicap-bulletin"
+      ]
+    },
+    {
+      "date": "1964-04-28",
+      "text": "The local El Defensor Chieftain publishes its report, preserving Zamora’s account and reports of marks at the site.",
+      "sources": [
+        "chieftain-1964"
       ]
     },
     {
@@ -78,7 +99,9 @@
     }
   ],
   "questions": [
-    "Locate a readable contemporaneous Socorro or Albuquerque newspaper issue and verify the byline, original date, and whether the report is wire copy.",
+    "Locate the full original 28 April 1964 issue and check its byline, continuation and photographs against the historical reproduction.",
     "Review the witness statement, site photographs and laboratory records individually before associating any physical trace with the object described."
-  ]
+  ],
+  "page": "/socorro-1964",
+  "pageLabel": "Socorro source guide"
 }

@@ -285,5 +285,61 @@
     "category": "Project Blue Book",
     "url": "https://www.archives.gov/research/catalog/catalog-bulk-downloads/uap-bulk-download",
     "description": "Catalogue and download options for extensive archival UFO/UAP record collections. Large datasets may require substantial storage."
+  },
+  {
+    "id": "featured-go-fast-2015",
+    "title": "Go Fast Navy infrared video (2015)",
+    "year": 2015,
+    "source": "U.S. DoD / AARO",
+    "url": "https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_GoFast_Case_Resolution_Card_Methodology_Final.pdf",
+    "description": "The publicly released Navy clip and AARO analysis are distinct records.",
+    "eventDate": "2015-01",
+    "city": "Atlantic off Florida",
+    "evidenceStatus": "AARO assesses non-anomalous performance; exact object identity not established.",
+    "kind": "Documented historical case",
+    "category": "Historical investigations",
+    "dateType": "Reported period"
+  },
+  {
+    "id": "featured-uss-jackson-2023",
+    "title": "USS Jackson reported encounter (2023)",
+    "year": 2023,
+    "source": "U.S. House Oversight / Alexandro Wiggins",
+    "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf",
+    "description": "Alexandro Wiggins describes a visual and sensor encounter in his 2025 written testimony.",
+    "eventDate": "2023-02-15",
+    "city": "Southern California coast",
+    "evidenceStatus": "Retrospective first-person testimony and publisher-supplied clip; underlying sensor logs not verified.",
+    "kind": "Documented historical case",
+    "category": "Historical investigations",
+    "dateType": "Reported event date"
+  },
+  {
+    "id": "featured-langley-2012",
+    "title": "Dylan Borland’s reported Langley observation (2012)",
+    "year": 2012,
+    "source": "U.S. House Oversight / Dylan Borland",
+    "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Borland-Written-Testimony.pdf",
+    "description": "A former US Air Force imagery analyst describes a reported triangular object in his 2025 testimony.",
+    "eventDate": "2012",
+    "city": "Langley Air Force Base, Virginia",
+    "evidenceStatus": "Retrospective witness account only; underlying observations not independently verified.",
+    "kind": "Documented historical case",
+    "category": "Historical investigations",
+    "dateType": "Reported period"
+  },
+  {
+    "id": "featured-vandenberg-2005",
+    "title": "Jeffrey Nuccetelli’s reported light observation (2005)",
+    "year": 2005,
+    "source": "U.S. House Oversight / Jeffrey Nuccetelli",
+    "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Nuccetelli-Written-Testimony.pdf",
+    "description": "Nuccetelli recounts his own observation of a light separately from other reported base incidents.",
+    "eventDate": "2005",
+    "city": "Vandenberg area, California",
+    "evidenceStatus": "Retrospective witness testimony; no original sensor records inspected.",
+    "kind": "Documented historical case",
+    "category": "Historical investigations",
+    "dateType": "Reported period"
   }
 ]

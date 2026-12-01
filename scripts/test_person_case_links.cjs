@@ -12,7 +12,7 @@ const peopleById=new Map([...people.people,...extras.people.filter(p=>extras.ena
 const claims=JSON.parse(fs.readFileSync('data/evidence-dna-claim-drafts.json','utf8'));
 const valid=roles.parse(raw,{personIds:[...peopleById.keys()],caseIds:research.registry.map(r=>r.id)});
 assert.equal(valid.valid,true,'Curated public ledger requires known people and case IDs');
-assert.equal(valid.links.length,10,'Original roles plus six newly source-attributed links');
+assert.equal(valid.links.length,13,'Previously published roles plus three attributed 2025 witness links');
 assert.equal(roles.byCase(valid,'featured-rendlesham-1980').length,3);
 assert.equal(roles.byCase(valid,'featured-nimitz-2004').length,3);
 assert.equal(roles.byCase(valid,'featured-roswell-1947')[0].personId,'william-brazel');
@@ -34,16 +34,16 @@ for(const link of valid.links){
 }
 const graph=dna.buildRelationshipGraph(claims.cases,'all',valid.links);
 assert.equal(graph.valid,true);
-assert.equal(graph.caseCount,5,'Only source-attributed case relationships populate the graph');
-assert.equal(graph.personCount,10);
+assert.equal(graph.caseCount,8,'Only source-attributed case relationships populate the graph');
+assert.equal(graph.personCount,13);
 assert.equal(graph.claimCount,4,'No new unsupported historical claims');
-assert.equal(graph.documentCount,12,'Citations are deduplicated by original URL');
-assert.equal(graph.edges.length,29);
-assert.equal(graph.nodes.length,31);
+assert.equal(graph.documentCount,15,'Citations are deduplicated by original URL');
+assert.equal(graph.edges.length,35);
+assert.equal(graph.nodes.length,40);
 assert.equal(graph.verifiedCaseToCaseEdges,0,'No two incidents connected just because a person is listed');
 assert.equal(graph.independentWitnessCount,null);
-assert.equal(graph.edges.filter(e=>e.relation==='attributed-public-involvement').length,10);
-assert.equal(graph.edges.filter(e=>e.relation==='attribution-source-page').length,10);
+assert.equal(graph.edges.filter(e=>e.relation==='attributed-public-involvement').length,13);
+assert.equal(graph.edges.filter(e=>e.relation==='attribution-source-page').length,13);
 for(const e of graph.edges.filter(e=>e.relation.startsWith('attributed')||e.relation==='attribution-source-page')){
  assert.equal(e.reviewStatus,'editorial-draft');
  assert(e.evidence.url.startsWith('https://')&&e.evidence.locator);
@@ -78,4 +78,4 @@ for(const x of ["assets/person-case-links.js","data/public-person-case-links.jso
 assert(home.includes('ddLoadPersonCaseLinks()')&&home.includes('dd-case-people')&&
  home.includes('ddPersonCaseLedger.links')&&home.includes('ddPendingArchiveCase'));
 assert(directory.includes('person-case-links.js')&&app.includes('dd-person-case-link'));
-console.log('PASS R2 M8: 10 cited attributable roles across five cases and 12 graph source pages, no fabricated event or witness conclusions');
+console.log('PASS R2 M8: 13 cited attributable roles across eight cases and 15 graph source pages, no fabricated event or witness conclusions');

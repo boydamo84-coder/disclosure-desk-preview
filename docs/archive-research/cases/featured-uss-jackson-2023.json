@@ -1,0 +1,91 @@
+{
+  "id": "featured-uss-jackson-2023",
+  "label": "USS Jackson reported encounter (2023)",
+  "reviewedOn": "2026-12-01",
+  "summary": "Alexandro Wiggins describes a visual and sensor encounter in his 2025 written testimony.",
+  "sources": [
+    {
+      "id": "wiggins-statement",
+      "section": "witness",
+      "basis": "retrospective-firsthand",
+      "title": "Alexandro Wiggins written congressional statement",
+      "publisher": "U.S. House Oversight Committee",
+      "date": "2025-09-09",
+      "attribution": "Alexandro C. Wiggins",
+      "url": "https://oversight.house.gov/wp-content/uploads/2025/09/Wiggins-Written-Statement.pdf",
+      "locator": "PDF pp. 2–4, incident chronology and sensor collection",
+      "context": "Wiggins describes a rising light, four reported objects and apparent coordinated departure. He also describes sensor displays and a crew recording. He expressly speaks in a personal capacity, not on behalf of the Navy. Raw synchronized sensor records are not supplied."
+    },
+    {
+      "id": "weaponized-footage",
+      "section": "media",
+      "basis": "retrospective-reporting",
+      "title": "The USS Jackson Tic Tac UAP: publisher-released clip and metadata",
+      "publisher": "WEAPONIZED",
+      "date": "2025-04-08",
+      "attribution": "Jeremy Corbell and George Knapp",
+      "url": "https://www.weaponizedpodcast.com/news-1/uss-jackson-tic-tac-uap",
+      "locator": "Publisher post, footage and stills; date and sensor labels",
+      "context": "Publisher reports a handheld recording of the ship’s display and notes stabilization and sharpening. This is not an authenticated full original sensor file and does not independently establish the witness’s interpretation."
+    },
+    {
+      "id": "wiggins-interview",
+      "section": "media",
+      "basis": "retrospective-firsthand",
+      "title": "WEAPONIZED episode 73: Alex Wiggins interview",
+      "publisher": "WEAPONIZED",
+      "date": "2025-04-15",
+      "attribution": "Jeremy Corbell and George Knapp interview Alex Wiggins",
+      "url": "https://www.weaponizedpodcast.com/episodes-3/episode-73",
+      "locator": "Publisher episode 73 and linked video interview",
+      "context": "Same witness as the later House statement; do not count the interview as independent corroboration. Link to publisher only."
+    },
+    {
+      "id": "house-hearing",
+      "section": "official",
+      "basis": "official-record",
+      "title": "9 September 2025 House hearing record",
+      "publisher": "U.S. Government Publishing Office",
+      "date": "2025-09-09",
+      "attribution": "House Task Force on the Declassification of Federal Secrets",
+      "url": "https://www.govinfo.gov/content/pkg/CHRG-119hhrg61718/html/CHRG-119hhrg61718.htm",
+      "locator": "Statement of Alexandro Wiggins and subsequent questions",
+      "context": "The record establishes public testimony; it does not authenticate the underlying recorded objects."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2023-02-15",
+      "text": "Wiggins reports this as the date of the shipboard encounter.",
+      "sources": [
+        "wiggins-statement"
+      ]
+    },
+    {
+      "date": "2025-04-08",
+      "text": "WEAPONIZED publishes its footage account.",
+      "sources": [
+        "weaponized-footage"
+      ]
+    },
+    {
+      "date": "2025-04-15",
+      "text": "Wiggins is interviewed by the publishers.",
+      "sources": [
+        "wiggins-interview"
+      ]
+    },
+    {
+      "date": "2025-09-09",
+      "text": "Wiggins submits testimony to Congress.",
+      "sources": [
+        "wiggins-statement",
+        "house-hearing"
+      ]
+    }
+  ],
+  "questions": [
+    "Seek original unprocessed video, sensor calibration and time-aligned radar records if released. The 2004 Nimitz event is a separate report."
+  ],
+  "page": "/uss-jackson-2023"
+}
