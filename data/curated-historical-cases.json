@@ -161,6 +161,34 @@
     ]
   },
   {
+    "id": "featured-jal-1628",
+    "title": "Japan Airlines Flight 1628 (1986)",
+    "year": 1986,
+    "source": "FAA, Alaskan Region · U.S. National Archives",
+    "url": "https://www.archives.gov/research/topics/uaps/rg-collections",
+    "description": "Crew of a Japan Airlines cargo flight reported lights over Alaska. The FAA collected interviews and air traffic records.",
+    "eventDate": "1986-11-17",
+    "city": "Alaska, United States",
+    "evidenceStatus": "FAA interviews and aviation records exist; the cause of the visual reports remains unestablished.",
+    "kind": "Featured investigation",
+    "category": "Historical investigations",
+    "dateType": "Reported event date"
+  },
+  {
+    "id": "featured-trans-en-provence-1981",
+    "title": "Trans-en-Provence (1981)",
+    "year": 1981,
+    "source": "CNES / GEIPAN",
+    "url": "https://www.cnes-geipan.fr/fr/node/48917",
+    "description": "The French dossier includes a gendarmerie statement and technical analyses of ground and plant samples.",
+    "eventDate": "1981-01-08",
+    "city": "Trans-en-Provence, Var, France",
+    "evidenceStatus": "Classified D by GEIPAN; causal connection between physical traces and the reported observation remains unresolved.",
+    "kind": "Featured investigation",
+    "category": "Historical investigations",
+    "dateType": "Reported event date"
+  },
+  {
     "id": "uk-mod-research-guide",
     "title": "UK Ministry of Defence UFO records: research guide",
     "year": 1950,

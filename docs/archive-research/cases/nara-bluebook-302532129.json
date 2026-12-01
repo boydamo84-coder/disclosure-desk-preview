@@ -1,0 +1,84 @@
+{
+  "id": "nara-bluebook-302532129",
+  "label": "Socorro / Lonnie Zamora (1964)",
+  "reviewedOn": "2026-12-01",
+  "summary": "Project Blue Book preserved the police officer’s statement, investigators’ records and material on candidate explanations. The classification left the observation unidentified.",
+  "sources": [
+    {
+      "id": "zamora-blue-book",
+      "section": "witness",
+      "basis": "contemporary-firsthand",
+      "title": "Lonnie Zamora’s statement in the Socorro case file",
+      "publisher": "U.S. Air Force Project Blue Book · held by U.S. National Archives",
+      "date": null,
+      "attribution": "Lonnie Zamora, Socorro police officer",
+      "url": "https://catalog.archives.gov/id/302532129?objectPage=59",
+      "locator": "NAID 302532129, case 8766, digital images 59–61 (witness statement)",
+      "context": "Zamora recounts a loud sound and a pale object near the ground. The written statement records the officer’s observation. Investigators’ trace reports appear elsewhere in the folder."
+    },
+    {
+      "id": "socorro-blue-book",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "Project Blue Book case file: Socorro, New Mexico, April 1964",
+      "publisher": "U.S. National Archives",
+      "date": null,
+      "attribution": "U.S. Air Force Foreign Technology Division records",
+      "url": "https://catalog.archives.gov/id/302532129",
+      "locator": "NAID 302532129, Project Blue Book case 8766; index at digital image 49",
+      "context": "The public finding aid covers 168 images. The folder combines reports, original statements, site sketches and later correspondence. The folder date describes the case, with individual documents carrying their own dates."
+    },
+    {
+      "id": "fdt-helicopter-review",
+      "section": "analysis",
+      "basis": "official-analysis",
+      "title": "Foreign Technology Division consideration of helicopter activity",
+      "publisher": "U.S. Air Force Foreign Technology Division",
+      "date": "1964-05-28",
+      "attribution": "Project Blue Book case investigators",
+      "url": "https://catalog.archives.gov/id/302532129?objectPage=14",
+      "locator": "NAID 302532129, digital image 14",
+      "context": "The Air Force reported eliminating military helicopters from consideration while leaving civilian helicopter activity incompletely determined. This records the scope of that line of inquiry."
+    },
+    {
+      "id": "nicap-bulletin",
+      "section": "press",
+      "basis": "contemporary-reporting",
+      "title": "NICAP Special Bulletin: summary of the Socorro report",
+      "publisher": "National Investigations Committee on Aerial Phenomena",
+      "date": "1964-06-08",
+      "attribution": "NICAP bulletin editors",
+      "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55",
+      "locator": "PDF p. 55, 8 June 1964 bulletin, entry for 24 April, Socorro, N.M.",
+      "context": "This contemporary organisation newsletter summarises Zamora’s reported observation. It repeats the witness account and should not be counted as a second observer."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1964-04-24",
+      "text": "Zamora reports an observation at Socorro, New Mexico.",
+      "sources": [
+        "zamora-blue-book",
+        "nicap-bulletin"
+      ]
+    },
+    {
+      "date": "1964-05-28",
+      "text": "The Air Force records its review of possible helicopter activity.",
+      "sources": [
+        "fdt-helicopter-review"
+      ]
+    },
+    {
+      "date": "1964-06-08",
+      "text": "NICAP includes the case in its special bulletin.",
+      "sources": [
+        "nicap-bulletin"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate a readable contemporaneous Socorro or Albuquerque newspaper issue and verify the byline, original date, and whether the report is wire copy.",
+    "Review the witness statement, site photographs and laboratory records individually before associating any physical trace with the object described."
+  ]
+}

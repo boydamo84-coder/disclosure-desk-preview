@@ -47,7 +47,7 @@ const pages = {
       ['Identify the missing decision', 'The 19 November 2026 final response to a separate case, 27-F-0917, released administrative records and described 25-F-3215 as open. A later release or final disposition identifying 25-F-3215 would answer what happened to the seven underlying documents.'],
     ],
     sources: [['DoD video-release statement', navyRelease], ['Referral and Pentagon acknowledgement (redacted PDF)', extracts], ['Final WHS administrative response (redacted PDF)', decision]],
-    related: [['Pentagon case 25-F-3215', '/foia-pentagon-25-f-3215'], ['WHS case 27-F-0917', '/foia-whs-27-f-0917'], ['UAP and UFO FOIA tracker', '/foia-tracker'], ['Official UAP releases in PURSUE', '/pursue']],
+    related: [['USS Nimitz case in the Archive', '/?dd_tab=archivePage&dd_archive_case=featured-nimitz-2004'], ['Pentagon case 25-F-3215', '/foia-pentagon-25-f-3215'], ['WHS case 27-F-0917', '/foia-whs-27-f-0917'], ['UAP and UFO FOIA tracker', '/foia-tracker'], ['Official UAP releases in PURSUE', '/pursue']],
   },
   'foia-whs-27-f-0917': {
     heading: 'WHS FOIA 27-F-0917: administrative records decision',
@@ -91,7 +91,7 @@ const pages = {
       ['Reading the testimony', 'Start with the witness statement and transcript. Record which details Fravor says he observed and which he attributes to other people or instruments. The committee material establishes the testimony and its attribution. Further original data are needed to assess the physical observation.'],
     ],
     sources: [['US House hearing and witness materials', fravorHearing], ['Official hearing transcript and printed record', 'https://www.govinfo.gov/content/pkg/CHRG-118hhrg53022/html/CHRG-118hhrg53022.htm']],
-    related: [['Full David Fravor directory profile', '/who-is-who?person=david-fravor'], ['Pentagon Navy video release records', '/pentagon-navy-video-referral'], ['Evidence First research guide', '/guide#evidence-first']],
+    related: [['USS Nimitz case in the Archive', '/?dd_tab=archivePage&dd_archive_case=featured-nimitz-2004'], ['Full David Fravor directory profile', '/who-is-who?person=david-fravor'], ['Pentagon Navy video release records', '/pentagon-navy-video-referral'], ['Evidence First research guide', '/guide#evidence-first']],
   },
 };
 

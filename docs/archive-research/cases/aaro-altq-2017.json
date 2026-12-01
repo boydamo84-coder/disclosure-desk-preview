@@ -1,0 +1,60 @@
+{
+  "id": "aaro-altq-2017",
+  "label": "Al Taqaddum object (2017)",
+  "reviewedOn": "2026-12-01",
+  "summary": "AARO assessed that the object was consistent with a balloon cluster. The case pairs official infrared footage with a published analysis and lets readers compare differing dates in the two records.",
+  "sources": [
+    {
+      "id": "altq-dvids",
+      "section": "media",
+      "basis": "original-recording",
+      "title": "Al Taqaddum Object",
+      "publisher": "DVIDS / AARO",
+      "date": "2025-04-29",
+      "attribution": "AARO courtesy video published by DVIDS",
+      "url": "https://www.dvidshub.net/video/960331/al-taqaddum-object",
+      "locator": "DVIDS video ID 960331; date posted and date taken metadata",
+      "context": "The published infrared clip runs 17 minutes 27 seconds. DVIDS shows 1 October 2017 as its date taken, while AARO’s later assessment specifies 23 October. The release date above is separate.",
+      "videoId": "archive-altq-dvids"
+    },
+    {
+      "id": "altq-aaro",
+      "section": "analysis",
+      "basis": "official-analysis",
+      "title": "The Al Taqaddum Object: case resolution",
+      "publisher": "All-domain Anomaly Resolution Office",
+      "date": "2025-09-08",
+      "attribution": "AARO analysis; document dated 8 September and stamped cleared on 10 September",
+      "url": "https://www.aaro.mil/Portals/136/PDFs/case_resolution_reports/AARO_Al_Taqaddam_Case_Resolution_Final.pdf#page=1",
+      "locator": "Pages 1–2: assessment, synopsis, performance and limitations",
+      "context": "AARO reports high confidence that the object was consistent with balloons and showed no anomalous performance. Its estimated speed and altitude ranges carry moderate confidence due in part to wind-data variability."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2017-10",
+      "text": "An aerostat infrared sensor records an object above Iraq. The two original publishers give different days in October.",
+      "sources": [
+        "altq-dvids",
+        "altq-aaro"
+      ]
+    },
+    {
+      "date": "2025-04-29",
+      "text": "DVIDS posts the AARO video.",
+      "sources": [
+        "altq-dvids"
+      ]
+    },
+    {
+      "date": "2025-09-08",
+      "text": "The dated resolution paper describes the balloon assessment and its methodology.",
+      "sources": [
+        "altq-aaro"
+      ]
+    }
+  ],
+  "questions": [
+    "Confirm the day of recording against original sensor metadata or an official correction. No named witness was identified in the resolution card."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "featured-rendlesham-1980",
+  "label": "Rendlesham Forest (1980)",
+  "reviewedOn": "2026-12-01",
+  "summary": "The January 1981 memo gives a near-contemporary account of observations on separate nights. Later broadcasts, MoD correspondence and explanations have different evidentiary roles.",
+  "sources": [
+    {
+      "id": "halt-memo",
+      "section": "witness",
+      "basis": "contemporary-firsthand",
+      "title": "Unexplained Lights memorandum",
+      "publisher": "U.S. Air Force · held by The National Archives (UK)",
+      "date": "1981-01-13",
+      "attribution": "Lt Col Charles I. Halt, deputy base commander at RAF Woodbridge",
+      "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/",
+      "locator": "Rendlesham Forest entry, DEFE 24/1948/1; memorandum headed “Unexplained Lights”",
+      "context": "Halt reports what his party observed on a later night. The same memo also relays initial reports by other personnel. Those passages are second-hand in this document."
+    },
+    {
+      "id": "itv-anglia-2013",
+      "section": "media",
+      "basis": "retrospective-reporting",
+      "title": "ITV programme to revisit famous Suffolk UFO sighting",
+      "publisher": "ITV News Anglia",
+      "date": "2013-11-20",
+      "attribution": "ITV News Anglia",
+      "url": "https://www.itv.com/news/anglia/2013-11-20/itv-programme-to-revisit-famous-suffolk-ufo-sighting",
+      "locator": "Programme announcement and regional background",
+      "context": "This regional item is about retrospective coverage published more than three decades later. It does not provide a newly documented contemporary witness statement.",
+      "videoId": "archive-rendlesham-itv"
+    },
+    {
+      "id": "mod-file-guide",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "UFO files: Rendlesham correspondence and interviews",
+      "publisher": "The National Archives (UK)",
+      "date": "2011-08",
+      "attribution": "The National Archives research guide",
+      "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
+      "locator": "“The ‘Rendlesham Forest Incident’” section; references DEFE 24/1948/1, 24/1995/1 and 24/1983",
+      "context": "Use the file references to locate the memo, later interview transcripts and the MoD position statement. The guide distinguishes the earlier release of the memo file from publication of later files."
+    },
+    {
+      "id": "forestry-lighthouse",
+      "section": "analysis",
+      "basis": "retrospective-reporting",
+      "title": "Rendlesham Forest UFO Trail guide",
+      "publisher": "Forestry England",
+      "date": null,
+      "attribution": "Forestry England",
+      "url": "https://www.forestryengland.uk/sites/default/files/documents/WEB%20VERSION%20OF%20UFO%20TRAIL.pdf",
+      "locator": "Trail guide discussion of the Orford Ness lighthouse",
+      "context": "The guide presents the lighthouse as one proposed source of lights. Testing that proposal requires the geometry, timing and witness position for each particular observation."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1980-12",
+      "text": "Base personnel reported lights in and near the forest on separate nights. Exact night-by-night chronology needs reconciliation across the originals.",
+      "sources": [
+        "halt-memo",
+        "mod-file-guide"
+      ]
+    },
+    {
+      "date": "1981-01-13",
+      "text": "Halt dates a memorandum to the British authorities.",
+      "sources": [
+        "halt-memo"
+      ]
+    },
+    {
+      "date": "2013-11-20",
+      "text": "ITV Anglia announces a programme revisiting the case.",
+      "sources": [
+        "itv-anglia-2013"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate original Suffolk police log entries and the earliest accessible Suffolk press coverage with issue and page dates.",
+    "Compare the bearings and timing reported by each party with the historical lighthouse and other possible light sources."
+  ],
+  "page": "/rendlesham-forest-1980"
+}

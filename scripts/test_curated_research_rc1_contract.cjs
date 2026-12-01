@@ -10,9 +10,10 @@ const programmes=JSON.parse(read('data/programmes-places-m58.json'));
 const reviews=JSON.parse(read('data/who-editorial-handoff-m29.json'));
 const cfg=read('assets/community-test-config.js'),builder=read('scripts/build_public_release.cjs');
 assert.equal(original.people.length,50);
-assert.equal(extra.people.length,7);
-assert.equal(extra.additionalPeopleCount,7);
-assert.equal(new Set([...original.people,...extra.people].map(p=>p.id)).size,57);
+assert.equal(extra.people.length,extra.additionalPeopleCount);
+assert.equal(new Set([...original.people,...extra.people].map(p=>p.id)).size,50+extra.additionalPeopleCount);
+for(const id of ['sean-kirkpatrick','robert-bigelow','john-lear','james-lacatski','j-allen-hynek','stanton-friedman','alex-dietrich'])
+ assert(extra.enabledProfileIds.includes(id),'Preserve previously reviewed profile '+id);
 assert.equal(original.people.flatMap(p=>p.claimEvidence||[]).length,23);
 assert.equal(reviews.dockets.length,23);
 assert(reviews.dockets.every(d=>d.reviewerHandoff?.editorialPublicationPermission===false &&
@@ -22,7 +23,7 @@ assert(!/dd_who_claim_rating_set|dd_who_claim_rating_summary/.test(js));
 assert(!/data-rating-save|data-rating-slider|claim-dual|Disclosure Desk rating|Community rating/i.test(who));
 assert(who.includes('Read the evidence and decide for yourself'));
 assert(who.includes('Voting is not active'));
-assert(home.includes("Who's Who — how to research and assess a claim"));
+assert(home.includes('data-tab="peopleDirectory"')&&read('guide.html').includes('Evidence First'));
 assert(home.includes('/world-uap-programmes.html'));
 assert(home.includes('ddWhoArchiveReturn'));
 assert(read('assets/who-archive-return.js').includes('window.sessionStorage'));
@@ -65,4 +66,4 @@ for(const file of ['world-uap-programmes.html','world-uap-programmes.js','source
 }
 assert(!builder.includes('COMMUNITY_RESEARCH_M07_TWO_ACCOUNT_PILOT.sql'));
 assert(!builder.includes('who-community-approvals-m64.json'),'Ballot not in main release');
-console.log('PASS curated RC1: 57 researched profiles, 23 claim dossiers, 23 global records, 5 truthful enquiry statuses, file-specific LAC licence caveat, no ratings/votes/beta exposure.');
+console.log('PASS curated RC1: researched profiles, 23 claim dossiers, 23 global records, 5 truthful enquiry statuses, file-specific LAC licence caveat, no ratings/votes/beta exposure.');

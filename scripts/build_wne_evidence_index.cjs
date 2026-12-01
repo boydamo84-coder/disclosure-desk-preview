@@ -2,12 +2,19 @@
 // Derive a read-only discovery index from existing APPROVED public records.
 // Metadata is for discovery, not an independent determination of the claim.
 const fs=require('node:fs'),path=require('node:path');
-module.exports=function build(root){
+module.exports=function build(root,archiveResearch){
+ archiveResearch??=require('./archive_research.cjs')(root,Object.keys(require('./build_public_discovery.cjs').pages));
  const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
  const str=(v,n=600)=>String(v??'').replace(/\s+/g,' ').trim().slice(0,n);
  const url=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:''}catch{return ''}};
  const groups={
   'Case dossiers':load('data/curated-historical-cases.json'),
+  'Source-checked case research':archiveResearch.cases.flatMap(dossier=>dossier.sources.map(source=>({
+   id:dossier.id+':'+source.id,title:source.title,url:source.url,source:source.publisher,
+   year:source.date?.slice(0,4),dateType:source.date?'Source date: '+source.date:'Source date unavailable',
+   category:source.section,description:dossier.label+' · '+source.context,
+   evidenceStatus:'Source and attribution reviewed; underlying claims require separate evaluation'
+  }))),
   'PURSUE releases':load('data/pursue-index.json').records.map(r=>({...r,id:r.key,url:r.source,source:r.agency,year:(r.date||'').match(/\b(?:19|20)\d{2}\b/)?.[0]||'',description:'Official release catalogue entry; inspect the original record. '+str(r.identifier,80),evidenceStatus:'Official catalogue record; explanation not established'})),
   'Historical archive':load('data/historical-news-archive.json'),
   'Video library':[...load('data/curated-official-videos.json'),...load('data/disclosure-clips.json')].map(r=>({...r,url:r.source,source:r.publisher,year:r.publishedAt?.slice(0,4),dateType:'Publication year (not necessarily incident year)',kind:'Video',evidenceStatus:r.status||r.evidenceStatus})),

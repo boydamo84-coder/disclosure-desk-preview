@@ -3,6 +3,7 @@
 // optional third-party YouTube iframe and browser Back. No real accounts.
 const assert=require('node:assert/strict'),path=require('node:path');
 const {chromium}=require('playwright-core');
+const expectedPeople=50+require('../data/public-people-directory-additions-m58.json').enabledProfileIds.length;
 const BASE='http://127.0.0.1:4173';
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true,
@@ -69,7 +70,7 @@ const BASE='http://127.0.0.1:4173';
     await nativeTest.close();
    }
 
-   assert.equal(await page.locator('#peopleCards article.card').count(),57,'All fifty base profiles and seven curated additions appear');
+   assert.equal(await page.locator('#peopleCards article.card').count(),expectedPeople,'All fifty base profiles and the curated additions appear');
    assert.equal(await page.locator('iframe').count(),0,'No publisher player loads by default');
    const widths=await page.evaluate(()=>({a:document.documentElement.scrollWidth,b:window.innerWidth}));
    assert(widths.a<=widths.b+3,'Directory must not horizontally overflow '+width+'px');
@@ -114,7 +115,7 @@ const BASE='http://127.0.0.1:4173';
    await page.locator('#directoryPage').waitFor({state:'visible'});
    await page.locator('#peopleSearch').fill('zz-qa-no-match');
    await page.locator('#peopleSearch').fill(''); // Forces a genuine clear/input event even after history form restore.
-   await page.waitForFunction(()=>document.querySelectorAll('#peopleCards article.card').length===57,undefined,{timeout:8000})
+   await page.waitForFunction(expected=>document.querySelectorAll('#peopleCards article.card').length===expected,expectedPeople,{timeout:8000})
     .catch(async error=>{
      console.log('Directory after Back diagnostic',await page.evaluate(()=>({
       url:location.href,query:document.getElementById('peopleSearch').value,
@@ -230,12 +231,14 @@ const BASE='http://127.0.0.1:4173';
     "Fravor's profile opens the actual Nimitz Archive case");
    const nimitzDna=fravor.locator('#archiveCaseBody details.dd-evidence-dna');
    await nimitzDna.locator('summary').first().click();
-   assert.equal(await nimitzDna.locator('.dd-case-people article').count(),2,
-    'Nimitz Archive has Fravor and Knuth source-attributed roles even without a claim draft');
+   const relatedPeople=fravor.locator('#archiveCaseBody .dd-case-people');
+   await relatedPeople.locator('summary').click();
+   assert.equal(await relatedPeople.locator('article').count(),3,
+    'Nimitz Archive has Fravor, Dietrich and Knuth source-attributed roles even without a claim draft');
    const nimitzGraph=nimitzDna.locator('details.dd-evidence-graph');
    assert.equal(await nimitzGraph.count(),1,'Nimitz shows a source graph without inventing a claim');
    await nimitzGraph.locator('summary').first().click();
-   assert.match(await nimitzGraph.locator('[data-graph-summary]').innerText(),/2 attributed public person/i);
+   assert.match(await nimitzGraph.locator('[data-graph-summary]').innerText(),/3 attributed public person/i);
    assert.match(await nimitzGraph.locator('[data-graph-summary]').innerText(),/0 editorial draft statement/i);
    await fravor.close();
    await warren.close();
@@ -243,7 +246,7 @@ const BASE='http://127.0.0.1:4173';
    assert.equal(new URL(direct.url()).searchParams.has('person'),false,'Return clears profile ID');
    const deadly=errors.filter(x=>/ReferenceError|SyntaxError|Cannot access|is not defined/.test(x));
    assert.deepEqual(deadly,[],'Fatal client errors: '+deadly.join(', '));
-   console.log('PASS Who’s Who '+width+'px: 57 profiles, text/category filters, deep links, long bios, source history, click-only video, browser Back and no layout overflow');
+   console.log('PASS Who’s Who '+width+'px: '+expectedPeople+' profiles, text/category filters, deep links, long bios, source history, click-only video, browser Back and no layout overflow');
    await ctx.close();
   }
  }finally{await browser.close()}

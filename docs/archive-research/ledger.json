@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "classificationOverrides": {
+    "aaro-atmospheric-wakes-2022": "reference",
+    "pursue-r01-dow-uap-pr049": "case"
+  },
+  "reviewOnly": [],
+  "mediaLeads": [
+    {
+      "caseId": "featured-nimitz-2004",
+      "title": "2007 AboveTopSecret FLIR posting",
+      "status": "unverified",
+      "note": "Later references describe a forum posting. Original thread and chain of custody have not been independently verified."
+    },
+    {
+      "caseId": "featured-roswell-1947",
+      "title": "Roswell Daily Record, 9 July 1947: complete original facsimile",
+      "status": "incomplete",
+      "note": "NARA corroborates the citation and quotes a short passage. The linked transcript is not a newspaper-issued digital facsimile."
+    },
+    {
+      "caseId": "featured-jal-1628",
+      "title": "FAA clipping file 733667-02-001: official image host",
+      "status": "inaccessible",
+      "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_2/733667-02-001/733667-02-001.pdf",
+      "note": "This candidate NARA URL did not resolve in review. The identified archival clipping is accessible through The Black Vault and attributed to Anchorage Daily News."
+    }
+  ],
+  "profiles": {
+    "added": [
+      "charles-halt",
+      "william-brazel",
+      "kenju-terauchi",
+      "sam-rich",
+      "lonnie-zamora"
+    ],
+    "expanded": [
+      "david-fravor",
+      "alex-dietrich"
+    ]
+  }
+}

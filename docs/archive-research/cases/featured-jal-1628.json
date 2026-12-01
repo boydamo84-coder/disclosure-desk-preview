@@ -1,0 +1,127 @@
+{
+  "id": "featured-jal-1628",
+  "label": "Japan Airlines Flight 1628 (1986)",
+  "reviewedOn": "2026-12-01",
+  "summary": "FAA interview notes preserve the crew’s visual reports. An Anchorage controller’s account and the FAA’s later review differed on the interpretation of radar returns.",
+  "sources": [
+    {
+      "id": "faa-crew-interviews",
+      "section": "witness",
+      "basis": "contemporary-firsthand",
+      "title": "FAA notes from interviews with the crew of Flight 1628",
+      "publisher": "Federal Aviation Administration, Alaskan Region",
+      "date": "1986-12-30",
+      "attribution": "Jim Derry’s interview notes; Captain Kenju Terauchi, First Officer Takonori Tamefuji and Flight Engineer Yoshio Tsukuda",
+      "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2",
+      "locator": "FAA file 733667-001-024, PDF pp. 2–4; reconstructed notes from 17 November interviews",
+      "context": "These notes were prepared for release after interviews conducted on the day of the report. They are investigator notes from the crew’s answers, with differences in what each crew member described.",
+      "host": "U.S. National Archives digitisation"
+    },
+    {
+      "id": "adn-rich-interview",
+      "section": "press",
+      "basis": "contemporary-firsthand",
+      "title": "Controller says unknown image tracked on radar",
+      "publisher": "Anchorage Daily News",
+      "date": "1987-01-09",
+      "attribution": "Hal Bernton, interviewing FAA air traffic controller Sam Rich",
+      "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+      "locator": "FAA clipping file 733667-02-001, PDF p. 20 and continuation; Anchorage Daily News A-1",
+      "context": "Rich describes what controllers in the room took to be a track and discusses the split-image explanation. His account concerns radar displays and radio communications from the ground, separate from the crew’s visual observations.",
+      "host": "The Black Vault, scan of FAA press-clipping file",
+      "access": "archival-reproduction",
+      "quote": "All three of us thought there was a track"
+    },
+    {
+      "id": "washington-post-early-wire",
+      "section": "press",
+      "basis": "contemporary-reporting",
+      "title": "UFO Sighting Confirmed By FAA, Air Force Radar",
+      "publisher": "The Washington Post",
+      "date": "1987-01-01",
+      "attribution": "Jeff Berliner, reporting from Anchorage for The Washington Post",
+      "url": "https://www.washingtonpost.com/archive/politics/1987/01/02/ufo-sighting-confirmed-by-faa-air-force-radar/c186c4b7-54ed-459e-b94d-eeeff7b3322e/",
+      "locator": "Publisher page dated 1 January; archive permalink carries 2 January",
+      "context": "This early national dispatch reported radar confirmation. Compare its wording with the later FAA review and the Anchorage interview. The permalink and page dates differ. The date shown here follows the publisher page."
+    },
+    {
+      "id": "faa-review-limit",
+      "section": "analysis",
+      "basis": "official-analysis",
+      "title": "FAA closeout and limits of its review",
+      "publisher": "Federal Aviation Administration, Alaskan Region",
+      "date": "1987-03-05",
+      "attribution": "Paul Steucke, FAA public affairs officer",
+      "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6",
+      "locator": "FAA file 733667-001-024, PDF page 6; statement on scope of investigation",
+      "context": "FAA says its work reviewed aviation records and crew interviews. It did not undertake a scientific identification of the visual observations. Weather, optics and radar effects need to be assessed on their own evidence.",
+      "host": "U.S. National Archives digitisation"
+    },
+    {
+      "id": "faa-media-release",
+      "section": "official",
+      "basis": "official-record",
+      "title": "FAA announcement on availability of air traffic tapes",
+      "publisher": "Federal Aviation Administration, Alaskan Region",
+      "date": "1987-03-05",
+      "attribution": "FAA Alaska Region public affairs",
+      "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=9",
+      "locator": "FAA file 733667-001-024, PDF p. 9, media release for 5 March 1987",
+      "context": "The release describes how the FAA made air traffic recordings available. The cited item is the notice. It does not contain the original audio stream.",
+      "host": "U.S. National Archives digitisation"
+    },
+    {
+      "id": "faa-collection",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "FAA Flight 1628 information releases: National Archives finding aid",
+      "publisher": "U.S. National Archives",
+      "date": null,
+      "attribution": "National Archives Record Group 237",
+      "url": "https://www.archives.gov/research/topics/uaps/rg-collections",
+      "locator": "Record Group 237; “Information Releases Relating to Unidentified Flying Object, 1986” (NAID 733667)",
+      "context": "The finding aid points to the broader FAA records collection including press releases, interview records and supporting materials."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1986-11-17",
+      "text": "Crew report lights over Alaska and FAA interviews them at Anchorage after landing.",
+      "sources": [
+        "faa-crew-interviews"
+      ]
+    },
+    {
+      "date": "1986-12-30",
+      "text": "FAA prepares the account based on its investigator’s notes for release.",
+      "sources": [
+        "faa-crew-interviews"
+      ]
+    },
+    {
+      "date": "1987-01-09",
+      "text": "Anchorage Daily News publishes Sam Rich’s account of the radar return and reports the FAA’s split-image interpretation.",
+      "sources": [
+        "adn-rich-interview"
+      ]
+    },
+    {
+      "date": "1987-03-05",
+      "text": "FAA announces the audio release and describes the limited scope of its completed review.",
+      "sources": [
+        "faa-review-limit",
+        "faa-media-release"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate and compare original radar outputs, the FAA analysis and full air traffic audio from the archive. Different scopes or displays may matter.",
+    "Locate an attributable, contemporary Japanese-language report or operator statement with the original publication date."
+  ],
+  "relatedRecords": [
+    {
+      "id": "us-jal-1628",
+      "label": "FAA Flight 1628 collection record"
+    }
+  ]
+}

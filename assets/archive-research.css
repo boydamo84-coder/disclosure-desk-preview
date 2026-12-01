@@ -1,0 +1,44 @@
+.dd-archive-research { margin-block: 1.25rem; overflow-wrap: anywhere; }
+.dd-archive-evidence-group {
+  border: 1px solid #526879;
+  border-radius: .65rem;
+  margin-block: .55rem;
+  background: rgb(19 38 53 / .65);
+}
+.dd-archive-evidence-group > summary {
+  cursor: pointer;
+  padding: .8rem .9rem;
+  color: #e8cb91;
+  font-weight: 700;
+}
+.dd-archive-evidence-group > :not(summary) { margin-inline: .9rem; }
+.dd-archive-evidence-source {
+  border-top: 1px solid #40566a;
+  padding-block: .85rem;
+}
+.dd-archive-evidence-source h4 { margin: 0 0 .5rem; }
+.dd-archive-evidence-source blockquote {
+  margin: .65rem 0;
+  border-inline-start: 2px solid #c6aa6f;
+  padding-inline-start: .85rem;
+}
+.dd-archive-evidence-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .85rem;
+  margin-block: .6rem .2rem;
+}
+.dd-archive-evidence-timeline { padding-inline-start: 1.45rem; }
+.dd-archive-evidence-timeline li + li { margin-block-start: .7rem; }
+.dd-archive-case-news { margin-block: .65rem; }
+.dd-ce-content { padding-block: .2rem .65rem; overflow-wrap: anywhere; }
+.dd-ce-form { display: grid; gap: .65rem; padding-block: .6rem; }
+.dd-ce-form label { display: grid; gap: .25rem; }
+.dd-ce-form .field:not([type="checkbox"]) { width: 100%; }
+.dd-ce-form textarea { min-height: 5rem; resize: vertical; }
+.dd-ce-form [type="checkbox"] { width: 1.15rem; height: 1.15rem; }
+.dd-ce-form button { justify-self: start; }
+.dd-ce-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.dd-ce-comment { border-top: 1px solid #40566a; padding-block: .65rem; }
+.dd-ce-reply { padding-inline-start: .7rem; border-inline-start: 2px solid #526879; }

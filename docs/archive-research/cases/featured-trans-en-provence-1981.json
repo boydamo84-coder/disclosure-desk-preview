@@ -1,0 +1,122 @@
+{
+  "id": "featured-trans-en-provence-1981",
+  "label": "Trans-en-Provence (1981)",
+  "reviewedOn": "2026-12-01",
+  "summary": "The French CNES dossier preserves the report, photographs and testing on ground and vegetation samples. Its classification leaves the phenomenon unidentified, and a causal link between traces and the reported object remains unresolved.",
+  "sources": [
+    {
+      "id": "geipan-witness",
+      "section": "witness",
+      "basis": "contemporary-firsthand",
+      "title": "Témoignage recueilli par la gendarmerie",
+      "publisher": "Gendarmerie nationale · published in the CNES GEPAN dossier",
+      "date": "1981-01-09",
+      "attribution": "Witness statement recorded by the gendarmerie",
+      "url": "https://www.cnes-geipan.fr/sites/default/files/Note%20techn16-R.pdf",
+      "locator": "Section 3.1, « Extrait du procès-verbal de la gendarmerie (9.01.81) »",
+      "context": "The archived report records the witness’s account of an object descending and departing. The witness is referred to by role here to respect the archive’s handling of identifying details.",
+      "language": "fr"
+    },
+    {
+      "id": "geipan-note16",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Note technique n° 16 : Analyse d’une trace",
+      "publisher": "CNES / GEPAN",
+      "date": "1983-03",
+      "attribution": "GEPAN investigators and contributing laboratories",
+      "url": "https://www.cnes-geipan.fr/sites/default/files/Note%20techn16-R.pdf",
+      "locator": "Sections on measurements, samples and conclusions",
+      "context": "The report documents examination of a ground trace and associated samples. The tests concern the physical trace and plants collected at the site. They provide no direct measurement of the object described by the witness.",
+      "language": "fr"
+    },
+    {
+      "id": "geipan-fr-dossier",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "TRANS-EN-PROVENCE (83) 08.01.1981",
+      "publisher": "CNES / GEIPAN",
+      "date": null,
+      "attribution": "GEIPAN public case dossier",
+      "url": "https://www.cnes-geipan.fr/fr/node/48917",
+      "locator": "Résumé, classification and list of downloadable evidence",
+      "context": "The French-language case page links the gendarmerie material, technical analyses and photographs. A D classification records an unexplained observation in the GEIPAN system.",
+      "language": "fr"
+    },
+    {
+      "id": "geipan-site-photos",
+      "section": "media",
+      "basis": "official-record",
+      "title": "Photographies du dossier Trans-en-Provence",
+      "publisher": "CNES / GEIPAN",
+      "date": null,
+      "attribution": "Photographic annex listed by GEIPAN",
+      "url": "https://www.cnes-geipan.fr/sites/default/files/Photos-R.pdf",
+      "locator": "French case dossier attachment « Photos-R.pdf »",
+      "context": "The photographs are filed with the investigation’s site material. They provide context for inspecting the reported trace. The archive does not identify them as photographs of the object described by the witness.",
+      "language": "fr"
+    },
+    {
+      "id": "geipan-inra-analysis",
+      "section": "analysis",
+      "basis": "research-analysis",
+      "title": "Analyses INRA: vegetation samples",
+      "publisher": "INRA · archived by CNES / GEIPAN",
+      "date": null,
+      "attribution": "INRA plant analysis contributors",
+      "url": "https://www.cnes-geipan.fr/sites/default/files/Analyses%20INRA-R.pdf",
+      "locator": "Annex listed as « Analyses INRA-R.pdf » on the case page",
+      "context": "The archived sample analysis can be compared with the technical report for sampling, controls and plausible stresses on vegetation.",
+      "language": "fr"
+    },
+    {
+      "id": "geipan-alat-letter",
+      "section": "analysis",
+      "basis": "official-record",
+      "title": "French Army light aviation correspondence",
+      "publisher": "French Ministry of Defence, aviation légère de l’armée de Terre",
+      "date": "1981-10-12",
+      "attribution": "ALAT correspondence in the CNES dossier",
+      "url": "https://www.cnes-geipan.fr/sites/default/files/ALAT-R.pdf",
+      "locator": "Letter reference 12.81/DG/MIL, 12 October 1981; PDF page 3",
+      "context": "The dossier documents a check with French Army light aviation. The letter’s operational scope matters when considering ordinary aircraft explanations.",
+      "language": "fr"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1981-01-08",
+      "text": "A witness reports a descending object at Trans-en-Provence, in the Var.",
+      "sources": [
+        "geipan-witness",
+        "geipan-fr-dossier"
+      ]
+    },
+    {
+      "date": "1981-01-09",
+      "text": "The gendarmerie takes a witness statement.",
+      "sources": [
+        "geipan-witness"
+      ]
+    },
+    {
+      "date": "1981-10-12",
+      "text": "The ALAT letter records a line of inquiry into aviation.",
+      "sources": [
+        "geipan-alat-letter"
+      ]
+    },
+    {
+      "date": "1983-03",
+      "text": "GEPAN’s technical note documents investigation and sample analyses.",
+      "sources": [
+        "geipan-note16",
+        "geipan-inra-analysis"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate contemporary Var regional press coverage, prioritising the original French edition and issue date.",
+    "Review ground-trace alternatives and whether published sample controls distinguish ordinary stress from the proposed effect."
+  ]
+}

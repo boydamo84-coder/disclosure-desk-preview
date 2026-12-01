@@ -21,6 +21,7 @@ window.DD_COMMUNITY_FEATURES=Object.freeze({
  privateChat:enabled, // Approved public social release: only known hostnames; server enforces identity and consent
  discussions:enabled, // Approved public social release: guest reads, members post through controlled RPCs
  profileAvatars:enabled, // Approved public visible-by-default photo with server-enforced Hide
+ archiveCommunityEvidence:false, // Separate database and client activation after review.
  whoEvidenceBallots:false, // M70: claim ratings closed, no voting runtime bundled
  discussionHosts:enabled, // Approved 14-day automated hosts trial; database scheduler and pause gate control posting
  hostRecommendations:enabled, // Read-only topic matches, never community vote writes

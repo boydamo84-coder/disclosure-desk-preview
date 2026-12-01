@@ -10,7 +10,8 @@
     "publishedAt": "2026-05-08",
     "evidenceStatus": "official",
     "status": "Officially released footage · explanation not confirmed",
-    "videoAvailable": true
+    "videoAvailable": true,
+    "archiveCaseId": "aaro-dow-pr49-2026"
   },
   {
     "id": "curated-aaro-1023397",
@@ -102,5 +103,71 @@
     "evidenceStatus": "official",
     "status": "Officially released footage · explanation not confirmed",
     "videoAvailable": true
+  },
+  {
+    "id": "archive-altq-dvids",
+    "title": "Al Taqaddum Object",
+    "publisher": "DVIDS / AARO",
+    "group": "Official",
+    "description": "The published infrared clip runs 17 minutes 27 seconds. DVIDS shows 1 October 2017 as its date taken, while AARO’s later assessment specifies 23 October. The release date above is separate.",
+    "source": "https://www.dvidshub.net/video/960331/al-taqaddum-object",
+    "publishedAt": "2025-04-29",
+    "evidenceStatus": "official",
+    "status": "Official source footage at publisher",
+    "videoAvailable": true,
+    "archiveCaseId": "aaro-altq-2017",
+    "dvidsId": "960331"
+  },
+  {
+    "id": "archive-nimitz-cbs",
+    "title": "60 Minutes: interviews with Alex Dietrich and David Fravor",
+    "publisher": "CBS News / 60 Minutes",
+    "group": "Research",
+    "description": "The pilots describe the same visual encounter from two aircraft. Interview excerpts and repeated coverage should be attributed to the same witnesses. The case also has a separately recorded Navy clip.",
+    "source": "https://www.cbsnews.com/news/ufo-military-intelligence-60-minutes-2021-05-16/",
+    "publishedAt": "2021-05-16",
+    "evidenceStatus": "traceable",
+    "status": "Broadcaster report at publisher",
+    "videoAvailable": true,
+    "archiveCaseId": "featured-nimitz-2004"
+  },
+  {
+    "id": "archive-nimitz-abc10",
+    "title": "Video shows UFO encounter off San Diego’s coast",
+    "publisher": "ABC 10News San Diego (KGTV)",
+    "group": "Research",
+    "description": "Regional reporting picks up the story during the 2017 public disclosures. The included Fravor remarks share a witness with later broadcasts and the congressional hearing.",
+    "source": "https://www.10news.com/news/video-shows-ufo-encounter-off-san-diegos-coast",
+    "publishedAt": "2017-12-19",
+    "evidenceStatus": "traceable",
+    "status": "Broadcaster report at publisher",
+    "videoAvailable": true,
+    "archiveCaseId": "featured-nimitz-2004"
+  },
+  {
+    "id": "archive-nimitz-flir1",
+    "title": "Department of Defense release of historical Navy videos",
+    "publisher": "U.S. Department of Defense",
+    "group": "Official",
+    "description": "The release authenticates the Navy provenance of the infrared footage. The footage is associated with a later sortie than the visual encounter described by Fravor and Dietrich. In the release, the phenomenon shown remained unidentified.",
+    "source": "https://www.war.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defens/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/",
+    "publishedAt": "2020-04-27",
+    "evidenceStatus": "official",
+    "status": "Official source footage at publisher",
+    "videoAvailable": true,
+    "archiveCaseId": "featured-nimitz-2004"
+  },
+  {
+    "id": "archive-rendlesham-itv",
+    "title": "ITV programme to revisit famous Suffolk UFO sighting",
+    "publisher": "ITV News Anglia",
+    "group": "Research",
+    "description": "This regional item is about retrospective coverage published more than three decades later. It does not provide a newly documented contemporary witness statement.",
+    "source": "https://www.itv.com/news/anglia/2013-11-20/itv-programme-to-revisit-famous-suffolk-ufo-sighting",
+    "publishedAt": "2013-11-20",
+    "evidenceStatus": "traceable",
+    "status": "Broadcaster report at publisher",
+    "videoAvailable": true,
+    "archiveCaseId": "featured-rendlesham-1980"
   }
 ]

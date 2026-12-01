@@ -1,0 +1,116 @@
+{
+  "id": "featured-nimitz-2004",
+  "label": "USS Nimitz / Tic Tac (2004)",
+  "reviewedOn": "2026-12-01",
+  "summary": "The initial visual encounter, the later Navy infrared recording and the radar activity described in interviews are separate observations. Their timing and provenance should be tracked separately.",
+  "sources": [
+    {
+      "id": "fravor-written",
+      "section": "witness",
+      "basis": "retrospective-firsthand",
+      "title": "Written testimony of Cmdr David Fravor",
+      "publisher": "U.S. House Oversight Committee",
+      "date": "2023-07-26",
+      "attribution": "David Fravor, retired Navy commander and pilot",
+      "url": "https://oversight.house.gov/wp-content/uploads/2023/07/David-Fravor-Statement-for-House-Oversight-Committee.pdf",
+      "locator": "Pages 2–3, encounter and later sortie",
+      "context": "Fravor recounts his visual encounter and attributes the public infrared recording to a later crew. He relays radar information received from a ship controller; raw tracks and calibrations are absent from this testimony."
+    },
+    {
+      "id": "dietrich-fravor-cbs",
+      "section": "media",
+      "basis": "retrospective-firsthand",
+      "title": "60 Minutes: interviews with Alex Dietrich and David Fravor",
+      "publisher": "CBS News / 60 Minutes",
+      "date": "2021-05-16",
+      "attribution": "Bill Whitaker interviews Alex Dietrich and David Fravor",
+      "url": "https://www.cbsnews.com/news/ufo-military-intelligence-60-minutes-2021-05-16/",
+      "locator": "Transcript segments introducing and interviewing the two naval aviators",
+      "context": "The pilots describe the same visual encounter from two aircraft. Interview excerpts and repeated coverage should be attributed to the same witnesses. The case also has a separately recorded Navy clip.",
+      "videoId": "archive-nimitz-cbs"
+    },
+    {
+      "id": "abc10-san-diego",
+      "section": "media",
+      "basis": "retrospective-reporting",
+      "title": "Video shows UFO encounter off San Diego’s coast",
+      "publisher": "ABC 10News San Diego (KGTV)",
+      "date": "2017-12-19",
+      "attribution": "KGTV, with comments from David Fravor",
+      "url": "https://www.10news.com/news/video-shows-ufo-encounter-off-san-diegos-coast",
+      "locator": "Original publisher article and broadcast reporting; first published 19 December local time, updated 20 December",
+      "context": "Regional reporting picks up the story during the 2017 public disclosures. The included Fravor remarks share a witness with later broadcasts and the congressional hearing.",
+      "videoId": "archive-nimitz-abc10"
+    },
+    {
+      "id": "dod-release-2020",
+      "section": "media",
+      "basis": "original-recording",
+      "title": "Department of Defense release of historical Navy videos",
+      "publisher": "U.S. Department of Defense",
+      "date": "2020-04-27",
+      "attribution": "U.S. Navy footage and Department of Defense release statement",
+      "url": "https://www.war.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defens/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/",
+      "locator": "November 2004 video, commonly labelled FLIR1; released alongside two separate 2015 videos",
+      "context": "The release authenticates the Navy provenance of the infrared footage. The footage is associated with a later sortie than the visual encounter described by Fravor and Dietrich. In the release, the phenomenon shown remained unidentified.",
+      "videoId": "archive-nimitz-flir1"
+    },
+    {
+      "id": "knuth-2019",
+      "section": "analysis",
+      "basis": "research-analysis",
+      "title": "Estimating Flight Characteristics of Anomalous Unidentified Aerial Vehicles",
+      "publisher": "Entropy",
+      "date": "2019-09-25",
+      "attribution": "Kevin H. Knuth, Robert M. Powell and Peter A. Reali",
+      "url": "https://www.mdpi.com/1099-4300/21/10/939",
+      "locator": "Sections 2.4.1–2.4.3; published model assumptions and case inputs",
+      "context": "The paper estimates performance conditionally on inputs including witness-supplied geometry and timing. Compare the range and timing assumptions against independently available sensor data before treating the estimates as measured performance."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2004-11-14",
+      "text": "Fravor and Dietrich later describe their shared visual encounter during training. A separate sortie records the infrared clip.",
+      "sources": [
+        "fravor-written",
+        "dietrich-fravor-cbs",
+        "dod-release-2020"
+      ]
+    },
+    {
+      "date": "2017-12-19",
+      "text": "San Diego regional television reports on the case during the wave of public coverage.",
+      "sources": [
+        "abc10-san-diego"
+      ]
+    },
+    {
+      "date": "2020-04-27",
+      "text": "The Department of Defense officially releases three videos, including the one recorded in November 2004.",
+      "sources": [
+        "dod-release-2020"
+      ]
+    },
+    {
+      "date": "2021-05-16",
+      "text": "CBS airs original interviews with Dietrich and Fravor.",
+      "sources": [
+        "dietrich-fravor-cbs"
+      ]
+    },
+    {
+      "date": "2023-07-26",
+      "text": "Fravor submits written testimony and appears before Congress.",
+      "sources": [
+        "fravor-written"
+      ]
+    }
+  ],
+  "questions": [
+    "Locate primary sensor logs with enough calibration and timing information to test the claimed movements.",
+    "Verify the original early forum discussion and file provenance before including it in the public case."
+  ],
+  "page": "/david-fravor-hearing",
+  "pageLabel": "Read the congressional testimony guide"
+}

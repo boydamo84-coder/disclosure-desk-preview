@@ -4,7 +4,7 @@
   "edition": "2026-11-17-m60-six-profile-source-enrichment",
   "status": "source_linked_profiles_staged_not_deployed",
   "basePublicDirectoryCount": 50,
-  "additionalPeopleCount": 7,
+  "additionalPeopleCount": 12,
   "people": [
     {
       "id": "sean-kirkpatrick",
@@ -1335,6 +1335,18 @@
           "url": "https://nymag.com/intelligencer/2019/12/tic-tac-ufo-video-q-and-a-with-navy-pilot-chad-underwood.html",
           "publisher": "Original publisher",
           "date": "Source checked 17 November 2026"
+        },
+        {
+          "label": "60 Minutes: interviews with Alex Dietrich and David Fravor",
+          "url": "https://www.cbsnews.com/news/ufo-military-intelligence-60-minutes-2021-05-16/",
+          "publisher": "CBS News / 60 Minutes",
+          "date": "2021-05-16"
+        },
+        {
+          "label": "Department of Defense release of historical Navy videos",
+          "url": "https://www.war.gov/News/Releases/Release/Article/2165713/statement-by-the-department-of-defens/statement-by-the-department-of-defense-on-the-release-of-historical-navy-videos/",
+          "publisher": "U.S. Department of Defense",
+          "date": "2020-04-27"
         }
       ],
       "media": [
@@ -1431,6 +1443,637 @@
         "detail": "No new portrait selected. Existing archive or broadcaster images are linked, not copied.",
         "finalRightsApproval": false
       }
+    },
+    {
+      "id": "charles-halt",
+      "name": "Charles Halt",
+      "category": [
+        "Military witness"
+      ],
+      "role": "U.S. Air Force deputy base commander at RAF Woodbridge",
+      "short": "Author of the January 1981 memorandum documenting reported lights in Rendlesham Forest.",
+      "position": "Halt described lights his party observed and recorded other servicemen’s earlier reports.",
+      "context": "The memo contains Halt’s direct account of his party’s observations alongside reports from the earlier event. Later transcripts and broadcasts have their own dates and should be read alongside the original memo.",
+      "biography": [
+        "Charles I. Halt was a U.S. Air Force lieutenant colonel and deputy base commander at RAF Woodbridge when the Rendlesham reports were made.",
+        "He led a group that went into the forest after a later report of lights. The UK National Archives preserves the memorandum in which Halt documented his account.",
+        "Halt’s memorandum also conveys the earlier observations of other base personnel. Those portions reflect what he was told by others in the personnel group.",
+        "The UK National Archives research guide identifies later interview transcripts and Ministry of Defence records, which provide additional context for evaluating the separate observations."
+      ],
+      "milestones": [
+        {
+          "date": "December 1980",
+          "title": "Reports at RAF Woodbridge",
+          "detail": "Halt records events from more than one night.",
+          "source": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/"
+        },
+        {
+          "date": "13 January 1981",
+          "title": "Unexplained Lights memorandum",
+          "detail": "The dated memo sets out his party’s observations and describes earlier reports.",
+          "source": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/"
+        },
+        {
+          "date": "August 2011",
+          "title": "Archive guide identifies related interviews",
+          "detail": "The UK National Archives identifies the file containing later interviews with Halt and Jim Penniston.",
+          "source": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Unexplained Lights memorandum",
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/"
+        },
+        {
+          "label": "UFO files: Rendlesham correspondence and interviews",
+          "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13"
+        },
+        {
+          "label": "Rendlesham Forest UFO Trail guide",
+          "url": "https://www.forestryengland.uk/sites/default/files/documents/WEB%20VERSION%20OF%20UFO%20TRAIL.pdf"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Unexplained Lights memorandum",
+          "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/",
+          "publisher": "U.S. Air Force · held by The National Archives (UK)",
+          "date": "1981-01-13"
+        },
+        {
+          "label": "UFO files: Rendlesham correspondence and interviews",
+          "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
+          "publisher": "The National Archives (UK)",
+          "date": "2011-08"
+        },
+        {
+          "label": "Rendlesham Forest UFO Trail guide",
+          "url": "https://www.forestryengland.uk/sites/default/files/documents/WEB%20VERSION%20OF%20UFO%20TRAIL.pdf",
+          "publisher": "Forestry England",
+          "date": "Publication date unavailable"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Charles Halt",
+        "period": "December 1980 onward",
+        "description": "The memo contains Halt’s direct account of his party’s observations alongside reports from the earlier event. Later transcripts and broadcasts have their own dates and should be read alongside the original memo.",
+        "openQuestions": "Compare the separately dated witness accounts, MoD records and lighthouse geometry against the events described in each passage.",
+        "sources": [
+          {
+            "title": "Unexplained Lights memorandum",
+            "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/",
+            "locator": "Rendlesham Forest entry, DEFE 24/1948/1; memorandum headed “Unexplained Lights”",
+            "note": "Halt reports what his party observed on a later night. The same memo also relays initial reports by other personnel. Those passages are second-hand in this document.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "UFO files: Rendlesham correspondence and interviews",
+            "url": "https://cdn.nationalarchives.gov.uk/documents/aug-2011-research-guide.pdf#page=13",
+            "locator": "“The ‘Rendlesham Forest Incident’” section; references DEFE 24/1948/1, 24/1995/1 and 24/1983",
+            "note": "Use the file references to locate the memo, later interview transcripts and the MoD position statement. The guide distinguishes the earlier release of the memo file from publication of later files.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Rendlesham Forest UFO Trail guide",
+            "url": "https://www.forestryengland.uk/sites/default/files/documents/WEB%20VERSION%20OF%20UFO%20TRAIL.pdf",
+            "locator": "Trail guide discussion of the Orford Ness lighthouse",
+            "note": "The guide presents the lighthouse as one proposed source of lights. Testing that proposal requires the geometry, timing and witness position for each particular observation.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "archive-evidence-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public professional role, dated case involvement and source access. Case-specific interpretation remains open.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected for this edition.",
+        "finalRightsApproval": false
+      }
+    },
+    {
+      "id": "william-brazel",
+      "name": "William “Mack” Brazel",
+      "category": [
+        "Historical witness"
+      ],
+      "role": "Ranch worker in New Mexico",
+      "short": "Spoke to the Roswell Daily Record in July 1947 about the debris he found.",
+      "position": "Brazel described debris and compared it with weather observation equipment he had previously found.",
+      "context": "The local interview and the Army press announcement describe debris and its recovery from different perspectives. The later Air Force study separately offers an explanation for the recovered material.",
+      "biography": [
+        "William “Mack” Brazel worked on a New Mexico ranch. The National Archives cites him as the person who notified the local sheriff of the debris he had found.",
+        "Brazel described the material to the Roswell Daily Record. The 9 July 1947 article records his recollection of finding the debris and his comparison with other material recovered on the ranch.",
+        "The National Archives’ historical account traces the path from the sheriff to Roswell Army Air Field and documents how the military’s public description changed.",
+        "An Air Force investigation published decades later assessed Project Mogul balloon equipment as the likely source. The 1947 interview and the later explanation provide different kinds of historical evidence."
+      ],
+      "milestones": [
+        {
+          "date": "July 1947",
+          "title": "Debris reported to local authorities",
+          "detail": "The National Archives describes Brazel’s contact with the sheriff.",
+          "source": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/"
+        },
+        {
+          "date": "9 July 1947",
+          "title": "Interview published",
+          "detail": "The local paper records his description of the material.",
+          "source": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm"
+        },
+        {
+          "date": "1995",
+          "title": "Air Force explanation published",
+          "detail": "Later historical investigation presents the Project Mogul explanation.",
+          "source": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS71655/pdf/GOVPUB-D301-PURL-LPS71655.pdf#page=25"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Harassed Rancher Who Located “Saucer” Sorry He Told About It",
+          "url": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm"
+        },
+        {
+          "label": "RAAF Captures Flying Saucer on Ranch in Roswell Region",
+          "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/"
+        },
+        {
+          "label": "The Roswell Report: Fact versus Fiction in the New Mexico Desert",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS71655/pdf/GOVPUB-D301-PURL-LPS71655.pdf#page=25"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Harassed Rancher Who Located “Saucer” Sorry He Told About It",
+          "url": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm",
+          "publisher": "Roswell Daily Record",
+          "date": "1947-07-09"
+        },
+        {
+          "label": "RAAF Captures Flying Saucer on Ranch in Roswell Region",
+          "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+          "publisher": "Roswell Daily Record",
+          "date": "1947-07-08"
+        },
+        {
+          "label": "The Roswell Report: Fact versus Fiction in the New Mexico Desert",
+          "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS71655/pdf/GOVPUB-D301-PURL-LPS71655.pdf#page=25",
+          "publisher": "U.S. Air Force",
+          "date": "1995"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for William “Mack” Brazel",
+        "period": "July 1947 onward",
+        "description": "The local interview and the Army press announcement describe debris and its recovery from different perspectives. The later Air Force study separately offers an explanation for the recovered material.",
+        "openQuestions": "Locate the full contemporary newspaper facsimile and compare accounts with records linking any recovered debris to a particular flight.",
+        "sources": [
+          {
+            "title": "Harassed Rancher Who Located “Saucer” Sorry He Told About It",
+            "url": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm",
+            "locator": "Page 1 of the 9 July edition; article transcription checked against NARA’s title, date and quoted passage",
+            "note": "Brazel describes finding assorted debris and says it differed from weather observation balloons he had previously found. He describes the recovered material. The article provides no account by Brazel of seeing the object in flight.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "RAAF Captures Flying Saucer on Ranch in Roswell Region",
+            "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+            "locator": "National Archives article, sources list and discussion of the 8 July release; newspaper front-page image on the page",
+            "note": "The local headline reflects what the air field initially announced. Reporting the same military statement in multiple papers supplies one announcement trail.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "The Roswell Report: Fact versus Fiction in the New Mexico Desert",
+            "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS71655/pdf/GOVPUB-D301-PURL-LPS71655.pdf#page=25",
+            "locator": "PDF page 25 onward; “Report of Air Force Research Regarding the ‘Roswell Incident’”",
+            "note": "The Air Force concluded the debris most likely came from classified Project Mogul balloon equipment. This retrospective conclusion draws on historical records and interviews. A physical specimen with a documented chain from the ranch would be a different kind of evidence.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "archive-evidence-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public professional role, dated case involvement and source access. Case-specific interpretation remains open.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected for this edition.",
+        "finalRightsApproval": false
+      }
+    },
+    {
+      "id": "kenju-terauchi",
+      "name": "Kenju Terauchi",
+      "category": [
+        "Pilot",
+        "Historical witness"
+      ],
+      "role": "Japan Airlines cargo flight captain",
+      "short": "Captain of Flight 1628 during the November 1986 Alaska report.",
+      "position": "Terauchi reported unusual lights. Later press reports attributed further size and appearance estimates to him.",
+      "context": "FAA notes preserve reports by several crew members with differing descriptions. Terauchi’s reported visual estimates and what radar operators reported should be considered separately.",
+      "biography": [
+        "Kenju Terauchi captained Japan Airlines Flight 1628 on the cargo leg routed from Iceland to Anchorage in November 1986.",
+        "The FAA’s Alaskan Region interviewed him and the other crew members at Anchorage on the evening of the reported encounter. The notes give the investigators’ written summary.",
+        "Terauchi later spoke to press about the observation. The Anchorage Daily News compared his reported visual account with discussion of possible radar returns.",
+        "The FAA’s closeout states that it reviewed aviation data and interviews but did not try to identify what the crew saw through a dedicated scientific investigation."
+      ],
+      "milestones": [
+        {
+          "date": "17 November 1986",
+          "title": "FAA interviews the crew",
+          "detail": "FAA investigators interview the captain, first officer and flight engineer.",
+          "source": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2"
+        },
+        {
+          "date": "30 December 1986",
+          "title": "FAA prepares public interview notes",
+          "detail": "The release records their observation accounts with names and flight roles.",
+          "source": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2"
+        },
+        {
+          "date": "9 January 1987",
+          "title": "Alaska reporting compares observations",
+          "detail": "The local paper includes attributed accounts from the captain and radar-room discussion.",
+          "source": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20"
+        }
+      ],
+      "sources": [
+        {
+          "label": "FAA notes from interviews with the crew of Flight 1628",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2"
+        },
+        {
+          "label": "Controller says unknown image tracked on radar",
+          "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20"
+        },
+        {
+          "label": "FAA closeout and limits of its review",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6"
+        }
+      ],
+      "articles": [
+        {
+          "label": "FAA notes from interviews with the crew of Flight 1628",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2",
+          "publisher": "Federal Aviation Administration, Alaskan Region",
+          "date": "1986-12-30"
+        },
+        {
+          "label": "Controller says unknown image tracked on radar",
+          "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+          "publisher": "Anchorage Daily News",
+          "date": "1987-01-09"
+        },
+        {
+          "label": "FAA closeout and limits of its review",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6",
+          "publisher": "Federal Aviation Administration, Alaskan Region",
+          "date": "1987-03-05"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Kenju Terauchi",
+        "period": "17 November 1986 onward",
+        "description": "FAA notes preserve reports by several crew members with differing descriptions. Terauchi’s reported visual estimates and what radar operators reported should be considered separately.",
+        "openQuestions": "Seek the complete original interviews, the crew’s individual timings and calibrated sensor records before comparing estimated sizes or distances.",
+        "sources": [
+          {
+            "title": "FAA notes from interviews with the crew of Flight 1628",
+            "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2",
+            "locator": "FAA file 733667-001-024, PDF pp. 2–4; reconstructed notes from 17 November interviews",
+            "note": "These notes were prepared for release after interviews conducted on the day of the report. They are investigator notes from the crew’s answers, with differences in what each crew member described.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Controller says unknown image tracked on radar",
+            "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+            "locator": "FAA clipping file 733667-02-001, PDF p. 20 and continuation; Anchorage Daily News A-1",
+            "note": "Rich describes what controllers in the room took to be a track and discusses the split-image explanation. His account concerns radar displays and radio communications from the ground, separate from the crew’s visual observations.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "FAA closeout and limits of its review",
+            "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6",
+            "locator": "FAA file 733667-001-024, PDF page 6; statement on scope of investigation",
+            "note": "FAA says its work reviewed aviation records and crew interviews. It did not undertake a scientific identification of the visual observations. Weather, optics and radar effects need to be assessed on their own evidence.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "archive-evidence-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public professional role, dated case involvement and source access. Case-specific interpretation remains open.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected for this edition.",
+        "finalRightsApproval": false
+      }
+    },
+    {
+      "id": "sam-rich",
+      "name": "Sam Rich",
+      "category": [
+        "Historical witness"
+      ],
+      "role": "FAA air traffic controller interviewed in Anchorage",
+      "short": "Described what controllers thought they saw on radar during the 1986 Flight 1628 report.",
+      "position": "Rich told the Anchorage Daily News that more than one controller thought there was a radar track.",
+      "context": "His report describes radar-room and radio activity. It can be compared with the FAA’s later review and has a different scope from the crew’s visual observation.",
+      "biography": [
+        "Sam Rich is identified in the Anchorage Daily News as an air traffic controller who had worked for the Federal Aviation Administration for more than a decade by January 1987.",
+        "Rich said he was on duty during the reported cargo-flight incident. The article records how controllers changed their radar display range while monitoring the area near the aircraft.",
+        "He described a weak return and was quoted discussing the split-image interpretation. The news report also records the response of FAA public affairs.",
+        "The FAA later described its review of aviation system data and interviews. The published files provide separate information about what was reported and what the investigation could establish."
+      ],
+      "milestones": [
+        {
+          "date": "17 November 1986",
+          "title": "On-duty radar-room account",
+          "detail": "Rich later said he helped monitor radar during the report.",
+          "source": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20"
+        },
+        {
+          "date": "9 January 1987",
+          "title": "Anchorage Daily News interview",
+          "detail": "Hal Bernton reports Rich’s recollection and the FAA’s stated interpretation.",
+          "source": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20"
+        },
+        {
+          "date": "5 March 1987",
+          "title": "FAA states the scope of review",
+          "detail": "The FAA describes the materials it considered.",
+          "source": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Controller says unknown image tracked on radar",
+          "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20"
+        },
+        {
+          "label": "FAA closeout and limits of its review",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6"
+        },
+        {
+          "label": "FAA announcement on availability of air traffic tapes",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=9"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Controller says unknown image tracked on radar",
+          "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+          "publisher": "Anchorage Daily News",
+          "date": "1987-01-09"
+        },
+        {
+          "label": "FAA closeout and limits of its review",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6",
+          "publisher": "Federal Aviation Administration, Alaskan Region",
+          "date": "1987-03-05"
+        },
+        {
+          "label": "FAA announcement on availability of air traffic tapes",
+          "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=9",
+          "publisher": "Federal Aviation Administration, Alaskan Region",
+          "date": "1987-03-05"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Sam Rich",
+        "period": "17 November 1986 onward",
+        "description": "His report describes radar-room and radio activity. It can be compared with the FAA’s later review and has a different scope from the crew’s visual observation.",
+        "openQuestions": "Compare the interview with complete radar records and timings to establish which display or radar return each person was discussing.",
+        "sources": [
+          {
+            "title": "Controller says unknown image tracked on radar",
+            "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+            "locator": "FAA clipping file 733667-02-001, PDF p. 20 and continuation; Anchorage Daily News A-1",
+            "note": "Rich describes what controllers in the room took to be a track and discusses the split-image explanation. His account concerns radar displays and radio communications from the ground, separate from the crew’s visual observations.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "FAA closeout and limits of its review",
+            "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=6",
+            "locator": "FAA file 733667-001-024, PDF page 6; statement on scope of investigation",
+            "note": "FAA says its work reviewed aviation records and crew interviews. It did not undertake a scientific identification of the visual observations. Weather, optics and radar effects need to be assessed on their own evidence.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "FAA announcement on availability of air traffic tapes",
+            "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=9",
+            "locator": "FAA file 733667-001-024, PDF p. 9, media release for 5 March 1987",
+            "note": "The release describes how the FAA made air traffic recordings available. The cited item is the notice. It does not contain the original audio stream.",
+            "sourceClass": "archive",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "archive-evidence-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public professional role, dated case involvement and source access. Case-specific interpretation remains open.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected for this edition.",
+        "finalRightsApproval": false
+      }
+    },
+    {
+      "id": "lonnie-zamora",
+      "name": "Lonnie Zamora",
+      "category": [
+        "Historical witness"
+      ],
+      "role": "Socorro police officer",
+      "short": "Submitted an account preserved in the Project Blue Book case file for Socorro in April 1964.",
+      "position": "Zamora described a loud sound and a pale object near the ground during a police patrol.",
+      "context": "The written witness account and technical records appear in different parts of the official file. Some contemporary coverage repeats his report and provides a record of its circulation.",
+      "biography": [
+        "Lonnie Zamora was a police officer in Socorro, New Mexico. His duty account is preserved in the Project Blue Book file in the U.S. National Archives.",
+        "He reported an unusual observation on 24 April 1964. The case folder includes his written account, which describes a loud sound and an object close to the ground.",
+        "The U.S. Air Force Foreign Technology Division assessed possible explanations. Its May correspondence records the scope of its helicopter inquiry.",
+        "NICAP’s June 1964 bulletin summarises the account. Reading the original statement alongside such reporting helps distinguish what the witness reported from what investigators tested."
+      ],
+      "milestones": [
+        {
+          "date": "24 April 1964",
+          "title": "Socorro observation reported",
+          "detail": "The Blue Book file preserves the officer’s account.",
+          "source": "https://catalog.archives.gov/id/302532129?objectPage=59"
+        },
+        {
+          "date": "28 May 1964",
+          "title": "Air Force aviation check",
+          "detail": "Foreign Technology Division records its examination of the helicopter possibility.",
+          "source": "https://catalog.archives.gov/id/302532129?objectPage=14"
+        },
+        {
+          "date": "8 June 1964",
+          "title": "NICAP bulletin",
+          "detail": "The contemporary bulletin includes Zamora’s report in its coverage.",
+          "source": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55"
+        }
+      ],
+      "sources": [
+        {
+          "label": "Lonnie Zamora’s statement in the Socorro case file",
+          "url": "https://catalog.archives.gov/id/302532129?objectPage=59"
+        },
+        {
+          "label": "Foreign Technology Division consideration of helicopter activity",
+          "url": "https://catalog.archives.gov/id/302532129?objectPage=14"
+        },
+        {
+          "label": "NICAP Special Bulletin: summary of the Socorro report",
+          "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55"
+        }
+      ],
+      "articles": [
+        {
+          "label": "Lonnie Zamora’s statement in the Socorro case file",
+          "url": "https://catalog.archives.gov/id/302532129?objectPage=59",
+          "publisher": "U.S. Air Force Project Blue Book · held by U.S. National Archives",
+          "date": "Publication date unavailable"
+        },
+        {
+          "label": "Foreign Technology Division consideration of helicopter activity",
+          "url": "https://catalog.archives.gov/id/302532129?objectPage=14",
+          "publisher": "U.S. Air Force Foreign Technology Division",
+          "date": "1964-05-28"
+        },
+        {
+          "label": "NICAP Special Bulletin: summary of the Socorro report",
+          "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55",
+          "publisher": "National Investigations Committee on Aerial Phenomena",
+          "date": "1964-06-08"
+        }
+      ],
+      "media": [],
+      "officialLinks": [],
+      "photo": null,
+      "videos": [],
+      "socialPages": [],
+      "podcastEpisodes": [],
+      "filmCredits": [],
+      "publicWorkEvidence": {
+        "status": "research_links_indexed",
+        "kind": "contested_first_person_claim",
+        "title": "Documented source trail for Lonnie Zamora",
+        "period": "24 April 1964 onward",
+        "description": "The written witness account and technical records appear in different parts of the official file. Some contemporary coverage repeats his report and provides a record of its circulation.",
+        "openQuestions": "Compare the dated statement with site photos, lab reports and contemporary local newspaper coverage for any independent evidence.",
+        "sources": [
+          {
+            "title": "Lonnie Zamora’s statement in the Socorro case file",
+            "url": "https://catalog.archives.gov/id/302532129?objectPage=59",
+            "locator": "NAID 302532129, case 8766, digital images 59–61 (witness statement)",
+            "note": "Zamora recounts a loud sound and a pale object near the ground. The written statement records the officer’s observation. Investigators’ trace reports appear elsewhere in the folder.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "Foreign Technology Division consideration of helicopter activity",
+            "url": "https://catalog.archives.gov/id/302532129?objectPage=14",
+            "locator": "NAID 302532129, digital image 14",
+            "note": "The Air Force reported eliminating military helicopters from consideration while leaving civilian helicopter activity incompletely determined. This records the scope of that line of inquiry.",
+            "sourceClass": "institutional",
+            "indexedAt": "2026-12-01"
+          },
+          {
+            "title": "NICAP Special Bulletin: summary of the Socorro report",
+            "url": "https://www.nicap.org/docs2/570422_NICAP_Special_Bulletins.pdf#page=55",
+            "locator": "PDF p. 55, 8 June 1964 bulletin, entry for 24 April, Socorro, N.M.",
+            "note": "This contemporary organisation newsletter summarises Zamora’s reported observation. It repeats the witness account and should not be counted as a second observer.",
+            "sourceClass": "publisher",
+            "indexedAt": "2026-12-01"
+          }
+        ]
+      },
+      "profileResearchReview": {
+        "status": "source_linked_profile_ready_for_staging",
+        "batch": "archive-evidence-20261201",
+        "reviewDate": "2026-12-01",
+        "scope": "Public professional role, dated case involvement and source access. Case-specific interpretation remains open.",
+        "independentHumanSignoff": false
+      },
+      "photoRightsAudit": {
+        "status": "initials_fallback_no_licensed_photo_selected",
+        "checkedAt": "2026-12-01",
+        "sourceUrl": null,
+        "detail": "No portrait selected for this edition.",
+        "finalRightsApproval": false
+      }
     }
   ],
   "editorialCaution": "Six public-source profiles are staged without publishing scores, unverifiable social IDs, images, unsupported case links or claims of intentional dishonesty.",
@@ -1441,6 +2084,11 @@
     "james-lacatski",
     "j-allen-hynek",
     "stanton-friedman",
-    "alex-dietrich"
+    "alex-dietrich",
+    "charles-halt",
+    "william-brazel",
+    "kenju-terauchi",
+    "sam-rich",
+    "lonnie-zamora"
   ]
 }

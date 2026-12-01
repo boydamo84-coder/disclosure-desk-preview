@@ -37,7 +37,7 @@ function copy(rel){
 // must never silently make it publicly accessible on a subsequent deploy.
 const approvedWeb=Object.freeze({
  assets:[
-  'baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
+  'archive-research.js','archive-research.css','archive-community-evidence.js','baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
   'community-test-config.js','community-article.js','community-research.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',
   'discussions-admin.js','historical-satellite.js','inline-news-comments.js','unified-action-rails.js',
   'live-chat.js','live-hearings.js','live-schedule.css','live-schedule.js',
@@ -81,6 +81,11 @@ function addGenerated(rel, bytes){
  fs.writeFileSync(path.join(out,rel),contents,{flag:'wx'});
  files.push({path:rel,bytes:contents.length,sha256:crypto.createHash('sha256').update(contents).digest('hex')});
 }
+const archiveResearch=require('./archive_research.cjs')(root,Object.keys(discovery.pages));
+fs.mkdirSync(path.join(out,'data','archive-research'),{recursive:true});
+addGenerated('data/archive-research/index.json',JSON.stringify(archiveResearch.index)+'\n');
+for(const dossier of archiveResearch.cases)
+ addGenerated('data/archive-research/'+dossier.id+'.json',JSON.stringify(dossier)+'\n');
 for(const [slug,definition] of Object.entries(discovery.pages))addGenerated(slug+'.html',discovery.pageHtml(slug,definition));
 addGenerated('data/case-dossier-readers.js',discovery.caseReaders(root));
 // Generated from approved public source catalogues; never copy private data.
@@ -100,7 +105,7 @@ if(themeEnabled){
 }
 
 copy('research/data/curated-public-cases.json');
-const evidenceIndex=JSON.stringify(require('./build_wne_evidence_index.cjs')(root))+'\n';
+const evidenceIndex=JSON.stringify(require('./build_wne_evidence_index.cjs')(root,archiveResearch))+'\n';
 if(Buffer.byteLength(evidenceIndex)>15000000)throw Error('W.NE evidence index exceeds its budget');
 addGenerated('research/data/public-evidence-index.json',evidenceIndex);
 for(const file of ['27-f-0917-decision-extract.pdf','27-f-0917-referral-extracts.pdf'])copy('data/foia/'+file);
@@ -113,6 +118,7 @@ for(const flag of ['privateChat:enabled','discussions:enabled','profileAvatars:e
 // M70 release gate: unfinished claim ballots and real Adsterra cannot be activated by this bundle.
 const whoHtml=fs.readFileSync(path.join(out,'who-is-who.html'),'utf8');
 if(whoHtml.includes('who-evidence-ballot-m64.js')||whoHtml.includes('who-evidence-ballot-m64.css'))throw Error('Unapproved Who evidence voting runtime bundled');
+if(!cfg.includes('archiveCommunityEvidence:false'))throw Error('Community Evidence candidate must stay OFF');
 if(!cfg.includes('whoEvidenceBallots:false'))throw Error('Who evidence ballots must stay OFF');
 // M76 self-evaluation is client-only and must never add voting, API or storage writes.
 if(!whoHtml.includes('who-private-worksheet-m76.js'))throw Error('Private worksheet entrypoint missing');

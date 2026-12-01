@@ -78,6 +78,120 @@
       },
       "reviewStatus": "editorial-draft",
       "eventVerified": false
+    },
+    {
+      "id": "charles-halt-halt-memo",
+      "personId": "charles-halt",
+      "personName": "Charles Halt",
+      "caseId": "featured-rendlesham-1980",
+      "caseLabel": "Rendlesham Forest (1980)",
+      "role": "firsthand-statement",
+      "roleLabel": "Author of the January 1981 memorandum",
+      "statement": "Halt wrote a memorandum presenting his party’s observations and the earlier reports received from others.",
+      "context": "Halt reports what his party observed on a later night. The same memo also relays initial reports by other personnel. Those passages are second-hand in this document.",
+      "source": {
+        "url": "https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/",
+        "locator": "Rendlesham Forest entry, DEFE 24/1948/1; memorandum headed “Unexplained Lights”",
+        "publisher": "U.S. Air Force · held by The National Archives (UK)",
+        "date": "1981-01-13"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "william-brazel-rd-record-july-9",
+      "personId": "william-brazel",
+      "personName": "William “Mack” Brazel",
+      "caseId": "featured-roswell-1947",
+      "caseLabel": "Roswell (1947)",
+      "role": "firsthand-statement",
+      "roleLabel": "Debris finder interviewed by the local newspaper",
+      "statement": "Brazel described material he had found and compared it with weather observation balloons he had seen before.",
+      "context": "Brazel describes finding assorted debris and says it differed from weather observation balloons he had previously found. He describes the recovered material. The article provides no account by Brazel of seeing the object in flight.",
+      "source": {
+        "url": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm",
+        "locator": "Page 1 of the 9 July edition; article transcription checked against NARA’s title, date and quoted passage",
+        "publisher": "Roswell Daily Record",
+        "date": "1947-07-09"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "alex-dietrich-dietrich-fravor-cbs",
+      "personId": "alex-dietrich",
+      "personName": "Alex Dietrich",
+      "caseId": "featured-nimitz-2004",
+      "caseLabel": "USS Nimitz / Tic Tac (2004)",
+      "role": "firsthand-statement",
+      "roleLabel": "Naval aviator interviewed about her firsthand observation",
+      "statement": "Dietrich discussed the shared November 2004 visual observation with CBS in May 2021.",
+      "context": "The pilots describe the same visual encounter from two aircraft. Interview excerpts and repeated coverage should be attributed to the same witnesses. The case also has a separately recorded Navy clip.",
+      "source": {
+        "url": "https://www.cbsnews.com/news/ufo-military-intelligence-60-minutes-2021-05-16/",
+        "locator": "Transcript segments introducing and interviewing the two naval aviators",
+        "publisher": "CBS News / 60 Minutes",
+        "date": "2021-05-16"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "kenju-terauchi-faa-crew-interviews",
+      "personId": "kenju-terauchi",
+      "personName": "Kenju Terauchi",
+      "caseId": "featured-jal-1628",
+      "caseLabel": "Japan Airlines Flight 1628 (1986)",
+      "role": "firsthand-statement",
+      "roleLabel": "Flight captain interviewed by the FAA",
+      "statement": "Terauchi described the visual observation to FAA investigators on the evening of the incident.",
+      "context": "These notes were prepared for release after interviews conducted on the day of the report. They are investigator notes from the crew’s answers, with differences in what each crew member described.",
+      "source": {
+        "url": "https://nara-media.s3.amazonaws.com/seattle/rg-237/733667/box_1/733667-001-024/733667-001-024.pdf#page=2",
+        "locator": "FAA file 733667-001-024, PDF pp. 2–4; reconstructed notes from 17 November interviews",
+        "publisher": "Federal Aviation Administration, Alaskan Region",
+        "date": "1986-12-30"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "sam-rich-adn-rich-interview",
+      "personId": "sam-rich",
+      "personName": "Sam Rich",
+      "caseId": "featured-jal-1628",
+      "caseLabel": "Japan Airlines Flight 1628 (1986)",
+      "role": "firsthand-statement",
+      "roleLabel": "On-duty air traffic controller interviewed about radar",
+      "statement": "Rich described what controllers in the room thought they saw on their displays while the flight was reporting lights.",
+      "context": "Rich describes what controllers in the room took to be a track and discusses the split-image explanation. His account concerns radar displays and radio communications from the ground, separate from the crew’s visual observations.",
+      "source": {
+        "url": "https://documents.theblackvault.com/documents/ufos/jal1628/733667-02-001.pdf#page=20",
+        "locator": "FAA clipping file 733667-02-001, PDF p. 20 and continuation; Anchorage Daily News A-1",
+        "publisher": "Anchorage Daily News",
+        "date": "1987-01-09"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
+    },
+    {
+      "id": "lonnie-zamora-zamora-blue-book",
+      "personId": "lonnie-zamora",
+      "personName": "Lonnie Zamora",
+      "caseId": "nara-bluebook-302532129",
+      "caseLabel": "Socorro / Lonnie Zamora (1964)",
+      "role": "firsthand-statement",
+      "roleLabel": "Socorro officer who supplied a case statement",
+      "statement": "Zamora provided the account of his observation kept in the Project Blue Book case folder.",
+      "context": "Zamora recounts a loud sound and a pale object near the ground. The written statement records the officer’s observation. Investigators’ trace reports appear elsewhere in the folder.",
+      "source": {
+        "url": "https://catalog.archives.gov/id/302532129?objectPage=59",
+        "locator": "NAID 302532129, case 8766, digital images 59–61 (witness statement)",
+        "publisher": "U.S. Air Force Project Blue Book · held by U.S. National Archives",
+        "date": "Date unavailable"
+      },
+      "reviewStatus": "editorial-draft",
+      "eventVerified": false
     }
   ]
 }

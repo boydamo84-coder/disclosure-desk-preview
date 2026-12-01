@@ -1,5 +1,11 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 1 December 2026 · Archive and Who’s Who expansion
+
+- Production baseline `9cc26e4d5bd1c2f5daa88b8a404a60e12624000c` matches the live 180-file release manifest. Candidate branch `feature/archive-evidence-20261201` is guarded against Netlify previews. [Milestone and research queue](docs/archive-research/MILESTONE_2026-12-01.md).
+- Eight enriched cases carry 33 source entries, including eight firsthand sources. The directory reaches 62 profiles after five additions and two expansions. The research queue tracks 12,941 individual catalogue case records, outstanding questions, collection entries and unconfirmed leads with case IDs.
+- Community Evidence candidate accepts links and plain text with immediate **Awaiting review** visibility. Optional cross-posts go to **Community Archive Evidence**. Five distinct registered flags in a moderation round hide the item and its linked forum post for review. The feature is separately gated in the site and database. The release and schema activation await explicit authorisation.
+
 ## 30 November 2026 · W.NE research library round 5
 
 - Owner approved remaining research-specific fixes. [Round 5 handover](docs/WNE_RESEARCH_LIBRARY_ROUND5_2026-11-30.md). Document-local citation numbering preserves existing numbers and source links; archive collection provenance and exact DVIDS asset overlap; portable private note/reference merge backup; portrait split gives editing priority. Existing documents, raw archive records, database schema, Android APK and public publishing unchanged.

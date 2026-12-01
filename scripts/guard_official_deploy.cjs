@@ -52,3 +52,7 @@ if (netlify && [branch, process.env.HEAD].includes('feature/seo-keyword-launch-2
 if(netlify&&[branch,process.env.HEAD].some(value=>['feature/baass-document-reader-20261128','fix/baass-source-links-20261128'].includes(value))){
  throw new Error('BAASS document reader candidate is restricted to isolated testing.');
 }
+
+if (netlify && [branch,process.env.HEAD].includes('feature/archive-evidence-20261201')) {
+ throw new Error('Archive research candidate is restricted to isolated testing.');
+}

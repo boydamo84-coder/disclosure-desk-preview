@@ -1048,14 +1048,15 @@ function openPerson(person,updateUrl=true){
   relatedCard.classList.toggle('hidden',related.length===0&&legacy.length===0);
   $('profileRelatedCases').innerHTML=related.map(link=>{
     const archive='/?dd_tab=archivePage&dd_archive_case='+encodeURIComponent(link.caseId);
-    const dossier=link.caseId==='featured-rendlesham-1980'?'/rendlesham-forest-1980':null;
+    const dossier={'featured-rendlesham-1980':'/rendlesham-forest-1980',
+      'featured-roswell-1947':'/roswell-1947','featured-nimitz-2004':'/david-fravor-hearing'}[link.caseId];
     return '<article class="source-entry dd-person-case-link" style="margin:12px 0">'+
       '<strong>'+esc(link.caseLabel)+'</strong><p class="muted small">'+esc(link.roleLabel)+' · Editorial review pending</p>'+
       '<p>'+esc(link.statement)+'</p><p class="muted small">'+esc(link.context)+'</p>'+
       '<p><a href="'+esc(archive)+'">Open linked Archive case ↗</a>'+
       (dossier?' · <a href="'+esc(dossier)+'">Read original research dossier ↗</a>':'')+'</p>'+
       '<p class="muted small"><a href="'+esc(safeUrl(link.source.url))+'" target="_blank" rel="noopener noreferrer">Inspect original attributed source ↗</a> · '+
-      esc(link.source.publisher)+' · '+esc(link.source.locator)+'</p></article>';
+      esc(link.source.publisher)+' · '+esc(link.source.date)+' · '+esc(link.source.locator)+'</p></article>';
   }).join('')+(related.length?'':legacy.map(c=>'<p><a href="'+esc(c.url)+'">'+esc(c.label)+'</a> · '+esc(c.context||'Check source documentation')+'</p>').join(''));
  }
  const videoHost=$('profileVideoPlayers');videoHost.replaceChildren();
@@ -1154,18 +1155,13 @@ $('directoryBack').addEventListener('click',backToDirectory);
 // If the visitor immediately types or changes filters, their new interaction wins:
 // never let the stale return animation refocus an old card or jump the list.
 function onDirectoryFilterChanged(){++restoreSequence;renderCards();}
-// M60: explicitly selected source-linked profiles for the staged directory.
-// Keep the original 50 and all case dossiers intact. An unreviewed extra JSON
-// entry must never become visible merely because it was placed in the file.
-const STAGED_PROFILE_IDS=Object.freeze([
- 'sean-kirkpatrick','robert-bigelow','john-lear','james-lacatski',
- 'j-allen-hynek','stanton-friedman','alex-dietrich'
-]);
+// Additional source-linked profiles require explicit editorial activation and complete provenance.
 function appendStagedProfiles(base,additions){
  const result=base.slice(),ids=new Set(base.map(p=>p.id));
- if(additions?.schemaVersion!==1||!Array.isArray(additions.people))return result;
+ if(additions?.schemaVersion!==1||!Array.isArray(additions.people)||!Array.isArray(additions.enabledProfileIds))return result;
+ const enabled=new Set(additions.enabledProfileIds);
  for(const p of additions.people){
-  if(!p||!STAGED_PROFILE_IDS.includes(p.id)||ids.has(p.id)||
+  if(!p||!/^[a-z0-9-]{2,80}$/.test(p.id)||!enabled.has(p.id)||ids.has(p.id)||
     typeof p.name!=='string'||!p.name.trim()||
     p.profileResearchReview?.status!=='source_linked_profile_ready_for_staging'||
     !/^\d{4}-\d{2}-\d{2}$/.test(p.profileResearchReview.reviewDate||'')||
@@ -1206,8 +1202,7 @@ Promise.all([
  });
  people=appendStagedProfiles(people,stagedAdditions);
  const parsed=window.DDPersonCaseLinks?.parse?.(publicLinks,{
-  personIds:people.map(p=>p.id),
-  caseIds:['featured-nimitz-2004','featured-rendlesham-1980']
+  personIds:people.map(p=>p.id)
  });
  caseLinks=parsed?.valid?parsed:{valid:true,links:[]};
  people.sort((a,b)=>a.name.localeCompare(b.name));

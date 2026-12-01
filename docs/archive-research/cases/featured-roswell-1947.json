@@ -1,0 +1,108 @@
+{
+  "id": "featured-roswell-1947",
+  "label": "Roswell (1947)",
+  "reviewedOn": "2026-12-01",
+  "summary": "The local press documents the military announcement and the ranch worker’s account of finding debris. The Air Force’s Project Mogul explanation comes from a later investigation.",
+  "sources": [
+    {
+      "id": "rd-record-july-9",
+      "section": "witness",
+      "basis": "contemporary-firsthand",
+      "title": "Harassed Rancher Who Located “Saucer” Sorry He Told About It",
+      "publisher": "Roswell Daily Record",
+      "date": "1947-07-09",
+      "attribution": "William “Mack” Brazel, interviewed in the Roswell Daily Record",
+      "url": "https://www.ufology.patrickgross.org/rw/p/roswelldailyrecord9jul1947.htm",
+      "locator": "Page 1 of the 9 July edition; article transcription checked against NARA’s title, date and quoted passage",
+      "context": "Brazel describes finding assorted debris and says it differed from weather observation balloons he had previously found. He describes the recovered material. The article provides no account by Brazel of seeing the object in flight.",
+      "host": "Patrick Gross historical press transcription",
+      "access": "transcription",
+      "quote": "I am sure what I found was not any weather observation balloon"
+    },
+    {
+      "id": "rd-record-july-8",
+      "section": "press",
+      "basis": "contemporary-reporting",
+      "title": "RAAF Captures Flying Saucer on Ranch in Roswell Region",
+      "publisher": "Roswell Daily Record",
+      "date": "1947-07-08",
+      "attribution": "Roswell Daily Record, reporting the Roswell Army Air Field announcement",
+      "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+      "locator": "National Archives article, sources list and discussion of the 8 July release; newspaper front-page image on the page",
+      "context": "The local headline reflects what the air field initially announced. Reporting the same military statement in multiple papers supplies one announcement trail.",
+      "host": "U.S. National Archives, The Text Message; image caption and image label disagree, use printed date and bibliography",
+      "access": "archival-reproduction"
+    },
+    {
+      "id": "ny-times-july-9",
+      "section": "press",
+      "basis": "contemporary-reporting",
+      "title": "“Disk” Near Bomb Test Site Is Just a Weather Balloon",
+      "publisher": "The New York Times",
+      "date": "1947-07-09",
+      "attribution": "Murray Schumach, reporting the Army’s revised public explanation",
+      "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+      "locator": "National Archives article, paragraph beginning “On July 9 the New York Times reported” and bibliography, p. 1",
+      "context": "The National Archives cites and excerpts the national coverage. The report documents the next public Army explanation and does not establish what equipment was recovered.",
+      "host": "U.S. National Archives, The Text Message",
+      "access": "archive-excerpt"
+    },
+    {
+      "id": "roswell-mogul-report",
+      "section": "analysis",
+      "basis": "official-analysis",
+      "title": "The Roswell Report: Fact versus Fiction in the New Mexico Desert",
+      "publisher": "U.S. Air Force",
+      "date": "1995",
+      "attribution": "U.S. Air Force historical investigation",
+      "url": "https://www.govinfo.gov/content/pkg/GOVPUB-D301-PURL-LPS71655/pdf/GOVPUB-D301-PURL-LPS71655.pdf#page=25",
+      "locator": "PDF page 25 onward; “Report of Air Force Research Regarding the ‘Roswell Incident’”",
+      "context": "The Air Force concluded the debris most likely came from classified Project Mogul balloon equipment. This retrospective conclusion draws on historical records and interviews. A physical specimen with a documented chain from the ranch would be a different kind of evidence.",
+      "host": "U.S. Government Publishing Office"
+    },
+    {
+      "id": "roswell-nara-source-files",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "The Roswell Reports: What crashed in the desert?",
+      "publisher": "U.S. National Archives",
+      "date": "2014-07-07",
+      "attribution": "Elizabeth Burnes, National Archives",
+      "url": "https://unwritten-record.blogs.archives.gov/2014/07/07/the-roswell-reports-what-crashed-in-the-desert/",
+      "locator": "Catalogue links for the Air Force source data and audiovisual research files",
+      "context": "The National Archives identifies the source data and interviews compiled for the later Air Force investigation."
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1947-07-08",
+      "text": "The Roswell Army Air Field announcement is reported in local press.",
+      "sources": [
+        "rd-record-july-8"
+      ]
+    },
+    {
+      "date": "1947-07-09",
+      "text": "Brazel’s interview appears in the local paper; national coverage reports the revised Army explanation.",
+      "sources": [
+        "rd-record-july-9",
+        "ny-times-july-9"
+      ]
+    },
+    {
+      "date": "1995",
+      "text": "The Air Force publishes the compiled report presenting Project Mogul as its most likely explanation.",
+      "sources": [
+        "roswell-mogul-report"
+      ]
+    }
+  ],
+  "questions": [
+    "Find an independently accessible facsimile of the complete 9 July local newspaper article and a public publisher or archive copy of the 9 July national article.",
+    "Check the archived source files for which historical flight or recovery documents can be tied to the debris."
+  ],
+  "page": "/roswell-1947",
+  "aliases": [
+    "us-na-roswell-1947-investigation"
+  ]
+}

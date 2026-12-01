@@ -8,7 +8,7 @@
  const roles=new Set(['firsthand-statement','published-commentary','retrospective-claim']);
  const safeUrl=v=>{try{const u=new URL(str(v));return u.protocol==='https:'&&!u.username&&!u.password&&!['localhost','127.0.0.1'].includes(u.hostname)&&!!u.hostname}catch(_){return false}};
  function parse(raw,options={}){
-  if(!raw||raw.version!==1||raw.status!=='public-editorial-draft'||!Array.isArray(raw.links)||raw.links.length>80)
+  if(!raw||raw.version!==1||raw.status!=='public-editorial-draft'||!Array.isArray(raw.links))
    return {valid:false,issues:['Invalid public attribution ledger'],links:[]};
   const people=options.personIds?new Set(options.personIds):null;
   const cases=options.caseIds?new Set(options.caseIds):null;

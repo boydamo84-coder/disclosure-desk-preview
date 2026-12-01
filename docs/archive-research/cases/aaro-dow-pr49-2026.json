@@ -1,0 +1,43 @@
+{
+  "id": "aaro-dow-pr49-2026",
+  "label": "Army infrared report PR49 (2026)",
+  "reviewedOn": "2026-12-01",
+  "summary": "DVIDS and PURSUE list the same Army infrared recording. AARO’s description identifies sensor changes and says no oral or written observation account was supplied.",
+  "sources": [
+    {
+      "id": "pr49-dvids",
+      "section": "media",
+      "basis": "original-recording",
+      "title": "DOW-UAP-PR49, Unresolved UAP Report, Department of the Army, 2026",
+      "publisher": "DVIDS / AARO",
+      "date": "2026-05-08",
+      "attribution": "U.S. Army submission; title and descriptive notes published by AARO via DVIDS",
+      "url": "https://www.dvidshub.net/video/1006111",
+      "locator": "Video ID 1006111; 00:09–00:16 and 01:04–01:08 for tracking and zoom changes",
+      "context": "AARO describes contrast areas and changes in field of view. These notes explain apparent changes in image size when zoom cycles. The public description provides no named crew testimony or assessment of what the depicted contrasts were.",
+      "videoId": "curated-aaro-1006111"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "2026",
+      "text": "The Army submits infrared footage from a U.S. military platform. The public narrative supplies a year and leaves the location undisclosed.",
+      "sources": [
+        "pr49-dvids"
+      ]
+    },
+    {
+      "date": "2026-05-08",
+      "text": "DVIDS posts the recording with an AARO description.",
+      "sources": [
+        "pr49-dvids"
+      ]
+    }
+  ],
+  "questions": [
+    "Seek original timing, sensor calibration and aircraft metadata where public. The DVIDS narrative gives only a recording year; a catalogue day or regional label alone cannot establish the place and time."
+  ],
+  "aliases": [
+    "pursue-r01-dow-uap-pr049"
+  ]
+}
