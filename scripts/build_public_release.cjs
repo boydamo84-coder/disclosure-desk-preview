@@ -37,7 +37,7 @@ function copy(rel){
 // must never silently make it publicly accessible on a subsequent deploy.
 const approvedWeb=Object.freeze({
  assets:[
-  'archive-research.js','archive-research.css','archive-community-evidence.js','baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
+  'archive-research.js','archive-research.css','archive-community-evidence.js','baass-source-link.js','research-spotlight.js','research-public.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','research-snapshots.js','research-graph-view.js','research-graph-view.css','research-board-integration.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
   'community-test-config.js','community-article.js','community-research.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',
   'discussions-admin.js','historical-satellite.js','inline-news-comments.js','unified-action-rails.js',
   'live-chat.js','live-hearings.js','live-schedule.css','live-schedule.js',
@@ -53,7 +53,7 @@ const approvedWeb=Object.freeze({
   'restore-library.html','restore-library-core.js','restore-library.js',
   'restore-copy.js','wne-cloud-bridge.js','wne-export-integration.js',
   'wne-research-live-spelling.js','wne-dialogs-m34.js','wne-polish-m34.css','wne-polish-m34.js',
-  'wne-view-m39.css','wne-view-m39.js','wne-ui-m40.css','wne-ui-m40.js','wne-citations.js','wne-document-format.js','wne-word-tools.css','wne-word-tools.js','wne.html'
+  'wne-view-m39.css','wne-view-m39.js','wne-ui-m40.css','wne-ui-m40.js','wne-citations.js','wne-document-format.js','wne-word-tools.css','wne-word-tools.js','wne-research-snapshots.js','wne-research-snapshots.css','wne.html'
  ]
 });
 function websiteDir(dir){

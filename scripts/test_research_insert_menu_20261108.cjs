@@ -17,7 +17,7 @@ class Element{
  addEventListener(type,fn){(this.listeners[type]||=[]).push(fn)}
  focus(){this.focused=true;doc.activeElement=this}
  contains(el){for(let p=el;p;p=p.parent){if(p===this)return true}return false}
- closest(selector){if(selector==='#dd-insert-image, #dd-insert-comparison')return ['dd-insert-image','dd-insert-comparison'].includes(this.id)?this:null;return null}
+ closest(selector){if(selector==='.dd-research-insert-action')return ['dd-insert-image','dd-insert-comparison','dd-insert-timeline','dd-insert-dna'].includes(this.id)?this:null;return null}
  getBoundingClientRect(){return {left:38,top:100,bottom:140}}
  dispatch(type,props={}){for(const fn of this.listeners[type]||[])fn({target:this,key:'',preventDefault(){},...props})}
 }
@@ -41,7 +41,8 @@ vm.runInNewContext(source,{document:doc,window:win,console},{timeout:3000});
 const trigger=bar.children[0],menu=body.children[0];
 assert.equal(trigger.id,'dd-research-insert-trigger');
 assert.equal(menu.id,'dd-research-insert-menu');
-assert.deepEqual(menu.children,[image,compare],'existing buttons relocated, not cloned');
+assert.deepEqual(menu.children.slice(0,2),[image,compare],'existing buttons relocated, not cloned');
+assert.deepEqual(menu.children.map(c=>c.id),['dd-insert-image','dd-insert-comparison','dd-insert-timeline','dd-insert-dna']);
 assert.equal(trigger.getAttribute('aria-controls'),menu.id);
 assert.equal(trigger.getAttribute('aria-haspopup'),'menu');
 assert.ok(menu.hidden);

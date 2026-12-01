@@ -962,6 +962,13 @@
       (position.range&&!editor.contains(position.range.commonAncestorContainer)))throw Error('The writing position changed. Place your cursor and open Compare again.');
    insertBlock(position.range,block);
   },
+  replaceBlockAt(position,oldBlock,block){
+   if(!editable()||!position||position.section!==manuscript()?.active||position.version!==inputVersion||oldBlock?.parentNode!==editor||
+      !oldBlock.hasAttribute('data-wne-research-timeline'))throw Error('The document changed. Reopen this timeline before updating.');
+   const copy=editor.cloneNode(true),index=Array.from(editor.childNodes).indexOf(oldBlock);
+   copy.replaceChild(block,copy.childNodes[index]);wholeEdit(copy);
+   const caret=document.createRange();caret.setStartAfter(editor.childNodes[index]);caret.collapse(true);select(caret);
+  },
   applyLayout, resetHistory, history, recordStyle, recordDocumentReplace, hasDocumentReplace, undoDocumentReplace, insertBlock, replaceSection:wholeEdit
  };
  resetHistory();

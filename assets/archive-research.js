@@ -140,7 +140,7 @@
    const {evidenceAction, evidenceId} = button.dataset;
    if (evidenceAction === 'timeline') {
     const item = data.timeline[Number(evidenceId)];
-    if (item) options.saveEvent(data,item,sources.get(item.sources[0]),evidenceId);
+    if (item) options.saveEvent(data,item,sources.get(item.sources[0]),evidenceId,item.sources.map(id=>sources.get(id)).filter(Boolean));
    } else if (sources.has(evidenceId)) {
     const source = sources.get(evidenceId);
     if (evidenceAction === 'board') options.saveBoard(source);

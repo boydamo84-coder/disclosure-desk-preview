@@ -31,6 +31,13 @@ window.WNEDocumentFormat = (() => {
    if (size) {out += attribute('data-wne-font-size',size);if(paste)safe['font-size']=size+'px'}
   }
   if (/^(P|H1|H2|H3)$/.test(tag)&&['Title','Caption'].includes(el.getAttribute('data-wne-paragraph-style')))out+=attribute('data-wne-paragraph-style',el.getAttribute('data-wne-paragraph-style'));
+  if (!paste) {
+   const tl=el.getAttribute('data-wne-research-timeline');
+   if(tag==='DIV'&&['table','chronology'].includes(tl))out+=attribute('data-wne-research-timeline',tl);
+   if(['TR','LI'].includes(tag)&&el.getAttribute('data-wne-timeline-row')==='true')out+=' data-wne-timeline-row="true"';
+   const field=el.getAttribute('data-wne-timeline-field');
+   if(['H2','P','STRONG','TD','SPAN'].includes(tag)&&['title','date','event','note','case','recorded','event-id','source','source-url','source-publisher','source-locator','source-date'].includes(field))out+=attribute('data-wne-timeline-field',field);
+  }
   if (tag === 'TABLE' && el.hasAttribute('data-wne-table')) out += ' data-wne-table="ordinary"';
   if (['TD','TH'].includes(tag)) {
    for (const name of ['colspan','rowspan']) {

@@ -19,7 +19,7 @@
  trigger.setAttribute('aria-haspopup','menu');
  trigger.setAttribute('aria-expanded','false');
  trigger.setAttribute('aria-controls','dd-research-insert-menu');
- trigger.title='Insert an image or case comparison';
+ trigger.title='Insert an image, comparison, timeline or Evidence DNA';
  bar.insertBefore(trigger,bar.firstChild);
 
  const menu=document.createElement('div');
@@ -28,12 +28,15 @@
  menu.setAttribute('aria-label','Insert into research document');
  menu.hidden=true;
  document.body.append(menu);
- for(const button of [image,compare]){
+ const timeline=document.createElement('button');timeline.type='button';timeline.id='dd-insert-timeline';timeline.textContent='◷ Timeline';
+ const dna=document.createElement('button');dna.type='button';dna.id='dd-insert-dna';dna.textContent='◇ Evidence DNA';
+ const actions=[image,compare,timeline,dna];
+ for(const button of actions){
   button.setAttribute('role','menuitem');
   button.classList.add('dd-research-insert-action');
   button.title=button.id==='dd-insert-image'
    ?'Insert an image with caption and source'
-   :'Insert a case comparison or summary';
+   :button.id==='dd-insert-comparison'?'Insert a case comparison or summary':button.id==='dd-insert-timeline'?'Insert or edit a research timeline':'Insert a saved source relationship graph';
   menu.append(button);
  }
 
@@ -90,7 +93,7 @@
  trigger.addEventListener('pointerdown',rememberSelection);
  trigger.addEventListener('click',()=>menu.hidden?open():close(true));
  menu.addEventListener('click',event=>{
-  if(event.target.closest('#dd-insert-image, #dd-insert-comparison')){
+  if(event.target.closest('.dd-research-insert-action')){
    close();
    restoreSelection(); // Existing Image/Compare listeners will capture this selection.
   }
@@ -99,7 +102,7 @@
   if(event.key==='Escape'){event.preventDefault();close(true);return}
   if(event.key!=='ArrowDown'&&event.key!=='ArrowUp')return;
   event.preventDefault();
-  const items=[image,compare],current=items.indexOf(document.activeElement);
+  const items=actions,current=items.indexOf(document.activeElement);
   const next=(current+(event.key==='ArrowDown'?1:-1)+items.length)%items.length;
   items[next].focus();
  });

@@ -1,0 +1,17 @@
+'use strict';
+const assert=require('node:assert/strict'),S=require('../assets/research-snapshots.js'),E=require('../assets/evidence-dna.js'),drafts=require('../data/evidence-dna-claim-drafts.json'),roles=require('../data/public-person-case-links.json');
+assert.deepEqual(S.dateInfo('1980-12'),{date:'1980-12-01',datePrecision:'month',display:'1980-12'});
+assert.equal(S.dateLabel({date:'1980-12-01',datePrecision:'month'}),'1980-12');
+assert.equal(S.dateLabel({date:'1980-01-01',datePrecision:'year'}),'1980');
+assert.equal(S.recordedDate('December 1980').display,'1980-12');assert.equal(S.recordedDate('13 January 1981').display,'1981-01-13');assert.equal(S.recordedDate('1994–1995'),null);
+assert.equal(S.dateInfo('1981-02-29'),null);assert.equal(S.dateInfo('1980-12-01extra'),null);assert.equal(S.dateInfo('1980-13'),null);assert.equal(S.dateInfo('1980-12-31').display,'1980-12-31');
+const refs=[{title:'Original first',url:'https://www.archives.gov/one',publisher:'Archives',locator:'p. 3',date:'1980-12'},{title:'Second',url:'https://www.archives.gov/two',locator:'p. 2'}];
+const t=S.timelineEvent({date:'1980-12',title:'Reported observation',sources:refs,note:'Private',archiveEventId:'case:1',originalDate:'1980-12'});
+assert.equal(t.datePrecision,'month');assert.equal(t.sources.length,2);assert.equal(t.sources[0].locator,'p. 3');assert.deepEqual(S.timeline([t]),[t]);
+assert.equal(S.timelineEvent({date:'1980-12',title:'x',sourceUrl:'javascript:alert(1)'}).sourceUrl,'');
+const g=E.buildRelationshipGraph(drafts.cases,'featured-rendlesham-1980',roles.links),snap=S.graph(g);
+assert(g.valid&&snap&&snap.edges.length===g.edges.length);assert.equal(snap.selectedCaseId,'featured-rendlesham-1980');assert.deepEqual(S.graph(snap),snap);
+const invalid=structuredClone(snap);invalid.edges[0].to='missing';assert.equal(S.graph(invalid),null);
+const forged=structuredClone(snap);forged.edges[0].reviewStatus='reviewed';forged.edges[0].evidence=null;assert.equal(S.graph(forged),null);
+assert.equal(S.graphs(Array(12).fill(snap)).length,S.LIMIT);assert(S.CAUTION.includes('does not verify'));
+console.log('PASS research snapshot model: exact/date precision, original references, bounded graphs, invalid links and reviewed edge evidence, stable backups');

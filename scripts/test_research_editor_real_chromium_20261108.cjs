@@ -48,7 +48,7 @@ const browserOptions={executablePath:'/usr/bin/google-chrome',headless:true,
    await check(viewport.width+'px real editor controls mounted',async()=>{
     assert.equal(await page.locator('#dd-research-insert-trigger').count(),1);
     assert.equal(await page.locator('#dd-research-selected-size').count(),1);
-    assert.equal(await page.locator('#dd-research-insert-menu [role=menuitem]').count(),2);
+    assert.equal(await page.locator('#dd-research-insert-menu [role=menuitem]').count(),4);
     assert.equal(await page.locator('#size').inputValue(),'12');
    });
    await page.evaluate(()=>{

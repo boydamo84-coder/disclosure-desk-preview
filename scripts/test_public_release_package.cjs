@@ -15,7 +15,7 @@ const research=require('./archive_research.cjs')(root,Object.keys(require('./bui
 const expectedNew=['assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
  ...research.cases.map(dossier=>'data/archive-research/'+dossier.id+'.json')];
 for(const name of expectedNew)assert(names.has(name),'Missing approved archive research asset '+name);
-assert.equal(paths.length,(process.env.CONTEXT==='production'?178:179)+(themeEnabled?4:0)+expectedNew.length+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length,
+assert.equal(paths.length,(process.env.CONTEXT==='production'?178:179)+(themeEnabled?4:0)+expectedNew.length+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length+6,
  'Unexpected public file count');
 for(const f of m.files){
  const bytes=fs.readFileSync(path.join(out,f.path));

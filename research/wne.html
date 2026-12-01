@@ -1102,7 +1102,7 @@ body.tv .tv-controls #tv-exit:focus-visible {
 }
 </style>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js?v=usability-round2-20261130"></script><script src="./wne-cloud-bridge.js?v=usability-round2-20261130"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./wne-document-format.js?v=research-writing-round4-20261130"></script><script src="./docx-tools.js?v=research-writing-round4-20261130"></script><script src="./research-docx-import.js?v=usability-20261130" defer></script><script src="./wne-export-integration.js?v=research-writing-round4-20261130"></script><script src="./wne-citations.js?v=research-library-round5-20261130"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="./vendor-jszip-3.10.1.js"></script><script src="./restore-library-core.js?v=usability-round2-20261130"></script><script src="./wne-cloud-bridge.js?v=usability-round2-20261130"></script><script src="./research-auth-guard.js"></script><script src="./vendor-dompurify-3.4.17.js"></script><script src="./vendor-docx-9.5.1.js"></script><script src="./wne-document-format.js?v=research-snapshots-20261201"></script><script src="./docx-tools.js?v=research-writing-round4-20261130"></script><script src="./research-docx-import.js?v=usability-20261130" defer></script><script src="./wne-export-integration.js?v=research-writing-round4-20261130"></script><script src="./wne-citations.js?v=research-library-round5-20261130"></script><style id="dd-research-spell-contrast">.wne-spell-wrap .wne-language-bar{background:#172c3e!important;color:#f1e5ce!important;border:1px solid #7c765f!important;border-radius:8px!important}.wne-spell-wrap .wne-language-bar label,.wne-spell-wrap .wne-language-bar small{color:#f1e5ce!important;opacity:1!important}.wne-spell-wrap .wne-language-bar select{background:#253b4e!important;color:#fff3dd!important;border:1px solid #8e896c!important}.wne-spell-wrap .wne-language-bar input{accent-color:#daba80}</style><style id="dd-research-site-return-v1">
 /* Always provide an obvious way out of the standalone Research editor, including in an iframe. */
 .dd-return-to-site{display:inline-flex;align-items:center;justify-content:center;gap:5px;box-sizing:border-box;border:1px solid #957d55!important;border-radius:9px;background:#243747!important;color:#eed4a0!important;text-decoration:none!important;font:600 12px/1.3 system-ui,sans-serif;white-space:nowrap;padding:9px 11px}
 .dd-return-to-site:focus-visible{outline:3px solid #e9ca8c;outline-offset:3px}
@@ -3132,6 +3132,8 @@ function select(name){
   action('insert-layout','Page break & contents');
   action('image','▧ Image');
   action('compare','▦ Compare evidence');
+  action('timeline','◷ Timeline');
+  action('dna','◇ Evidence DNA');
   action('paragraph-after','＋ Paragraph after block');
   action('library','📚 Research Library');
  }else if(name==='review'){
@@ -3163,7 +3165,7 @@ tabs.addEventListener('keydown',e=>{
 panel.addEventListener('click',event=>{
  const button=event.target.closest('button[data-action]');
  if(!button)return;
- const map={image:'dd-insert-image',compare:'dd-insert-comparison',writing:'wne-spell-toggle',
+ const map={image:'dd-insert-image',compare:'dd-insert-comparison',timeline:'dd-insert-timeline',dna:'dd-insert-dna',writing:'wne-spell-toggle',
    find:'wne-format-find',small:'wne-view-minus',large:'wne-view-plus',sections:'drawer',focus:'tvmode'};
  const id=button.dataset.action;
  if(id==='page-preview'){document.getElementById('dd-research-pdf')?.click();return}
@@ -4339,7 +4341,7 @@ html body #dd-research-insert-trigger{display:inline-flex!important;align-items:
  html body .topbar .actions>.dd-return-to-site{display:none!important}
 }
 </style>
-<script src="./research-insert-menu.js" defer></script>
+<script src="./research-insert-menu.js?v=research-snapshots-20261201" defer></script>
 <style id="dd-research-selection-size-v1">
 /* Restricted values only. Persisted HTML contains a data marker, not free-form CSS. */
 #dd-research-selected-size-label{display:inline-flex;gap:6px;align-items:center;white-space:nowrap;
@@ -4392,7 +4394,7 @@ html body #dd-research-insert-trigger{display:inline-flex!important;align-items:
  #wne-spell-panel p{font-size:12px;line-height:1.4}
 }
 </style>
-<script src="./wne-word-tools.js?v=research-writing-round4-20261130" defer></script><link rel="stylesheet" href="./wne-word-tools.css?v=research-writing-round4-20261130"><script src="./wne-research-live-spelling.js?v=usability-round2-20261130" defer></script>
+<script src="./wne-word-tools.js?v=research-snapshots-20261201" defer></script><script src="/assets/research-snapshots.js?v=20261201" defer></script><script src="/assets/research-graph-view.js?v=20261201" defer></script><script src="./wne-research-snapshots.js?v=20261201" defer></script><link rel="stylesheet" href="/assets/research-graph-view.css?v=20261201"><link rel="stylesheet" href="./wne-research-snapshots.css?v=20261201"><link rel="stylesheet" href="./wne-word-tools.css?v=research-writing-round4-20261130"><script src="./wne-research-live-spelling.js?v=usability-round2-20261130" defer></script>
 <link rel="stylesheet" href="./wne-polish-m34.css">
 <script src="./wne-polish-m34.js?v=usability-round2-20261130"></script>
 <link rel="stylesheet" href="./wne-view-m39.css?v=research-writing-round4-20261130">
