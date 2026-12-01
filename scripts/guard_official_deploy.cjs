@@ -56,3 +56,5 @@ if(netlify&&[branch,process.env.HEAD].some(value=>['feature/baass-document-reade
 if (netlify && [branch,process.env.HEAD].includes('feature/archive-evidence-20261201')) {
  throw new Error('Archive research candidate is restricted to isolated testing.');
 }
+
+if(netlify&&[branch,process.env.HEAD].includes('feature/video-community-usability-20261201')){throw new Error('Video and community usability candidate is restricted to isolated testing.')}

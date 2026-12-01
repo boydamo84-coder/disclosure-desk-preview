@@ -1111,3 +1111,70 @@ dialog.dd-confirm-dialog::backdrop{background:rgba(1,10,17,.79);backdrop-filter:
 #profilePage #ddProfileAuthStatus[data-state=error]{color:#ffc6b4}
 #profilePage .dd-profile-auth-form :focus-visible{outline:3px solid #f2cc83;outline-offset:3px}
 @media(max-width:540px){#profilePage .dd-profile-auth-form{padding:13px 11px}#profilePage .dd-profile-auth-actions button{flex:1 1 auto}}
+
+/* 2026-12-01: usability round one. Keep content and keyboard controls ahead of optional promotions. */
+#clips .clip-search-tools{display:flex;flex-wrap:wrap;gap:6px;padding:4px 8px}
+#clips .clip-search-tools input{flex:1 1 210px;min-height:44px;min-width:0;font-size:14px}
+#clips .clip-search-tools button,#clips .dd-video-mode-nav button,#clips .clip-mode-tabs button,#clips .clip-actions a,#clips select,#clips .clip-utility-actions button{min-height:44px!important}
+#clips .clip-actions a{display:inline-flex;align-items:center}
+#clips .dd-video-mode-nav{display:flex;gap:6px;flex-wrap:wrap;padding:4px 8px}
+#clips .dd-video-mode-nav button{flex:1 1 auto;font-size:12px}
+#clips .dd-video-date{color:#a9c2cd;font-size:12px;margin-top:2px}
+#clips .clips-controls select{min-width:0;font-size:13px!important}
+#immersiveViewer .immersive-navigation button,#immersiveViewer #closeImmersive,#immersiveViewer .immersive-tools button{min-height:44px!important;min-width:44px!important}
+#immersiveViewer .immersive-tools{flex-wrap:wrap}
+#discussionsPage .dd-forum-feed-extra{display:flex;flex-wrap:wrap;gap:6px;align-items:end;margin:0 0 10px}
+#discussionsPage .dd-forum-feed-extra label{flex:1;min-width:130px;font-size:12px}
+#discussionsPage .dd-forum-feed-extra .field{width:100%;min-height:44px;margin-top:4px}
+#discussionsPage .dd-forum-feed-extra button,#ddForumSignIn,#ddChatSignIn{min-height:44px}
+#discussionsPage .dd-forum-actions button,#discussionsPage .dd-forum-post-flag,#discussionsPage .dd-forum-subject-star,#discussionsPage .dd-forum-head-flag button{min-height:44px!important;min-width:44px!important}
+#chatPage .dd-chat-inbox-modes button,#chatPage .dd-chat-refresh,#chatPage #ddChatNew,#chatPage .dd-chat-back,#chatPage .dd-chat-safety-menu summary,#chatPage .dd-chat-message-menu summary{min-height:44px!important;min-width:44px!important}
+#chatPage .dd-chat-message-link{color:#f1d39d;overflow-wrap:anywhere;text-decoration:underline}
+#chatPage .dd-chat-bubble[hidden]{display:none!important}
+#chatPage .dd-chat-history-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:4px 8px;border-bottom:1px solid #34525e}
+#chatPage .dd-chat-history-tools input{flex:1;min-width:120px;border:1px solid #436375;background:#132d3b;color:#f0f4f5;border-radius:8px;padding:9px;min-height:44px}
+@media(max-width:600px){
+ #clips .clips-header{padding:5px 10px!important}
+ #clips .clip-mode-tabs,#clips .clip-favs-row,#clips .dd-video-feed-refresh{padding-top:2px!important;padding-bottom:2px!important;margin:3px 0!important}
+ #clips .clip-mode-hint{font-size:11px;margin:4px 8px;line-height:1.3}
+ #clips .clip-search-tools input{flex-basis:100%}
+ #clips .clip-search-tools button{flex:1;margin:0}
+ #discussionsPage .dd-community-banner{padding:8px 4px!important;margin-bottom:5px!important}
+ #discussionsPage .dd-community-banner h2{font-size:22px;margin-bottom:1px}
+ #discussionsPage .dd-community-global-head{gap:4px;margin-bottom:5px}
+ #discussionsPage .dd-community-global-head h3{font-size:16px;margin:2px 0}
+ #discussionsPage .dd-community-global-head p{display:none}
+ #discussionsPage .dd-forum-feed-extra label{min-width:105px}
+ #discussionsPage .dd-forum-feed-extra button{flex:1 0 100%;min-height:44px}
+}
+#clips .dd-video-utility-buttons{display:flex;gap:6px;flex-wrap:wrap;padding:5px 8px}
+#clips .dd-video-utility-buttons button{min-height:44px}
+#clips .dd-video-mode-nav button{flex:1 1 0;min-width:0}
+#clips .clip-favs-row #resumeClips:not([hidden]){display:inline-flex;min-height:44px;align-items:center}
+#discussionsPage #ddForumFeedCreate{min-height:44px;font-size:13px}
+@media(max-width:600px){
+ #clips .dd-video-mode-nav{margin:2px 4px!important}
+ #clips .clip-mode-tabs{margin:2px 4px!important}
+ #clips .clip-search-tools{margin:3px 4px!important}
+ #clips .dd-video-quickbar{padding:2px 6px 5px}
+ #discussionsPage .dd-community-banner p:last-child,#discussionsPage .dd-community-banner .dd-community-eyebrow{display:none}
+ #discussionsPage .dd-community-global-head>div{flex-basis:100%;min-width:0}
+ #discussionsPage .dd-community-global-head .dd-community-eyebrow{display:none}
+ #discussionsPage .dd-community-global-head{align-items:center}
+ #discussionsPage .dd-community-global-head #ddForumFeedCreate{flex:1}
+ #discussionsPage .dd-community-global-head select{min-height:44px}
+ #discussionsPage .dd-forum-feed-extra label{margin:0}
+}
+@media(min-width:821px){
+ #chatPage.dd-chat-designed .dd-chat-conversation-head .dd-chat-back{display:inline-flex!important;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+}
+#clips .dd-video-view-label{display:flex;align-items:center;gap:9px;padding:4px 8px;font-size:12px}
+#clips .clip-favs-row{flex-wrap:wrap;gap:6px}
+#clips .clip-actions button{min-height:44px}
+#clipsFeed[data-layout="list"] .dd-video-feed-card>.dd-video-card-player{width:min(100%,190px);aspect-ratio:16/9;align-self:flex-start;margin:8px 12px 0;border-radius:8px}
+#clipsFeed[data-layout="list"] .dd-video-feed-card>.clip-info{padding:6px 12px}
+#clipsFeed[data-layout="list"] .clip-info p{max-height:4.2em;overflow:auto}
+@media(min-width:700px){
+ #clipsFeed[data-layout="grid"]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:8px}
+ #clipsFeed[data-layout="grid"] .dd-house-ad,#clipsFeed[data-layout="grid"] #clipLoadMore{grid-column:1/-1}
+}

@@ -16,10 +16,10 @@ const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#discover .dd-investiga
  {tab:'discover',code:'NEWS',pos:'B',anchor:'#ddLatestNewsPager',mode:'after'},
  {tab:'originalResearchPage',code:'RESEARCH',pos:'A',anchor:'#originalResearchPage .head',mode:'after'},
  {tab:'mapPage',code:'MAP',pos:'A',anchor:'#mapPage .head',mode:'after'},
- {tab:'clips',code:'VIDEO',pos:'A',anchor:'#clips .clips-header',mode:'after',optin:true},
+ {tab:'clips',code:'VIDEO',pos:'A',anchor:'#clipsFeed > .clip-card',fallback:'#clipsFeed',mode:'after',optin:true},
  {tab:'livePage',code:'LIVE',pos:'A',anchor:'#ddLiveMount',mode:'before',optin:true},
  {tab:'watchRead',code:'MEDIA',pos:'A',anchor:'#watchRead .head',mode:'after',optin:true},
- {tab:'discussionsPage',code:'COMMUNITY',pos:'A',anchor:'#discussionsPage .dd-community-banner',mode:'after',optin:true},
+ {tab:'discussionsPage',code:'COMMUNITY',pos:'A',anchor:'#ddForumGlobalFeed > .dd-forum-post-card',fallback:'#ddForumGlobalFeed',mode:'after',optin:true},
  {tab:'communityResearchPage',code:'COMMUNITY-RESEARCH',pos:'A',anchor:'#communityResearchPage .dd-cr-motto',mode:'after',optin:true},
  {tab:'directoryPage',code:'PEOPLE',pos:'A',anchor:'#directoryPage > p',mode:'after',optin:true},
  {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'}];
@@ -53,7 +53,7 @@ const publicPage=()=>['/','/index.html','/who-is-who','/who-is-who.html'].includ
 function sync(){if(window.top!==window||!publicPage())return;
  if(window.DDAdLayoutM01?.preview)return;
  if(['/','/index.html'].includes(location.pathname))syncMasthead();
- areas.forEach((area,i)=>{const section=document.getElementById(area.tab);if(!section)return;const key=area.code+'-'+area.pos;let st=states.get(key);if(area.tab==='directoryPage'&&new URLSearchParams(location.search).has('person')){st?.node.remove();return}const host=area.feed?document.querySelector(area.feed):document.querySelector(area.anchor);if(!host||!allowedParent(area,host))return;
+ areas.forEach((area,i)=>{const section=document.getElementById(area.tab);if(!section)return;const key=area.code+'-'+area.pos;let st=states.get(key);if(area.tab==='directoryPage'&&new URLSearchParams(location.search).has('person')){st?.node.remove();return}const host=area.feed?document.querySelector(area.feed):(document.querySelector(area.anchor)||document.querySelector(area.fallback||area.anchor));if(!host||!allowedParent(area,host))return;
  const cards=area.feed?[...host.children].filter(el=>el.matches('article[data-news-id]')):null;const anchor=cards?cards[area.after-1]:host;
  if(!anchor){if(st?.node.isConnected)st.node.remove();return}
  if(!st){st=create(area,i);states.set(key,st);obs?.observe(st.node)}

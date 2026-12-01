@@ -12,7 +12,7 @@ const client=()=>window.supabase?(db||(db=window.supabase.createClient(config.ur
 function say(message){
  if(!notice)return;
  notice.textContent=String(message);
- notice.hidden=message==='Private chat requests updated.';
+ notice.hidden=message==='Private chat requests updated.';const sign=$('ddChatSignIn');if(sign)sign.hidden=!!ownerId;
 }
 function button(target,label,fn){
  const b=mk('button',label,'outline');b.type='button';
@@ -70,21 +70,23 @@ function toggleDrawer(){
  drawerToggle?.setAttribute?.('aria-expanded',String(drawerOpen));
 }
 function renderInbox(){
- drawList(accepted,rows.filter(x=>x.status==='accepted'));
+ const focusPair=document.activeElement?.dataset?.pairId;drawList(accepted,rows.filter(x=>x.status==='accepted'));
  drawList(received,rows.filter(x=>x.status!=='accepted'));
  const unread=rows.filter(x=>x.status==='accepted'&&!x.contact_unavailable&&Number(x.unread_count)>0).length;
  const modes=host?.querySelectorAll?.('[data-dd-inbox-mode]')||[];
- for(const b of modes){const selected=b.dataset.ddInboxMode===inboxMode;b.setAttribute('aria-pressed',String(selected));b.textContent=b.dataset.ddInboxMode==='unread'?'Unread'+(unread?' ('+unread+')':''):'All chats'}
+ for(const b of modes){const selected=b.dataset.ddInboxMode===inboxMode;b.setAttribute('aria-pressed',String(selected));b.textContent=b.dataset.ddInboxMode==='unread'?'Unread'+(unread?' ('+unread+')':''):'All chats'}if(focusPair)host?.querySelector?.('[data-pair-id="'+String(focusPair).replace(/[^a-zA-Z0-9_-]/g,'')+'"]')?.focus?.({preventScroll:true})
 }
 function showInbox(){
- currentId=null;lastPaintedPairId=null;lastConversationSignature='';conversation?.replaceChildren();
+ const previous=currentId;currentId=null;lastPaintedPairId=null;lastConversationSignature='';conversation?.replaceChildren();
  if(conversation){const empty=mk('div',undefined,'dd-chat-empty');empty.append(mk('strong','Your conversations'),mk('p','Choose a chat from the list, or start a new conversation using a public username.'));conversation.append(empty)}
  if(host&&typeof host.className==='string')host.className=host.className.replace(/\s*dd-chat-conversation-open\b/g,'');
  page()?.classList?.remove?.('dd-chat-is-conversation');
  closeDrawer();
- if(accepted&&received)renderInbox();
+ if(accepted&&received)renderInbox();if(previous){const item=host?.querySelector?.('[data-pair-id="'+String(previous).replace(/[^a-zA-Z0-9_-]/g,'')+'"]');item?.focus?.({preventScroll:true})}
 }
+function goSignIn(){if(typeof window.ddUserNavigateTo==='function')window.ddUserNavigateTo('profilePage');else document.querySelector?.('[data-tab="profilePage"]')?.click?.()}
 function newChat(){
+ if(!ownerId){say('Sign in or create an account before requesting a private chat.');$('ddChatSignIn')?.focus?.();return}
  showInbox();
  if(inviteSection){
   inviteSection.hidden=false;
@@ -121,7 +123,7 @@ function drawList(target,list){
     row.status==='accepted'?(previews[row.pair_id]||(unread?unread+' unread '+(unread===1?'message':'messages'):'Private conversation')):
     row.status==='pending'?(row.direction==='received'?'Incoming request · tap to respond':'Request sent · awaiting acceptance'):
     'Request closed';
-  const item=button(target,name,()=>{closeDrawer();currentId=row.pair_id;if(inviteSection)inviteSection.hidden=true;renderInbox();return openConversation(row)});
+  const item=button(target,name,()=>{closeDrawer();currentId=row.pair_id;if(inviteSection)inviteSection.hidden=true;renderInbox();return openConversation(row,true)});item.dataset.pairId=row.pair_id;
   item.className+=' dd-chat-person'+(row.pair_id===currentId?' is-current':'');
   item.setAttribute('aria-label',name+' · '+status);item.setAttribute('aria-pressed',String(row.pair_id===currentId));
   item.append(mk('small',status,'dd-chat-person-detail'));
@@ -152,6 +154,7 @@ async function refresh(forceConversation=false){
   const {data,error}=await c.auth.getUser();
   if(stamp!==epoch)return;
   if(error||!data?.user||data.user.is_anonymous){clear();say('Sign in to use one-to-one Chat.');return}
+  if($('ddChatSignIn'))$('ddChatSignIn').hidden=true;
   if(ownerId!==data.user.id){
    clear();ownerId=data.user.id;stamp=epoch;
    if(typeof c.from==='function'){
@@ -175,7 +178,15 @@ async function refresh(forceConversation=false){
   say('Private chat requests updated.');
  }catch(e){say('Chat unavailable. '+String(e?.message||'Please retry').slice(0,135))}
 }
-async function openConversation(row){
+function messageText(value){
+ const p=mk('p');const source=String(value||'');const regex=/https?:\/\/[^\s<>"']+/gi;let offset=0;for(const match of source.matchAll(regex)){
+  const raw=match[0],url=raw.replace(/[.,;!?\])]+$/,'');let parsed;try{parsed=new URL(url)}catch{continue}
+  if(!['http:','https:'].includes(parsed.protocol)||parsed.username||parsed.password)continue;
+  p.append(document.createTextNode(source.slice(offset,match.index)));
+  const a=mk('a',url);a.href=parsed.href;a.target='_blank';a.rel='noopener noreferrer nofollow ugc';a.className='dd-chat-message-link';p.append(a);offset=match.index+url.length;
+ }p.append(document.createTextNode(source.slice(offset)));return p
+}
+async function openConversation(row,fromUser=false){
  const conversationOwner=ownerId,conversationRevision=identityRevision;
  lastConversationSignature=conversationSignature(row);
  const sameConversation=lastPaintedPairId===row.pair_id;
@@ -196,7 +207,7 @@ async function openConversation(row){
  window.DDMemberAvatars?.decorate?.(avatar,peerName);
  const peer=mk('div',undefined,'dd-chat-peer-title');
  peer.append(mk('h4',peerName),mk('small',row.status==='accepted'?'Private conversation':'Chat request'));
- heading.append(avatar,peer);conversation.append(heading);
+ heading.append(avatar,peer);conversation.append(heading);if(fromUser){peer.setAttribute('tabindex','-1');peer.focus?.({preventScroll:true})}
  if(row.status==='pending'){
   const intro=mk('article',undefined,'dd-chat-bubble');
   intro.append(mk('small',row.direction==='sent'?'Your invitation':'Invitation preview'),mk('p',row.initial_preview||''));
@@ -227,7 +238,10 @@ async function openConversation(row){
  if(row.status==='accepted'){
   const history=mk('div',undefined,'dd-chat-history');history.setAttribute('role','log');
   history.setAttribute('aria-label','Private conversation');
-  conversation.append(history);
+  const tools=mk('div',undefined,'dd-chat-history-tools');
+  const search=mk('input');search.type='search';search.placeholder='Search loaded messages…';search.setAttribute('aria-label','Search loaded messages in this conversation');
+  const count=mk('small','Search the messages currently loaded.','muted small');count.setAttribute('role','status');
+  search.addEventListener('input',()=>{let found=0;for(const item of history.querySelectorAll('.dd-chat-bubble')){const show=item.textContent.toLowerCase().includes(search.value.trim().toLowerCase());item.hidden=!show;if(show)found++}count.textContent=search.value.trim()?found+' matching messages':'Search the messages currently loaded.'});tools.append(search,count);conversation.append(tools,history);
   try{
    if(row.contact_unavailable)throw Error('Conversation blocked');
    const c=await auth();
@@ -241,7 +255,7 @@ async function openConversation(row){
     const day=sent&&!Number.isNaN(sent.getTime())?sent.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'}):'';
     if(day&&day!==previousDay){history.append(mk('div',day,'dd-chat-day'));previousDay=day}
     const item=mk('article',undefined,'dd-chat-bubble '+(m.mine?'dd-chat-bubble-mine':'dd-chat-bubble-other'));
-    item.append(mk('small',m.mine?(myUsername||'You'):(row.other_username||'Researcher')),mk('p',m.body||''));
+    item.append(mk('small',m.mine?(myUsername||'You'):(row.other_username||'Researcher')),messageText(m.body||''));
     if(m.sent_at){const time=mk('small',new Date(m.sent_at).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'}),'dd-chat-message-time');item.append(time)}
     const msgTools=mk('details',undefined,'dd-chat-message-menu');
     const msgMenuLabel=mk('summary','⋯');
@@ -254,6 +268,7 @@ async function openConversation(row){
       if(error)throw error;
      },'Selected message reported for owner review.');
     });
+    const copy=button(msgTools,'Copy message',async()=>{try{await navigator.clipboard.writeText(String(m.body||''));say('Message copied.')}catch{say('Copy unavailable. Select the message text to copy.')}});
     item.append(msgTools);history.append(item);
    }
    const syncHistoryScroll=()=>{
@@ -411,7 +426,7 @@ function init(){
  if(inboxSearch)inboxSearch.addEventListener('input',renderInbox);
  notice=mk('p','Sign in to view your chat requests.','muted small');
  notice.setAttribute('role','status');notice.setAttribute('aria-live','polite');
- host.append(notice);
+ host.append(notice);const sign=button(host,'Sign in or create account',()=>goSignIn());sign.id='ddChatSignIn';sign.hidden=!!ownerId;
  const grid=mk('div',undefined,'dd-chat-layout');
  const list=mk('div',undefined,'dd-chat-side'),view=mk('div',undefined,'dd-chat-view');
  page()?.classList?.add?.('dd-chat-designed');
