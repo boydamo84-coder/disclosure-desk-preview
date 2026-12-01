@@ -5,7 +5,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 const origin='https://uapdisclosuredesk.com';
 const discovery=require('./build_public_discovery.cjs');
 const publicRoutes=[
- ['/','index.html'],['/research-edition','research-edition.html'],
+ ['/','index.html'],['/news','news.html'],['/research-edition','research-edition.html'],
  ['/sources','sources.html'],['/investigations','investigations.html'],['/research-collaborations','research-collaborations.html'],['/pursue','pursue.html'],['/baass-ten-month-report','baass-ten-month-report.html'],['/foia-tracker','foia-tracker.html'],['/rendlesham-forest-1980','rendlesham-forest-1980.html'],['/roswell-1947','roswell-1947.html'],['/who-is-who','who-is-who.html'],['/guide','guide.html'],
  ['/community-rules','community-rules.html'],['/privacy','privacy.html'],['/terms','terms.html'],['/site-updates','site-updates.html'],['/first-investigation','first-investigation.html'], ['/world-uap-programmes','world-uap-programmes.html'],
  ...Object.keys(discovery.pages).map(slug=>['/'+slug,slug+'.html'])
@@ -21,7 +21,7 @@ assert.match(sitemap,/<urlset xmlns="http:\/\/www.sitemaps.org\/schemas\/sitemap
 assert.doesNotMatch(sitemap,/\/research\/|\/data\/|\/api\/|\/admin\/|\/netlify\//);
 assert.ok(listed.every(url=>!url.includes('?')&&!url.includes('#')&&!url.endsWith('.html')));
 const titles=new Set();
-const linkedPages=publicRoutes.map(([route,file])=>discovery.pages[route.slice(1)]?discovery.pageHtml(route.slice(1),discovery.pages[route.slice(1)]):read(file));
+const linkedPages=publicRoutes.map(([route,file])=>route==='/news'?require('./build_news_page.cjs')(process.cwd()):discovery.pages[route.slice(1)]?discovery.pageHtml(route.slice(1),discovery.pages[route.slice(1)]):read(file));
 for(const [route,file] of publicRoutes){
  const html=linkedPages[publicRoutes.findIndex(([candidate])=>candidate===route)],head=html.split('</head>')[0];
  const canonical=origin+route;
@@ -42,7 +42,7 @@ for(const [route,file] of publicRoutes){
   assert.ok(meta(prefix+':image:alt',attribute)?.includes('Disclosure Desk'),file+' image alt');
  }
  assert.equal(meta('twitter:card','name'),'summary_large_image');
- assert.equal(meta('og:site_name'),route==='/'?'UAPDisclosureDesk':'Disclosure Desk');
+ assert.equal(meta('og:site_name'),['/','/news'].includes(route)?'UAPDisclosureDesk':'Disclosure Desk');
  assert.equal(meta('og:image:width'),'1200');
  assert.equal(meta('og:image:height'),'630');
  const schema=html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

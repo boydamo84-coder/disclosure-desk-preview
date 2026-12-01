@@ -73,7 +73,7 @@ async function verifyCard(page,width){
       await page.waitForFunction(()=>document.activeElement?.id==='sponsor-us-title');
       if(process.env.SPONSOR_SCREENSHOT_DIR&&width===393)await page.screenshot({path:path.join(process.env.SPONSOR_SCREENSHOT_DIR,'footer-native.png')});
       await page.evaluate(()=>history.back());
-      await page.waitForURL(base+'/?dd_tab=discover');
+      await page.waitForURL(base+'/news?dd_tab=discover');
       await page.locator('#discover').waitFor({state:'visible'});
       assert.equal(await page.locator('#sponsor-us').isVisible(),false);
       await page.evaluate(()=>history.forward());

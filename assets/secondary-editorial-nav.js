@@ -35,7 +35,7 @@
       } else document.getElementById('directoryPage')?.scrollIntoView({block: 'start'});
       return;
     }
-    location.assign('/?dd_tab=' + encodeURIComponent(id));
+    location.assign(id==='homePage'?'/':id==='discover'?'/news':'/?dd_tab=' + encodeURIComponent(id));
   }
 
   const dock = window.DDSiteDock;

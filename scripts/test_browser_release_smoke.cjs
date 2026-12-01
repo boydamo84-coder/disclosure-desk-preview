@@ -230,7 +230,7 @@ async function selected(page,id){
   });
   await wneNews.addScriptTag({url:BASE+'/research/research-site-nav.js'});
   await wneNews.locator('[data-dd-tab="discover"]').click();
-  await wneNews.waitForURL(url=>new URL(url).pathname==='/'&&new URL(url).searchParams.get('dd_tab')==='discover',{timeout:15000});
+  await wneNews.waitForURL(url=>new URL(url).pathname==='/news',{timeout:15000});
   await wneNews.locator('.nav .tab[data-tab="discover"][aria-current="page"]').waitFor({state:'attached',timeout:15000});
   assert.equal(await wneNews.locator('#discover').evaluate(el=>!el.classList.contains('hidden')),true);
   assert.equal(await wneNews.locator('#researchStudio').evaluate(el=>el.classList.contains('hidden')),true,'News return cannot open W.NE landing');

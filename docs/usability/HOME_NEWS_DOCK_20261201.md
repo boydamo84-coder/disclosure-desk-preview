@@ -15,3 +15,9 @@ Prior production 3f8d8b9992ceaef3768a1623cff51bb8f51bd088; previous live release
 
 ## Open scope
 Issue #29 W.NE timeline integration and saving evidence DNA graphs to boards remain planned separately. Issue #28 remaining community research and moderation scope unchanged. No blanket keyword tagging, native UI changes or claims of improved Google rank.
+
+## News search indexing follow-up
+- Published clean `/news` entry generated deterministically from the same maintained application template (not a separate feed). It has unique News-specific title/description, canonical, Open Graph/Twitter, CollectionPage schema, visible purpose and direct source links, one visible News H1 and a dated publisher-link snapshot for no-JavaScript visitors. Homepage retains canonical `/` and a real crawlable All News link. New route is in sitemap; older query URLs and article share routes still work.
+- SPA updates route, canonical, titles, descriptions and visible heading when switching sections, including Back/Forward. `/news` direct and reload uses same full feed. Sponsorship, W.NE/secondary docks and all private route restrictions retained. No Google News inclusion claim or fabricated article markup.
+- Browser checks passed 320/393/1280 dock/direct route/canonical/H1/Back; 320/393/820/1280 original pagination, filters, article shares and grouped-ID links; sponsorship 320/393/1280 including measured 3991ms rotation; Video 320/393/1280; Discussion/Chat Round 5 synthetic checks. SEO tests verify 26 clean canonical destinations; public package contains 194 files (including generated News page and public IndexNow ownership key) and validates 199 referenced dependencies.
+- IndexNow key configured as a public root verification file, submissions of changed Home and News only planned after live verification. Google Search Console read-only inspection does not request a crawl; actual Google indexing of News remains unconfirmed until Google crawls it.

@@ -52,10 +52,10 @@ function create(area,i){const key=area.code+'-'+area.pos;const node=make('aside'
  previous.addEventListener('click',()=>choose(-1));next.addEventListener('click',()=>choose(1));render(st);return st;}
 const obs='IntersectionObserver' in window?new IntersectionObserver(entries=>{for(const e of entries){const st=states.get(e.target.dataset.ddHousePlacement);if(st)st.visible=e.isIntersecting}},{threshold:.35}):null;
 function allowedParent(area,anchor){return !!anchor?.closest('#'+area.tab)}
-const publicPage=()=>['/','/index.html','/who-is-who','/who-is-who.html'].includes(location.pathname);
+const publicPage=()=>['/','/index.html','/news','/news.html','/news/','/who-is-who','/who-is-who.html'].includes(location.pathname);
 function sync(){if(window.top!==window||!publicPage())return;
  if(window.DDAdLayoutM01?.preview)return;
- if(['/','/index.html'].includes(location.pathname))syncMasthead();
+ if(['/','/index.html','/news','/news.html','/news/'].includes(location.pathname))syncMasthead();
  areas.forEach((area,i)=>{const section=document.getElementById(area.tab);if(!section)return;const key=area.code+'-'+area.pos;let st=states.get(key);if(area.tab==='directoryPage'&&new URLSearchParams(location.search).has('person')){st?.node.remove();return}const host=area.feed?document.querySelector(area.feed):(document.querySelector(area.anchor)||document.querySelector(area.fallback||area.anchor));if(!host||!allowedParent(area,host))return;
  const cards=area.feed?[...host.children].filter(el=>el.matches('article[data-news-id]')):null;const anchor=cards?cards[area.after-1]:host;
  if(!anchor){if(st?.node.isConnected)st.node.remove();return}
