@@ -10,7 +10,7 @@ const useVm=true;
 function element(tag){
   return {tag,dataset:{},children:[],listeners:{},attrs:{},style:{},textContent:'',value:'',className:'',
     disabled:false,hidden:false,open:false,closest(kind){return kind==='details'?panel:null;},
-    append(...items){this.children.push(...items);},
+    append(...items){this.children.push(...items);},prepend(...items){this.children.unshift(...items)},
     replaceChildren(...items){this.children=[...items];},
     setAttribute(k,v){this.attrs[k]=v;},
     addEventListener(k,cb){this.listeners[k]=cb;}
@@ -20,7 +20,7 @@ const panel=element('details');panel.open=true;
 const host=element('div');
 const document={readyState:'complete',visibilityState:'visible',
   getElementById(id){return id==='ddProfileChatPanel'?panel:id==='ddProfileChatApp'?host:null;},
-  createElement:element,addEventListener(){}};
+  createElement:element,createTextNode:text=>({textContent:text,children:[]}),addEventListener(){}};
 let current='A',authCallback,resolveAHistory;
 const calls=[];
 const pairs={
@@ -33,8 +33,8 @@ const api={auth:{
   onAuthStateChange:cb=>{authCallback=cb;return {data:{subscription:{unsubscribe(){}}}};}
 },rpc:async(name,args)=>{
  calls.push({name,args,current});
- if(name==='dd_chat_my_pairs')return {data:current?pairs[current]:[],error:null};
- if(name==='dd_chat_history'){
+ if(name==='dd_chat_my_pairs_v2')return {data:current?pairs[current]:[],error:null};
+ if(name==='dd_chat_history_v2'){
   if(args.p_pair_id==='pair-A')return new Promise(resolve=>{resolveAHistory=resolve;});
   return {data:[{message_id:'b-message',body:'<script>safe as text</script>',mine:false}],error:null};
  }

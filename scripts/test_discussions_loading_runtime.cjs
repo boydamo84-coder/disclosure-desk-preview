@@ -22,7 +22,7 @@ const ids=new Map();
 const byId=id=>{if(!ids.has(id))ids.set(id,element(id==='discussionsPage'?'section':'div'));return ids.get(id)};
 const witness=element('button'),document={readyState:'complete',
  createElement:element,createTextNode:s=>{const e=element('#text');e.textContent=s;return e},
- getElementById:byId,querySelector:()=>witness,addEventListener(){}};
+ getElementById:byId,querySelectorAll:()=>[],querySelector:()=>witness,addEventListener(){}};
 
 let authListener,hold=false,queue=[],calls=[];
 const sectionId='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
@@ -34,7 +34,7 @@ const api={auth:{
  getUser:async()=>({data:{user:null},error:null})
 },rpc:(name,args)=>{
  calls.push({name,args});
- if(['dd_discussions_sections','dd_discussions_global_feed'].includes(name)){
+ if(['dd_discussions_sections','dd_discussions_global_feed_v3'].includes(name)){
   if(hold)return new Promise(resolve=>queue.push({name,args,resolve}));
   return Promise.resolve({data:name==='dd_discussions_sections'?[section]:[row('Original post')],error:null});
  }
@@ -50,7 +50,7 @@ const feed=byId('ddForumGlobalFeed'),status=byId('ddForumGlobalStatus'),retry=by
 function take(name,sort){const i=queue.findIndex(q=>q.name===name&&(!sort||q.args.p_sort===sort));assert(i>=0,'Pending '+name);return queue.splice(i,1)[0]}
 function answer(request,data){request.resolve({data,error:null})}
 function fail(request){request.resolve({data:null,error:{message:'Mock network failure'}})}
-const global='dd_discussions_global_feed',subjects='dd_discussions_sections';
+const global='dd_discussions_global_feed_v3',subjects='dd_discussions_sections';
 await flush();
 hold=true;
 // Sign-out starts fresh reads in parallel; the section read is deliberately held.

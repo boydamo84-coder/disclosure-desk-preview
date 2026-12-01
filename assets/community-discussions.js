@@ -12,8 +12,9 @@ const mk=(tag,text,cls)=>{const x=document.createElement(tag);if(text!==undefine
 let client=null,section=null,thread=null,sections=[],sort='recent',epoch=0,ready=false,feedPage=0,feedQuery='',feedTotal=0,feedModern=true,deepLinkHandled=false,searchTimer=null;
 let viewerId=undefined,identityRevision=0,ownerSectionIds=new Set(),flaggedThisSession=new Set(),replyParent=null;
 let globalSort='popular',globalRows=[],globalTotal=0,globalRequest=0,globalLoading=false,globalReturn=false,globalLoadedSort=null;
+let globalModern=true,globalFilterTimer=null,replySort='oldest',replyRows=[],replyTotal=0,replyThread=null,replyModern=true;
 let drawerRequest=0,drawerTimer=null;
-let discussionView='feed';
+let discussionView='feed',follows=new Set(),followAvailable=true,collapsedReplies=new Set(),postDraft=null;
 const DD_FORUM_VIEW_KEY='dd-forum-overview-tab-v1:';
 
 const DD_FORUM_FAV_KEY='dd-forum-favourite-sections-v1:';
@@ -163,7 +164,7 @@ function toneBadge(row){
 async function rpc(name,args){
  const c=db();if(!c)throw Error('Community service unavailable.');
  const {data,error}=await c.rpc(name,args||{});
- if(error)throw Error('Community service unavailable. '+String(error.message||'').slice(0,95));
+ if(error){const e=Error('Community service unavailable. '+String(error.message||'').slice(0,150));e.code=error.code;throw e}
  return data;
 }
 async function registered(){
@@ -201,6 +202,20 @@ async function change(button,operation,ok,onSuccess){
  }catch(e){dialogFeedback(button,String(e?.message||'Unable to save.').slice(0,320),true);return false}
  finally{button.disabled=false}
 }
+function followControl(parent,kind,id){
+ if(!isId(id)||!followAvailable)return;
+ const key=kind+':'+id,selected=follows.has(key);
+ const b=nodeAction(parent,selected?'✓ Following':'Follow '+kind,async control=>{await change(control,()=>rpc('dd_forum_set_follow',{p_kind:kind,p_id:id,p_follow:!follows.has(key)}),selected?'Unfollowed.':'Following. Updates appear in Discussions.',()=>{if(follows.has(key))follows.delete(key);else follows.add(key);syncFollows()})},'outline dd-forum-follow');b.dataset.followKey=key;b.setAttribute('aria-pressed',String(selected));return b
+}
+function syncFollows(){for(const b of document.querySelectorAll('[data-follow-key]')){const selected=follows.has(b.dataset.followKey);b.textContent=selected?'✓ Following':'Follow '+b.dataset.followKey.split(':')[0];b.setAttribute('aria-pressed',String(selected))}}
+async function refreshFollows(){
+ if(!viewerId)return;const before=identityRevision;
+ try{const [saved,updates]=await Promise.all([rpc('dd_forum_my_follows'),rpc('dd_forum_updates',{p_limit:30})]);if(before!==identityRevision)return;
+ follows=new Set((saved||[]).map(x=>x.target_kind+':'+x.target_id));syncFollows();const b=$('ddForumUpdatesButton');if(b){b.hidden=false;const unread=(updates||[]).filter(x=>x.is_unread).length;b.textContent='Updates'+(unread?' ('+unread+')':'')}
+ const panel=$('ddForumUpdatesList');if(panel){panel.replaceChildren();for(const u of updates||[]) {const a=mk('a',(u.is_unread?'● ':'')+u.event_kind+' · '+u.title,'dd-forum-link');a.href='/?dd_thread='+encodeURIComponent(u.thread_id)+'&dd_section='+encodeURIComponent(u.section_id)+'&dd_tab=discussionsPage';panel.append(a,mk('small',new Date(u.created_at).toLocaleString(),'muted small'))}if(!updates?.length)panel.append(mk('p','No recent updates. Follow a thread or subject to get new activity.','muted small'))}
+ }catch(e){if(before===identityRevision){const b=$('ddForumUpdatesButton');if(b)b.hidden=true}}
+}
+function discussionBody(value){const p=mk('p',undefined,'dd-forum-body');const src=String(value||'');let last=0;for(const m of src.matchAll(/https?:\/\/[^\s<>"']+/gi)){const url=m[0].replace(/[.,;!?\])]+$/,'');if(!safeLink(url))continue;p.append(document.createTextNode(src.slice(last,m.index)));link(p,url,url);last=m.index+url.length}p.append(document.createTextNode(src.slice(last)));return p}
 function link(parent,url,label){
  const valid=safeLink(url);if(!valid)return;
  const a=mk('a',label||new URL(valid).hostname,'dd-forum-link');a.href=valid;
@@ -326,7 +341,7 @@ async function openSection(item){
  $('ddForumViewTabs').hidden=true;
  $('ddForumSectionsPane').hidden=true;$('ddForumThreadPane').hidden=false;
  $('ddForumThreadTitle').textContent=item.title||'Discussions';focusHeading('ddForumThreadTitle');
- $('ddForumSectionInfo').textContent=(item.description||'')+(item.is_steward?' · You organise this subject.':'');
+ $('ddForumSectionInfo').textContent=(item.description||'')+(item.is_steward?' · You organise this subject.':'');followControl($('ddForumSectionInfo'),'section',item.id);
  $('ddForumStewardPanel').hidden=!item.is_steward;
  $('ddForumStewardForm').elements.namedItem('description').value=item.description||'';
  $('ddForumStewardForm').elements.namedItem('topic').value=item.topic||'';
@@ -377,13 +392,13 @@ function appendReplyCard(list,row,replyLookup){
   card.style?.setProperty?.('--dd-comment-depth',String(depth));
   main.append(mk('small','↳ Reply to '+String(replyLookup.get(parentId).author_name||'another comment'),'dd-forum-reply-target'));
  }
- main.append(mk('p',row.body||'','dd-forum-body'));
+ main.append(discussionBody(row.body));
  actionsFor(tools,'reply',row,true,tools.flagHost);
  nodeAction(tools,'↳ Reply',()=>chooseReply(row),'dd-forum-icon-button dd-forum-reply-action');
  card.append(main,tools);list.append(card);
 }
 async function openThread(item){
- if(!isId(item?.id))return;thread=item;replyParent=null;setCreateButtons();
+ if(!isId(item?.id))return;thread=item;replyParent=null;collapsedReplies.clear();setCreateButtons();
  $('ddForumThreadPane').classList?.add?.('dd-forum-detail-open');
  $('ddForumThreadTitle').textContent=item.title||'Discussion';focusHeading('ddForumThreadTitle');
  $('ddForumPostCreate').hidden=true;
@@ -395,7 +410,7 @@ async function openThread(item){
  const main=mk('div',undefined,'dd-forum-post-main'),tools=mk('div',undefined,'dd-forum-actions dd-action-rail');
  main.append(makePostHead(item,'thread',tools),mk('h3',item.title||'Discussion'));
  photo(main,item);
- main.append(mk('p',item.body||'','dd-forum-body'));
+ main.append(discussionBody(item.body));
  link(main,item.link_url,'Original source · '+(safeLink(item.link_url)?new URL(safeLink(item.link_url)).hostname:''));
  main.dataset.ddHostThread=item.id;
  actionsFor(tools,'thread',item,true,tools.flagHost);
@@ -409,9 +424,10 @@ async function openThread(item){
  $('ddForumReplies')?.after?.(replyForm);
  replyForm.reset();
  chooseReply(null);
+ replyThread=null;replySort='oldest';if($('ddForumReplySort'))$('ddForumReplySort').value='oldest';
  await loadReplies();
 }
-async function loadReplies(){
+async function loadReplies(append=false){
  if(!thread)return;
  const id=thread.id,stamp=++epoch,list=$('ddForumReplies');
  // A refresh must not destroy an in-progress inline reply draft.
@@ -419,11 +435,17 @@ async function loadReplies(){
  if(activeForm&&list.contains(activeForm))list.after?.(activeForm);
  empty(list,'Loading replies…');
  try{
-  const rows=await rpc('dd_discussions_replies',{p_thread_id:id,p_limit:100});
+  if(replyThread!==id){replyThread=id;replyRows=[];replyTotal=0}
+  const offset=append?replyRows.length:0,limit=append?50:Math.max(50,Math.min(100,replyRows.length));let rows;
+  try{rows=await rpc('dd_discussions_replies_v2',{p_thread_id:id,p_limit:limit,p_offset:offset,p_sort:replySort});replyModern=true}
+  catch(e){if(e.code!=='PGRST202'&&!/could not find the function|schema cache/i.test(e.message))throw e;rows=await rpc('dd_discussions_replies',{p_thread_id:id,p_limit:100});replyModern=false}
+
   if(stamp!==epoch||thread?.id!==id)return;
   let expanded=true; // All available comments appear automatically when opening a post.
-  const all=Array.isArray(rows)?rows:[];
-  if(thread?.id===id&&all.length<100){thread.reply_count=all.length;const comments=$('ddForumReplyContent')?.querySelector('.dd-forum-comments-action');if(comments){comments.textContent='💬 '+all.length;comments.setAttribute('aria-label','Read or add comments · '+all.length+' comments')}}
+  const batch=Array.isArray(rows)?rows:[];replyRows=append?[...replyRows,...batch.filter(x=>!replyRows.some(y=>y.id===x.id))]:batch;
+  replyTotal=replyModern?(batch.length?Number(batch[0].total_count)||replyRows.length:replyRows.length):replyRows.length;
+  const all=replyRows;
+  if(thread?.id===id&&(replyModern||all.length<100)){thread.reply_count=replyTotal;const comments=$('ddForumReplyContent')?.querySelector('.dd-forum-comments-action');if(comments){comments.textContent='💬 '+replyTotal;comments.setAttribute('aria-label','Read or add comments · '+replyTotal+' comments')}}
   const lookup=new Map(all.filter(r=>isId(r.id)).map(r=>[r.id,r]));
   const children=new Map(),ordered=[],seen=new Set();
   for(const row of all){const key=row.parent_id||row.parent_reply_id;const parent=lookup.has(key)&&key!==row.id?key:null;if(!children.has(parent))children.set(parent,[]);children.get(parent).push(row)}
@@ -437,7 +459,12 @@ async function loadReplies(){
    list.replaceChildren();
    if(!all.length){empty(list,'No replies yet. Start the discussion.');return}
    const visible=expanded?ordered:ordered.slice(0,4);
-   for(const row of visible)appendReplyCard(list,row,lookup);
+   for(const row of visible){
+    let ancestor=row.parent_id||row.parent_reply_id,hidden=false;const visited=new Set();
+    while(ancestor&&lookup.has(ancestor)&&!visited.has(ancestor)){if(collapsedReplies.has(ancestor)){hidden=true;break}visited.add(ancestor);const p=lookup.get(ancestor);ancestor=p.parent_id||p.parent_reply_id}
+    if(hidden)continue;appendReplyCard(list,row,lookup);
+    if((children.get(row.id)||[]).length){const toggle=nodeAction(list,collapsedReplies.has(row.id)?'＋ Show branch':'− Collapse branch',()=>{if(collapsedReplies.has(row.id))collapsedReplies.delete(row.id);else collapsedReplies.add(row.id);display()},'dd-forum-comment-expand');toggle.setAttribute('aria-expanded',String(!collapsedReplies.has(row.id)))}
+   }
    window.DDRefreshBoardStars?.();
    if(replyParent&&activeForm&&!activeForm.hidden){
     const anchor=list.querySelector('[data-dd-forum-reply-id="'+replyParent+'"]');
@@ -449,7 +476,9 @@ async function loadReplies(){
     },'dd-forum-comment-expand');
     toggle.setAttribute('aria-expanded',String(expanded));
    }
-   if(all.length===100)list.append(mk('small','Showing the first 100 replies in this conversation.','muted small'));
+   if(replyModern&&all.length<replyTotal)nodeAction(list,'Load more replies ('+all.length+' of '+replyTotal+')',()=>loadReplies(true),'outline');
+   if(!replyModern&&all.length===100)list.append(mk('small','Showing the first 100 replies; older pagination unavailable.','muted small'));
+
   }
   display();
  }catch(e){say(e?.message||'Replies temporarily unavailable.')}
@@ -621,7 +650,7 @@ function actionsFor(parent,kind,row,inDetail=false,flagHost=null){
   share.setAttribute('title','Share');
   setActionIcon(share,'share','⤴');
   // Owner screenshot contract: adjacent votes, 💬 count, ☆ Board, Share.
-  parent.insertBefore(comments,star);
+  parent.insertBefore(comments,star);if(inDetail)followControl(parent,'thread',row.id);
  }
  if(kind==='reply'&&thread){
   // A reply's source is its parent discussion; Board and Share never
@@ -750,10 +779,10 @@ async function openGlobalThread(row){
 function paintGlobalFeed(){
  const list=$('ddForumGlobalFeed'),status=$('ddForumGlobalStatus'),more=$('ddForumGlobalLoadMore');if(!list||!status||!more)return;
  const q=String($('ddForumLoadedSearch')?.value||'').trim().toLowerCase(),tone=$('ddForumToneFilter')?.value||'';
- const filtered=globalRows.filter(r=>(!tone||r.post_tone===tone)&&(!q||[r.title,r.body,r.section_title,r.author_name].filter(Boolean).join(' ').toLowerCase().includes(q)));
+ const filtered=globalModern?globalRows:globalRows.filter(r=>(!tone||r.post_tone===tone)&&(!q||[r.title,r.body,r.section_title,r.author_name].filter(Boolean).join(' ').toLowerCase().includes(q)));
  list.replaceChildren();for(const row of filtered)renderDiscussionCard(list,row,true);
- if(!filtered.length)empty(list,q||tone?'No matching loaded posts. Load more or clear your filters.':'No public discussions yet. Explore the subjects.');
- status.textContent=(q||tone?filtered.length+' matching · ':'')+'Showing '+globalRows.length+' of '+globalTotal+' loaded posts · '+globalSort;
+ if(!filtered.length)empty(list,q||tone?'No matching discussions. Try another search or clear filters.':'No public discussions yet. Explore the subjects.');
+ status.textContent=globalModern?'Showing '+globalRows.length+' of '+globalTotal+' matching posts · '+globalSort:'Search limited to '+globalRows.length+' loaded posts · '+filtered.length+' matching';
  more.hidden=globalRows.length>=globalTotal;
  window.DDRefreshBoardStars?.();
 }
@@ -761,17 +790,20 @@ async function loadGlobalFeed(reset=false,preserve=false){
  const list=$('ddForumGlobalFeed'),more=$('ddForumGlobalLoadMore'),status=$('ddForumGlobalStatus');
  if(!list||!more||!status||section||thread||!ready||discussionView!=='feed')return;
  if(globalLoading&&(!reset||preserve))return;
- const mode=globalSort,keep=reset&&preserve&&globalLoadedSort===mode&&globalRows.length>0;const limit=keep?Math.min(20,Math.max(10,globalRows.length)):10;
+ const mode=globalSort,q=String($('ddForumLoadedSearch')?.value||'').trim(),tone=$('ddForumToneFilter')?.value||'',days=Number($('ddForumTimeFilter')?.value||0),key=JSON.stringify([mode,q,tone,days]),keep=reset&&preserve&&globalLoadedSort===key&&globalRows.length>0;const limit=keep?Math.min(20,Math.max(10,globalRows.length)):10;
  if(reset&&!keep){globalRows=[];globalTotal=0;globalLoadedSort=null;empty(list,'Loading discussions…')}
  const stamp=++globalRequest,offset=reset?0:globalRows.length;
  globalLoading=true;status.textContent=keep?'Updating discussions…':'Loading '+mode+' discussions…';more.hidden=true;
  const retry=$('ddForumGlobalRetry');if(retry)retry.hidden=true;
  try{
-  const rows=await rpc('dd_discussions_global_feed',{p_limit:limit,p_offset:offset,p_sort:mode});
+  let rows;
+  try{rows=await rpc('dd_discussions_global_feed_v3',{p_limit:limit,p_offset:offset,p_sort:mode,p_search:q,p_tone:tone,p_days:days});globalModern=true}
+  catch(e){if(e.code!=='PGRST202'&&!/could not find the function|schema cache/i.test(e.message))throw e;globalModern=false;rows=await rpc('dd_discussions_global_feed',{p_limit:limit,p_offset:offset,p_sort:mode})}
+
   if(stamp!==globalRequest||section||thread||discussionView!=='feed')return;
   if(!Array.isArray(rows))throw Error('Unexpected global feed response');
   if(reset){globalRows=[];globalTotal=0}
-  globalLoadedSort=mode;
+  globalLoadedSort=key;
   const found=new Set(globalRows.map(row=>row.id));
   for(const row of rows)if(isId(row?.id)&&isId(row?.section_id)&&!found.has(row.id)){
    globalRows.push(row);found.add(row.id)
@@ -879,7 +911,7 @@ function onIdentityChange(session){
  const next=session?.user?.id||null;
  if(viewerId===next)return; // Token refresh should not discard an open public discussion.
  closeSubjectsDrawer();
- viewerId=next;identityRevision++;epoch++;++globalRequest;globalLoading=false;globalRows=[];globalTotal=0;globalLoadedSort=null;globalReturn=false;section=null;thread=null;ownerSectionIds=new Set();flaggedThisSession=new Set();setCreateButtons();sections=[];feedPage=0;feedQuery='';deepLinkHandled=false;
+ viewerId=next;$('ddForumPostCreate')?.reset();$('ddForumReplyCreate')?.reset();if($('ddForumPostPreview')){$('ddForumPostPreview').replaceChildren();$('ddForumPostPreview').hidden=true}replyRows=[];replyThread=null;follows.clear();postDraft=null;collapsedReplies.clear();if($('ddForumUpdatesButton'))$('ddForumUpdatesButton').hidden=true;if($('ddForumUpdatesPanel'))$('ddForumUpdatesPanel').hidden=true;$('ddForumUpdatesList')?.replaceChildren();identityRevision++;epoch++;++globalRequest;globalLoading=false;globalRows=[];globalTotal=0;globalLoadedSort=null;globalReturn=false;section=null;thread=null;ownerSectionIds=new Set();flaggedThisSession=new Set();setCreateButtons();sections=[];feedPage=0;feedQuery='';deepLinkHandled=false;
  showDiscussionView(savedDiscussionView(),false,false);
  for(const id of ['ddForumSectionDialog','ddForumPostDialog','ddForumActionDialog','ddForumMoreDialog','ddForumAdminDialog']){const dialog=$(id);if(dialog?.open)dialog.close()}
  updateCommunityContext();
@@ -894,6 +926,7 @@ function onIdentityChange(session){
 }
 async function refresh(){
  if(!ready||!$('discussionsPage')||$('discussionsPage').classList.contains('hidden'))return;
+ void refreshFollows();
  if(thread){await loadReplies();return}
  if(section){await loadThreads();return}
  const stamp=++epoch;
@@ -941,6 +974,7 @@ async function openComposer(id,opener){
   const chooser=$('ddForumPostSubject'),label=$('ddForumPostSubjectLabel');if(chooser&&label){label.hidden=!!section;chooser.required=!section;chooser.replaceChildren();for(const item of sections){const option=mk('option',item.title||'Discussion subject');option.value=item.id;chooser.append(option)}if(section)chooser.value=section.id}
  }
  if(!dialog.showModal){say('Your browser does not support this form window.');return}
+ if(id==='ddForumPostDialog'&&postDraft){const f=$('ddForumPostCreate');for(const [name,value] of Object.entries(postDraft)){const el=f.elements.namedItem(name);if(el)el.value=value}}
  clearDialogFeedback(dialog);
  dialog.dataset.returnFocus=opener?.id||'';dialog.showModal();
  dialog.querySelector('input,textarea')?.focus();
@@ -965,10 +999,19 @@ function init(){
  window.DDSiteDock?.addIcon(tab,'discussionsPage');
  const postDialog=$('ddForumPostDialog');if(postDialog&&$('discussionsPage'))$('discussionsPage').append(postDialog);
  wireComposer('ddForumSectionDialog');wireComposer('ddForumPostDialog');wireComposer('ddForumActionDialog');
+ $('ddForumUpdatesButton')?.addEventListener('click',()=>{const panel=$('ddForumUpdatesPanel');panel.hidden=!panel.hidden;if(!panel.hidden)void refreshFollows()});
+ $('ddForumUpdatesSeen')?.addEventListener('click',e=>{void change(e.currentTarget,()=>rpc('dd_forum_mark_seen'),'Updates marked read.',()=>refreshFollows())});
+ const postForm=$('ddForumPostCreate');postForm?.addEventListener('input',()=>{postDraft=Object.fromEntries([...new FormData(postForm)].filter(([key])=>key!=='subject'));if($('ddForumPostPreview'))$('ddForumPostPreview').hidden=true});
+ $('ddForumPreviewButton')?.addEventListener('click',()=>{const preview=$('ddForumPostPreview');preview.replaceChildren(mk('h4',postForm.elements.namedItem('title').value||'Untitled post'),mk('p',postForm.elements.namedItem('body').value||'No post text yet.','dd-forum-body'));for(const key of ['link_url','source2','source3'])link(preview,postForm.elements.namedItem(key)?.value);preview.hidden=!preview.hidden});
  $('ddForumFeedCreate')?.addEventListener('click',e=>{void openComposer('ddForumPostDialog',e.currentTarget)});
  $('ddForumSignIn')?.addEventListener('click',()=>{if(typeof window.ddUserNavigateTo==='function')window.ddUserNavigateTo('profilePage');else document.querySelector('[data-tab="profilePage"]')?.click()});
- $('ddForumLoadedSearch')?.addEventListener('input',paintGlobalFeed);
- $('ddForumToneFilter')?.addEventListener('change',paintGlobalFeed);
+ const filterChanged=()=>{++globalRequest;globalLoading=false;clearTimeout(globalFilterTimer);globalFilterTimer=setTimeout(()=>loadGlobalFeed(true),250)};
+ $('ddForumLoadedSearch')?.addEventListener('input',filterChanged);
+ $('ddForumToneFilter')?.addEventListener('change',filterChanged);
+ $('ddForumTimeFilter')?.addEventListener('change',filterChanged);
+ $('ddForumClearFilters')?.addEventListener('click',()=>{for(const id of ['ddForumLoadedSearch','ddForumToneFilter','ddForumTimeFilter'])if($(id))$(id).value=id==='ddForumTimeFilter'?'0':'';filterChanged()});
+ $('ddForumReplySort')?.addEventListener('change',e=>{replySort=e.target.value;replyRows=[];void loadReplies()});
+
  wireComposer('ddForumMoreDialog');wireComposer('ddForumAdminDialog');
  const drawer=$('ddForumSubjectsDrawer');
  if(drawer){
@@ -1077,7 +1120,10 @@ function init(){
   event.preventDefault();
   const form=event.currentTarget,b=form.querySelector('button[type="submit"]');
   const targetSection=section?.id||form.elements.namedItem('subject')?.value;if(!isId(targetSection)){say('Choose a section first.');return}
-  const title=form.elements.namedItem('title').value.trim(),body=form.elements.namedItem('body').value.trim(),url=form.elements.namedItem('link_url').value.trim();
+  const title=form.elements.namedItem('title').value.trim(),url=form.elements.namedItem('link_url').value.trim();
+  const extra=['source2','source3'].map(k=>form.elements.namedItem(k)?.value.trim()||'').filter(Boolean);
+  if(extra.some(v=>!safeLink(v))){dialogFeedback(b,'Use valid HTTP(S) source links.',true);return}
+  const body=form.elements.namedItem('body').value.trim()+(extra.length?'\n\nAdditional sources:\n'+extra.join('\n'):'');
   const tone=form.elements.namedItem('post_tone').value,image=form.elements.namedItem('image_url').value.trim();
   if(title.length<4||title.length>150||body.length<2||body.length>5000||!['serious','fun'].includes(tone)
    ||(url&&!safeLink(url))||(image&&!safeImage(image))){
@@ -1086,7 +1132,7 @@ function init(){
   const saved=await change(b,()=>rpc('dd_discussions_create_thread_v2',{
    p_section_id:targetSection,p_title:title,p_body:body,p_url:url||null,p_tone:tone,p_image_url:image||null
   }),'Your discussion was published.');
-  if(saved){form.reset();$('ddForumPostDialog').close()}
+  if(saved){postDraft=null;form.reset();$('ddForumPostPreview').hidden=true;$('ddForumPostDialog').close()}
  };
  $('ddForumReplyCreate').onsubmit=event=>{
   event.preventDefault();if(!thread)return;

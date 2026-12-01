@@ -8,7 +8,7 @@ async function run(){
  function el(tag){
   const obj={tag,children:[],listeners:{},attributes:{},dataset:{},style:{},className:'',
    textContent:'',value:'',hidden:false,disabled:false,open:false,scrollHeight:10,scrollTop:0,clientHeight:10,
-   append(...items){this.children.push(...items)},replaceChildren(...items){this.children=[...items]},
+   append(...items){this.children.push(...items)},prepend(...items){this.children.unshift(...items)},replaceChildren(...items){this.children=[...items]},
    setAttribute(k,v){this.attributes[k]=v},addEventListener(k,f){this.listeners[k]=f},
    focus(){},closest(k){return k==='details'?panel:null},
    querySelector(sel){return walk(this).find(e=>sel.startsWith('.')&&e.className?.split(' ').includes(sel.slice(1)))||null},
@@ -20,14 +20,14 @@ async function run(){
  panel=el('details');panel.open=true;
  const host=el('div'),add=el('button'),inboxSearch=el('input');
  const ids={ddProfileChatPanel:panel,ddProfileChatApp:host,ddChatNew:add,ddChatInboxSearch:inboxSearch};
- const document={readyState:'complete',visibilityState:'visible',createElement:el,
+ const document={readyState:'complete',visibilityState:'visible',createElement:el,createTextNode:text=>({textContent:text,children:[]}),
   addEventListener(){},getElementById(id){return ids[id]||null}};
  const api={auth:{
   getUser:async()=>({data:{user:owner?{id:owner,is_anonymous:false}:null},error:null}),
   onAuthStateChange:f=>{authCb=f}
  },rpc:async(name,args)=>{
-  if(name==='dd_chat_my_pairs')return {data:rows,error:null};
-  if(name==='dd_chat_history'){historyCalls++;return {data:[],error:null}}
+  if(name==='dd_chat_my_pairs_v2')return {data:rows,error:null};
+  if(name==='dd_chat_history_v2'){historyCalls++;return {data:[],error:null}}
   if(name==='dd_chat_request'){
    requests.push({name,args});
    if(reply==='unavailable')return {data:null,error:{message:'Username unavailable'}};

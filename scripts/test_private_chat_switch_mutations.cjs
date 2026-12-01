@@ -7,14 +7,14 @@ async function run(){
  let panel;
  function element(tag){
   return {tag,dataset:{},children:[],listeners:{},attributes:{},textContent:'',value:'',hidden:false,disabled:false,open:false,
-   append(...x){this.children.push(...x)},replaceChildren(...x){this.children=[...x]},
+   append(...x){this.children.push(...x)},prepend(...x){this.children.unshift(...x)},replaceChildren(...x){this.children=[...x]},
    setAttribute(k,v){this.attributes[k]=v},addEventListener(k,f){this.listeners[k]=f},
    closest(which){return which==='details'?panel:null}};
  }
  panel=element('details');panel.open=true;
  const host=element('div');
  const document={readyState:'complete',visibilityState:'visible',
-  createElement:element,addEventListener(){},
+  createElement:element,createTextNode:text=>({textContent:text,children:[]}),addEventListener(){},
   getElementById(id){return id==='ddProfileChatPanel'?panel:id==='ddProfileChatApp'?host:null}};
  let current='A',authCallback,holdAuth=false,releaseAuth;
  const calls=[];
@@ -28,8 +28,8 @@ async function run(){
    onAuthStateChange:fn=>{authCallback=fn;return {data:{subscription:{unsubscribe(){}}}}}
   },rpc:async(name,args)=>{
    calls.push({name,args,current});
-   if(name==='dd_chat_my_pairs')return {data:pairs[current]||[],error:null};
-   if(name==='dd_chat_history')return {data:[],error:null};
+   if(name==='dd_chat_my_pairs_v2')return {data:pairs[current]||[],error:null};
+   if(name==='dd_chat_history_v2')return {data:[],error:null};
    if(name==='dd_chat_send_message')return {data:true,error:null};
    throw Error('Unexpected RPC: '+name);
   }};

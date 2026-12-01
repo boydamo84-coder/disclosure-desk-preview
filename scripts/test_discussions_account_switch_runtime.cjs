@@ -22,7 +22,7 @@ const ids=new Map();
 const byId=id=>{if(!ids.has(id))ids.set(id,element(id==='discussionsPage'?'section':'div'));return ids.get(id)};
 const witness=element('button'),document={readyState:'complete',
  createElement:element,createTextNode:s=>{const e=element('#text');e.textContent=s;return e},
- getElementById:byId,querySelector:()=>witness,addEventListener(){}};
+ getElementById:byId,querySelectorAll:()=>[],querySelector:()=>witness,addEventListener(){}};
 class TestURL {constructor(s){if(!/^https?:\/\//.test(String(s||'')))throw Error('Invalid mock URL');this.protocol='https:';this.username='';this.password='';this.href=String(s);this.hostname='test.invalid'}}
 const Url=useVm?require('node:url').URL:TestURL;
 let user='A',authListener,resolveOldThreads,resolveDelayedUser,delayAuth=false;
@@ -46,7 +46,7 @@ const api={auth:{
   return {data:[bThread],error:null};
  }
  if(name==='dd_discussions_vote')return {data:true,error:null};
- if(name==='dd_discussions_replies')return {data:Array.from({length:6},(_,i)=>({
+ if(name==='dd_discussions_replies_v2')return {data:Array.from({length:6},(_,i)=>({
   id:'dddddddd-dddd-dddd-dddd-'+String(i+1).padStart(12,'0'),
   body:'Independent visible comment '+(i+1),author_name:'Mock reader',
   created_at:'2026-11-10T10:00:00Z',likes:0,dislikes:0,is_mine:false
