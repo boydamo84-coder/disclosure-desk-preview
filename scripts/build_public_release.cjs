@@ -77,6 +77,7 @@ top.forEach(copy);websiteDir('assets');websiteDir('research');
 require('./build_public_share_catalogue.cjs')(root);
 data.forEach(p=>copy('data/'+p));
 function addGenerated(rel, bytes){
+ fs.mkdirSync(path.dirname(path.join(out,rel)),{recursive:true});
  const contents=Buffer.from(bytes);
  fs.writeFileSync(path.join(out,rel),contents,{flag:'wx'});
  files.push({path:rel,bytes:contents.length,sha256:crypto.createHash('sha256').update(contents).digest('hex')});
@@ -87,7 +88,7 @@ fs.mkdirSync(path.join(out,'data','archive-research'),{recursive:true});
 addGenerated('data/archive-research/index.json',JSON.stringify(archiveResearch.index)+'\n');
 for(const dossier of archiveResearch.cases)
  addGenerated('data/archive-research/'+dossier.id+'.json',JSON.stringify(dossier)+'\n');
-for(const [slug,definition] of Object.entries(discovery.pages))addGenerated(slug+'.html',discovery.pageHtml(slug,definition));
+for(const [slug,definition] of Object.entries({...discovery.pages,...discovery.extraPages(root)}))addGenerated(slug+'.html',discovery.pageHtml(slug,definition));
 addGenerated('data/case-dossier-readers.js',discovery.caseReaders(root));
 // Generated from approved public source catalogues; never copy private data.
 const spotlightPath='data/research-spotlight.json';

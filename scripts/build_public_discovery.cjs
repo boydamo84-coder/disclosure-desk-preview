@@ -3,6 +3,7 @@
 // Only deliberately selected public records and editorial text are used here.
 const fs = require('node:fs');
 const path = require('node:path');
+const {extraPages,publicPeople}=require('./build_editorial_pages.cjs');
 const origin = 'https://uapdisclosuredesk.com';
 const blueBook = 'https://www.archives.gov/research/military/air-force/ufos';
 const nasaReport = 'https://www.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report-0.pdf';
@@ -46,7 +47,7 @@ const pages = {
       ['Follow the document trail', 'The 24 April 2025 NAVAIR letter refers seven documents for Pentagon review. An interim response dated 28 May records receipt on 12 May under case 25-F-3215. The referral letter and interim response appear on original pages 11 and 13 of the administrative packet.'],
       ['Identify the missing decision', 'The 19 November 2026 final response to a separate case, 27-F-0917, released administrative records and described 25-F-3215 as open. A later release or final disposition identifying 25-F-3215 would answer what happened to the seven underlying documents.'],
     ],
-    sources: [['DoD video-release statement', navyRelease], ['Referral and Pentagon acknowledgement (redacted PDF)', extracts], ['Final WHS administrative response (redacted PDF)', decision]],
+    sources: [['DoD video-release statement', navyRelease], ['WHS 27-F-0917 packet: referral and Pentagon acknowledgement (redacted PDF)', extracts], ['Final WHS administrative response (redacted PDF)', decision]],
     related: [['USS Nimitz case in the Archive', '/?dd_tab=archivePage&dd_archive_case=featured-nimitz-2004'], ['Pentagon case 25-F-3215', '/foia-pentagon-25-f-3215'], ['WHS case 27-F-0917', '/foia-whs-27-f-0917'], ['UAP and UFO FOIA tracker', '/foia-tracker'], ['Official UAP releases in PURSUE', '/pursue']],
   },
   'foia-whs-27-f-0917': {
@@ -54,7 +55,7 @@ const pages = {
     description: 'Follow the November 2026 WHS administrative FOIA decision, which released 14 pages of Navy UAP referral, tracking and correspondence records.',
     tag: 'FOIA case summary · Final response',
     sections: [
-      ['Request and response', 'Disclosure Desk dated its request 17 November 2026. The FOIA office received it on 18 November and assigned case 27-F-0917. Its 19 November final response identified 14 responsive administrative pages and applied personal-privacy redactions under Exemption 6.'],
+      ['Request and response', 'UAPDisclosureDesk dated its request 17 November 2026. The FOIA office received it on 18 November and assigned case 27-F-0917. Its 19 November final response identified 14 responsive administrative pages and applied personal-privacy redactions under Exemption 6.'],
       ['What the extract contains', 'The publication extract reproduces original page 1 of the final response. It documents the administrative decision and describes the separate Pentagon referral as open. The seven records referred for Pentagon review were outstanding as of the decision.'],
     ],
     sources: [['WHS final response, original page 1 (redacted PDF)', decision], ['Official WHS filing guidance', 'https://www.esd.whs.mil/FOID/Submit-Request/']],
@@ -66,9 +67,9 @@ const pages = {
     tag: 'FOIA case summary · Open at last confirmation',
     sections: [
       ['Referral and acknowledgement', 'NAVAIR referred seven documents concerning the release of FLIR1, GIMBAL and GOFAST in a letter dated 24 April 2025. The Pentagon recorded receipt on 12 May and confirmed case 25-F-3215 in the interim response dated 28 May.'],
-      ['Last documented status', 'The final WHS response for administrative case 27-F-0917 confirmed the referred case remained open on 19 November 2026. The extracts contain the referral and case acknowledgement. A final Pentagon decision or release would establish the disposition of the seven records.'],
+      ['Last documented status', 'The final WHS response for administrative case 27-F-0917 confirmed the referred case remained open on 19 November 2026. The extracts come from the WHS administrative packet 27-F-0917 and contain the referral and case acknowledgement, not the seven underlying records. A final Pentagon decision or release would establish the disposition of the seven records.'],
     ],
-    sources: [['Referral and interim response, original pages 11 and 13 (redacted PDF)', extracts], ['WHS status confirmation, original page 1 (redacted PDF)', decision]],
+    sources: [['WHS 27-F-0917 packet: referral and interim response, original pages 11 and 13 (redacted PDF)', extracts], ['WHS status confirmation, original page 1 (redacted PDF)', decision]],
     related: [['Full tracker and research actions', '/foia-tracker#request-25-f-3215'], ['Navy video referral research review', '/pentagon-navy-video-referral']],
   },
   'nasa-mike-gold': {
@@ -103,21 +104,22 @@ function links(entries) {
 }
 function pageHtml(slug, info) {
   const canonical = origin + '/' + slug;
-  const title = escape(info.heading + ' | Disclosure Desk');
+  const title = escape((info.title || info.heading) + ' | UAPDisclosureDesk');
   const description = escape(info.description);
   const isProfile = info.tag.startsWith('Who’s Who');
   const image = origin + '/assets/share-' + (isProfile ? 'people' : 'research') + '.jpg';
-  const alt = 'Disclosure Desk emblem and ' + (isProfile ? 'Who’s Who' : 'Original Research') + ' wordmark on a navy background';
+  const alt = 'UAPDisclosureDesk emblem and ' + (isProfile ? 'Who’s Who' : 'Original Research') + ' wordmark on a navy background';
   const schema = JSON.stringify({
-    '@context': 'https://schema.org', '@type': 'WebPage',
-    name: info.heading + ' | Disclosure Desk', description: info.description,
-    url: canonical, isPartOf: {'@type': 'WebSite', name: 'Disclosure Desk', url: origin + '/'}
+    '@context': 'https://schema.org', '@type': info.profile ? 'ProfilePage' : 'WebPage',
+    ...(info.profile ? {mainEntity:{'@type':'Person',name:info.profile}} : {}),
+    name: (info.title || info.heading) + ' | UAPDisclosureDesk', description: info.description,
+    url: canonical, isPartOf: {'@type': 'WebSite', name: 'UAPDisclosureDesk', url: origin + '/'}
   }).replace(/</g, '\\u003c');
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b131c">
 <title>${title}</title><meta name="description" content="${description}"><link rel="canonical" href="${canonical}">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Disclosure Desk">
+<meta property="og:type" content="${info.profile ? 'profile' : 'article'}"><meta property="og:site_name" content="UAPDisclosureDesk">
 <meta property="og:title" content="${title}"><meta property="og:description" content="${description}"><meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${alt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${description}">
@@ -127,13 +129,13 @@ function pageHtml(slug, info) {
 <link rel="stylesheet" href="/assets/research-public.css"><link rel="stylesheet" href="/assets/secondary-editorial-nav.css?v=issue22">
 <script src="/assets/site-dock.js?v=issue22" defer></script><script src="/assets/secondary-editorial-nav.js?v=issue22" defer></script>
 </head><body><a class="skip" href="#main-content">Skip to content</a>
-<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/disclosure-desk-mark.svg" alt="">Disclosure Desk</a>
+<header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/disclosure-desk-mark.svg" alt="">UAPDisclosureDesk</a>
 <nav class="navigation" aria-label="Research navigation"><a href="/investigations">Original Research</a><a href="/sources">Sources &amp; Archives</a><a href="/guide">Help</a></nav></div></header>
 <main class="wrap" id="main-content" tabindex="-1"><article><p class="record-id">${escape(info.tag)}</p>
 <h1>${escape(info.heading)}</h1><p class="intro">${description}</p>
-<p class="muted">Source summary · 27 November 2026</p>
-${info.sections.map(([heading, paragraph]) => '<section class="panel block"><h2>' + escape(heading) + '</h2><p>' + escape(paragraph) + '</p></section>').join('\n')}
-<section id="primary-sources" class="panel block"><h2>Primary sources</h2>${links(info.sources)}</section>
+<p class="muted">${info.profile ? 'Public profile summary · Editorial review ongoing' : 'Source summary'} · 1 December 2026</p>
+${info.sections.map(([heading, paragraph]) => '<section class="panel block"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
+<section id="primary-sources" class="panel block"><h2>${info.profile ? 'Sources and attribution' : 'Primary sources'}</h2>${links(info.sources)}</section>
 <section class="block"><h2>Continue researching</h2>${links(info.related)}</section>
 </article></main><footer><div class="wrap"><a href="/investigations">Original Research</a> · <a href="/sources">Sources &amp; Archives</a> · <a href="/site-updates">Site Updates</a> · <a href="/privacy">Privacy</a></div></footer>
 </body></html>\n`;
@@ -167,17 +169,12 @@ function pursueIndex(root) {
 }
 
 function peopleIndex(root) {
-  const read = name => JSON.parse(fs.readFileSync(path.join(root, 'data', name), 'utf8'));
-  const base = read('public-people-directory.json').people;
-  const extras = read('public-people-directory-additions-m58.json');
-  const publicPeople = [...base, ...extras.people.filter(p => extras.enabledProfileIds.includes(p.id))]
-    .sort((a, b) => a.name.localeCompare(b.name, 'en'));
-  const previews = {'mike-gold': '/nasa-mike-gold', 'david-fravor': '/david-fravor-hearing'};
+  const people = publicPeople(root);
   return '<div class="card"><details open><summary>Browse the public people index</summary>' +
     '<p>Open a public record summary or interactive directory profile. Directory editorial review is ongoing; the names and role labels are search entry points, not findings about the people listed.</p>' +
-    '<ul class="link-list">' + publicPeople.map(p =>
-      '<li><a href="' + escape(previews[p.id] || '/who-is-who?person=' + encodeURIComponent(p.id)) + '">' +
-      escape(p.name) + '</a> <small class="muted">· ' + escape(p.role) + '</small></li>').join('') + '</ul>' +
+    '<ul class="link-list">' + people.map(p =>
+      '<li><a href="' + escape('/people/'+p.id) + '">' +
+      escape(p.name) + '</a> <small class="muted">· ' + escape(p.role) + '</small> · <a href="/who-is-who?person=' + escape(p.id) + '">Interactive profile</a></li>').join('') + '</ul>' +
     '</details></div>';
 }
 
@@ -202,4 +199,4 @@ function caseReaders(root) {
   return `'use strict';\nwindow.DDCaseReaders = Object.freeze(${payload});\n`;
 }
 
-module.exports = {pages, pageHtml, pursueIndex, peopleIndex, caseReaders};
+module.exports = {pages, extraPages, pageHtml, pursueIndex, peopleIndex, caseReaders};

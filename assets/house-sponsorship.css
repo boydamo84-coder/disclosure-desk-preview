@@ -37,3 +37,13 @@ header.top.dd-masthead-active{flex-wrap:wrap;row-gap:5px}
 /* Keep the usual brand/Sponsor/Ko-fi/Profile controls on the same first row. */
 header.top.dd-masthead-active>.dd-top-home-wrap{flex:1 1 0!important;min-width:0!important}
 header.top.dd-masthead-active>#dd-placement-HEADER-P{order:100;flex:0 0 100%}
+
+/* Research first: quiet, compact Home examples; retain distinct inventory and all rotation controls. */
+#homePage .dd-house-ad{max-width:640px;margin:9px auto;padding:5px;background:#101c29;border-color:#33495a}
+#homePage .dd-house-ad-meta{font-size:9px;margin-bottom:3px;letter-spacing:.02em}
+#homePage .dd-house-art{border-color:#4c5260}
+#homePage .dd-house-banner{height:clamp(66px,12vw,102px);width:100%;aspect-ratio:auto;object-fit:contain}
+#homePage .dd-house-ad-tools{height:100%;aspect-ratio:auto}
+#homePage .dd-house-caption{display:none}
+#homePage .dd-house-art[data-image-failed=true] .dd-house-caption{display:flex;min-height:52px}
+#dd-placement-HEADER-P{background:#142737;border-color:#41596b}

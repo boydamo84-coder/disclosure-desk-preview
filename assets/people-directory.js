@@ -996,6 +996,8 @@ function openPerson(person,updateUrl=true){
  const show=$('personProfile'),directory=$('directoryPage');
  if(!show||!directory)return;
  $('profileName').textContent=person.name;
+ const standalone=$('profilePublicPage');
+ if(standalone){standalone.href='/people/'+encodeURIComponent(person.id);}
  $('profileRole').textContent=person.role;
  $('profileShort').textContent=person.short;
  const status=$('profileRecordStatus');

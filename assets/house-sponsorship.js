@@ -3,10 +3,10 @@
 const MAIL='support@uapdisclosuredesk.com',guide='/?dd_tab=originalResearchPage&dd_sponsor=1';
 const catalogue=Object.freeze([
  {id:'bds',brand:'BOYD DIGITAL STUDIOS',title:'We don’t build websites. We build solutions.',description:'Bespoke websites, apps and business tools. Designed around how you work.',cta:'Explore BDS',href:'https://boyddigitalstudios.com/',image:'/assets/house-bds-solutions.webp',external:true},
- {id:'desk',brand:'DISCLOSURE DESK',title:'Follow the evidence. Not the narrative.',description:'Official records. Historical cases. Independent research.',cta:'Start investigating',href:'/first-investigation.html',image:'/assets/house-dd-evidence.webp'},
+ {id:'desk',brand:'UAPDisclosureDesk',title:'Follow the evidence. Not the narrative.',description:'Official records. Historical cases. Independent research.',cta:'Start investigating',href:'/first-investigation.html',image:'/assets/house-dd-evidence.webp'},
  {id:'sponsor',brand:'FOUNDING SPONSORSHIP',title:'Your business here',description:'Connect with a curious audience.',cta:'Explore sponsorship',href:guide,image:'/assets/house-sponsor-your-business.webp'},
  {id:'bds-business',brand:'BOYD DIGITAL STUDIOS',title:'Your business. Your way.',description:'Websites, mobile apps and business tools.',cta:'Discover BDS',href:'https://boyddigitalstudios.com/',image:'/assets/house-bds-business.webp',external:true},
- {id:'desk-research',brand:'DISCLOSURE DESK',title:'The investigation starts here.',description:'News. Evidence archive. Research studio.',cta:'Explore Disclosure Desk',href:'/?dd_tab=originalResearchPage',image:'/assets/house-dd-investigation.webp'}
+ {id:'desk-research',brand:'UAPDisclosureDesk',title:'The investigation starts here.',description:'News. Evidence archive. Research studio.',cta:'Explore UAPDisclosureDesk',href:'/?dd_tab=originalResearchPage',image:'/assets/house-dd-investigation.webp'}
 ]);
 const ROTATION_MS=4000;
 const labels={A:'Top',B:'Bottom',C:'Middle'},prices={A:'£99',B:'£25',C:'£49'};
@@ -23,7 +23,7 @@ const areas=[{tab:'discover',code:'NEWS',pos:'A',anchor:'#ddLatestNews > .head',
  {tab:'communityResearchPage',code:'COMMUNITY-RESEARCH',pos:'A',anchor:'#communityResearchPage .dd-cr-motto',mode:'after',optin:true},
  {tab:'directoryPage',code:'PEOPLE',pos:'A',anchor:'#directoryPage > p',mode:'after',optin:true},
  {tab:'about',code:'ABOUT',pos:'B',anchor:'#about .section',mode:'append'},
- {tab:'homePage',code:'HOME',pos:'A',anchor:'#homePage .dd-investigator-start',mode:'after'},
+ {tab:'homePage',code:'HOME',pos:'A',anchor:'#homePage .dd-discovery-start',mode:'after'},
  {tab:'homePage',code:'HOME',pos:'B',anchor:'#homePage .dd-home-news-preview',mode:'after'}];
 const states=new Map(),reduce=matchMedia('(prefers-reduced-motion: reduce)'),canHover=matchMedia('(hover: hover)');
 let masthead=null;
@@ -35,16 +35,16 @@ function syncMasthead(){
  const reader=document.getElementById('ddOriginalReader');
  const show=eligible&&!document.querySelector('dialog[open]')&&!(reader&&!reader.hidden&&!reader.closest('.hidden')&&reader.getClientRects().length);
  if(!masthead){masthead=make('aside');masthead.id='dd-placement-HEADER-P';masthead.hidden=true;masthead.setAttribute('aria-label','Premium header house promotion, placement HEADER-P');masthead.tabIndex=-1;
- const brand=make('a','dd-masthead-brand');brand.href='https://boyddigitalstudios.com/';brand.target='_blank';brand.rel='sponsored noopener noreferrer';brand.append(make('span','','Presented with support from BDS'),make('span','dd-masthead-label','· House example'));
- brand.setAttribute('aria-label','Boyd Digital Studios, house promotion');const book=make('a','dd-masthead-book','HEADER-P · Enquire');book.href=mailFor('HEADER-P');masthead.append(brand,book);header.append(masthead)}
+ const brand=make('a','dd-masthead-brand');brand.href='https://boyddigitalstudios.com/';brand.target='_blank';brand.rel='sponsored noopener noreferrer';brand.append(make('span','','Boyd Digital Studios'),make('span','dd-masthead-label','· House promotion'));
+ brand.setAttribute('aria-label','Boyd Digital Studios, house promotion');const book=make('a','dd-masthead-book','Sponsor us');book.href=mailFor('HEADER-P');masthead.append(brand,book);header.append(masthead)}
  if(masthead.hidden===show){masthead.hidden=!show;header.classList.toggle('dd-masthead-active',show);requestAnimationFrame(()=>window.ddSyncStickyHeaderHeight?.())}
 }
 const make=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
-function mailFor(code){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('Disclosure Desk sponsorship enquiry – '+code)+'&body='+encodeURIComponent('Hello, I am interested in placement '+code+'.\nOrganisation: \nWebsite: \nPreferred dates: \n')}
+function mailFor(code){return 'mailto:'+MAIL+'?subject='+encodeURIComponent('UAPDisclosureDesk sponsorship enquiry – '+code)+'&body='+encodeURIComponent('Hello, I am interested in placement '+code+'.\nOrganisation: \nWebsite: \nPreferred dates: \n')}
 function copyEmail(button){const address=MAIL;async function run(){try{await navigator.clipboard.writeText(address);button.textContent='Copied';}catch{const field=make('input');field.readOnly=true;field.value=address;field.setAttribute('aria-label','Sponsorship email to copy');button.after(field);field.focus();field.select()}}button.addEventListener('click',run)}
 function render(st){const cr=catalogue[st.index];st.art.dataset.creative=cr.id;st.art.href=cr.href;st.art.target=cr.external?'_blank':'_self';st.art.rel=cr.external?'sponsored noopener noreferrer':'';st.art.setAttribute('aria-label',cr.brand+' — '+cr.title+' '+cr.cta);st.kicker.textContent=cr.brand;st.title.textContent=cr.title;st.desc.textContent=cr.description;st.cta.textContent=cr.cta;delete st.art.dataset.imageFailed;st.image.src=cr.image;st.next.setAttribute('aria-label','Next house promotion for '+st.key);}
 function create(area,i){const key=area.code+'-'+area.pos;const node=make('aside','dd-house-ad');node.dataset.ddHousePlacement=key;node.id='dd-placement-'+key;node.setAttribute('aria-label','House promotion, placement '+key);node.tabIndex=-1;
- const meta=make('div','dd-house-ad-meta'),enquire=make('a','dd-house-placement-code',key+' · '+labels[area.pos]+(area.optin?' · opt-in':''));enquire.href=mailFor(key);enquire.setAttribute('aria-label','Enquire '+key);enquire.title='Enquire about placement '+key;meta.append(make('span','','House promotion · advertising example'),enquire);
+ const meta=make('div','dd-house-ad-meta'),enquire=make('a','dd-house-placement-code','Sponsor us');enquire.href=mailFor(key);enquire.setAttribute('aria-label','Enquire '+key);enquire.title='Enquire about placement '+key;meta.append(make('span','','House promotion'),enquire);
  const art=make('a','dd-house-art'),image=make('img','dd-house-banner'),caption=make('span','dd-house-caption'),copy=make('span','dd-house-copy'),kicker=make('span','dd-house-kicker'),title=make('strong','dd-house-title'),desc=make('span','dd-house-description'),cta=make('span','dd-house-cta');image.alt='';image.width=1440;image.height=480;image.loading='lazy';image.decoding='async';image.fetchPriority='low';image.addEventListener('error',()=>{art.dataset.imageFailed='true'});image.addEventListener('load',()=>{delete art.dataset.imageFailed});caption.setAttribute('aria-hidden','true');copy.append(kicker,title,desc);caption.append(copy,cta);art.append(image,caption);
  const visual=make('div','dd-house-visual'),tools=make('div','dd-house-ad-tools'),previous=make('button','dd-house-prev'),next=make('button','dd-house-next');previous.append(make('span','','‹'));next.append(make('span','','›'));previous.type=next.type='button';previous.setAttribute('aria-label','Previous house promotion for '+key);previous.title='Previous promotion (manual mode)';next.title='Next promotion (manual mode)';for(const button of [previous,next])button.setAttribute('aria-description','Switches this banner to manual rotation.');tools.append(previous,next);visual.append(art,tools);node.append(meta,visual);
  const st={key,area,node,art,image,kicker,title,desc,cta,next,index:i%catalogue.length,manual:false,visible:false};

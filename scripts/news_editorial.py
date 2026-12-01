@@ -17,8 +17,11 @@ UNSUITABLE_HOSTS = (
 UNSUITABLE_TYPE = re.compile(r"^(?:social(?:[ _-]media)?|gaming|forum|aggregator|unattributed)$", re.I)
 
 
+CRYPTID = re.compile(r"\b(?:bigfoot|sasquatch|cryptids?|yeti|loch ness monster|chupacabra|mothman)\b", re.I)
+UAP_ANGLE = re.compile(r"\b(?:uaps?|ufos?|unidentified (?:anomalous|aerial|flying))\b", re.I)
+
 def eligible_headline(headline):
-    return isinstance(headline, str) and bool(headline.strip()) and not OFF_TOPIC.search(headline)
+    return isinstance(headline, str) and bool(headline.strip()) and not OFF_TOPIC.search(headline) and (not CRYPTID.search(headline) or bool(UAP_ANGLE.search(headline)))
 
 
 def editorial_eligible(row):

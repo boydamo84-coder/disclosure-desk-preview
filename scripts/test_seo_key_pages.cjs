@@ -54,5 +54,5 @@ for (const loc of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const file = pathname === '/' ? 'index.html' : pathname.slice(1)+'.html';
   assert.doesNotMatch(read(file).split('</head>')[0], /<meta\s+name="keywords"/i, 'No meta keyword stuffing '+file);
 }
-assert.equal((read('sitemap.xml').match(/<loc>/g) || []).length, 26, 'Do not publish thin or duplicate pages');
-console.log('PASS SEO: '+catalogue.records.length+' static government record links, '+publicPeople.length+' public directory entries, direct research links, glossary, truthful editorial status, 26 canonical destinations, unchanged private boundaries');
+assert.equal((read('sitemap.xml').match(/<loc>/g) || []).length, 26+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length, 'Do not publish thin or duplicate pages');
+console.log('PASS SEO: '+catalogue.records.length+' static government record links, '+publicPeople.length+' public directory entries, direct research links, glossary, truthful editorial status, expanded canonical destinations, unchanged private boundaries');

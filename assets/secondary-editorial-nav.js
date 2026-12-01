@@ -16,8 +16,8 @@
     ['discussionsPage', 'Discussions'], ['watchRead', 'Watch & Read'], ['chatPage', 'Chat'],
     ['profilePage', 'Profile'], ['hub', 'Help'],
   ];
-  const researchPage = /^\/(?:first-investigation|investigations|research-collaborations|pursue|foia-tracker|rendlesham-forest-1980|roswell-1947|sources|project-blue-book|nasa-uap-study|pentagon-navy-video-referral|foia-whs-27-f-0917|foia-pentagon-25-f-3215)$/.test(page);
-  const current = researchPage ? 'originalResearchPage' : ({
+  const researchPage = /^\/(?:first-investigation|investigations|research-collaborations|pursue|foia-tracker|rendlesham-forest-1980|roswell-1947|sources|project-blue-book|nasa-uap-study|pentagon-navy-video-referral|foia-whs-27-f-0917|foia-pentagon-25-f-3215|uss-nimitz-2004|japan-airlines-1628|trans-en-provence-1981|uk-ufo-desk-closure|nara-uap-bulk-records)$/.test(page);
+  const current = page.startsWith('/people/') ? 'peopleDirectory' : researchPage ? 'originalResearchPage' : ({
     '/who-is-who': 'peopleDirectory',
     '/nasa-mike-gold': 'peopleDirectory',
     '/david-fravor-hearing': 'peopleDirectory',

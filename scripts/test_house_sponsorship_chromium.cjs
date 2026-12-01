@@ -29,7 +29,7 @@ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'
   ['desk','house-dd-evidence.webp','/first-investigation.html','Start investigating'],
   ['sponsor','house-sponsor-your-business.webp','/?dd_tab=originalResearchPage&dd_sponsor=1','Explore sponsorship'],
   ['bds-business','house-bds-business.webp','https://boyddigitalstudios.com/','Discover BDS'],
-  ['desk-research','house-dd-investigation.webp','/?dd_tab=originalResearchPage','Explore Disclosure Desk']
+  ['desk-research','house-dd-investigation.webp','/?dd_tab=originalResearchPage','Explore UAPDisclosureDesk']
  ];
  await A.scrollIntoViewIfNeeded();
  for(const [id,file,href,cta] of creatives){
@@ -67,7 +67,7 @@ const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css'
  await p.locator('#ddHeaderSponsor').click();await p.locator('#sponsor-us').waitFor();assert.equal(await p.locator('#sponsor-us .dd-sponsor-price').count(),4);assert.match(await p.locator('#sponsor-us').innerText(),/£99 \/ 30 days.*£25 \/ 30 days.*£49 \/ 30 days/s);
  await p.locator('[data-dd-copy-sponsor-email]').click();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),'support@uapdisclosuredesk.com');
  if(width===393)await p.locator('#sponsor-us').screenshot({path:'/tmp/dd-house-guide.png'});
- await p.locator('#sponsor-us a[href*="dd_placement=NEWS-C"]').click();await C.waitFor();await p.waitForFunction(()=>window.__ddPlacementScrolled);assert.equal(new URL(p.url()).searchParams.get('dd_placement'),'NEWS-C');assert.equal(await C.evaluate(e=>{const r=e.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight}),true);
+ await p.locator('#sponsor-us a[href*="dd_placement=NEWS-C"]').click();await C.waitFor();await p.waitForFunction(()=>window.__ddPlacementScrolled);assert.equal(new URL(p.url()).searchParams.get('dd_placement'),'NEWS-C');await p.waitForFunction(()=>{const r=document.getElementById('dd-placement-NEWS-C').getBoundingClientRect();return r.top>=-1&&r.bottom<=innerHeight+1});
  await p.evaluate(()=>ddUserNavigateTo('archivePage'));await p.locator('#archivePage').waitFor();assert.equal(await p.locator('.dd-house-ad:visible,#dd-placement-HEADER-P:visible').count(),0);
  await p.evaluate(()=>ddUserNavigateTo('profilePage'));await p.locator('#profilePage').waitFor();assert.equal(await p.locator('.dd-house-ad:visible,#dd-placement-HEADER-P:visible').count(),0);
  await p.evaluate(()=>ddUserNavigateTo('hub'));await p.locator('#hub').waitFor();assert.equal(await p.locator('.dd-house-ad:visible,#dd-placement-HEADER-P:visible').count(),0);

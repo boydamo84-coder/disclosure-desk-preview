@@ -104,7 +104,7 @@ for(const id of ['homePage','discover','archivePage','originalResearchPage','peo
  assert(editorialNav.includes("['"+id+"',"),'Editorial dock preserves '+id);
 const sharedDock=fs.readFileSync('assets/site-dock.js','utf8');
 assert(editorialNav.includes('dock.mount(nav, openTab)')&&sharedDock.includes('ddDockMore')&&
- sharedDock.includes('aria-expanded')&&editorialNav.includes("location.assign('/?dd_tab='"),
+ sharedDock.includes('aria-expanded')&&editorialNav.includes("location.assign(id==='homePage'?'/':id==='discover'?'/news':'/?dd_tab='"),
  'Dock uses shared accessible More destinations and routes to Home app sections');
 assert(editorialNav.includes("document.getElementById('ddAndroidEditorialNav')")&&
  editorialNavCss.includes('body:has(#ddAndroidEditorialNav)'),
