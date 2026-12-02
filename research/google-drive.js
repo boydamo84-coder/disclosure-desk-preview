@@ -4,12 +4,14 @@
 (()=>{'use strict';
 const MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
 const SCOPE='https://www.googleapis.com/auth/drive.file',APP='disclosure-desk-wne-research';
+const HOLD_MESSAGE='Google Drive is temporarily unavailable while we complete its public release checks. You can still save your Research document and download Word or PDF copies.';
+const driveEnabled=()=>window.DDResearchDriveConfig?.enabled===true;
 let dialog,feedback,list,connect,backup,refresh,disconnect,last,token=null,expires=0,owner=null,ownerHash=null,epoch=0,busy=false,googleClient=null,needsAccountChooser=false;
 const node=(tag,text)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;return e};
 async function hash(bytes){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(n=>n.toString(16).padStart(2,'0')).join('')}
 async function verified(){const id=await window.WNECloudIntegration?.verifiedOwner?.();if(!id)throw Error('Sign in to Research before connecting Google Drive.');if(owner&&owner!==id){reset();throw Error('Your Research account changed. Reopen Google Drive.')}return id}
 function say(message){if(feedback)feedback.textContent=message}
-function connected(){return !!token&&Date.now()<expires}
+function connected(){return driveEnabled()&&!!token&&Date.now()<expires}
 // A non-sensitive reconnect preference, scoped to the verified Research owner.
 // Never persist any Google access/refresh token, Google email, or credentials.
 // GIS still requires an explicit user click to obtain a fresh access token.
@@ -25,7 +27,7 @@ function remember(on){
 function controls(){
  const ok=connected();
  if(connect){
-  connect.disabled=busy||!googleClient||ok;
+  connect.disabled=busy||!driveEnabled()||!googleClient||ok;
   connect.textContent=ok?'Google Drive connected ✓':needsAccountChooser?'Choose Google account':remembered()?'Reconnect Google Drive':'Connect Google Drive';
  }
  if(backup)backup.disabled=busy||!ok;
@@ -75,7 +77,7 @@ async function files(pageToken=''){
   list.append(more);
  }
 }
-async function run(operation){if(busy)return;busy=true;controls();try{await operation()}catch(e){say(e?.message||'Drive request could not be completed.')}finally{busy=false;controls()}}
+async function run(operation){if(!driveEnabled()){say(HOLD_MESSAGE);controls();return}if(busy)return;busy=true;controls();try{await operation()}catch(e){say(e?.message||'Drive request could not be completed.')}finally{busy=false;controls()}}
 async function save(){
  const stamp=epoch;await verified();const doc=window.wneCaptureDocument?.();
  if(!doc)throw Error('Open a document before making a Drive copy.');
@@ -98,6 +100,7 @@ async function save(){
  last.textContent='Last verified backup: '+new Date(time).toLocaleString();say('Word backup verified in your Google Drive. Existing files were kept.');await files();
 }
 function connectGoogle(){
+ if(!driveEnabled()){say(HOLD_MESSAGE);controls();return}
  const requestedEpoch=epoch,requestedOwner=owner;
  if(!requestedOwner||!googleClient){say('Reopen Google Drive and sign in to Research first.');return}
  const clientId=window.DDResearchDriveConfig.clientId;
@@ -117,6 +120,7 @@ function connectGoogle(){
  attempt.requestAccessToken({prompt:remembered()&&!needsAccountChooser?'':'select_account'});
 }
 async function loadGoogle(){
+ if(!driveEnabled()){googleClient=null;say(HOLD_MESSAGE);controls();return}
  if(window.navigator?.userAgent.includes('DisclosureDeskAndroid')){
   googleClient=null;
   const route=node('a','Open W.NE in your browser');
@@ -149,7 +153,9 @@ async function open(){
   const close=node('button','Close');close.type='button';close.onclick=()=>dialog.close();
   dialog.append(actions,feedback,last,node('h3','Recent Word backups'),list,close);document.body.append(dialog);
  }
- dialog.showModal();say('Checking your Research account…');
+ dialog.showModal();
+ if(!driveEnabled()){reset();googleClient=null;say(HOLD_MESSAGE);controls();return}
+ say('Checking your Research account…');
  const stamp=epoch;
  try{const next=await verified();if(stamp!==epoch)return;owner=next;const digest=await hash(new TextEncoder().encode(owner));if(stamp!==epoch)return;ownerHash=digest;const previous=localStorage.getItem('dd-wne-drive-backup:'+ownerHash);last.textContent=previous?'Last verified backup on this browser: '+new Date(previous).toLocaleString():'';if(!googleClient)await loadGoogle();else {say(connected()?'Google Drive connected for this session.':remembered()?'Google Drive was connected before. Tap Reconnect to continue safely.':'Connect Google Drive to back up or open a Word copy.');controls()}}catch(e){say(e.message);controls()}
 }
