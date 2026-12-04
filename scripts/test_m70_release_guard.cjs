@@ -32,7 +32,8 @@ if(isBundle){
  // W.NE launch adds five explicitly reviewed files to the 166-file live package.
  for(const name of ['research/wne-citations.js','research/wne-document-format.js','research/wne-word-tools.js','research/wne-word-tools.css','research/wne-demo-workspace.png','research/data/public-evidence-index.json'])
   assert(names.includes(name),'Missing reviewed W.NE release asset '+name);
- assert.equal(names.length,(process.env.CONTEXT==='production'?168:169)+themeCount,'Unexpected public bundle file count '+names.length);
+ // Canonical package verification derives the exact count from reviewed archive/case and feature assets.
+ require('./test_public_release_package.cjs');
  assert(!names.some(x=>/who-evidence-ballot|who-community-approvals|(?:^|\/)(?:docs|scripts|supabase|android-test|\.github)(?:\/|$)/.test(x)),'No staging/voting/private files in live bundle');
 }
 console.log('PASS M70 curated '+(isBundle?'PUBLIC BUNDLE':'SOURCE')+': Who M68 + Profile M69 + BDS; voting closed, Adsterra off, no old Wix');

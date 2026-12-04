@@ -4,6 +4,11 @@ on:
     branches: [production]
     paths:
       - 'index.html'
+      - 'android-beta.html'
+      - 'privacy.html'
+      - 'scripts/test_m70_release_guard.cjs'
+      - 'scripts/test_public_release_package.cjs'
+      - '.github/workflows/production-netlify-public-smoke.yml'
       - 'who-is-who.html'
       - 'world-uap-programmes.html'
       - 'sources.html'
@@ -58,13 +63,17 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for path in / /who-is-who /world-uap-programmes /sources /research/wne.html /assets/who-international-programmes-m68.js /assets/source-outreach-digest-m68.js /assets/who-private-worksheet-m76.js; do
+          for path in / /android-beta /privacy /who-is-who /world-uap-programmes /sources /research/wne.html /assets/who-international-programmes-m68.js /assets/source-outreach-digest-m68.js /assets/who-private-worksheet-m76.js; do
             curl -fsSL --connect-timeout 6 --max-time 18 "https://uapdisclosuredesk.com$path" -o /dev/null
             echo "HTTP OK: $path"
           done
           curl -fsSL --max-time 20 'https://uapdisclosuredesk.com/' -o /tmp/dd-live-home.html
           curl -fsSL --max-time 20 'https://uapdisclosuredesk.com/who-is-who' -o /tmp/dd-live-who.html
           grep -q 'https://boyddigitalstudios.com/' /tmp/dd-live-home.html
+          grep -q 'dd-header-socials' /tmp/dd-live-home.html
+          grep -q 'href="/android-beta' /tmp/dd-live-home.html
+          curl -fsSL --max-time 20 'https://uapdisclosuredesk.com/android-beta' -o /tmp/dd-live-beta.html
+          grep -q 'id="betaForm"' /tmp/dd-live-beta.html
           grep -q 'ddWhoInternationalProgrammes' /tmp/dd-live-who.html
           grep -q 'who-private-worksheet-m76.js' /tmp/dd-live-who.html
           echo 'PASS: published public site paths, private M76 worksheet, studio credit and M68 directory'
