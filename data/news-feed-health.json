@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-12-03T13:20:21.665832+00:00",
+  "checkedAt": "2026-12-04T08:23:36.886810+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 45,
-      "latestArticleAt": "2026-12-03T11:26:32+00:00"
+      "items": 12,
+      "latestArticleAt": "2026-12-04T00:18:19+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-03T08:09:34+00:00"
+      "items": 8,
+      "latestArticleAt": "2026-12-03T08:17:49+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 28,
-      "latestArticleAt": "2026-12-03T08:39:00+00:00"
+      "items": 23,
+      "latestArticleAt": "2026-12-03T18:59:32+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-11-26T19:35:00+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-03T08:09:34+00:00"
+      "items": 8,
+      "latestArticleAt": "2026-12-03T16:31:44+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-11-26T15:07:54+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -111,9 +111,9 @@
     },
     {
       "source": "Search: Canada",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-03T16:31:44+00:00"
     },
     {
       "source": "Search: Australia",
@@ -203,5 +203,5 @@
       "items": 0
     }
   ],
-  "storiesPublished": 497
+  "storiesPublished": 500
 }
