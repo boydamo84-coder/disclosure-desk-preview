@@ -6,7 +6,7 @@ const fs=require('fs'),path=require('path'),crypto=require('crypto');
 const discovery=require('./build_public_discovery.cjs');
 const root=path.resolve(__dirname,'..'),out=path.join(root,'.release-staging','public-site');
 if(fs.existsSync(out))throw Error('Refusing to overwrite existing release staging folder');
-const top=['index.html','search.html','first-investigation.html','site-updates.html','guide.html','sources.html','research-collaborations.html','pursue.html','baass-ten-month-report.html','foia-tracker.html','discussion-hosts.html','investigations.html','rendlesham-forest-1980.html','roswell-1947.html','who-is-who.html','world-uap-programmes.html','community-rules.html','privacy.html','terms.html','research-edition.html',
+const top=['index.html','android-beta.html','search.html','first-investigation.html','site-updates.html','guide.html','sources.html','research-collaborations.html','pursue.html','baass-ten-month-report.html','foia-tracker.html','discussion-hosts.html','investigations.html','rendlesham-forest-1980.html','roswell-1947.html','who-is-who.html','world-uap-programmes.html','community-rules.html','privacy.html','terms.html','research-edition.html',
  'cloud-boards.js','manifest.webmanifest','robots.txt','sitemap.xml','ads.txt','app-ads.txt','50507f47f60a45d58bc76a952ea17474.txt'];
 const data=['approved-live-events.json','curated-historical-cases.json','evidence-dna-claim-drafts.json','public-people-directory.json','public-people-directory-additions-m58.json','public-source-verification.json','pursue-index.json','who-editorial-handoff-m29.json','public-person-case-links.json','programmes-places-m58.json','curated-official-videos.json',
  'disclosure-clips.json','disclosure-map.json','historical-news-archive.json',
