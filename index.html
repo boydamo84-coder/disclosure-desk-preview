@@ -5401,10 +5401,16 @@ document.querySelectorAll('[data-copy-foia-citation]').forEach(button=>button.ad
  }
  toggle.addEventListener('click',()=>setOpen(panel.dataset.mobileNewsMenu!=='open'));
  panel.addEventListener('click',event=>{
-  if(mobile.matches&&event.target.closest('[data-page-prev],[data-page-next]')){
+  if(mobile.matches&&event.target.closest('[data-page-prev],[data-page-next],[data-topic]')){
    queueMicrotask(()=>{setOpen(false);toggle.focus({preventScroll:true});});
   }
  });
+ panel.addEventListener('change',event=>{
+  if(mobile.matches&&(event.target===country||event.target===source)){
+   setOpen(false);toggle.focus({preventScroll:true});
+  }
+ });
+ window.addEventListener('popstate',()=>{if(mobile.matches)setOpen(false);});
  // A reading scroll outside the temporary menu returns it to the compact
  // state. Do not intercept scrolling inside the menu or native select fields.
  for(const gesture of ['wheel','touchmove']){
@@ -5414,7 +5420,7 @@ document.querySelectorAll('[data-copy-foia-citation]').forEach(button=>button.ad
  }
 
  panel.addEventListener('keydown',event=>{
-  if(event.key==='Escape'&&mobile.matches&&panel.dataset.mobileNewsMenu==='open'){
+  if((event.key==='Escape'||(event.key==='Enter'&&event.target===search))&&mobile.matches&&panel.dataset.mobileNewsMenu==='open'){
    event.preventDefault();setOpen(false);toggle.focus({preventScroll:true});
   }
  });

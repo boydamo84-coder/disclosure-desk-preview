@@ -121,6 +121,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   assert.equal(new URL(page.url()).searchParams.get('news_q'),'case 1077');
   await page.locator('#newsSearch').fill('');
   await page.locator('[data-topic="Drones"]').click();
+  if(width<720)assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Topic selection returns to results');
   assert.deepEqual(await ids(page),range(36,65));
   await click(page,'Top','next');
   assert.deepEqual(await ids(page),range(66,77));
@@ -133,7 +134,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   assert.deepEqual(await ids(page),range(36,40));
   assert.equal(new URL(page.url()).searchParams.get('page'),null);
   assert.equal(new URL(page.url()).searchParams.get('news_country'),'United Kingdom');
-  if(width<720)assert.equal(await page.locator('#ddNewsFilterToggleStatus').textContent(),'2 active');
+  if(width<720){assert.equal(await page.locator('#ddNewsFilterToggleStatus').textContent(),'2 active');assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Country selection returns to results');}
   // Returning from a discussion clears filters and reveals the correct later page.
   await page.evaluate(()=>window.ddGoToDiscussionOrigin('news:qa-65'));
   assert.deepEqual(await ids(page),range(61,77));
