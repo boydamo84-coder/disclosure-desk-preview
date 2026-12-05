@@ -1,6 +1,6 @@
 // Disclosure Desk: authenticated, user-addressed board backup email.
 // Deploy via Supabase Edge Functions; configure RESEND_API_KEY and BACKUP_FROM_EMAIL secrets.
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.120.0";
 const allowedOrigins=new Set(["https://uapdisclosuredesk.com","https://www.uapdisclosuredesk.com","https://boydamo84-coder.github.io"]);
 const cors=(origin:string|null)=>({...((origin&&allowedOrigins.has(origin))?{"Access-Control-Allow-Origin":origin}:{}),"Access-Control-Allow-Headers":"authorization, x-client-info, apikey, content-type","Access-Control-Allow-Methods":"POST, OPTIONS","Vary":"Origin"});
 Deno.serve(async(req)=>{

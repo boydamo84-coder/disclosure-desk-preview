@@ -1,0 +1,20 @@
+name: Security baseline (no deploy)
+on:
+  push:
+    branches: [production, "fix/security-hardening-20261205"]
+  pull_request:
+    branches: [production]
+permissions:
+  contents: read
+jobs:
+  offline-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: node scripts/scan_tracked_credentials.cjs
+      - run: node scripts/test_security_hardening.cjs
+      - run: node scripts/test_public_release_package.cjs
+      - run: node scripts/test_comment_security.cjs
+      - run: node scripts/test_docx_import_security.cjs
