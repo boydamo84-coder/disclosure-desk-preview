@@ -62,6 +62,9 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
    await toggle(page).click();
    assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
    await ensureOpen(page);
+   await page.locator('#newsGrid').dispatchEvent('wheel',{deltaY:80,bubbles:true});
+   assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
+   await ensureOpen(page);
   }else{
    assert.ok(!(await toggle(page).isVisible()));
    assert.ok(await page.locator('#newsSearch').isVisible());
@@ -87,6 +90,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   const sticky=await pager(page).evaluate(n=>({r:n.getBoundingClientRect().bottom,visible:getComputedStyle(n.parentElement).position,viewport:innerHeight}));
   assert.equal(sticky.visible,'sticky');assert.ok(sticky.r>0&&sticky.r<sticky.viewport,'Pager stays in viewport '+width);
   await click(page,'Top','next');
+  if(width<720)assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Paging frees the reading area');
   assert.equal(new URL(page.url()).searchParams.get('page'),'2');
   assert.deepEqual(await ids(page),range(31,60));
   assert.equal(await pager(page,'').locator('[data-page-label]').textContent(),'31–60 of 77 stories · Page 2 of 3');

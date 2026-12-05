@@ -5400,6 +5400,19 @@ document.querySelectorAll('[data-copy-foia-citation]').forEach(button=>button.ad
   updateActive();
  }
  toggle.addEventListener('click',()=>setOpen(panel.dataset.mobileNewsMenu!=='open'));
+ panel.addEventListener('click',event=>{
+  if(mobile.matches&&event.target.closest('[data-page-prev],[data-page-next]')){
+   queueMicrotask(()=>{setOpen(false);toggle.focus({preventScroll:true});});
+  }
+ });
+ // A reading scroll outside the temporary menu returns it to the compact
+ // state. Do not intercept scrolling inside the menu or native select fields.
+ for(const gesture of ['wheel','touchmove']){
+  document.addEventListener(gesture,event=>{
+   if(mobile.matches&&panel.dataset.mobileNewsMenu==='open'&&!panel.contains(event.target))setOpen(false);
+  },{passive:true});
+ }
+
  panel.addEventListener('keydown',event=>{
   if(event.key==='Escape'&&mobile.matches&&panel.dataset.mobileNewsMenu==='open'){
    event.preventDefault();setOpen(false);toggle.focus({preventScroll:true});
