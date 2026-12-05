@@ -1,8 +1,28 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T22:47:10+00:00",
+  "generatedAt": "2026-12-05T19:36:17.740Z",
   "coverageDays": 7,
   "entries": [
+    {
+      "id": "bb13dac97284649b4823",
+      "title": "John Podesta Will Speak at a UFO Disclosure Symposium in Washington",
+      "source": "curiosmos.com",
+      "date": "2026-12-05",
+      "sourceUrl": "https://curiosmos.com/john-podesta-sol-symposium-ufo-disclosure/",
+      "status": "reviewed",
+      "summary": "Former White House chief of staff John Podesta confirmed that he intends to appear at the Sol Foundation's March 2027 meeting in Washington, DC. The provisional agenda covers aviation, research and public policy, and also lists Tim Gallaudet and Garry Nolan; Podesta's session details remain undecided. The article places his appearance in the context of his longstanding support for greater government records access.",
+      "evidence": "A scheduled appearance and advocacy for declassification do not establish the contents of unreleased records."
+    },
+    {
+      "id": "b2334a2feb8ded1cdd9b",
+      "title": "Who Is David Grusch? The UFO Whistleblower Who Took His Claims to Congress",
+      "source": "curiosmos.com",
+      "date": "2026-12-05",
+      "sourceUrl": "https://curiosmos.com/david-grusch/",
+      "status": "reviewed",
+      "summary": "This profile traces David Grusch's intelligence career, his 2023 sworn congressional testimony alleging a hidden crash-retrieval programme, and his subsequent advisory and legislative work. It also describes two recent court decisions on records and privacy-related litigation, neither of which adjudicated the substance of his UAP allegations. The author contrasts his public testimony with the continuing absence of publicly available physical material or documents substantiating his central claims.",
+      "evidence": "Testimony and the litigation record are distinct from independent verification of recovered nonhuman craft. The profile discusses allegations and does not establish that they are true."
+    },
     {
       "id": "ef98c6746dae9e2229ca",
       "title": "Where Do UFOs Come From? 4 Origin Theories Explained",
@@ -22,6 +42,46 @@
       "status": "reviewed",
       "summary": "The profile describes veteran Jake Barber’s transition from publicly alleging participation in unusual aircraft recovery operations to advising US Representative Eric Burlison on UAP matters. It connects his appointment with congressional requests to preserve relevant records, and recounts earlier claims concerning an egg-shaped object and unconventional contact methods. The important change is that the claims are being pursued through a congressional records process rather than treated as established discoveries.",
       "evidence": "Barber’s reported experiences are testimony. No independently validated specimen analysis, complete chain of custody, or controlled demonstration of the contact method is supplied."
+    },
+    {
+      "id": "46d9fde436841706f412",
+      "title": "Soviet UFO Files: What Congress Wants From the DIA",
+      "source": "Curiosmos",
+      "date": "2026-12-04",
+      "sourceUrl": "https://curiosmos.com/soviet-military-ufo-reports-dia-deadline-knapp/",
+      "status": "reviewed",
+      "summary": "Five US lawmakers set December 4 as a deadline for the Defense Intelligence Agency to respond to requests for six intelligence reports, four associated with Soviet-era files journalist George Knapp obtained in 1993. The article describes requests for related US assessments, evidence preservation and an explanation if records cannot be located. It also recounts Knapp's description of a Soviet military reporting programme and an earlier refusal to provide unfinished intelligence.",
+      "evidence": "A request for records does not confirm their contents, and the historical witness anecdotes remain unverified."
+    },
+    {
+      "id": "d316b5f7df707d3f6c7c",
+      "title": "Episode 133: Ralph Blumenthal and the Turning Point in UFO Disclosure - The Best of Coast to Coast AM",
+      "source": "iHeart",
+      "date": "2026-12-04",
+      "sourceUrl": "https://woc1420.iheart.com/featured/coast-to-coast-am/content/2026-12-04-1100-the-best-of-coast-to-coas-episode-133-ralph-blumenthal-and-the-turning/",
+      "status": "reviewed",
+      "summary": "On Coast to Coast AM, journalist Ralph Blumenthal joins Captain Ron to discuss how the 2017 New York Times UFO investigation reached publication. The episode description says they revisit reporting on a controversial subject nine years later, explaining the editorial process and obstacles encountered.",
+      "evidence": "Publisher's programme description reviewed; the audio was not transcribed or listened to. The episode description does not independently verify UAP claims."
+    },
+    {
+      "id": "7487171a14d376bc3b45",
+      "title": "Ross Coulthart Q&A: UFO secrets, JFK records and Canada’s UAP investigation | Reality Check",
+      "source": "NewsNation",
+      "date": "2026-12-04",
+      "sourceUrl": "https://www.youtube.com/watch?v=FJJqQrPa_LA",
+      "status": "reviewed",
+      "summary": "In a Reality Check question-and-answer episode, Ross Coulthart discusses reporting on Brazil's Colares and Varginha cases after returning from the country. The programme description also lists his discussion of recently reviewed JFK records, Canada's parliamentary UAP study, and a source's account of a silent square object over a Canadian military facility.",
+      "evidence": "Official NewsNation video description excerpt reviewed, not full video. Claims of new witnesses and unusual objects remain attributed to the programme."
+    },
+    {
+      "id": "c8207e5df65823f48d4e",
+      "title": "UFOs: sightings that were hardly ‘close encounters’",
+      "source": "la Repubblica",
+      "date": "2026-12-04",
+      "sourceUrl": "https://www.repubblica.it/en/venerdi/2026/12/04/news/ufos_sightings_that_were_hardly__close_encounters_-425766665/",
+      "status": "reviewed",
+      "summary": "The available English-language excerpt reports 123 UFO sightings in the first half of 2026 and discusses the Turin Centre for Ufological Studies' longstanding monitoring work. Its framing distinguishes reports collected by researchers from actual close encounters.",
+      "evidence": "Publisher excerpt only; the detailed breakdown and case explanations could not be reviewed. A sighting count does not establish an extraterrestrial origin."
     },
     {
       "id": "0c3d65a8beb9f689709a",
@@ -94,6 +154,47 @@
       "evidence": "Reviewed accessible video description, not the whole interview. No observed mechanism, verified alien population, or predictive test is established."
     },
     {
+      "id": "59ade385cb1194e98373",
+      "title": "Pentagon releases declassified UFO files from various federal agencies - ABC News - Breaking News, Latest News and Videos",
+      "source": "ABC News - Breaking News, Latest News and Videos",
+      "date": "2026-12-03",
+      "sourceUrl": "https://abcnews.com/amp/Politics/pentagon-begins-release-decades-unresolved-ufo-files/story?id=132780534",
+      "status": "reviewed",
+      "summary": "ABC News described the first multi-agency public release of UAP records in May 2026. The archive includes material spanning decades, much of it connected to military operations. The December feed entry points back to this earlier reporting.",
+      "evidence": "Publisher reporting about documents; release of a record is not confirmation of an extraterrestrial event."
+    },
+    {
+      "id": "b46494748431587d66d7",
+      "title": "U.S. Department Of War Releases 8Th Batch Of Declassified Unidentified Anomalous Phenomena Documents",
+      "source": "menafn",
+      "date": "2026-12-03",
+      "sourceUrl": "https://menafn.com/1112063389/US-Department-Of-War-Releases-8Th-Batch-Of-Declassified-Unidentified-Anomalous-Phenomena-Documents",
+      "status": "reviewed",
+      "summary": "This distributed press release reacts to the November 20 PURSUE publication of 43 records, particularly a 2009 contractor report outlining secure storage plans in Nevada. It describes the proposed BAASS facility and notes that DIA funding for the vault was rejected, while quoting advocate Marysol Rezanov's interpretation of its significance.",
+      "evidence": "This is promotional commentary, not independent government reporting. The cited design is not evidence that the vault was constructed or that unusual samples were acquired."
+    },
+    {
+      "id": "ac15f696628bc290b922",
+      "title": "Eric Burlison on UAP probe: Level of detail too remarkable not to investigate | The Hill",
+      "source": "NewsNation",
+      "date": "2026-12-03",
+      "sourceUrl": "https://www.yahoo.com/news/videos/eric-burlison-uap-probe-level-080000773.html",
+      "status": "reviewed",
+      "summary": "In a NewsNation interview syndicated by Yahoo, Representative Eric Burlison discusses his calls for preserving UAP records and investigating claims about research involving an egg-shaped object and a separate experimental compound. The programme description attributes his interest to conversations with someone who claimed firsthand knowledge.",
+      "evidence": "Syndicated video description reviewed, not interview footage or primary laboratory records. The allegations have not been independently established."
+    },
+    {
+      "id": "c6793b1298ddddf7627c",
+      "title": "Ask Candid Candace: UFOs, AI and the future",
+      "source": "Chicago Star Media",
+      "date": "2026-12-03",
+      "sourceUrl": "https://www.chicagostarmedia.com/candid_candace/ask-candid-candace-ufos-ai-and-the-future/article_472beafb-9b4d-4fda-b977-8327f0efcfa2.html",
+      "status": "reviewed",
+      "summary": "In this advice column, Candace Jordan answers a reader asking whether continuing UFO coverage should be taken as proof of visiting aliens. She argues that unexplained observations can merit discussion without accepting a particular origin; the wider column also considers AI and the future.",
+      "evidence": "Publisher's indexed article text reviewed. The column is opinion, not a scientific or official finding, and was originally published in June rather than December.",
+      "originalPublishedDate": "2026-06-16"
+    },
+    {
       "id": "1e4d781ffa06016b1076",
       "title": "Physicist: UFO Reports Began at Nuclear Sites Before They Opened｜Into the Impossible with Brian Keating",
       "source": "finance.biggo.com",
@@ -112,6 +213,76 @@
       "status": "reviewed",
       "summary": "This syndicated item concerns physicist Kevin Knuth’s argument that some sightings associated with later nuclear sites were recorded before the facilities opened. The ordering of events is important: an association with a location does not necessarily establish an association with operating reactors or weapons. The claim would need testing against the original report dates, facility histories and comparable control locations.",
       "evidence": "Accessible syndicated interview account only; sample selection, reporting biases and the claimed chronology have not been independently tested."
+    },
+    {
+      "id": "cca39c8ed4021c990f27",
+      "title": "Why military sensor capabilities matter to UAP secrecy",
+      "source": "Curiosmos",
+      "date": "2026-12-02",
+      "sourceUrl": "https://curiosmos.com/avi-loeb-ufo-secrecy-sensors-galileo-telescope/",
+      "status": "reviewed",
+      "summary": "Astrophysicist Avi Loeb argues that classification may protect information about the capabilities and limitations of military sensors. Independent instruments and openly available observations could help researchers test competing explanations without relying exclusively on classified footage.",
+      "evidence": "This is Loeb’s interpretation, not a confirmed explanation for government secrecy or for any particular sighting."
+    },
+    {
+      "id": "90bf28fcea91d480d46c",
+      "title": "College course brings UAP research into the classroom",
+      "source": "MyChesCo",
+      "date": "2026-12-02",
+      "sourceUrl": "https://www.mychesco.com/a/news/regional/elizabethtown-college-adds-uap-studies-to-academic-curriculum/",
+      "status": "reviewed",
+      "summary": "Elizabethtown College plans a three-credit online introduction to UAP studies from January to April 2027, in collaboration with the Society for UAP Studies. Students will examine primary records and scientific literature, compare possible explanations and develop their own research project.",
+      "evidence": "The course is about critical evaluation of evidence rather than endorsing a particular origin for UAP."
+    },
+    {
+      "id": "a9228e399a891954e833",
+      "title": "MIT’s “Confronting Unknowns” Returns in 2027 With a Focus on UAP Science and Aerospace Security",
+      "source": "The Debrief",
+      "date": "2026-12-02",
+      "sourceUrl": "https://thedebrief.org/uap/mit-s-confronting-unknowns-returns-in-2027-with-a-focus-on-uap-science-and-aerospace-security",
+      "status": "reviewed",
+      "summary": "The report announces a two-day independent, non-credit workshop convened on MIT’s Cambridge campus on 27–28 January 2027. Its focus is improving the recognition and investigation of unfamiliar aerospace activity, bringing together specialists in engineering, aviation, intelligence and policy. The earlier 2026 workshop involved 55 participants and a simulated decision-making exercise; the next event plans a new exercise involving both human and machine judgement.",
+      "evidence": "The event is a methodological and security-focused workshop, not a finding about the origin of UAP. The article was corrected to clarify the event’s relationship with MIT and a volunteer’s participation."
+    },
+    {
+      "id": "de93a7d7f7975f3405ed",
+      "title": "Pastors Claim Secret UFO Meeting Warned Entities Will 'Reveal Themselves' in 2027 as Demonic Forces",
+      "source": "International Business Times UK",
+      "date": "2026-12-02",
+      "sourceUrl": "https://www.ibtimes.co.uk/pastors-claim-secret-ufo-meeting-warned-entities-will-reveal-themselves-2027-demonic-forces-1836202",
+      "status": "reviewed",
+      "summary": "The article describes a 24 November podcast in which three Christian figures discussed alleged private meetings held earlier in Tennessee. They predicted that an announcement or encounter could occur in 2027 and interpreted the possibility through their religious beliefs. The report relates these claims to government document releases and earlier comments by astronaut Charles Duke.",
+      "evidence": "The publication explicitly says it cannot authenticate the alleged images or prediction. Neither the meetings nor the participants’ beliefs establish the nature of UAP or a timetable for future contact."
+    },
+    {
+      "id": "9e379732cd88c70516b5",
+      "title": "Retired detective, who helped in transporting Roswell crash recovery, explains why UFO sightings are consistent with precise cattle mutilations",
+      "source": "Soap Central",
+      "date": "2026-12-02",
+      "sourceUrl": "https://www.aol.com/articles/retired-detective-helped-transporting-roswell-091155000.html",
+      "status": "reviewed",
+      "summary": "In a podcast account reported by Soap Central and syndicated by AOL, retired detective Brian Fitzpatrick speculates that reported cattle mutilations could be related to monitoring environmental radiation. He links the theory to nuclear testing in New Mexico and reports of unusual objects near nuclear installations, suggesting particular animal tissues could provide clues about exposure.",
+      "evidence": "Fitzpatrick's explanation is a personal hypothesis; the article supplies no independently controlled evidence connecting mutilations, radiation and UAP. The headline's Roswell association does not substantiate that connection."
+    },
+    {
+      "id": "967f485f08ae2a28e3b6",
+      "title": "Broad Have UFO mystery could resurface after Trump pledges release of \"Alien\" files",
+      "source": "Herald.Wales",
+      "date": "2026-12-02",
+      "sourceUrl": "https://herald.wales/west-wales/broad-have-ufo-mystery-could-resurface-after-trump-pledges-release-of-alien-files/",
+      "status": "reviewed",
+      "summary": "Herald.Wales connects the 1977 Broad Haven school sighting in Pembrokeshire with President Trump's announcement that federal agencies would identify and release UFO-related records. The article considers whether new US releases might revive regional interest in the historical Welsh case and the area's Cold War context.",
+      "evidence": "Indexed publisher excerpt reviewed. This is older coverage resurfacing in the feed, not evidence that US records have resolved the Broad Haven incident."
+    },
+    {
+      "id": "fa6e3b05cb12d5a22dd5",
+      "title": "UFO News: The psychic and the aliens – The UFO Show",
+      "source": "JoBlo",
+      "date": "2026-12-02",
+      "sourceUrl": "https://www.joblo.com/the-ufo-show-the-psychic-and-the-aliens/",
+      "status": "reviewed",
+      "summary": "JoBlo introduces an episode of its entertainment series The UFO Show that discusses government interest in unidentified aerial phenomena, psychic predictions concerning aliens, and possible implications of purported extraterrestrial contact for religion. It provides the episode and credits rather than reporting a new verified observation.",
+      "evidence": "Original episode introduction reviewed, not full video; the page identifies itself as older entertainment content. Psychic predictions and religious speculation are not verified evidence."
     },
     {
       "id": "37fdb9a03f749207130f",
@@ -174,6 +345,66 @@
       "evidence": "Personal belief and unverified predictions; the account does not establish that Duke personally observed a UFO or that the predicted event will occur."
     },
     {
+      "id": "f19c90705d402d0db6bc",
+      "title": "Canada’s Parliament prepares UAP reporting inquiry",
+      "source": "CTV News (via Yo! Vancouver)",
+      "date": "2026-12-01",
+      "sourceUrl": "https://www.yovancouver.com/en/news/article/article-auto-978532aee67f84f3a0b4b8b3c7d8c682",
+      "status": "reviewed",
+      "summary": "CTV News reports that the House of Commons science committee unanimously agreed to examine the 2025 Sky Canada report, which recommends improving Canada's process for collecting and investigating sightings. Four expert meetings are planned, likely no earlier than March 2027, involving defence, aviation and scientific officials.",
+      "evidence": "The vote begins scrutiny of reporting arrangements; it does not create a new agency or validate any explanation for sightings."
+    },
+    {
+      "id": "5f55ebc73fa56b6ab019",
+      "title": "US lawmakers seek six DIA intelligence reports",
+      "source": "Curiosmos",
+      "date": "2026-12-01",
+      "sourceUrl": "https://curiosmos.com/lawmakers-dia-six-ufo-reports-december-4/",
+      "status": "reviewed",
+      "summary": "Five House members sent requests on November 20 for six intelligence reports that the article says had not appeared in public releases. Two reportedly concern an alleged triangular object over Colorado; the remaining four have been linked to Soviet-era records. The lawmakers asked for a response by December 4, including details of searches if records cannot be located.",
+      "evidence": "Requests for documents do not establish their contents or show that the alleged objects were extraordinary."
+    },
+    {
+      "id": "5bb629de179e56e168e1",
+      "title": "Pastors Claim They Learned At Secret UFO Meeting That Aliens Will Reveal Themselves In 2027, But There's A Catch",
+      "source": "BroBible",
+      "date": "2026-12-01",
+      "sourceUrl": "https://brobible.com/culture/article/pastors-aliens-will-reveal-themselves-2027/",
+      "status": "reviewed",
+      "summary": "BroBible reports that three religious figures discussed a private February gathering in Tennessee on the Revival Nation programme. They described what they said were insider predictions of increased UAP disclosure and possible encounters in 2027, interpreting the purported entities through their Christian beliefs.",
+      "evidence": "The participants' account and alleged photographs were not independently verified by the reporting cited in the article. This is a prediction and theological interpretation, not confirmed government policy."
+    },
+    {
+      "id": "d29eedbee81e66f7d3fb",
+      "title": "Commons Committee Launches UFO Study",
+      "source": "Wisevoter",
+      "date": "2026-12-01",
+      "sourceUrl": "https://wisevoter.com/world/ca/2026/12/01/canada-committee-studies-ufo-research-report",
+      "status": "reviewed",
+      "summary": "Canada's House of Commons science and research committee unanimously agreed to examine the 2025 Sky Canada Project report, according to Wisevoter. The article says a motion from MP Vincent Ho calls for four meetings with expert witnesses, addressing whether the country needs more consistent UAP reporting arrangements.",
+      "evidence": "A committee review of a reporting-policy report does not establish unusual objects' origins or automatically create a new investigative agency."
+    },
+    {
+      "id": "bb0306f09f7b5ca88643",
+      "title": "UFO topic lands in Canada's Parliament, committee to hear from experts and witnesses",
+      "source": "CTV News",
+      "date": "2026-12-01",
+      "sourceUrl": "https://www.youtube.com/watch?v=BtEYyCnNMGw",
+      "status": "reviewed",
+      "summary": "CTV News reports that Canada's parliamentary science and research committee is undertaking a UFO-related study. Its official video description says the committee will take evidence from experts and witnesses, providing a public forum for examination of the subject.",
+      "evidence": "Official programme description reviewed only; the full video was not viewed. The announcement concerns a study, not a finding about extraterrestrial technology."
+    },
+    {
+      "id": "101bf907fcd7b1e7a6a3",
+      "title": "\"They reveal themselves\": Christian leaders warn UFO discourse could lead to alien contact in 2027",
+      "source": "Soap Central",
+      "date": "2026-12-01",
+      "sourceUrl": "https://www.aol.com/articles/reveal-themselves-christian-leaders-warn-084237000.html",
+      "status": "reviewed",
+      "summary": "A Soap Central report syndicated by AOL describes three Christian leaders' claims that a private meeting foreshadowed alien-related disclosures in 2027. Their account, aired on Revival Nation, links alleged insider photographs and purported encounters to a religious interpretation of unidentified phenomena. The piece also notes that recent government file batches have not confirmed alien craft or life.",
+      "evidence": "These are secondhand predictions and religious beliefs; the alleged images and identities of entities have not been independently established."
+    },
+    {
       "id": "b70fb10d35b027838b0b",
       "title": "Congress Demands Pentagon Release Secret UFO Files About Giant Black Triangles",
       "source": "BroBible",
@@ -224,6 +455,56 @@
       "evidence": "The existence of released records confirms that reports exist, not that every statement in the documents is accurate or that an unexplained event is nonhuman."
     },
     {
+      "id": "edd51473a39691ed33e6",
+      "title": "Latest UFO Files Reveal Bizarre 1957 Encounter off Martha’s Vineyard",
+      "source": "LAmag",
+      "date": "2026-11-30",
+      "sourceUrl": "https://lamag.com/science/latest-ufo-files-reveal-bizarre-1957-encounter-off-marthas-vineyard/",
+      "status": "reviewed",
+      "summary": "Los Angeles Magazine examines a 1957 Air Force intelligence report about five people fishing near Martha’s Vineyard. They described a metallic-looking elongated object moving and fading from view over about twenty seconds. The report was included in the November 20 document release.",
+      "evidence": "A contemporaneous witness report, not a verified identification; compare the original DOW-UAP-D190 file."
+    },
+    {
+      "id": "712fb6eb9394ce5e3e26",
+      "title": "New UFO files show Pentagon contractor planned underground vault for \"exotic material\"",
+      "source": "CBS News",
+      "date": "2026-11-30",
+      "sourceUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-contractor/",
+      "status": "reviewed",
+      "summary": "CBS reported on November 20 that a 2009 BAASS contractor document proposed a secure Nevada facility for potential unusual samples and equipment. The proposal itself does not establish that such specimens were obtained or that a facility was constructed.",
+      "evidence": "A documented planning proposal, not evidence that the proposed vault or materials existed."
+    },
+    {
+      "id": "e81e149b1df32852e8ae",
+      "title": "Christian leaders warn ‘life-altering’ alien contact is imminent after secret government meeting on UFOs — and point to prophetic Bible passage",
+      "source": "New York Post",
+      "date": "2026-11-30",
+      "sourceUrl": "https://nypost.com/2026/11/30/science/christian-leaders-warn-life-altering-alien-contact-in-2027/",
+      "status": "reviewed",
+      "summary": "The New York Post reports that religious figures discussed predictions of future contact on the Revival Nation podcast following alleged private discussions with people who claimed knowledge of government UFO files. The article notes that recent government document releases have heightened public interest, but the participants interpret the claims through their religious convictions.",
+      "evidence": "Accessible publisher account. The alleged private-meeting details and prediction were not independently verified; released reports do not establish imminent contact."
+    },
+    {
+      "id": "9e161e54955f4d9f1bad",
+      "title": "Congress demands Pentagon release six withheld UFO files",
+      "source": "geekspin",
+      "date": "2026-11-30",
+      "sourceUrl": "https://www.newsbreak.com/geekspin-513792/5038460065369-congress-demands-pentagon-release-six-withheld-ufo-files",
+      "status": "reviewed",
+      "summary": "The syndicated Geekspin report covers bipartisan letters seeking six intelligence records, with a response requested by 4 December. Two concern reports of large triangular objects and four relate to Soviet-era UAP research. Lawmakers are seeking written documentation even though earlier efforts reportedly failed to locate the alleged footage. The article also describes a related freedom-of-information request by the Disclosure Foundation.",
+      "evidence": "The request establishes an oversight dispute, not the contents or accuracy of the withheld documents. The alleged video may not exist."
+    },
+    {
+      "id": "2c04a3a2498f11b3c4dc",
+      "title": "NASA Moonwalker's UFO Warning Resurfaces as Christian Leaders Predict 'Life-Altering' Alien Revelations in 2027",
+      "source": "International Business Times UK",
+      "date": "2026-11-30",
+      "sourceUrl": "https://www.ibtimes.co.uk/nasa-moonwalkers-ufo-warning-resurfaces-christian-leaders-predict-life-altering-alien-1835808",
+      "status": "reviewed",
+      "summary": "International Business Times UK revisits Apollo 16 lunar module pilot Charlie Duke's personal view that some UFO claims have a demonic explanation. It links the renewed discussion to a November podcast in which three religious leaders predicted major changes in 2027, while distinguishing Duke's religious beliefs from his NASA experience.",
+      "evidence": "A former astronaut's personal religious interpretation is not a NASA finding; the 2027 prediction has not been substantiated scientifically or officially."
+    },
+    {
       "id": "8e5b4cc988e090162d40",
       "title": "Harvard's Avi Loeb Says Silent 'Black Triangle' UFO Near Sensitive US Site Could Be Foreign Military Aircraft",
       "source": "International Business Times UK",
@@ -264,6 +545,56 @@
       "evidence": "The religious interpretation and claims of private meetings are not independent scientific evidence. No verified date or event is established."
     },
     {
+      "id": "b22e7d61b7c86d61438f",
+      "title": "UAP Disclosure Act 2026: Will It Survive the Final NDAA?",
+      "source": "Curiosmos",
+      "date": "2026-11-29",
+      "sourceUrl": "https://curiosmos.com/uap-disclosure-act-ndaa-december-last-chance/",
+      "status": "reviewed",
+      "summary": "The November 30 analysis considers the House-proposed UAP records collection and independent review board in the annual defence legislation. It explains that final House and Senate negotiations will determine which provisions survive.",
+      "evidence": "Legislation was discussed as a proposal, not enacted law. See the Senate Congressional Record of June 24, 2026."
+    },
+    {
+      "id": "172f93a13a9a3e10db4a",
+      "title": "Jake Barber joins congressional UAP advisory work",
+      "source": "Curiosmos",
+      "date": "2026-11-29",
+      "sourceUrl": "https://curiosmos.com/jake-barber-burlison-uap-adviser/",
+      "status": "reviewed",
+      "summary": "Curiosmos reports that Representative Eric Burlison named UAP whistleblower Jake Barber as a senior adviser, following an appointment announced November 18. The appointment brings another witness with public claims about alleged recovery activities into congressional oversight work.",
+      "evidence": "The appointment is distinct from independent corroboration of Barber's recovery claims."
+    },
+    {
+      "id": "d90f5572ab740de6d12e",
+      "title": "Pentagon drops 43 newly declassified UFO files – including 2026 military video and a 1,650-mph radar mystery",
+      "source": "UNILAD",
+      "date": "2026-11-29",
+      "sourceUrl": "https://www.unilad.com/news/pentagon-drops-43-newly-declassified-ufo-files-400194-20261129",
+      "status": "reviewed",
+      "summary": "The report covers 40 documents and three military sensor videos released on 20 November. It highlights a 2023 western US radar evaluation: eight detections over about 84 seconds would imply very high speed if they all came from one moving object. It also discusses older CIA records and military sensor footage from 2020, 2023 and 2026.",
+      "evidence": "The speed estimate is conditional on detections belonging to one object, something the radar sampling interval could not establish. Neither the footage nor redacted files identify a nonhuman source."
+    },
+    {
+      "id": "769f29d9167ab41fce39",
+      "title": "Pastors at secret meeting on UFO files make chilling prediction for aliens in 2027",
+      "source": "UNILAD",
+      "date": "2026-11-29",
+      "sourceUrl": "https://www.unilad.com/news/pastors-secret-ufo-meeting-prediction-2027-195335-20261129",
+      "status": "reviewed",
+      "summary": "UNILAD recounts comments by Bishop Alan DiDio, Pastor Larry Ragland and evangelist Tony Merkel about an alleged gathering with people they describe as government insiders. They expect that more records and experiences may emerge in 2027, relying partly on an unnamed purported former intelligence source.",
+      "evidence": "The speakers themselves acknowledge speculation; the article offers no independent confirmation of the gathering's alleged information or future encounters."
+    },
+    {
+      "id": "f674711260cc41cf4ca6",
+      "title": "\"Black triangles\": UFO spotted over military sites reportedly emits \"no sound\", says UAP expert",
+      "source": "Soap Central",
+      "date": "2026-11-29",
+      "sourceUrl": "https://www.aol.com/articles/black-triangle-ufo-spotted-over-115704000.html",
+      "status": "reviewed",
+      "summary": "A Soap Central report syndicated by AOL covers physicist Avi Loeb's NewsNation discussion of a reported silent, triangular object near a sensitive US site. Loeb notes that triangular shapes are not inherently anomalous and says the reported speed is conditional on knowing the object's distance; he considers the possibility of classified or rival military technology.",
+      "evidence": "The public release included a rendering rather than a photograph. Witness descriptions and uncertain distance estimates cannot establish the craft's technology or origin."
+    },
+    {
       "id": "baaba15a8544936cc710",
       "title": "Pentagon releases eighth batch of UFO files with new videos: What to know",
       "source": "The News International",
@@ -282,6 +613,66 @@
       "status": "reviewed",
       "summary": "The syndicated article covers Phil McGraw’s discussion with Dave Rubin about UFO-related allegations and government secrecy. It relates statements about purported recovered craft or beings and McGraw’s interest in examining such claims. The conversation is a public discussion of unverified assertions, not a presentation of laboratory or evidential results.",
       "evidence": "Interview testimony and second-hand claims; no independently authenticated specimens or documents are presented."
+    },
+    {
+      "id": "055c40b64b70c16d8055",
+      "title": "Skinwalker Ranch Report: What the Pentagon UAP Files Reveal",
+      "source": "Curiosmos",
+      "date": "2026-11-28",
+      "sourceUrl": "https://curiosmos.com/skinwalker-ranch-baass-report-pentagon-uap-files/",
+      "status": "reviewed",
+      "summary": "The article examines the November 20 release of a 2009 contractor report about a Utah ranch. It contrasts reported unusual observations with signs of ordinary human activity and later testing of animal hair.",
+      "evidence": "Reported experiences and contractor documents do not establish a paranormal cause."
+    },
+    {
+      "id": "b3b08d8cd5f6972284ca",
+      "title": "Declassified Pentagon, CIA files reveal UFO tracked at 1,650 mph, military visits to Skinwalker Ranch",
+      "source": "The Post Millennial",
+      "date": "2026-11-28",
+      "sourceUrl": "https://thepostmillennial.com/news/declassified-pentagon-cia-files-reveal-ufo-tracked-at-1-650-mph-military-visits-to-skinwalker",
+      "status": "reviewed",
+      "summary": "The report brings together several items from declassified material: modern sensor clips, a 2023 civil radar evaluation, early Cold War CIA sighting records and military-associated visits to Skinwalker Ranch under AAWSAP. It notes prior investigative activity at the ranch and conventional explanations considered by CIA analysts, including misidentification and classified aircraft.",
+      "evidence": "Government investigative activity is evidence that claims were investigated, not that paranormal events were confirmed. The radar speed depends on whether separate detections represent the same object."
+    },
+    {
+      "id": "9e179f36e1af0086c851",
+      "title": "Congress demands Pentagon stop stonewalling on release of UFO files — including mysterious flying triangles",
+      "source": "New York Post",
+      "date": "2026-11-28",
+      "sourceUrl": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/",
+      "status": "reviewed",
+      "summary": "The article concerns congressional pressure on the Defense Intelligence Agency to release six requested records, including reports reportedly referring to flying triangular objects and Soviet investigations. The requests reflect lawmakers’ dissatisfaction with previous responses and the need for access to underlying documents to assess the reports.",
+      "evidence": "Accessible publisher reporting on the request; the absence of a released document does not substantiate its alleged contents or establish the objects’ origins."
+    },
+    {
+      "id": "ad4b3812a1d5f3c6844d",
+      "title": "Flying saucers over nuclear bases, supersonic flights & “biological samples”: What declassified US files reveal about UFOs",
+      "source": "ProtoThema English",
+      "date": "2026-11-28",
+      "sourceUrl": "https://en.protothema.gr/2026/11/28/flying-saucers-over-nuclear-bases-supersonic-flights-biological-samples-what-declassified-us-files-reveal-about-ufos/",
+      "status": "reviewed",
+      "summary": "ProtoThema reviews the eighth US disclosure package, including 40 documents and three recent Middle East sensor videos. It highlights a 2023 high-speed radar sequence, historical aviation sightings, competing CIA explanations and contractor proposals for material storage. The records span very different circumstances and evidence types.",
+      "evidence": "Radar estimates depend on whether detections correspond to a single object; historical reports and facility designs do not confirm exotic technology."
+    },
+    {
+      "id": "bc471a908d11969be6d6",
+      "title": "‘Flying saucers,’ a 1,650 mph radar track and Skinwalker Ranch troops: 10 wild finds in unsealed UFO files",
+      "source": "wrganews.com",
+      "date": "2026-11-28",
+      "sourceUrl": "https://www.wrganews.com/2026/11/28/flying-saucers-a-1650-mph-radar-track-and-skinwalker-ranch-troops-10-wild-finds-in-unsealed-ufo-files/",
+      "status": "reviewed",
+      "summary": "The available WRGA article excerpt highlights a selection of recently released Pentagon and CIA files, including military recordings from the Middle East and a radar sequence in the western United States. It reports an estimated speed of roughly 1,650 mph in the radar analysis and places the new material within a much longer history of US investigations.",
+      "evidence": "Publisher excerpt reviewed; individual items in the ten-item list were not all accessible. A conditional speed estimate is not a confirmed vehicle identification."
+    },
+    {
+      "id": "5824101b0c924ecf43f0",
+      "title": "Pastors Predict Major US UFO Disclosures in 2027",
+      "source": "Wisevoter",
+      "date": "2026-11-28",
+      "sourceUrl": "https://wisevoter.com/world/us/2026/11/28/pastors-predict-us-ufo-disclosures-2027",
+      "status": "reviewed",
+      "summary": "Wisevoter describes a prediction from a Revival Nation episode that major UAP disclosures could arrive in 2027, and relates it to a meeting the participants say occurred in Tennessee. It contrasts the prediction with the ongoing public release of government records, including the July 2009 BAASS report published in November.",
+      "evidence": "The alleged meeting details, photographs and prediction remain unverified; no new official disclosure date is established."
     },
     {
       "id": "9110948842df201a2112",
@@ -325,106 +716,6 @@
       "evidence": "A political figure’s openness to the subject is not scientific confirmation of any unusual craft or nonhuman origin."
     },
     {
-      "id": "cca39c8ed4021c990f27",
-      "title": "Why military sensor capabilities matter to UAP secrecy",
-      "source": "Curiosmos",
-      "date": "2026-12-02",
-      "sourceUrl": "https://curiosmos.com/avi-loeb-ufo-secrecy-sensors-galileo-telescope/",
-      "status": "reviewed",
-      "summary": "Astrophysicist Avi Loeb argues that classification may protect information about the capabilities and limitations of military sensors. Independent instruments and openly available observations could help researchers test competing explanations without relying exclusively on classified footage.",
-      "evidence": "This is Loeb’s interpretation, not a confirmed explanation for government secrecy or for any particular sighting."
-    },
-    {
-      "id": "59ade385cb1194e98373",
-      "title": "Pentagon releases declassified UFO files from various federal agencies - ABC News - Breaking News, Latest News and Videos",
-      "source": "ABC News - Breaking News, Latest News and Videos",
-      "date": "2026-12-03",
-      "sourceUrl": "https://abcnews.com/amp/Politics/pentagon-begins-release-decades-unresolved-ufo-files/story?id=132780534",
-      "status": "reviewed",
-      "summary": "ABC News described the first multi-agency public release of UAP records in May 2026. The archive includes material spanning decades, much of it connected to military operations. The December feed entry points back to this earlier reporting.",
-      "evidence": "Publisher reporting about documents; release of a record is not confirmation of an extraterrestrial event."
-    },
-    {
-      "id": "90bf28fcea91d480d46c",
-      "title": "College course brings UAP research into the classroom",
-      "source": "MyChesCo",
-      "date": "2026-12-02",
-      "sourceUrl": "https://www.mychesco.com/a/news/regional/elizabethtown-college-adds-uap-studies-to-academic-curriculum/",
-      "status": "reviewed",
-      "summary": "Elizabethtown College plans a three-credit online introduction to UAP studies from January to April 2027, in collaboration with the Society for UAP Studies. Students will examine primary records and scientific literature, compare possible explanations and develop their own research project.",
-      "evidence": "The course is about critical evaluation of evidence rather than endorsing a particular origin for UAP."
-    },
-    {
-      "id": "f19c90705d402d0db6bc",
-      "title": "Canada’s Parliament prepares UAP reporting inquiry",
-      "source": "CTV News (via Yo! Vancouver)",
-      "date": "2026-12-01",
-      "sourceUrl": "https://www.yovancouver.com/en/news/article/article-auto-978532aee67f84f3a0b4b8b3c7d8c682",
-      "status": "reviewed",
-      "summary": "CTV News reports that the House of Commons science committee unanimously agreed to examine the 2025 Sky Canada report, which recommends improving Canada's process for collecting and investigating sightings. Four expert meetings are planned, likely no earlier than March 2027, involving defence, aviation and scientific officials.",
-      "evidence": "The vote begins scrutiny of reporting arrangements; it does not create a new agency or validate any explanation for sightings."
-    },
-    {
-      "id": "5f55ebc73fa56b6ab019",
-      "title": "US lawmakers seek six DIA intelligence reports",
-      "source": "Curiosmos",
-      "date": "2026-12-01",
-      "sourceUrl": "https://curiosmos.com/lawmakers-dia-six-ufo-reports-december-4/",
-      "status": "reviewed",
-      "summary": "Five House members sent requests on November 20 for six intelligence reports that the article says had not appeared in public releases. Two reportedly concern an alleged triangular object over Colorado; the remaining four have been linked to Soviet-era records. The lawmakers asked for a response by December 4, including details of searches if records cannot be located.",
-      "evidence": "Requests for documents do not establish their contents or show that the alleged objects were extraordinary."
-    },
-    {
-      "id": "edd51473a39691ed33e6",
-      "title": "Latest UFO Files Reveal Bizarre 1957 Encounter off Martha’s Vineyard",
-      "source": "LAmag",
-      "date": "2026-11-30",
-      "sourceUrl": "https://lamag.com/science/latest-ufo-files-reveal-bizarre-1957-encounter-off-marthas-vineyard/",
-      "status": "reviewed",
-      "summary": "Los Angeles Magazine examines a 1957 Air Force intelligence report about five people fishing near Martha’s Vineyard. They described a metallic-looking elongated object moving and fading from view over about twenty seconds. The report was included in the November 20 document release.",
-      "evidence": "A contemporaneous witness report, not a verified identification; compare the original DOW-UAP-D190 file."
-    },
-    {
-      "id": "712fb6eb9394ce5e3e26",
-      "title": "New UFO files show Pentagon contractor planned underground vault for \"exotic material\"",
-      "source": "CBS News",
-      "date": "2026-11-30",
-      "sourceUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-contractor/",
-      "status": "reviewed",
-      "summary": "CBS reported on November 20 that a 2009 BAASS contractor document proposed a secure Nevada facility for potential unusual samples and equipment. The proposal itself does not establish that such specimens were obtained or that a facility was constructed.",
-      "evidence": "A documented planning proposal, not evidence that the proposed vault or materials existed."
-    },
-    {
-      "id": "b22e7d61b7c86d61438f",
-      "title": "UAP Disclosure Act 2026: Will It Survive the Final NDAA?",
-      "source": "Curiosmos",
-      "date": "2026-11-29",
-      "sourceUrl": "https://curiosmos.com/uap-disclosure-act-ndaa-december-last-chance/",
-      "status": "reviewed",
-      "summary": "The November 30 analysis considers the House-proposed UAP records collection and independent review board in the annual defence legislation. It explains that final House and Senate negotiations will determine which provisions survive.",
-      "evidence": "Legislation was discussed as a proposal, not enacted law. See the Senate Congressional Record of June 24, 2026."
-    },
-    {
-      "id": "172f93a13a9a3e10db4a",
-      "title": "Jake Barber joins congressional UAP advisory work",
-      "source": "Curiosmos",
-      "date": "2026-11-29",
-      "sourceUrl": "https://curiosmos.com/jake-barber-burlison-uap-adviser/",
-      "status": "reviewed",
-      "summary": "Curiosmos reports that Representative Eric Burlison named UAP whistleblower Jake Barber as a senior adviser, following an appointment announced November 18. The appointment brings another witness with public claims about alleged recovery activities into congressional oversight work.",
-      "evidence": "The appointment is distinct from independent corroboration of Barber's recovery claims."
-    },
-    {
-      "id": "055c40b64b70c16d8055",
-      "title": "Skinwalker Ranch Report: What the Pentagon UAP Files Reveal",
-      "source": "Curiosmos",
-      "date": "2026-11-28",
-      "sourceUrl": "https://curiosmos.com/skinwalker-ranch-baass-report-pentagon-uap-files/",
-      "status": "reviewed",
-      "summary": "The article examines the November 20 release of a 2009 contractor report about a Utah ranch. It contrasts reported unusual observations with signs of ordinary human activity and later testing of animal hair.",
-      "evidence": "Reported experiences and contractor documents do not establish a paranormal cause."
-    },
-    {
       "id": "e0d4ed9011cad1286f26",
       "title": "Kelly Johnson's 1953 UFO Sighting, Released in New Pentagon Files",
       "source": "Curiosmos",
@@ -443,76 +734,6 @@
       "status": "reviewed",
       "summary": "In a November 27 interview, engineer David Hooper describes passive radar systems that use existing broadcasts to locate aerial objects. He discusses research and airport-safety applications, including drones.",
       "evidence": "An engineering interview; Hooper explicitly says detection of anomalous UAP has not been demonstrated."
-    },
-    {
-      "id": "a9228e399a891954e833",
-      "title": "MIT’s “Confronting Unknowns” Returns in 2027 With a Focus on UAP Science and Aerospace Security",
-      "source": "The Debrief",
-      "date": "2026-12-02",
-      "sourceUrl": "https://thedebrief.org/uap/mit-s-confronting-unknowns-returns-in-2027-with-a-focus-on-uap-science-and-aerospace-security",
-      "status": "reviewed",
-      "summary": "The report announces a two-day independent, non-credit workshop convened on MIT’s Cambridge campus on 27–28 January 2027. Its focus is improving the recognition and investigation of unfamiliar aerospace activity, bringing together specialists in engineering, aviation, intelligence and policy. The earlier 2026 workshop involved 55 participants and a simulated decision-making exercise; the next event plans a new exercise involving both human and machine judgement.",
-      "evidence": "The event is a methodological and security-focused workshop, not a finding about the origin of UAP. The article was corrected to clarify the event’s relationship with MIT and a volunteer’s participation."
-    },
-    {
-      "id": "de93a7d7f7975f3405ed",
-      "title": "Pastors Claim Secret UFO Meeting Warned Entities Will 'Reveal Themselves' in 2027 as Demonic Forces",
-      "source": "International Business Times UK",
-      "date": "2026-12-02",
-      "sourceUrl": "https://www.ibtimes.co.uk/pastors-claim-secret-ufo-meeting-warned-entities-will-reveal-themselves-2027-demonic-forces-1836202",
-      "status": "reviewed",
-      "summary": "The article describes a 24 November podcast in which three Christian figures discussed alleged private meetings held earlier in Tennessee. They predicted that an announcement or encounter could occur in 2027 and interpreted the possibility through their religious beliefs. The report relates these claims to government document releases and earlier comments by astronaut Charles Duke.",
-      "evidence": "The publication explicitly says it cannot authenticate the alleged images or prediction. Neither the meetings nor the participants’ beliefs establish the nature of UAP or a timetable for future contact."
-    },
-    {
-      "id": "e81e149b1df32852e8ae",
-      "title": "Christian leaders warn ‘life-altering’ alien contact is imminent after secret government meeting on UFOs — and point to prophetic Bible passage",
-      "source": "New York Post",
-      "date": "2026-11-30",
-      "sourceUrl": "https://nypost.com/2026/11/30/science/christian-leaders-warn-life-altering-alien-contact-in-2027/",
-      "status": "reviewed",
-      "summary": "The New York Post reports that religious figures discussed predictions of future contact on the Revival Nation podcast following alleged private discussions with people who claimed knowledge of government UFO files. The article notes that recent government document releases have heightened public interest, but the participants interpret the claims through their religious convictions.",
-      "evidence": "Accessible publisher account. The alleged private-meeting details and prediction were not independently verified; released reports do not establish imminent contact."
-    },
-    {
-      "id": "9e161e54955f4d9f1bad",
-      "title": "Congress demands Pentagon release six withheld UFO files",
-      "source": "geekspin",
-      "date": "2026-11-30",
-      "sourceUrl": "https://www.newsbreak.com/geekspin-513792/5038460065369-congress-demands-pentagon-release-six-withheld-ufo-files",
-      "status": "reviewed",
-      "summary": "The syndicated Geekspin report covers bipartisan letters seeking six intelligence records, with a response requested by 4 December. Two concern reports of large triangular objects and four relate to Soviet-era UAP research. Lawmakers are seeking written documentation even though earlier efforts reportedly failed to locate the alleged footage. The article also describes a related freedom-of-information request by the Disclosure Foundation.",
-      "evidence": "The request establishes an oversight dispute, not the contents or accuracy of the withheld documents. The alleged video may not exist."
-    },
-    {
-      "id": "d90f5572ab740de6d12e",
-      "title": "Pentagon drops 43 newly declassified UFO files – including 2026 military video and a 1,650-mph radar mystery",
-      "source": "UNILAD",
-      "date": "2026-11-29",
-      "sourceUrl": "https://www.unilad.com/news/pentagon-drops-43-newly-declassified-ufo-files-400194-20261129",
-      "status": "reviewed",
-      "summary": "The report covers 40 documents and three military sensor videos released on 20 November. It highlights a 2023 western US radar evaluation: eight detections over about 84 seconds would imply very high speed if they all came from one moving object. It also discusses older CIA records and military sensor footage from 2020, 2023 and 2026.",
-      "evidence": "The speed estimate is conditional on detections belonging to one object, something the radar sampling interval could not establish. Neither the footage nor redacted files identify a nonhuman source."
-    },
-    {
-      "id": "b3b08d8cd5f6972284ca",
-      "title": "Declassified Pentagon, CIA files reveal UFO tracked at 1,650 mph, military visits to Skinwalker Ranch",
-      "source": "The Post Millennial",
-      "date": "2026-11-28",
-      "sourceUrl": "https://thepostmillennial.com/news/declassified-pentagon-cia-files-reveal-ufo-tracked-at-1-650-mph-military-visits-to-skinwalker",
-      "status": "reviewed",
-      "summary": "The report brings together several items from declassified material: modern sensor clips, a 2023 civil radar evaluation, early Cold War CIA sighting records and military-associated visits to Skinwalker Ranch under AAWSAP. It notes prior investigative activity at the ranch and conventional explanations considered by CIA analysts, including misidentification and classified aircraft.",
-      "evidence": "Government investigative activity is evidence that claims were investigated, not that paranormal events were confirmed. The radar speed depends on whether separate detections represent the same object."
-    },
-    {
-      "id": "9e179f36e1af0086c851",
-      "title": "Congress demands Pentagon stop stonewalling on release of UFO files — including mysterious flying triangles",
-      "source": "New York Post",
-      "date": "2026-11-28",
-      "sourceUrl": "https://nypost.com/2026/11/28/us-news/congress-demands-pentagon-stop-stonewalling-on-release-of-ufo-files-including-mysterious-flying-triangles/",
-      "status": "reviewed",
-      "summary": "The article concerns congressional pressure on the Defense Intelligence Agency to release six requested records, including reports reportedly referring to flying triangular objects and Soviet investigations. The requests reflect lawmakers’ dissatisfaction with previous responses and the need for access to underlying documents to assess the reports.",
-      "evidence": "Accessible publisher reporting on the request; the absence of a released document does not substantiate its alleged contents or establish the objects’ origins."
     },
     {
       "id": "18b2fa80102ed54d01c0",
@@ -535,6 +756,36 @@
       "evidence": "No evidence in the article establishes that the vault was approved, built or stocked with extraterrestrial samples. The declassified plans document an intention rather than a completed recovery."
     },
     {
+      "id": "5040b8300ac3a5d73c41",
+      "title": "Pastors at UFO meeting warn humanity will come face-to-face with aliens next year",
+      "source": "Daily Express US",
+      "date": "2026-11-27",
+      "sourceUrl": "https://www.aol.com/articles/pastors-ufo-meeting-warn-humanity-223900000.html",
+      "status": "reviewed",
+      "summary": "A Daily Express US article syndicated by AOL reports religious leaders' assertion that they were told the scale of government UFO disclosures would increase next year. It attributes their predictions to a private encounter and notes that eight public file batches have so far failed to provide definitive proof of extraterrestrials.",
+      "evidence": "The programme's participants recount secondhand claims; government documents have not established the predicted encounters or purported identities."
+    },
+    {
+      "id": "2209639fff5290dcdaee",
+      "title": "Interdimensional UFO Hypothesis: Author Will Blesch Explores Alien DNA and Biblical Prophecy",
+      "source": "PRLog",
+      "date": "2026-11-27",
+      "sourceUrl": "https://www.prlog.org/13186075-interdimensional-ufo-hypothesis-author-will-blesch-explores-alien-dna-and-biblical-prophecy.html",
+      "status": "reviewed",
+      "summary": "A promotional press release describes author Will Blesch's November 24 Zero Signal interview, exploring parallels between reported UFO encounters and ancient Jewish and Christian texts. He discusses an interdimensional interpretation and speculative genetic alteration through a theological lens.",
+      "evidence": "This is a publisher's description of a book-related interview, not new empirical research. The hypothetical biological and religious associations are not verified."
+    },
+    {
+      "id": "9546cf858df1a9fbe324",
+      "title": "Pastors at UFO meeting warn humanity will come face-to-face with aliens next year",
+      "source": "Daily Express US",
+      "date": "2026-11-27",
+      "sourceUrl": "https://www.aol.com/articles/pastors-ufo-meeting-warn-humanity-223900000.html",
+      "status": "reviewed",
+      "summary": "A Daily Express US article syndicated by AOL reports religious leaders' assertion that they were told the scale of government UFO disclosures would increase next year. It attributes their predictions to a private encounter and notes that eight public file batches have so far failed to provide definitive proof of extraterrestrials.",
+      "evidence": "The programme's participants recount secondhand claims; government documents have not established the predicted encounters or purported identities. Same publisher item indexed separately as related coverage."
+    },
+    {
       "id": "b4cb58315a6ba0c799fe",
       "title": "Pentagon Contractor Planned Bunker to Store 'Retrieved' UFO Hardware and 'Exotic' Biological Samples",
       "source": "Breitbart",
@@ -543,6 +794,256 @@
       "status": "reviewed",
       "summary": "The article discusses the contractor BAASS’s plans for secure storage of materials it sought to acquire within its US government-funded aerospace programme. It cites its July 2009 report, which proposed an underground vault and outlined interest in samples from private and commercial sources. The wider document release also included several modern military sensor clips.",
       "evidence": "The report describes proposed acquisition and storage. Later released reports do not establish completion of the facility, and the article does not provide independently validated extraterrestrial material."
+    },
+    {
+      "id": "c78e504f3bd03e7ae667",
+      "title": "Pentagon UFO Files: Bigelow Planned Vault for \"Exotic Material\"",
+      "source": "Curiosmos",
+      "date": "2026-11-26",
+      "sourceUrl": "https://curiosmos.com/baass-underground-vault-exotic-material-pentagon-files/",
+      "status": "reviewed",
+      "summary": "Curiosmos examines DOW-UAP-D172, a 538-page 2009 progress report by BAASS published officially in the eighth PURSUE batch. The contractor proposed a concealed vault in North Las Vegas for hardware and biological samples it hoped to acquire from private and corporate sources. The article notes that later released records do not document construction.",
+      "evidence": "The historical document establishes a proposed storage design and acquisition interest. It is not an inventory of extraterrestrial material or proof that the facility was built."
+    },
+    {
+      "id": "e87d072c4ed2fa55d094",
+      "title": "Pentagon planned deep Nevada bunker for 'exotic material or tissue' related to UFOs: new docs",
+      "source": "New York Post",
+      "date": "2026-11-26",
+      "sourceUrl": "https://nypost.com/2026/11/26/us-news/pentagon-planned-deep-nevada-bunker-for-exotic-material-or-tissue-related-to-ufos-new-docs/",
+      "status": "reviewed",
+      "summary": "The New York Post's accessible excerpt describes the proposed Nevada bunker within a declassified government-funded contractor report, intended for potentially recovered hardware and samples. It also cites an assessment of whether the research merited extraordinary security classification.",
+      "evidence": "Publisher excerpt reviewed, not the full article. The proposal and classification discussion do not establish that samples existed or that the site was completed."
+    },
+    {
+      "id": "cc9cb289ff0153ad39dc",
+      "title": "Pentagon UFO bunker blueprints unearthed",
+      "source": "Fox News",
+      "date": "2026-11-26",
+      "sourceUrl": "https://www.youtube.com/watch?v=bGuWz4X6R_k",
+      "status": "reviewed",
+      "summary": "Fox News correspondent Mark Meredith discusses declassified plans for a proposed bunker in Nevada associated with a Pentagon-funded contractor's UAP research. The official clip description identifies the intended purpose as secure storage for potentially acquired unusual materials.",
+      "evidence": "Official video description reviewed, not the actual footage; the designs do not demonstrate construction or possession of nonhuman material."
+    },
+    {
+      "id": "9eb561cd3b5a782d7e97",
+      "title": "How to Distinguish Drone Swarms, Flocks of Birds and Alien Technology in UAP Data?",
+      "source": "Avi Loeb – Medium",
+      "date": "2026-11-26",
+      "sourceUrl": "https://avi-loeb.medium.com/how-to-distinguish-drone-swarms-flocks-of-birds-and-alien-technology-in-uap-data-e2553b3d8d41",
+      "status": "reviewed",
+      "summary": "Avi Loeb outlines a framework for distinguishing how groups of observed aerial objects are controlled, comparing birds, programmed drone swarms and hypothetical alternatives. He describes the need for multiple calibrated viewpoints to constrain three-dimensional positions, tests of timing and response to disturbances, and calibration with known flocks and drone displays. The existing observatory geometry is discussed as a limitation for tracking individual nearby objects.",
+      "evidence": "The methodology is a proposed way to test competing explanations, not a detection of alien technology. A single video cannot reliably determine distance or controller identity."
+    },
+    {
+      "id": "dfdcc1b812ae37b8c788",
+      "title": "Pentagon declassifies plans for underground bunker to store 'exotic material' and biological samples linked to alleged UFOs",
+      "source": "voz.us",
+      "date": "2026-11-26",
+      "sourceUrl": "https://voz.us/en/politics/261126/1000918/the-pentagon-declassifies-plans-for-an-underground-bunker-to-store-exotic-materials-and-bi.html",
+      "status": "reviewed",
+      "summary": "VOZ discusses the eight-part PURSUE release and the 2009 BAASS design for a buried Nevada storage facility with reinforced walls and secure access. It describes the contractor's intention to seek hardware and biological samples, and the DIA's decision not to grant the requested special classification status.",
+      "evidence": "The article documents proposed infrastructure through a historical report. It does not establish that the facility received recovered material or was constructed."
+    },
+    {
+      "id": "86337b6229b4df6d8ee1",
+      "title": "UFO bunker in Nevada? Declassified Pentagon files reveal plans for 5,000-square-foot underground vault to",
+      "source": "The Economic Times",
+      "date": "2026-11-26",
+      "sourceUrl": "https://economictimes.indiatimes.com/news/international/world-news/ufo-bunker-in-nevada-declassified-pentagon-files-reveal-plans-for-5000-square-foot-underground-vault-to-store-alien-materials/articleshow/136195752.cms",
+      "status": "reviewed",
+      "summary": "The Economic Times describes a proposed 5,000-square-foot North Las Vegas vault linked to the government-funded AAWSAP aerospace research programme. Its account traces the plan to the 2009 contractor report and explains that the project sought physical materials from third parties. The article places the proposal within the programme's earlier congressional funding.",
+      "evidence": "A storage plan and interest in obtaining samples do not demonstrate samples were alien or ever existed in the vault."
+    },
+    {
+      "id": "7f062e409f7d36dc24e5",
+      "title": "UFO and UAP Disclosure Timeline: Every Official Release, 1947–2026",
+      "source": "Curiosmos",
+      "date": "2026-11-26",
+      "sourceUrl": "https://curiosmos.com/ufo-uap-disclosure-timeline/",
+      "status": "reviewed",
+      "summary": "Curiosmos maintains a chronological guide to public official UAP records, from the 1947 sightings and early Air Force projects to recent congressional testimony, legislation and PURSUE releases. It connects entries to source documents and distinguishes the original date of historical reports from when public authorities release them. The living timeline also covers international developments.",
+      "evidence": "An editorial timeline is a discovery aid, not independent proof of reported claims; underlying official files should be consulted for each case."
+    },
+    {
+      "id": "a48521af4b0c906161be",
+      "title": "The American UFO saga, in reality and in fiction",
+      "source": "Times Union",
+      "date": "2026-11-26",
+      "sourceUrl": "https://www.timesunion.com/projects/2026/ufo-history/",
+      "status": "reviewed",
+      "summary": "Hearst's Times Union presents an illustrated chronological history of UFO stories in American public life, covering the Kenneth Arnold sighting, Roswell, government investigations and cultural portrayals. It interweaves reports, official responses, popular fiction and films to show how public ideas of UFOs evolved.",
+      "evidence": "The historical timeline includes cultural events and reported sightings; it is not an adjudication of each report or evidence for extraterrestrial visitation."
+    },
+    {
+      "id": "50cc581ecdbde4241aae",
+      "title": "UFOs in Middle East? US releases 43 new records",
+      "source": "ThePrint",
+      "date": "2026-11-26",
+      "sourceUrl": "https://theprint.in/feature/ufos-middle-east-us-releases-43-new-records/3110099/",
+      "status": "reviewed",
+      "summary": "ThePrint describes the November 20 publication of 40 documents and three military videos under PURSUE, focusing on CENTCOM sensor footage from 2020, 2023 and 2026. The article explains differences in the clips' duration and tracking behaviour, alongside a 2023 radar report and historical case records. The objects in the clips remain unidentified in the reports.",
+      "evidence": "The recordings are evidence of sensor observations, not evidence of any particular origin; the high-speed estimate is conditional."
+    },
+    {
+      "id": "607c3a43fb74a6c7c0e0",
+      "title": "NASA UFO videos unlocked from obscure 1996 PS1 game",
+      "source": "Cybernews",
+      "date": "2026-11-26",
+      "sourceUrl": "https://cybernews.com/tech/linux-ufo-uap-nasa-playstation/",
+      "status": "reviewed",
+      "summary": "Cybernews reports that a developer extracted 90 video files from an obscure 1996 Japanese PlayStation game following a monk's account that he had copied footage from NASA. The developer reportedly used Linux tools and AI assistance to reconstruct the clips, including normalising frame sizes and synchronising audio.",
+      "evidence": "Extraction from a commercial disc is distinct from demonstrating the footage came from NASA or depicts anomalous craft. The stated provenance is an unverified personal claim."
+    },
+    {
+      "id": "540ce8de07aa8fe3ed6a",
+      "title": "Pentagon’s Eighth UAP File Release Includes a Radar Track Moving at Mach 2.5",
+      "source": "Curiosmos",
+      "date": "2026-11-26",
+      "sourceUrl": "https://curiosmos.com/pentagon-uap-files-eighth-release-radar-mach-2-5/",
+      "status": "reviewed",
+      "summary": "Curiosmos highlights a 2023 radar report among 43 newly published PURSUE files. Eight detections over 84 seconds imply a speed near 1,650 mph only if produced by the same object; the analysis notes gaps between radar sweeps and a possible change in direction. Other records include military sensor videos and historical case reports.",
+      "evidence": "The source explicitly makes the speed conditional. The detections cannot conclusively establish one continuous track or exotic propulsion."
+    },
+    {
+      "id": "a74c17156345b90cb222",
+      "title": "Pentagon planned deep Nevada bunker for 'exotic material or tissue' related to UFOs: new docs",
+      "source": "New York Post",
+      "date": "2026-11-26",
+      "sourceUrl": "https://nypost.com/2026/11/26/us-news/pentagon-planned-deep-nevada-bunker-for-exotic-material-or-tissue-related-to-ufos-new-docs/",
+      "status": "reviewed",
+      "summary": "The New York Post's accessible excerpt describes the proposed Nevada bunker within a declassified government-funded contractor report, intended for potentially recovered hardware and samples. It also cites an assessment of whether the research merited extraordinary security classification.",
+      "evidence": "Publisher excerpt reviewed, not the full article. The proposal and classification discussion do not establish that samples existed or that the site was completed. Same publisher item indexed separately as related coverage."
+    },
+    {
+      "id": "e97a9fe24f0d1fb3cd23",
+      "title": "Burlison names UAP whistleblower Jake Barber senior advisor",
+      "source": "Branson Globe",
+      "date": "2026-11-25",
+      "sourceUrl": "https://www.bransonglobe.com/post/burlison-names-uap-whistleblower-jake-barber-senior-advisor",
+      "status": "reviewed",
+      "summary": "Branson Globe publishes an announcement that Representative Eric Burlison appointed Air Force veteran Jake Barber as a senior UAP adviser. The release says Barber will assist congressional inquiries, engage witnesses and pursue independent corroboration, while the congressman continues advocating a government records review process.",
+      "evidence": "The appointment is the reported development. Barber's earlier public claims about retrieval activity are testimony, not independently established recoveries."
+    },
+    {
+      "id": "3c1ac7f51f0331a1829d",
+      "title": "\"Tall, grey, large eyes\": Ex-Air Force member recalls aliens from UAP encounter, says hypnotic regression uncovered memories of \"triangular\" UFO",
+      "source": "Soap Central",
+      "date": "2026-11-25",
+      "sourceUrl": "https://www.aol.com/articles/tall-grey-large-eyes-ex-060224000.html",
+      "status": "reviewed",
+      "summary": "Soap Central's report on AOL recounts former Australian Air Force member Troy Gavin's interview with Ross Coulthart about a claimed encounter near Barwon Heads. Gavin describes memories of a triangular craft and grey figures that he says emerged after hypnotic regression; the article also discusses the White Hawk Psionics group's claimed research.",
+      "evidence": "The witness acknowledges the account is a personal recollection. Hypnotic recall is not independently reliable proof of a physical event; the article does not verify the claimed figures."
+    },
+    {
+      "id": "4484a9523eeb36c1693e",
+      "title": "Elizabethtown College debuting new course dedicated to UAPs",
+      "source": "ABC27",
+      "date": "2026-11-25",
+      "sourceUrl": "https://www.aol.com/articles/elizabethtown-college-debuting-course-dedicated-110000000.html",
+      "status": "reviewed",
+      "summary": "ABC27's syndicated report describes Elizabethtown College's planned online Introduction to UAP Studies course for spring 2027, developed with the Society for UAP Studies. It says professors Michael Silberstein and Michael Cifone will teach interdisciplinary work on the subject with historical, cultural, psychological and scientific perspectives.",
+      "evidence": "The development is a course offering and reflects scholarly interest; it is not an institutional endorsement of extraordinary hypotheses."
+    },
+    {
+      "id": "2e814c503979ded504ec",
+      "title": "International Documentary Festival Amsterdam 2026 Review: THE MESSAGE Probes UFOs and Humanity's Nuclear Gamble",
+      "source": "ScreenAnarchy",
+      "date": "2026-11-24",
+      "sourceUrl": "https://screenanarchy.com/amp/2026/11/idfa-2026-review-the-message-probes-ufos-and-humanitys.html",
+      "status": "reviewed",
+      "summary": "ScreenAnarchy reviews Guylaine Maroist and Eric Ruel's documentary The Message, which follows reported triangular sightings in a Canadian community and then broadens its investigation into connections claimed between UFOs and nuclear security. The critic comments on the filmmakers' interview-led approach, use of government footage and cinematic treatment.",
+      "evidence": "A film review describes an artistic and editorial interpretation of eyewitness accounts. It does not independently verify the causal connection to nuclear activity."
+    },
+    {
+      "id": "24f14df75a8821092c04",
+      "title": "UFO Encounters Are Spiritual Rather Than Extraterrestrial Visitors, Steve Deace and Pastor Colin Samul Argue",
+      "source": "International Business Times UK",
+      "date": "2026-11-24",
+      "sourceUrl": "https://www.ibtimes.co.uk/ufo-encounters-are-spiritual-rather-than-extraterrestrial-visitors-steve-deace-pastor-colin-samul-1834394",
+      "status": "reviewed",
+      "summary": "International Business Times UK reports a Steve Deace Show discussion with pastor Colin Samul, who interprets some UFO claims as spiritual or demonic rather than extraterrestrial. The exchange uses the absence of verified clear images and recent government document releases as context for the participants' beliefs.",
+      "evidence": "The supernatural explanations are theological opinions, not scientific results. Neither speaker supplies independent evidence for the asserted origin."
+    },
+    {
+      "id": "646f17c6ab65e577b31a",
+      "title": "Skinwalker Ranch Owner Who Claims UFO Sighting Says New Files Confirm Pentagon Used His Property for Research",
+      "source": "www.techtimes.co.uk",
+      "date": "2026-11-24",
+      "sourceUrl": "https://www.techtimes.co.uk/pentagon-files-skinwalker-ranch-ufo-research-1810261",
+      "status": "reviewed",
+      "summary": "TechTimes UK reports Skinwalker Ranch owner Brandon Fugal's reaction to the release of a 2009 BAASS progress report describing previous investigations on the Utah property. It distinguishes the contractor's activity before Fugal acquired the ranch from the Pentagon's earlier position that paranormal research had not been specifically authorised.",
+      "evidence": "The record concerns the contractor's documented activities; it does not validate Fugal's separate claimed sightings or the paranormal phenomena investigated."
+    },
+    {
+      "id": "eddc1c84fb2d37a69cd8",
+      "title": "International Documentary Festival Amsterdam 2026 Review: THE MESSAGE Probes UFOs and Humanity's Nuclear Gamble",
+      "source": "ScreenAnarchy",
+      "date": "2026-11-24",
+      "sourceUrl": "https://screenanarchy.com/amp/2026/11/idfa-2026-review-the-message-probes-ufos-and-humanitys.html",
+      "status": "reviewed",
+      "summary": "ScreenAnarchy reviews Guylaine Maroist and Eric Ruel's documentary The Message, which follows reported triangular sightings in a Canadian community and then broadens its investigation into connections claimed between UFOs and nuclear security. The critic comments on the filmmakers' interview-led approach, use of government footage and cinematic treatment.",
+      "evidence": "A film review describes an artistic and editorial interpretation of eyewitness accounts. It does not independently verify the causal connection to nuclear activity. Same publisher item indexed separately as related coverage."
+    },
+    {
+      "id": "39d0692dad6a2e4ea935",
+      "title": "‘That's where the disclosure is’: Steve Deace and a pastor reveal what UFO believers are really searching for",
+      "source": "Blaze Media",
+      "date": "2026-11-23",
+      "sourceUrl": "https://www.theblaze.com/shows/steve-deace-show/that-s-where-the-disclosure-is-steve-deace-and-a-pastor-reveal-what-ufo-believers-are-really-searching-for",
+      "status": "reviewed",
+      "summary": "Blaze Media summarises a Steve Deace Show conversation in which Deace and pastor Colin Samul dispute the idea of extraterrestrial visitors, citing the lack of verified close imagery despite widespread cameras. Samul also discusses religious hope and how popular films frame alien disclosure as an answer to human needs.",
+      "evidence": "This is religious and cultural commentary, not an empirical examination of particular UAP records."
+    },
+    {
+      "id": "82a051ff349b81e06797",
+      "title": "UFO Researchers Claim They Can Make Mysterious Orbs Appear Just By Thinking About Them",
+      "source": "BroBible",
+      "date": "2026-11-23",
+      "sourceUrl": "https://brobible.com/culture/article/ufo-researchers-claim-they-can-summon-orbs/",
+      "status": "reviewed",
+      "summary": "BroBible reports that Australia's Whitehawk Psionics group claims to attract mysterious lights through meditation or mental signalling. The group is discussed in the context of a NewsNation investigation of claimed contact practices, including footage of lights and participant interpretations.",
+      "evidence": "The claims are attributed to participants; the report does not demonstrate controlled repeatability, an independently identified object or a causal connection with thought."
+    },
+    {
+      "id": "b56978cc2d8ee9a52132",
+      "title": "UFOs Are a Scientific Problem",
+      "source": "Psychology Today",
+      "date": "2026-11-23",
+      "sourceUrl": "https://www.psychologytoday.com/gb/blog/the-philosopher-is-in/202611/ufos-are-a-scientific-problem",
+      "status": "reviewed",
+      "summary": "A Psychology Today essay argues that an object remaining unidentified is a separate issue from whether alien visitors exist. The author points to the increasing public sharing of observations and congressional testimony as reasons to treat the subject as a legitimate scientific question rather than a dispute about belief.",
+      "evidence": "This is a philosophy and science commentary. Calling observations worthy of inquiry does not establish their origin."
+    },
+    {
+      "id": "d36cc450236efd7d72dc",
+      "title": "Pentagon releases 3 more declassified UFO videos",
+      "source": "geekspin",
+      "date": "2026-11-23",
+      "sourceUrl": "https://www.newsbreak.com/geekspin-513792/5024361269996-pentagon-releases-3-more-declassified-ufo-videos",
+      "status": "reviewed",
+      "summary": "A Geekspin piece syndicated by NewsBreak describes three new Middle East military clips within the eighth PURSUE release. It reviews the visible sequences and places them in the context of the government's stated goal of releasing previously classified records; the clips include redactions and varying camera behaviour.",
+      "evidence": "The article's descriptions are interpretations of sensor footage. The recordings do not independently show the objects' identity, origin or extraordinary capabilities."
+    },
+    {
+      "id": "6d8144bcef3aa749eb11",
+      "title": "Pentagon’s 8th UFO Release Reopens The Flying Saucer Files",
+      "source": "2oceansvibe News",
+      "date": "2026-11-23",
+      "sourceUrl": "https://www.2oceansvibe.com/world/pentagon-eighth-ufo-files-cia-november-2026/",
+      "status": "reviewed",
+      "summary": "The accessible 2oceansvibe article excerpt describes how the eighth US UAP release combines a 1952 CIA assessment, historical sightings associated with Lockheed and recently captured military sensor imagery. It frames the release as another opportunity to review older government investigations alongside modern observations.",
+      "evidence": "Publisher excerpt reviewed, not the complete story. Publication allows further scrutiny but does not resolve the reported cases."
+    },
+    {
+      "id": "45be64db0def28b42a2b",
+      "title": "UFO Researchers Claim They Can Make Mysterious Orbs Appear Just By Thinking About Them",
+      "source": "BroBible",
+      "date": "2026-11-23",
+      "sourceUrl": "https://brobible.com/culture/article/ufo-researchers-claim-they-can-summon-orbs/",
+      "status": "reviewed",
+      "summary": "BroBible reports that Australia's Whitehawk Psionics group claims to attract mysterious lights through meditation or mental signalling. The group is discussed in the context of a NewsNation investigation of claimed contact practices, including footage of lights and participant interpretations.",
+      "evidence": "The claims are attributed to participants; the report does not demonstrate controlled repeatability, an independently identified object or a causal connection with thought. Same publisher item indexed separately as related coverage."
     }
   ]
 }
