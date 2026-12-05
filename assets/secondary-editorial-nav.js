@@ -13,7 +13,7 @@
     ['homePage', 'Home'], ['discover', 'News'], ['archivePage', 'Archive'], ['originalResearchPage', 'Research'],
     ['peopleDirectory', 'Who’s Who'], ['researchStudio', 'W.NE'], ['mapPage', 'Map'],
     ['clips', 'Videos'], ['livePage', 'LIVE'], ['boards', 'Boards'], ['witness', 'Witness'],
-    ['discussionsPage', 'Discussions'], ['watchRead', 'Watch & Read'], ['chatPage', 'Chat'],
+    ['discussionsPage', 'Discussions'], ['researchGear', 'Research Gear'], ['watchRead', 'Watch & Read'], ['chatPage', 'Chat'],
     ['profilePage', 'Profile'], ['hub', 'Help'],
   ];
   const researchPage = /^\/(?:first-investigation|investigations|research-collaborations|pursue|foia-tracker|rendlesham-forest-1980|roswell-1947|sources|project-blue-book|nasa-uap-study|pentagon-navy-video-referral|foia-whs-27-f-0917|foia-pentagon-25-f-3215|uss-nimitz-2004|japan-airlines-1628|trans-en-provence-1981|uk-ufo-desk-closure|nara-uap-bulk-records|uap-congressional-hearings|aaro-uap-reports|go-fast-2015|socorro-1964|uss-jackson-2023)$/.test(page);
@@ -24,9 +24,11 @@
     '/world-uap-programmes': 'peopleDirectory',
     '/research-edition': 'researchStudio',
     '/guide': 'hub',
+    '/research-gear': 'researchGear',
   })[page];
 
   function openTab(id) {
+    if (id === 'researchGear') { if(page !== '/research-gear')location.assign('/research-gear'); else document.querySelector('main')?.scrollIntoView({block:'start'}); return; }
     if (id === 'peopleDirectory') {
       if (page !== '/who-is-who') { location.assign('/who-is-who'); return; }
       const profile = document.getElementById('personProfile');

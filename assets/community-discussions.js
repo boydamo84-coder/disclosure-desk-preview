@@ -931,12 +931,16 @@ function drawSections(){
 async function openDeepLink(){
  if(deepLinkHandled||section||thread||typeof location==='undefined')return;
  const params=new URLSearchParams(location.search);
- const id=params.get('dd_thread'),sectionId=params.get('dd_section');
- if(!isId(id)&&!isId(sectionId))return;
+ const id=params.get('dd_thread'),sectionId=params.get('dd_section'),equipment=params.get('dd_equipment')==='1';
+ if(!isId(id)&&!isId(sectionId)&&!equipment)return;
  deepLinkHandled=true;
  if(!isId(id)){
-  const target=sections.find(s=>s.id===sectionId);
-  if(target)await openSection(target);else say('Discussion section not found.');
+  const matches=equipment&&!isId(sectionId)?sections.filter(s=>s.slug==='equipment'&&s.title==='Equipment'):sections.filter(s=>s.id===sectionId);
+  if(matches.length===1)await openSection(matches[0]);
+  else{
+   if(equipment&&!isId(sectionId))deepLinkHandled=false; // A retry may find the newly provisioned subject.
+   say(equipment?'Equipment Discussions is not available yet. Browse other subjects or retry.':'Discussion section not found.');
+  }
   return;
  }
  try{
@@ -970,7 +974,7 @@ async function refresh(){
  if(section){await loadThreads();return}
  const stamp=++epoch;
  const params=typeof location==='undefined'?null:new URLSearchParams(location.search);
- const pendingDeepLink=!deepLinkHandled&&params&&(isId(params.get('dd_thread'))||isId(params.get('dd_section')));
+ const pendingDeepLink=!deepLinkHandled&&params&&(isId(params.get('dd_thread'))||isId(params.get('dd_section'))||params.get('dd_equipment')==='1');
  // The across-subject RPC already returns its subject metadata. On ordinary
  // visits, start both reads together and keep same-account posts visible.
  say(sections.length?'Updating discussion subjects…':'Loading discussion subjects…');
