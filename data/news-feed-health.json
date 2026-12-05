@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-12-05T00:10:53.408111+00:00",
+  "checkedAt": "2026-12-05T07:39:21.258660+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 7,
+      "items": 10,
       "latestArticleAt": "2026-12-04T16:20:16+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 5,
-      "latestArticleAt": "2026-12-03T10:25:26+00:00"
+      "items": 6,
+      "latestArticleAt": "2026-12-04T00:25:19+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
@@ -29,7 +29,7 @@
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
       "items": 6,
-      "latestArticleAt": "2026-12-03T16:31:44+00:00"
+      "latestArticleAt": "2026-12-04T00:25:19+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
