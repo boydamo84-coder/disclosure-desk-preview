@@ -15,6 +15,7 @@ jobs:
           persist-credentials: false
       - run: node scripts/scan_tracked_credentials.cjs
       - run: node scripts/test_security_hardening.cjs
+      - run: node scripts/test_beta_turnstile_loader.cjs
       - run: node scripts/test_public_release_package.cjs
       - run: node scripts/test_comment_security.cjs
       - run: node scripts/test_docx_import_security.cjs

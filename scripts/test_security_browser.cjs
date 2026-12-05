@@ -34,7 +34,10 @@ const server=http.createServer((req,res)=>{
     if(method==='GET')return route.fulfill({status:200,headers:cors,json:{ok:true,challenge:requireChallenge?{siteKey:'synthetic-public',action:'android_beta'}:null}});
     post=route.request().postDataJSON();return route.fulfill({status:200,headers:cors,json:{ok:true}});
    }
-   if(u.hostname==='challenges.cloudflare.com'&&u.pathname==='/turnstile/v0/api.js')return route.fulfill({status:200,contentType:'application/javascript',body:'window.turnstile={ready:f=>f(),render:(el,opt)=>{setTimeout(()=>opt.callback("synthetic-proof"),20);return "test-widget"},reset:()=>{}};'});
+   if(u.hostname==='challenges.cloudflare.com'&&u.pathname==='/turnstile/v0/api.js'){
+    assert.equal(u.searchParams.get('render'),'explicit');assert.equal(u.searchParams.get('onload'),'ddBetaTurnstileLoaded');
+    return route.fulfill({status:200,contentType:'application/javascript',body:'window.turnstile={ready:()=>{throw Error("ready called before vendor callback")},render:(el,opt)=>{setTimeout(()=>opt.callback("synthetic-proof"),20);return "test-widget"},reset:()=>{}};setTimeout(()=>window.ddBetaTurnstileLoaded(),100);'});
+   }
    return route.abort('blockedbyclient');
   });
   const page=await context.newPage();

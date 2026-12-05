@@ -15,11 +15,23 @@ async function config(){
   if(!result.challenge){ready=true;update();return;}
   required=true;challengeBox.hidden=false;
   if(typeof result.challenge.siteKey!=="string"||result.challenge.action!=="android_beta")throw Error("Invalid challenge configuration");
-  await new Promise((resolve,reject)=>{const script=document.createElement("script");script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";script.async=true;script.onload=resolve;script.onerror=reject;document.head.append(script);});
-  window.turnstile.ready(()=>{try{
-   widget=window.turnstile.render(challengeBox,{sitekey:result.challenge.siteKey,action:"android_beta",callback:value=>{token=value;ready=true;update();},"expired-callback":resetChallenge,"error-callback":()=>{token="";update();say("Verification unavailable. Please reload or email support@uapdisclosuredesk.com.");}});
-   ready=true;update();
-  }catch{say("Verification unavailable. Please reload or email support@uapdisclosuredesk.com.");}});
+  const turnstile=await new Promise((resolve,reject)=>{
+   const script=document.createElement("script"),callback="ddBetaTurnstileLoaded";
+   let settled=false;
+   const timeout=setTimeout(()=>finish(Error("Verification script timed out")),10000);
+   function finish(error){
+    if(settled)return;settled=true;clearTimeout(timeout);delete window[callback];
+    if(error){script.remove();reject(error);return;}
+    if(typeof window.turnstile?.render!=="function"){reject(Error("Verification API unavailable"));return;}
+    resolve(window.turnstile);
+   }
+   window[callback]=()=>finish();
+   script.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload="+callback;
+   script.async=true;script.onerror=()=>finish(Error("Verification script failed"));
+   document.head.append(script);
+  });
+  widget=turnstile.render(challengeBox,{sitekey:result.challenge.siteKey,action:"android_beta",callback:value=>{token=value;ready=true;message.textContent="";update();},"expired-callback":resetChallenge,"error-callback":()=>{token="";update();say("Verification unavailable. Please reload or email support@uapdisclosuredesk.com.");}});
+  ready=true;update();
  }catch{say("Application verification is temporarily unavailable. Please reload or email support@uapdisclosuredesk.com.");}
 }
 update();config();
