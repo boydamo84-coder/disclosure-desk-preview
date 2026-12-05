@@ -25,7 +25,7 @@ try{
   // The packaged browser's system-ui font cannot type into native controls;
   // independent Chrome validated production search. Fix test-font ONLY.
   await p.addStyleTag({content:'input[type=search], select {font-family:Arial!important}'});
-  await p.locator('#newsSearch').fill('Pentagon');
+  if(await p.locator('#ddNewsFilterToggle').isVisible()&&await p.locator('#ddNewsFilterToggle').getAttribute('aria-expanded')==='false')await p.locator('#ddNewsFilterToggle').click();await p.locator('#newsSearch').fill('Pentagon');
   assert.equal(await p.locator('#newsSearch').inputValue(),'Pentagon');
   await p.locator('#ddLatestNewsPagerTop [data-page-next]').click();
   await p.waitForFunction(()=>new URL(location.href).searchParams.get('page')==='2');

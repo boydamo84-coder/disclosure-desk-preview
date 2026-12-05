@@ -14,7 +14,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
 (async()=>{
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||(['/usr/bin/google-chrome','/usr/bin/chromium'].find(x=>fs.existsSync(x))),args:['--no-sandbox','--disable-dev-shm-usage']});
  async function make(width,path='/?dd_tab=discover'){
-  const ctx=await browser.newContext({viewport:{width,height:850},reducedMotion:'reduce'});
+  const ctx=await browser.newContext({viewport:{width,height:width<=393?(width===320?568:660):850},reducedMotion:'reduce'});
   await ctx.addInitScript(read=>{
    Object.defineProperty(navigator,'share',{configurable:true,value:async value=>{window.__sharedNews=value}});
    if(!localStorage.getItem('disclosure_desk_read_articles_v1'))localStorage.setItem('disclosure_desk_read_articles_v1',JSON.stringify(read));
@@ -35,10 +35,40 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
  const ids=page=>page.locator('#newsGrid article[data-news-id]').evaluateAll(xs=>xs.map(x=>x.dataset.newsId));
  const range=(start,end)=>Array.from({length:end-start+1},(_,i)=>'qa-'+(i+start));
  const pager=(page,where='Top')=>page.locator('#ddLatestNewsPager'+where);
- const click=async(page,where,direction)=>pager(page,where).locator('[data-page-'+direction+']').click();
+ const toggle=page=>page.locator('#ddNewsFilterToggle');
+ const ensureOpen=async page=>{if(await toggle(page).isVisible()&&await toggle(page).getAttribute('aria-expanded')==='false')await toggle(page).click()};
+ const click=async(page,where,direction)=>{if(where==='Top')await ensureOpen(page);await pager(page,where).locator('[data-page-'+direction+']').click()};
  try{
  for(const width of [320,393,820,1280]){
   const {ctx,page,errors}=await make(width);
+  if(width<720){
+   assert.ok(await toggle(page).isVisible());
+   assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
+   assert.ok(!(await page.locator('#newsSearch').isVisible()));
+   assert.ok(!(await pager(page).isVisible()));
+   const closedHeight=await page.locator('#newsStickyControls').evaluate(n=>n.getBoundingClientRect().height);
+   assert.ok(closedHeight<=60,'Compact mobile toolbar: '+closedHeight);
+   await page.locator('#newsGrid article').nth(12).scrollIntoViewIfNeeded();
+   const compact=await toggle(page).evaluate(n=>({top:n.getBoundingClientRect().top,bottom:n.getBoundingClientRect().bottom,height:innerHeight,navTop:document.querySelector('.nav').getBoundingClientRect().top}));
+   assert.ok(compact.top>=0&&compact.bottom<Math.min(compact.height,compact.navTop),'Compact toolbar stays accessible: '+JSON.stringify(compact));
+   await ensureOpen(page);
+   assert.ok(await page.locator('#newsSearch').isVisible());
+   assert.ok(await page.locator('#newsSourceType').isVisible());
+   await page.locator('#newsSearch').focus();
+   await page.keyboard.press('Escape');
+   assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
+   assert.equal(await page.evaluate(()=>document.activeElement.id),'ddNewsFilterToggle');
+   await ensureOpen(page);
+   await toggle(page).click();
+   assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
+   await ensureOpen(page);
+   await page.locator('#newsGrid').dispatchEvent('wheel',{deltaY:80,bubbles:true});
+   assert.equal(await toggle(page).getAttribute('aria-expanded'),'false');
+   await ensureOpen(page);
+  }else{
+   assert.ok(!(await toggle(page).isVisible()));
+   assert.ok(await page.locator('#newsSearch').isVisible());
+  }
   await pager(page).waitFor({state:'visible'});
   assert.deepEqual(await ids(page),range(1,30));
   assert.ok(await pager(page).locator('[data-page-prev]').isDisabled());
@@ -60,6 +90,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   const sticky=await pager(page).evaluate(n=>({r:n.getBoundingClientRect().bottom,visible:getComputedStyle(n.parentElement).position,viewport:innerHeight}));
   assert.equal(sticky.visible,'sticky');assert.ok(sticky.r>0&&sticky.r<sticky.viewport,'Pager stays in viewport '+width);
   await click(page,'Top','next');
+  if(width<720)assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Paging frees the reading area');
   assert.equal(new URL(page.url()).searchParams.get('page'),'2');
   assert.deepEqual(await ids(page),range(31,60));
   assert.equal(await pager(page,'').locator('[data-page-label]').textContent(),'31–60 of 77 stories · Page 2 of 3');
@@ -82,12 +113,15 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   await page.goForward();await page.waitForFunction(()=>document.querySelector('#newsGrid article[data-news-id]')?.dataset.newsId==='qa-61');
   await click(page,'Top','prev');
   assert.deepEqual(await ids(page),range(31,60));
+  await ensureOpen(page);
   await page.locator('#newsSearch').fill('case 1077');
   assert.deepEqual(await ids(page),['qa-77']);assert.ok(!(await pager(page).isVisible()));
+  if(width<720){assert.equal(await page.locator('#ddNewsFilterToggleStatus').textContent(),'1 active');await toggle(page).click();assert.ok(!(await page.locator('#newsSearch').isVisible()));await ensureOpen(page);assert.equal(await page.locator('#newsSearch').inputValue(),'case 1077');}
   assert.equal(new URL(page.url()).searchParams.get('page'),null);
   assert.equal(new URL(page.url()).searchParams.get('news_q'),'case 1077');
   await page.locator('#newsSearch').fill('');
   await page.locator('[data-topic="Drones"]').click();
+  if(width<720)assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Topic selection returns to results');
   assert.deepEqual(await ids(page),range(36,65));
   await click(page,'Top','next');
   assert.deepEqual(await ids(page),range(66,77));
@@ -95,10 +129,12 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   const shared=page.url();await page.goto(shared,{waitUntil:'load'});
   await page.waitForFunction(()=>document.querySelector('#newsGrid article[data-news-id]')?.dataset.newsId==='qa-66');
   assert.deepEqual(await ids(page),range(66,77));
+  await ensureOpen(page);
   await page.locator('#newsCountry').selectOption('United Kingdom');
   assert.deepEqual(await ids(page),range(36,40));
   assert.equal(new URL(page.url()).searchParams.get('page'),null);
   assert.equal(new URL(page.url()).searchParams.get('news_country'),'United Kingdom');
+  if(width<720){assert.equal(await page.locator('#ddNewsFilterToggleStatus').textContent(),'2 active');assert.equal(await toggle(page).getAttribute('aria-expanded'),'false','Country selection returns to results');}
   // Returning from a discussion clears filters and reveals the correct later page.
   await page.evaluate(()=>window.ddGoToDiscussionOrigin('news:qa-65'));
   assert.deepEqual(await ids(page),range(61,77));
@@ -106,6 +142,7 @@ const readRows=rows.map(x=>({...x,readAt:new Date(now).toISOString()}));
   assert.ok(await page.locator('#newsGrid [data-news-id="qa-65"]').isVisible());
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'Home overflow '+width);
   await page.locator('#newsTopTab').click();await page.locator('#ddTopPagerTop').waitFor({state:'visible'});
+  assert.ok(!(await toggle(page).isVisible()));
   assert.equal(await page.locator('#topNewsList article').count(),30);
   await page.locator('#ddTopPagerTop [data-page-next]').click();
   assert.equal(new URL(page.url()).searchParams.get('news_view'),'top');

@@ -1,5 +1,10 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 5 December 2026 · Mobile News filter menu
+- Real launch feedback on iPhone: persistent News search/filters and fixed bottom navigation squeeze the article-reading area. Owner requested a mobile-only compact menu.
+- Candidate from production `b98d130`: under 720 CSS pixels, the sticky search bar collapses to a single 44px touch target with a three-line icon and active-filter count. Tap toggles the existing search, topics, country, source type and top pagination; Escape, search Enter, committed filters, outside click, reading scroll gestures and top-pager navigation close it. Current filters remain intact; desktop controls, bottom pager, feed data and other pages stay unchanged. No app version change.
+- Regression coverage: 320/393px phones and 820/1280px desktop widths; compact sticky header, touch targets, search, pagination, URL/back/forward, filter state, keyboard and other views. Strict local packaging/source checks and isolated Chromium browser QA passed (320×568, 393×660, 820×850, 1280×850; run 47469909705). Production promotion uses the tested tree; rollback baseline `b98d130`. Physical iPhone Safari verification remains separate. Expected public manifest SHA-256 `dc90e50a3df5aab174d72b34439d2b0cb3c4bb7ccd96071d66e9dbcb27c6f4cd`.
+
 ## 1 December 2026 · Archive and Who’s Who expansion
 
 - Production baseline `9cc26e4d5bd1c2f5daa88b8a404a60e12624000c` matches the live 180-file release manifest. Candidate branch `feature/archive-evidence-20261201` is guarded against Netlify previews. [Milestone and research queue](docs/archive-research/MILESTONE_2026-12-01.md).
