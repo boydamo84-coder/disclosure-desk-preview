@@ -22,6 +22,16 @@ const {chromium}=require('playwright-core'),base='http://127.0.0.1:4173';
    assert.equal(await p.locator('h1').innerText(),'Research Gear');
    assert.equal(await p.locator('.gear-card').count(),12);
    assert.equal(await p.locator('.gear-tier').count(),3);
+   assert.equal(await p.locator('.gear-example').count(),12);
+   assert.equal(await p.locator('.gear-store-link').count(),24);
+   assert.equal(await p.locator('.gear-video-link').count(),12);
+   assert.equal(await p.locator('.gear-product-photo').count(),2);
+   const storeLayout=await p.locator('.gear-store-link').evaluateAll(nodes=>nodes.map(n=>({height:n.getBoundingClientRect().height,width:n.getBoundingClientRect().width,scroll:n.scrollWidth,target:n.target,rel:n.rel,protocol:new URL(n.href).protocol})));
+   assert.ok(storeLayout.every(x=>x.height>=44&&x.scroll<=x.width+2&&x.target==='_blank'&&x.rel.includes('noopener')&&x.protocol==='https:'),'Store link touch targets and safe new-tab attributes');
+   const videos=await p.locator('.gear-video-link').evaluateAll(nodes=>nodes.map(n=>({href:n.href,src:n.querySelector('img').src,loading:n.querySelector('img').loading})));
+   assert.ok(videos.every(v=>v.href.includes('youtube.com/watch?v=')&&v.src.includes('i.ytimg.com/vi/')&&v.loading==='lazy'));
+   const safeMedia=await p.locator('.gear-example img').evaluateAll(nodes=>nodes.every(n=>n.referrerPolicy==='no-referrer'&&n.loading==='lazy'));
+   assert.ok(safeMedia);
    assert.equal(await p.locator('.gear-hero .gear-note').innerText().then(s=>s.includes('No affiliate links are active at present')),true);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow on '+width);
    for(const tier of ['low','medium','high']){

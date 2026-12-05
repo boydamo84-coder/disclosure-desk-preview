@@ -79,6 +79,9 @@ jobs:
           grep -q 'href="/research-gear" data-home-icon="researchGear"' /tmp/dd-live-home.html
           grep -q 'No affiliate links are active at present' /tmp/dd-live-gear.html
           grep -q 'id="budget-high"' /tmp/dd-live-gear.html
+          test "$(grep -o 'class="gear-store-link"' /tmp/dd-live-gear.html | wc -l)" -eq 24
+          test "$(grep -o 'class="gear-video-link"' /tmp/dd-live-gear.html | wc -l)" -eq 12
+          grep -q 'research-gear.css?v=20261205-buying-guide' /tmp/dd-live-gear.html
           grep -q 'ddWhoInternationalProgrammes' /tmp/dd-live-who.html
           grep -q 'who-private-worksheet-m76.js' /tmp/dd-live-who.html
           echo 'PASS: published public site paths, private M76 worksheet, studio credit and M68 directory'

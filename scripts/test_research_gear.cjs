@@ -17,6 +17,33 @@ assert(home.includes('href="/research-gear" data-home-icon="researchGear"'));
 assert(dock.includes("researchGear:'Research Gear'"));
 assert(secondary.includes("'/research-gear': 'researchGear'"));
 assert(read('sitemap.xml').includes('https://uapdisclosuredesk.com/research-gear'));
+
+// Buying-guide data is public editorial content, not injected commerce.
+const cards=[...gear.matchAll(/<article class="panel gear-card">([\s\S]*?)<\/article>/g)];
+assert.equal(cards.length,12);
+let storeCount=0;
+for(const [,card] of cards){
+ assert.equal((card.match(/class="gear-example"/g)||[]).length,1);
+ assert.equal((card.match(/class="gear-video-link"/g)||[]).length,1);
+ assert(card.includes('gear-example-price'));
+ const stores=[...card.matchAll(/class="gear-store-link" href="([^"]+)" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"/g)];
+ assert(stores.length>=1,'Every card has a concrete store or manufacturer destination');
+ storeCount+=stores.length;
+ for(const [,link] of stores){
+  const u=new URL(link.replaceAll('&amp;','&'));assert.equal(u.protocol,'https:');
+  assert.equal(u.search,'','No affiliate/tracking query parameters');
+ }
+ const v=card.match(/https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{11})/);
+ assert(v,'Every card has a named video');
+ assert(card.includes('https://i.ytimg.com/vi/'+v[1]+'/hqdefault.jpg'));
+}
+assert.equal(storeCount,24);
+assert.equal((gear.match(/class="gear-product-photo"/g)||[]).length,2);
+assert.equal((gear.match(/CC BY-SA 4\.0/g)||[]).length,2);
+assert(gear.includes('5 December 2026'));
+assert(gear.includes('not an official product photograph'));
+console.log('PASS 12 real product examples, 24 direct non-affiliate merchant links, linked YouTube previews and two credited CC BY-SA photos');
+
 const start=forum.indexOf('async function openDeepLink(){'),end=forum.indexOf('function onIdentityChange(',start);
 assert(start>=0&&end>start);
 const func=forum.slice(start,end);

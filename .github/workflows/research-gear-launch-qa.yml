@@ -1,7 +1,7 @@
 name: Research Gear Release QA (no deploy)
 on:
   push:
-    branches: [fix/research-gear-launch-20261205]
+    branches: [fix/research-gear-buying-guide-20261205]
   workflow_dispatch:
 permissions:
   contents: read
