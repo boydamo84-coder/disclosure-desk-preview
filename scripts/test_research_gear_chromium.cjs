@@ -29,9 +29,10 @@ const {chromium}=require('playwright-core'),base='http://127.0.0.1:4173';
     await p.locator('.gear-tiers a[href="#budget-'+tier+'"]').click();
     assert.equal(new URL(p.url()).hash,'#budget-'+tier);
    }
-   const community=p.locator('a[href*="dd_equipment=1"]').first();
+   const community=p.locator('.gear-hero a[href*="dd_equipment=1"]');
    assert.ok(await community.isVisible());
    assert.ok((await community.getAttribute('href')).includes('dd_tab=discussionsPage'));
+   await community.click();await p.waitForURL(/dd_equipment=1/);
    await p.goto(base+'/',{waitUntil:'domcontentloaded'});
    await p.locator('#ddHomeDock .dd-dock-more').click();
    await p.locator('#ddDockMore [data-tab="researchGear"]').click();
