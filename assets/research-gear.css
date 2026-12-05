@@ -1,0 +1,14 @@
+.gear-hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #4b6573;border-radius:21px;padding:clamp(22px,5vw,48px);background:radial-gradient(ellipse at 91% 20%,#174455 0,transparent 50%),linear-gradient(135deg,#142c40,#07131e)}
+.gear-hero::before{content:"";position:absolute;width:320px;height:320px;right:-96px;top:-86px;border:1px solid #6ab1bf45;border-radius:50%;box-shadow:0 0 0 25px #6ab1bf0d,0 0 0 60px #6ab1bf0a;z-index:-1}
+.gear-kicker{color:#8fd4de;font-size:.74rem;font-weight:750;letter-spacing:.14em;text-transform:uppercase;margin:0 0 9px}
+.gear-hero h1{margin-bottom:15px;color:#f5e6c8}
+.gear-note{font-size:.91rem;color:var(--muted);margin:15px 0 0}
+.gear-primary{background:#e9ca91;color:#12212b;border-color:#e9ca91}.gear-primary:hover{background:#f5ddae;color:#12212b}
+.gear-tiers,.gear-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.gear-tier{border:1px solid #527280;border-radius:15px;padding:22px;display:grid;gap:8px;min-height:160px;text-decoration:none;background:linear-gradient(140deg,#193748,#0e2030)}
+.gear-tier:hover{border-color:#e9ca91}.gear-tier strong{color:var(--text);font-size:1.35rem}.gear-tier small{color:var(--muted);font-size:.95rem}.gear-price{color:#f1d59f;font-size:1.25rem;font-weight:750}
+.gear-section-head{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:14px;padding-bottom:6px}
+.gear-budget{scroll-margin-top:16px}.gear-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.gear-card{display:flex;flex-direction:column;align-items:flex-start}.gear-card p{font-size:.95rem}.gear-card h3{min-height:2.2em;font-size:1.22rem}
+.gear-rating{padding:8px 12px;border:1px solid #598a88;background:#173d3c;border-radius:7px;color:#d1f3ea;font-size:.88rem}.gear-assessment{font-size:.78rem;color:#b6c8d4;border-top:1px solid #40586a;margin-top:auto;padding-top:12px;width:100%}
+.gear-community{background:linear-gradient(130deg,#183b4a,#11212d);border-color:#64949c}.gear-topics{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 20px}.gear-topics span{border:1px solid #506d7c;border-radius:999px;padding:5px 11px;font-size:.86rem;color:#dbe9ef}
+@media(max-width:420px){.gear-hero h1{font-size:2.5rem}.gear-hero .actions a{flex:1 1 100%}.gear-section-head .gear-price{font-size:1.08rem}.gear-card h3{min-height:0}}

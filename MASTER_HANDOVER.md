@@ -1,5 +1,9 @@
 # Disclosure Desk — MASTER HANDOVER
 
+## 5 December 2026 · Research Gear public launch
+- Owner approved publication of the independently assessed Research Gear guide. Homepage quick destination and the More/customisable site dock now lead to `/research-gear`; 12 equipment types grouped into three illustrative budget bands. No firsthand test claims, retailer prices, affiliate links or commission tracking. Existing moderated Equipment section verified to resolve uniquely using the public discussion-list RPC. No database changes.
+- Strict production package (289 files), source syntax, gear path/forum-resolution tests, real Chromium at 320/393/1280px and existing mobile News regression (320/393/820/1280px) passed in isolated no-deploy QA run 47471048590. The public smoke workflow checks the exact Netlify release manifest and gear route/CTA. Affiliate activation remains a separate milestone contingent on programme approval and disclosures. Website-only update; Android release unchanged.
+
 ## 5 December 2026 · Mobile News filter menu
 - Real launch feedback on iPhone: persistent News search/filters and fixed bottom navigation squeeze the article-reading area. Owner requested a mobile-only compact menu.
 - Candidate from production `b98d130`: under 720 CSS pixels, the sticky search bar collapses to a single 44px touch target with a three-line icon and active-filter count. Tap toggles the existing search, topics, country, source type and top pagination; Escape, search Enter, committed filters, outside click, reading scroll gestures and top-pager navigation close it. Current filters remain intact; desktop controls, bottom pager, feed data and other pages stay unchanged. No app version change.

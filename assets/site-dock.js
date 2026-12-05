@@ -8,6 +8,7 @@
     discover: 'M4 5h16v14H4zM8 9h3v4H8zM14 9h3m-3 4h3m-9 3h9',
     archivePage: 'M4 8h16v12H4zM3 4h18v4H3zM9 12h6',
     originalResearchPage: 'M16 16l4 4M11 17a6 6 0 1 1 0-12 6 6 0 0 1 0 12z',
+    researchGear: 'M3 9h18v11H3zM8 9V5h8v4M3 13h18M10 13v2h4v-2',
     peopleDirectory: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
     researchStudio: 'M4 20l1-5L16 4l4 4L9 19zM13 7l4 4m-5 9h8',
     mapPage: 'M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 0 1 14 0zM14 10a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
@@ -33,7 +34,7 @@
   ];
 
   const key='dd-web-dock-order-v1';
-  const labels={homePage:'Home',discover:'News',archivePage:'Archive',originalResearchPage:'Research',peopleDirectory:'Who’s Who',researchStudio:'W.NE',mapPage:'Map',clips:'Videos',livePage:'LIVE',boards:'Boards',witness:'Witness',discussionsPage:'Discussions',watchRead:'Watch & Read',chatPage:'Chat',profilePage:'Profile',hub:'Help',cases:'Case Files',rabbitHole:'Rabbit Hole',resources:'Documents',podcasts:'Podcasts',communityResearchPage:'Community Research',about:'About'};
+  const labels={homePage:'Home',discover:'News',archivePage:'Archive',originalResearchPage:'Research',peopleDirectory:'Who’s Who',researchStudio:'W.NE',mapPage:'Map',clips:'Videos',livePage:'LIVE',boards:'Boards',witness:'Witness',discussionsPage:'Discussions',researchGear:'Research Gear',watchRead:'Watch & Read',chatPage:'Chat',profilePage:'Profile',hub:'Help',cases:'Case Files',rabbitHole:'Rabbit Hole',resources:'Documents',podcasts:'Podcasts',communityResearchPage:'Community Research',about:'About'};
   function sanitize(value){
     const chosen=Array.isArray(value)?value.filter((id,index,array)=>id!=='homePage'&&Object.prototype.hasOwnProperty.call(labels,id)&&array.indexOf(id)===index).slice(0,5):[];
     return ['homePage',...chosen,...primary.filter(id=>id!=='homePage'&&!chosen.includes(id))].slice(0,6);

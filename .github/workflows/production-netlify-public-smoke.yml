@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'android-beta.html'
+      - 'research-gear.html'
       - 'privacy.html'
       - 'scripts/test_m70_release_guard.cjs'
       - 'scripts/test_public_release_package.cjs'
@@ -63,7 +64,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          for path in / /android-beta /privacy /who-is-who /world-uap-programmes /sources /research/wne.html /assets/who-international-programmes-m68.js /assets/source-outreach-digest-m68.js /assets/who-private-worksheet-m76.js; do
+          for path in / /research-gear /assets/research-gear.css /android-beta /privacy /who-is-who /world-uap-programmes /sources /research/wne.html /assets/who-international-programmes-m68.js /assets/source-outreach-digest-m68.js /assets/who-private-worksheet-m76.js; do
             curl -fsSL --connect-timeout 6 --max-time 18 "https://uapdisclosuredesk.com$path" -o /dev/null
             echo "HTTP OK: $path"
           done
@@ -74,6 +75,10 @@ jobs:
           grep -q 'href="/android-beta' /tmp/dd-live-home.html
           curl -fsSL --max-time 20 'https://uapdisclosuredesk.com/android-beta' -o /tmp/dd-live-beta.html
           grep -q 'id="betaForm"' /tmp/dd-live-beta.html
+          curl -fsSL --max-time 20 'https://uapdisclosuredesk.com/research-gear' -o /tmp/dd-live-gear.html
+          grep -q 'href="/research-gear" data-home-icon="researchGear"' /tmp/dd-live-home.html
+          grep -q 'No affiliate links are active at present' /tmp/dd-live-gear.html
+          grep -q 'id="budget-high"' /tmp/dd-live-gear.html
           grep -q 'ddWhoInternationalProgrammes' /tmp/dd-live-who.html
           grep -q 'who-private-worksheet-m76.js' /tmp/dd-live-who.html
           echo 'PASS: published public site paths, private M76 worksheet, studio credit and M68 directory'
