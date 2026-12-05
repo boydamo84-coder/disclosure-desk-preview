@@ -22,7 +22,7 @@ const {chromium}=require('playwright-core'),base='http://127.0.0.1:4173';
    assert.equal(await p.locator('h1').innerText(),'Research Gear');
    assert.equal(await p.locator('.gear-card').count(),12);
    assert.equal(await p.locator('.gear-tier').count(),3);
-   assert.equal(await p.locator('.gear-note').innerText().then(s=>s.includes('No affiliate links are active at present')),true);
+   assert.equal(await p.locator('.gear-hero .gear-note').innerText().then(s=>s.includes('No affiliate links are active at present')),true);
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'No horizontal overflow on '+width);
    for(const tier of ['low','medium','high']){
     assert.equal(await p.locator('#budget-'+tier+' .gear-card').count(),4);
