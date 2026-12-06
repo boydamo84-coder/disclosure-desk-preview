@@ -18,7 +18,8 @@ const individualKinds = new Set([
 const referenceKinds = new Set([
   'Archive collection', 'Government archive index', 'Government archive series', 'Government records',
   'Government records collection', 'Government reports collection', 'Individual declassified document',
-  'Original press release', 'Official release', 'Research catalogue', 'Scientific report'
+  'Original press release', 'Official release', 'Research catalogue', 'Scientific report',
+  'Official catalogue file unit (metadata pending)', 'Official catalogue file unit (date unresolved)'
 ]);
 const caseFields = new Set(['id','label','reviewedOn','summary','sources','timeline','questions','page','pageLabel','aliases','relatedRecords']);
 const sourceFields = new Set(['id','section','basis','title','publisher','date','attribution','url','locator',

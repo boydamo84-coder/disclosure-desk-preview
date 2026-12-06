@@ -1,0 +1,12 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),build=require('./build_case_connection_evidence.cjs');
+const ids=require('../data/archive-discovery-pilot.json').cases.map(r=>r.id);
+const cases=ids.map(id=>JSON.parse(fs.readFileSync(path.join(__dirname,'../docs/archive-research/cases',id+'.json'),'utf8')));
+const output=build({cases,index:{caseIds:Object.fromEntries(ids.map(x=>[x,x]))}});
+assert.equal(output.press[ids[0]].length,1);assert.equal(output.press[ids[1]].length,2);
+assert.equal(output.press[ids[2]].length,3);assert.equal(output.press[ids[3]].length,2);
+assert.equal(output.press[ids[4]],undefined);
+assert(output.press[ids[2]].some(x=>x.scope==='local'&&x.access==='archival-reproduction'));
+assert(!Object.values(output.press).flat().some(x=>x.basis==='official-record'));
+assert.equal(Object.values(output.press).flat().length,8);
+console.log('PASS eight existing source-attributed press links across four real pilot dossiers; no invented French source');

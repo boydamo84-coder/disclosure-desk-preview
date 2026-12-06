@@ -1,0 +1,30 @@
+'use strict';
+// Browser-only orbital viewer and the exact vendored dependency set.
+module.exports = Object.freeze([
+  'research-tools/sky/case-context.js',
+  'research-tools/sky/sky-core.mjs',
+  'research-tools/sky/sky-ui.mjs',
+  'research-tools/sky/sky.css',
+  'research-tools/sky/vendor/satellite-js/LICENSE.txt',
+  'research-tools/sky/vendor/satellite-js/common-types.mjs',
+  'research-tools/sky/vendor/satellite-js/constants.mjs',
+  'research-tools/sky/vendor/satellite-js/dopplerFactor.mjs',
+  'research-tools/sky/vendor/satellite-js/ext.mjs',
+  'research-tools/sky/vendor/satellite-js/index.mjs',
+  'research-tools/sky/vendor/satellite-js/indexUmd.mjs',
+  'research-tools/sky/vendor/satellite-js/io.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/SatRec.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/dpper.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/dscom.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/dsinit.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/dspace.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/gstime.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/initl.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/propagate.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/sgp4.mjs',
+  'research-tools/sky/vendor/satellite-js/propagation/sgp4init.mjs',
+  'research-tools/sky/vendor/satellite-js/sun.mjs',
+  'research-tools/sky/vendor/satellite-js/transforms.mjs',
+  'research-tools/sky/what-was-in-the-sky.html'
+]);

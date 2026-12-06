@@ -12,7 +12,20 @@ const themeAssets=['nightfall','eclipse'].flatMap(n=>['mp4','jpg'].map(e=>'data/
 assert.deepEqual(paths.filter(p=>themeAssets.includes(p)).sort(),themeEnabled?themeAssets.sort():[],'Theme assets must match the explicit activation gate');
 assert.ok(!names.has('data/orbital.mp4')&&!names.has('data/orbital.jpg'),'Uncleared Orbital must not ship');
 const research=require('./archive_research.cjs')(root,Object.keys(require('./build_public_discovery.cjs').pages));
-const expectedNew=['assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
+const updates=require('../assets/case-discovery-updates.js');
+const status=updates.validateManifest(JSON.parse(fs.readFileSync(path.join(out,'data/archive-research/discovery-status.json'),'utf8')));
+const canonicalIds=new Set(research.registry.filter(row=>row.id===row.caseId).map(row=>row.id));
+const statusShards=Object.entries(status.buckets).map(([bucket,entry])=>{
+ const file='data/archive-research/discovery-status-'+bucket+'-'+entry.sha256+'.json';
+ const bytes=fs.readFileSync(path.join(out,file));
+ assert.equal(bytes.length,entry.bytes);assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),entry.sha256);
+ updates.validateBucket(JSON.parse(bytes),bucket,entry,status,canonicalIds);return file;
+});
+assert.deepEqual(paths.filter(p=>p.startsWith('data/archive-research/discovery-status-')).sort(),statusShards.sort());
+const expectedNew=['data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
+ 'assets/case-context.js','assets/case-research-pack.js','assets/research-pack-ui.js','assets/case-discovery-updates.js',
+ 'data/archive-research/connection-evidence.json','data/archive-research/update-index.json','data/archive-research/discovery-status.json',
+ ...statusShards,...require('./research_sky_public_files.cjs'),
  ...research.cases.map(dossier=>'data/archive-research/'+dossier.id+'.json')];
 for(const name of expectedNew)assert(names.has(name),'Missing approved archive research asset '+name);
 assert.equal(paths.length,(process.env.CONTEXT==='production'?179:180)+(themeEnabled?4:0)+expectedNew.length+5+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length+6+2,

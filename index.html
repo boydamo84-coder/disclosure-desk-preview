@@ -4,6 +4,10 @@
 <link rel="stylesheet" href="assets/live-schedule.css?v=nov3-beta1">
 
 <script defer src="/data/case-dossier-readers.js?v=issue22"></script>
+<script defer src="/assets/case-context.js?v=sky1"></script>
+<script defer src="/assets/case-research-pack.js?v=breadth1"></script>
+<script defer src="/assets/research-pack-ui.js?v=breadth1"></script>
+<script defer src="/assets/case-discovery-updates.js"></script>
 <link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"><style>
 :root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#eef0f1;background:#09111a;color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#283a4c,#09111a 50%);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #e5c893;outline-offset:2px}.shell{max-width:820px;margin:auto;padding:0 16px 115px}.top{position:sticky;top:0;z-index:700;background:#0b131ce8;backdrop-filter:blur(14px);border-bottom:1px solid #324252;margin:0 -16px;padding:calc(8px + env(safe-area-inset-top, 0px)) 18px 8px;display:flex;justify-content:space-between;align-items:center}.logo{color:#e4c58b;font-size:13px;letter-spacing:3.5px;font-weight:850}.micro{font-size:10px;letter-spacing:1.4px;color:#8ca0b3;margin-top:4px}.status{border:1px solid #645640;border-radius:22px;padding:7px 10px;color:#d1b885;font-size:10px}.hidden{display:none!important}.hero{position:relative;overflow:hidden;border-radius:19px;margin-top:18px;background:#172737;border:1px solid #344c5b;min-height:230px;display:flex;align-items:end}.hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#07101af5 5%,#0a1826aa 65%,#08131b52),url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1100&q=80') center/cover}.hero-inner{position:relative;padding:25px;max-width:570px}.eyebrow,.tag{color:#d7bd8b;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.6px}.hero h1{font-size:clamp(26px,6vw,40px);line-height:1.12;margin:12px 0 8px}.hero p,.muted{color:#a3b4c2;line-height:1.55}.hero p{font-size:13px}.news-sticky-controls{position:sticky;top:var(--dd-header-height,78px);z-index:690;background:#0d1824f5;backdrop-filter:blur(12px);border:1px solid #364a5b;border-radius:12px;padding:9px 10px 5px;margin:12px 0;box-shadow:0 4px 16px #0005}.news-sticky-controls .chips{margin-top:7px;max-width:100%;overflow-x:auto}.news-sticky-controls .field{min-height:42px}@media(max-width:430px){.news-sticky-controls{padding:7px 8px 3px}}.archive-toolbar{position:sticky;top:var(--dd-header-height,78px);z-index:690;background:#0d1824f5;backdrop-filter:blur(12px);border:1px solid #364a5b;border-radius:12px;padding:9px 10px 5px;margin:12px 0;box-shadow:0 4px 16px #0005}.archive-toolbar #archiveSearch{min-height:42px}.archive-toolbar .filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;margin:7px 0 4px;padding-bottom:3px;scrollbar-width:thin}.archive-toolbar .filters select{flex:0 0 auto;max-width:190px;min-height:38px;padding:8px;font-size:12px}@media(max-width:430px){.archive-toolbar{padding:7px 8px 3px}.archive-toolbar .filters select{max-width:160px}}.section{margin-top:25px}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px}.head h2,h2{font-size:20px;margin:0}.small{font-size:12px}.card{background:#13202d;border:1px solid #324252;border-radius:15px;overflow:hidden;margin:11px 0}.card-body{padding:15px}.card h3{font-size:17px;line-height:1.37;margin:8px 0}.card p{color:#adbdc9;line-height:1.55;font-size:13px;margin:7px 0}.card .meta{color:#8399ab;font-size:11px;margin-top:9px}.hero-news img{width:100%;height:210px;object-fit:cover;display:block;background:#27384b}.news-row{display:flex;align-items:stretch}.news-row img{width:122px;min-height:122px;object-fit:cover;background:#27384b;flex:none}.news-row .card-body{padding:13px}.news-row h3{font-size:14px}.news-row p{display:none}.chips{display:flex;gap:7px;overflow-x:auto;padding-bottom:5px;scrollbar-width:none}.chip{white-space:nowrap;border:1px solid #3f5266;border-radius:50px;padding:9px 13px;background:#1a2a39;color:#c0d0dc;font-size:12px}.chip.active{background:#d9c18e;color:#182028;border-color:#d9c18e}.action{background:#d9c18e;color:#141e28;border:0;padding:11px 15px;border-radius:10px;font-size:13px;font-weight:750}.outline{background:#1c2b39;border:1px solid #5c6b79;color:#e8d5aa;padding:10px 13px;border-radius:9px;font-size:13px}.quiet{color:#aec6d4;text-decoration:underline;text-underline-offset:3px}.note{background:#252820;border:1px solid #66583a;padding:13px;border-radius:12px;color:#e3d4b2;font-size:12px;line-height:1.6;margin:13px 0}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.filters select,.field{border-radius:10px;background:#101b27;border:1px solid #3a5062;color:#eef0f1;padding:11px;width:100%;min-height:42px}.filters select{width:auto;max-width:100%;font-size:12px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formgrid .wide{grid-column:1/-1}label{display:block;color:#c5d0da;font-size:12px;font-weight:600;margin-bottom:6px}textarea{resize:vertical;min-height:130px}.nav{position:fixed;z-index:850;bottom:0;left:0;right:0;background:#101a27f7;backdrop-filter:blur(10px);border-top:1px solid #36485a;padding:7px 5px calc(7px + env(safe-area-inset-bottom))}.nav-inner{max-width:820px;display:flex;justify-content:space-between;margin:auto;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity}.nav-inner::-webkit-scrollbar{display:none}.tab{min-width:72px;flex:1 0 72px;scroll-snap-align:center;background:transparent;color:#8ca1b3;border:0;font-size:10px;padding:6px 1px;min-height:49px;overflow-wrap:anywhere}.tab .ico{display:block;font-size:21px;margin-bottom:2px}.tab.active{color:#efd3a0}.map-area-search{display:flex;gap:8px;align-items:center;margin:10px 0 4px}.map-area-search .field{min-width:0;flex:1}.map-area-search .outline{flex:none;padding:10px 12px}@media(max-width:430px){.map-area-search .field{font-size:13px}}.dd-map-cluster{background:#d9c18e;border:3px solid #152635;border-radius:50%;color:#111b25;font-size:13px;font-weight:850;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 12px #0009;cursor:pointer}.dd-map-cluster:focus-visible{outline:3px solid white}.dd-map-cluster-large{background:#f0a66c}.map{height:440px;border-radius:15px;border:1px solid #46596a;background:#142537;overflow:hidden;z-index:1}.leaflet-container{background:#152434!important}.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas{position:absolute;left:0;top:0}.leaflet-tile{width:256px;height:256px;max-width:none!important;max-height:none!important}.leaflet-tile-container{pointer-events:none}.leaflet-container{overflow:hidden}.leaflet-map-pane{position:absolute;left:0;top:0}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:#152635;color:#edf2f4}.leaflet-popup-content{font-size:13px}.legend{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;font-size:11px;color:#bbc8d2}.swatch{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}.pin{border-radius:50%;border:2px solid #edf4ef;box-shadow:0 0 11px 3px #bbd3ef70}.pin.UAP{background:#dbb77b}.pin.Witness{background:#d18cbd}.footer{font-size:11px;color:#788da2;text-align:center;margin:28px 0}.empty{padding:23px;text-align:center;color:#a8bdce}.unlocked{border-left:3px solid #d9c18e}.locked{opacity:.66}.case-image{height:155px;width:100%;object-fit:cover}.pill{display:inline-block;border:1px solid #534c3e;color:#d8c08e;border-radius:30px;padding:6px 10px;font-size:11px}.floatcount{font-size:12px;color:#aebdcb}a{color:#efd09a}.approved{color:#90d8b7}.hint{font-size:11px;color:#8fa3b3;margin-top:7px}@media(min-width:640px){.news-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.news-grid .card:first-child{grid-column:1/-1}.news-row img{width:45%}.news-row h3{font-size:16px}}@media(max-width:430px){.news-row img{width:110px}.hero-news img{height:170px}.formgrid{grid-template-columns:1fr}.formgrid .wide{grid-column:1}.tab{font-size:9px}}
  .feed-controls{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.news-open{display:inline-block;margin-top:11px;font-size:12px;color:#ead09d;font-weight:650;text-decoration:underline;text-underline-offset:3px}.news-row .news-open{margin-top:7px}.news-img-note{font-size:10px;color:#8ca1b3;margin:7px 0 0}.feed-error{color:#f0b996} .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hub-tile{color:#f2e9dd;text-align:left;border:1px solid #3b5063;border-radius:15px;min-height:140px;padding:16px;background:#162838;display:flex;flex-direction:column;gap:8px}.hub-tile:hover,.hub-tile:focus-visible{border-color:#d9c18e}.hub-tile small{font-size:12px;color:#a3b4c2;line-height:1.5}.hub-emoji{font-size:24px;color:#d9c18e}.resource-logo{display:flex;align-items:center;justify-content:center;flex:none;width:58px;height:58px;background:#233647;border:1px solid #536477;border-radius:13px;color:#e2c992;font-size:22px;font-weight:800}.resource-row{display:flex;gap:14px;align-items:flex-start}.resource-row .card-body{width:100%}.source-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.source-links a{display:inline-flex;font-size:12px;border:1px solid #5b6d7c;border-radius:9px;padding:9px 11px;color:#f0d5a4;text-decoration:none}.source-links a:hover{text-decoration:underline}.resource-card .meta{margin-top:5px} 
@@ -3473,8 +3477,10 @@ function ddPursueDocumentYear(date,title,published){
  if(short&&titleYears.length&&!titleYears.some(y=>y%100===Number(short[3])))return {year:null,meaning:'Catalogue date and title mention different years. Document year uncertain; verify the original record. Release year is separate.'};
  return {year:null,meaning:'Document year uncertain; consult the original catalogue date. Release year is separate.'};
 }
+function ddBlueBookCataloguePending(r){return ((r?.catalogueMetadataPending===true&&r.kind==='Official catalogue file unit (metadata pending)')||(r?.catalogueDateUnresolved===true&&r.kind==='Official catalogue file unit (date unresolved)'&&typeof r.displayFolderTitle==='string'&&r.displayFolderTitle.trim().length>0))&&r.year===null&&/^nara-bluebook-[1-9]\d{0,11}$/.test(String(r.id))&&r.url==='https://catalog.archives.gov/id/'+String(r.id).slice('nara-bluebook-'.length)}
 function ddArchiveDocumentYear(r){return r.pursue?r.documentYear:r.year}
 function ddArchiveDateLabel(r){
+ if(ddBlueBookCataloguePending(r))return r.catalogueDateUnresolved?'Folder year unresolved':'Folder date not yet recovered';
  if(!r.pursue)return 'Record/event year: '+r.year+(r.endYear?'–'+r.endYear:'');
  return 'Document year: '+(r.documentYear??'Uncertain')+' · Catalogue date: '+r.pursueDate+' · Release year: '+r.releaseYear+(r.documentYear==null&&r.dateType?.includes('different years')?' · Catalogue/title dates differ':'');
 }
@@ -3505,6 +3511,29 @@ function archiveTokens(r){return new Set(String(r.title||'').toLowerCase().match
 // Indexed suggestions are drawn from ALL currently loaded public archive cases.
  // A suggestion is never independent corroboration, even if titles match.
 let ddCaseConnectionsIndex=null;
+let ddResearchPackIndex=null;
+let ddPackMapRows=[],ddPackMapReady=false,ddPackGeoRows=null;
+async function ddLoadPackGeography(){
+ try{const response=await fetch('data/source-row-geography.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(response.ok){const data=await response.json();if(data?.version===1&&Array.isArray(data.rows))ddPackGeoRows=data;}}catch(error){console.warn('Optional original report geography unavailable:',error)}
+}
+async function ddLoadPackMap(){
+ if(ddPackMapReady)return;
+ try{const response=await fetch('data/disclosure-map.json',{cache:'no-store',signal:AbortSignal.timeout(8000)});if(!response.ok)return;
+ const rows=await response.json();if(!Array.isArray(rows))return;
+ ddPackMapRows=rows;ddPackMapReady=true;
+ }catch(error){console.warn('Optional source-linked map metadata unavailable:',error)}
+}
+
+let ddConnectionEvidence=null;
+async function ddLoadConnectionEvidence(){
+ try{
+  const response=await fetch('/data/archive-research/connection-evidence.json',{cache:'no-store',signal:AbortSignal.timeout(7000)});
+  if(!response.ok)return;
+  const parsed=await response.json();
+  if(parsed?.version===1&&Array.isArray(parsed.sources)&&parsed.aliases)ddConnectionEvidence=parsed;
+ }catch(error){console.warn('Optional connection evidence unavailable',error)}
+}
+
 function archiveConnections(item,mode='all',limit=12){
  return ddCaseConnectionsIndex?.search(item,{mode,limit})||[];
 }
@@ -3516,10 +3545,64 @@ function ddCaseConnectionsHtml(item,mode='all'){
  return matches.map(x=>'<div class="card" style="margin:8px 0"><div class="card-body">'+
   '<button type="button" class="outline" data-archive-related="'+esc(String(x.id))+'">'+esc(x.record.title)+'</button>'+
   '<p class="muted small" style="margin:8px 0">'+esc(String(x.record.year||'Date uncertain'))+' · '+esc(x.record.category||x.record.kind||'Archive record')+
-  (x.possibleDuplicate?' · <strong>Possible overlapping record</strong>':'')+'</p>'+
+  (x.relationship==='same-original-asset'?' · <strong>Same original official asset</strong>':x.relationship==='catalogue-alias'?' · <strong>Catalogue alias</strong>':x.possibleDuplicate?' · <strong>Possible overlapping record</strong>':' · Potential connection')+'</p>'+
   '<ul class="muted small" style="margin:5px 0 5px 20px">'+x.reasons.slice(0,5).map(reason=>'<li>'+esc(reason)+'</li>').join('')+'</ul>'+
   '<a class="dd-archive-source-link" href="'+esc(x.record.url)+'" target="_blank" rel="noopener noreferrer">View original catalogue source ↗</a>'+
   '</div></div>').join('');
+}
+let ddDossierUpdateRequest;
+function ddBindCaseDiscovery(body,record){
+ const button=body.querySelector('#ddCaseDiscoveryCheck'),status=body.querySelector('#ddCaseDiscoveryStatus');
+ if(!button||!status)return;
+ const updates=body.querySelector('#ddCaseDiscoveryResults');
+ button.onclick=async()=>{
+  button.disabled=true;status.textContent='Checking published research…';
+  try{
+   const id=String(record.id),aliases=ddConnectionEvidence?.aliases;
+   const canonical=aliases&&Object.hasOwn(aliases,id)?aliases[id]:id;
+   ddDossierUpdateRequest??=fetch('/data/archive-research/update-index.json',{cache:'no-cache',signal:AbortSignal.timeout(7000)})
+    .then(r=>r.ok?r.json():null).catch(()=>null)
+    .then(data=>{if(!data)ddDossierUpdateRequest=null;return data});
+   const [snapshot,dossiers]=await Promise.all([window.DDDiscoveryUpdates.load(canonical),ddDossierUpdateRequest]);
+   if(!status.isConnected)return;
+   const editorial=dossiers?.version===1&&dossiers.cases&&Object.hasOwn(dossiers.cases,canonical)?dossiers.cases[canonical]:null;
+   window.DDDiscoveryUpdates.render(document,updates,status,snapshot.value,canonical,editorial,snapshot.fallback);
+  }catch(error){if(status.isConnected)status.textContent='Published research is temporarily unavailable.'}
+  finally{button.disabled=false}
+ };
+ const press=body.querySelector('#ddCasePressCoverage');
+ if(press){
+  const id=String(record.id),aliases=ddConnectionEvidence?.aliases;
+  const canonical=aliases&&Object.hasOwn(aliases,id)?aliases[id]:id;
+  const matched=ddConnectionEvidence?.press;
+  const rows=matched&&Object.hasOwn(matched,canonical)&&Array.isArray(matched[canonical])?matched[canonical]:[];
+  press.replaceChildren();
+  if(!rows.length)press.textContent='No source-reviewed press coverage is listed for this case yet. That does not mean none exists.';
+  for(const row of rows.slice(0,50)){
+   let url;try{url=new URL(row.url);if(url.protocol!=='https:'||url.username||url.password)continue}catch{continue}
+   const item=document.createElement('p'),a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=String(row.title||'Open source');
+   item.append(a,document.createTextNode(' — '+[row.publisher,row.date,row.scope==='not-classified'?'scope not classified':row.scope,row.basis,row.access].filter(Boolean).join(' · ')));
+   if(row.locator)item.append(document.createTextNode(' — '+row.locator));
+   if(row.host)item.append(document.createTextNode(' · Hosted by '+row.host));
+   press.append(item);
+  }
+ }
+ const links=body.querySelector('#ddCaseDiscoveryManual');
+ if(!links)return;
+ links.replaceChildren();
+ const title=String(record.title||'').replace(/^FEATURED INVESTIGATION\s*·\s*/i,'').slice(0,160);
+ const geo=ddResearchPackIndex?.pack(String(record.id))?.metadata?.discoveryRecord?.discoveryGeo;
+ const q=[title,geo?.locality,geo?.region].filter(Boolean).join(' ');
+ for(const [label,base,param] of [
+  ['YouTube','https://www.youtube.com/results','search_query'],
+  ['News','https://www.google.com/search','q'],
+  ['Public discussions','https://www.reddit.com/search/','q'],
+  ['US historical newspapers','https://www.loc.gov/collections/chronicling-america/','q'],
+  ['European historical newspapers','https://www.europeana.eu/search?qf=collection%3Anewspaper','query']]){
+  const url=new URL(base);url.searchParams.set(param,q+(label==='News'?' news':''));
+  const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=label+' search ↗';
+  links.append(a,document.createTextNode(' · '));
+ }
 }
 function ddBindCaseConnections(body,record){
  const host=body.querySelector('#ddCaseConnectionsResults');
@@ -3541,6 +3624,7 @@ function ddBindCaseConnections(body,record){
  show(host.dataset.mode||'all');
 }
 function archiveMediaLinks(r){
+ if(ddBlueBookCataloguePending(r))return {newsMatches:[],videoMatches:[]};
  const terms=archiveTokens(r);
  function rank(title){const shared=[...archiveTokens({title})].filter(t=>terms.has(t));return {shared,score:shared.length};}
  function meaningful(x){return x.score>=2 || (x.score===1 && x.shared[0]?.length>=7 && !['europe','american','national','official','western','eastern','northern','southern'].includes(x.shared[0]))}
@@ -4033,6 +4117,7 @@ ddCasePeopleHtml(r.id)+
  (r.metadataCredit?'<p class="muted small"><strong>Metadata credit:</strong> '+esc(r.metadataCredit)+'</p>':'')+
  '<details class="dd-evidence-guide"><summary>About this evidence</summary><p>A source-linked archive listing establishes that the record was catalogued, not the reported event or its explanation.</p></details>'+
  (Array.isArray(r.sources)&&r.sources.length?'<h3>Original documents and research references</h3>'+r.sources.filter(x=>x&&safePublicUrl(x.url)).map(x=>'<p><a class="news-open" href="'+esc(x.url)+'" target="_blank" rel="noopener noreferrer">'+esc(x.title||'Source document')+' ↗</a> <span class="muted small">'+esc(x.type||'Reference')+'</span></p>').join(''):'')+
+ '<section class="dd-case-connections"><h3>Archive-wide research starting point</h3><div id="ddResearchPack" aria-live="polite"></div></section>'+
  '<section class="dd-case-connections"><h3 id="ddCaseConnections" tabindex="-1">◈ Case Connections</h3>'+
  '<p class="muted small">Explore automatically suggested research leads across all loaded archive cases. Shared details or proximity are not proof of the same event, independent witnesses or an extraordinary cause.</p>'+
  '<div class="chips" role="group" aria-label="Filter connected case files">'+
@@ -4040,7 +4125,8 @@ ddCasePeopleHtml(r.id)+
  '<p id="ddCaseConnectionsCoverage" class="muted small" role="status"></p>'+
  '<div id="ddCaseConnectionsResults" aria-live="polite"></div>'+
  '<p class="muted small">Locality comparisons use published place names; distances require coordinates and are approximate. A catalogue year may describe a reporting or document period, not an exact sighting date. Open the original source before treating two records as linked.</p></section>'+
- '<h3 id="ddCaseMedia" tabindex="-1">Supplementary research leads</h3><details class="dd-archive-evidence-group"><summary>Automated news research leads</summary><p class="muted small">Search matches may concern different incidents. Check the original source before linking these reports to this case.</p>'+archiveMediaHtml(media.newsMatches,'news')+'</details>'+
+ (ddResearchPackIndex?.pack(String(r.id))?.metadata?.isCase&&window.DDHistoricalSky?.href(r)?'<section class="dd-case-connections"><h3>What Was in the Sky?</h3><p class="muted small">Reconstruct the reported sky using an observation time, location and appropriate historical orbital elements. Missing dates and coordinates must be researched, not guessed. Predictions are not identifications.</p><a class="news-open" href="'+esc(window.DDHistoricalSky.href(r))+'">Check historical sky ↗</a></section>':'')+
+ '<h3 id="ddCaseMedia" tabindex="-1">Supplementary research leads</h3><div class="card"><div class="card-body"><h4>Newspaper and press coverage</h4><p class="muted small">Source-reviewed articles, archival reproductions and reports. Coverage is not independent verification of the reported event.</p><div id="ddCasePressCoverage"></div><h4>Research updates</h4><button type="button" class="outline" id="ddCaseDiscoveryCheck">Check for updates</button><p id="ddCaseDiscoveryStatus" class="muted small" role="status">New sources and search status appear here after you check for updates.</p><div id="ddCaseDiscoveryResults" class="muted small"></div><p id="ddCaseDiscoveryManual" class="muted small"></p></div></div><details class="dd-archive-evidence-group"><summary>Automated news research leads</summary><p class="muted small">Search matches may concern different incidents. Check the original source before linking these reports to this case.</p>'+archiveMediaHtml(media.newsMatches,'news')+'</details>'+
  '<details class="dd-archive-evidence-group"><summary>Automated video research leads</summary>'+archiveMediaHtml(media.videoMatches,'videos')+'</details>'+
  '<h3 id="ddCaseInvestigate" tabindex="-1">Continue your investigation</h3><p class="muted small">Save the original source to a private Investigation Board, then add your own notes and supporting links. Related matches above are automated suggestions, not independently confirmed case associations.</p>'+
  ddArchiveActionsHTML(r,true)+
@@ -4069,6 +4155,8 @@ ddCasePeopleHtml(r.id)+
  body.querySelectorAll('[data-dd-citation-url]').forEach(btn=>btn.onclick=()=>{if(ddSaveSiteCitation(btn.dataset.ddCitationTitle,btn.dataset.ddCitationUrl)){btn.textContent='✓ Added to citations';btn.setAttribute('aria-label','Source saved in W.NE My saved references')}});
  refreshBookmarkStars();
  ddBindCaseConnections(body,r);
+ window.DDResearchPackUI?.render(body.querySelector('#ddResearchPack'),ddResearchPackIndex,r,archiveCaseOpen);
+ ddBindCaseDiscovery(body,r);
  body.querySelectorAll('[data-archive-save-media]').forEach(b=>b.onclick=()=>addInvestigationLink(b.dataset.mediaLabel,b.dataset.archiveSaveMedia));
  if(freshCase){
   // Reset before the modal gains focus (including when a related case is
@@ -4311,23 +4399,28 @@ function ddRenderComparison(){
  $('ddSaveComparison').onclick=()=>ddOpenComparisonSave(first,second);
 }
 $('ddCompareRun').onclick=ddRenderComparison;
-function ddShowArchiveData(records,curated){
- const combined=[...(Array.isArray(curated)?curated:[]),...ddPursueRecords,...(Array.isArray(records)?records:[])];
- const seen=new Set();
- const next=combined.filter(r=>{
-  if(!(r&&Number.isInteger(r.year)&&r.title&&r.source&&safePublicUrl(r.url)&&r.kind)||seen.has(String(r.id)))return false;
-  seen.add(String(r.id));return true
- });
- if(!next.length)throw Error('No source-linked archive records were valid');
- historicalRecords=next;
- try{ddCaseConnectionsIndex=window.DDCaseConnections?.build(next)||null}
+function ddRefreshCaseEnrichment(next){
+ const researchable=next.filter(r=>!ddBlueBookCataloguePending(r));
+ try{ddCaseConnectionsIndex=window.DDCaseConnections?.build(researchable,{evidence:ddConnectionEvidence,people:ddPersonCaseLedger})||null}
  catch(error){console.warn('Case Connections could not index public records:',error);ddCaseConnectionsIndex=null}
+ try{ddResearchPackIndex=window.DDResearchPack?.build(researchable,{evidence:ddConnectionEvidence,people:ddPersonCaseLedger,mapRecords:ddPackMapRows,sourceGeoRows:ddPackGeoRows})||null}catch(error){console.warn('Research pack indexing unavailable:',error);ddResearchPackIndex=null}
  // Refresh recommendations when the complete catalogue supersedes the curated starter set.
  if($('archiveCaseDialog')?.open){
   const openId=$('archiveCaseBody')?.dataset.archiveCaseId;
   const selected=next.find(record=>String(record.id)===openId);
-  if(selected)ddBindCaseConnections($('archiveCaseBody'),selected);
+  if(selected){ddBindCaseConnections($('archiveCaseBody'),selected);window.DDResearchPackUI?.render($('archiveCaseBody').querySelector('#ddResearchPack'),ddResearchPackIndex,selected,archiveCaseOpen);}
  }
+}
+function ddShowArchiveData(records,curated){
+ const combined=[...(Array.isArray(curated)?curated:[]),...ddPursueRecords,...(Array.isArray(records)?records:[])];
+ const seen=new Set();
+ const next=combined.filter(r=>{
+  if(!(r&&(Number.isInteger(r.year)||ddBlueBookCataloguePending(r))&&r.title&&r.source&&safePublicUrl(r.url)&&r.kind)||seen.has(String(r.id)))return false;
+  seen.add(String(r.id));return true
+ });
+ if(!next.length)throw Error('No source-linked archive records were valid');
+ historicalRecords=next;
+ ddRefreshCaseEnrichment(next);
  const savedFilters=Object.keys(ddArchiveFilterPairs()).filter(id=>$(id).options).map(id=>[id,$(id).value]);
  const latestYear=new Date().getFullYear();
  const earliestYear=Math.min(1947,...historicalRecords.map(ddArchiveDocumentYear).filter(Number.isInteger));
@@ -4374,7 +4467,8 @@ async function loadHistoricalArchive(){
  const retry=ddArchiveRetryButton();retry.hidden=true;
  const operation=(async()=>{
   // Keep all new claim data public and optional; no private docs or user state.
-  await Promise.all([ddLoadEvidenceDnaDrafts(),ddLoadPersonCaseLinks()]);
+  void Promise.allSettled([ddLoadEvidenceDnaDrafts(),ddLoadPersonCaseLinks(),ddLoadConnectionEvidence(),ddLoadPackMap(),ddLoadPackGeography()])
+   .then(()=>{if(historicalRecords.length)ddRefreshCaseEnrichment(historicalRecords)});
   let curated=[];
   try{
    const response=await fetch('data/pursue-index.json',{cache:'no-store',signal:AbortSignal.timeout(15000)});

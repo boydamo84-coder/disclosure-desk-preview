@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "region": "United States",
+      "name": "Library of Congress · Chronicling America",
+      "url": "https://www.loc.gov/collections/chronicling-america/",
+      "docs": "https://www.loc.gov/apis/additional-apis/chronicling-america-api/",
+      "status": "existing-api-reused",
+      "limit": "Select digitised pages through 1963; publication date, not incident date."
+    },
+    {
+      "region": "Europe",
+      "name": "Europeana Newspapers",
+      "url": "https://www.europeana.eu/search?qf=collection%3Anewspaper&query=",
+      "docs": "https://api.europeana.eu/en",
+      "status": "mock-tested-project-key-required",
+      "limit": "Register free account, request appropriate project access; verify coverage and rights item by item. Search API adapter mock-tested; no live credentials or unattended adapter active."
+    },
+    {
+      "region": "France",
+      "name": "BnF · Gallica",
+      "url": "https://gallica.bnf.fr/",
+      "docs": "https://api.bnf.fr/api-gallica-de-recherche",
+      "status": "mock-tested-sru-adapter",
+      "limit": "Serial issue OCR matches only; modern title/date coverage is not guaranteed."
+    },
+    {
+      "region": "Netherlands",
+      "name": "KB · Delpher",
+      "url": "https://www.delpher.nl/",
+      "docs": "https://www.kb.nl/en/research-find/datasets/delpher-newspapers",
+      "status": "permission-required",
+      "limit": "KB supplies API manuals after legal access is granted. Request permission for commercial site; no restricted access scraping."
+    },
+    {
+      "region": "Spain",
+      "name": "BNE · Hemeroteca Digital",
+      "url": "https://www.bne.es/es/catalogos/hemeroteca-digital",
+      "docs": "https://www.bne.es/es/catalogos/hemeroteca-digital",
+      "status": "manual-research-route",
+      "limit": "Historic digitised press; investigate authorised machine access and copyright limits."
+    },
+    {
+      "region": "Germany",
+      "name": "Deutsches Zeitungsportal",
+      "url": "https://www.deutsche-digitale-bibliothek.de/newspaper",
+      "docs": "https://pro.deutsche-digitale-bibliothek.de/daten-nutzen/schnittstellen",
+      "status": "v2-public-api-route-needs-contract-test",
+      "limit": "Public v2 core methods no key; v1 retires 31 December 2026. Search collection/handler specification and actual newspaper fields still need a verified contract test. No automated search."
+    },
+    {
+      "region": "United Kingdom",
+      "name": "British Newspaper Archive",
+      "url": "https://www.britishnewspaperarchive.co.uk/",
+      "docs": "https://www.bl.uk/collection/explore-the-collection",
+      "status": "manual-research-route",
+      "limit": "No public API assumed; do not bypass access restrictions."
+    },
+    {
+      "region": "United Kingdom",
+      "name": "The Guardian Open Platform",
+      "url": "https://www.theguardian.com/",
+      "docs": "https://open-platform.theguardian.com/access/",
+      "status": "mock-tested-commercial-agreement-required",
+      "limit": "Archive from 1999, national journalism not local archive coverage. Commercial key and terms approval required; no signup or spending; link metadata only, restricted preview retention."
+    },
+    {
+      "region": "New Zealand",
+      "name": "DigitalNZ · Papers Past",
+      "url": "https://paperspast.natlib.govt.nz/",
+      "docs": "https://digitalnz.org/developers/api-docs-v3/search-records-api-v3",
+      "status": "mock-tested-commercial-rights-gated",
+      "limit": "Commercial-use flag and explicit rights checks; use source_url attribution. No article body/images. Terms review required before activation; collection coverage varies."
+    },
+    {
+      "region": "Australia",
+      "name": "National Library of Australia · Trove",
+      "url": "https://trove.nla.gov.au/newspaper/",
+      "docs": "https://api.trove.nla.gov.au/v3/",
+      "status": "existing-private-adapter-key-required",
+      "limit": "API key and usage terms review required; no live calls; collection holdings vary."
+    },
+    {
+      "region": "Canada",
+      "name": "UBC Library · BC Historical Newspapers",
+      "url": "https://open.library.ubc.ca/collections/bcnewspapers",
+      "docs": "https://open.library.ubc.ca/collections/bcnewspapers/nelsondaily/items/1.0426012",
+      "status": "manual-item-rights-review",
+      "limit": "Original newspapers include mid-century records; permissions vary, no automated access assumed."
+    },
+    {
+      "region": "Wales",
+      "name": "National Library of Wales · Welsh Newspapers Online",
+      "url": "https://www.library.wales/digitisation-projects/historical-newspapers-and-journals",
+      "docs": "https://www.library.wales/digitisation-projects/historical-newspapers-and-journals/help",
+      "status": "manual-early-historical-coverage",
+      "limit": "Mostly up to 1910 with limited later titles; useful for early historical context, not 1997–2009 MoD case newspaper searches."
+    }
+  ]
+}

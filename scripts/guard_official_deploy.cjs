@@ -60,3 +60,6 @@ if (netlify && [branch,process.env.HEAD].includes('feature/archive-evidence-2026
 if(netlify&&[branch,process.env.HEAD].some(b=>['feature/video-community-usability-20261201','feature/video-community-round2-20261201'].includes(b))){throw new Error('Video and community usability candidate is restricted to isolated testing.')}
 
 if(netlify&&[branch,process.env.HEAD].includes('fix/security-hardening-20261205')){throw new Error('Security hardening candidate is restricted to isolated testing.')}
+
+// This staging branch is deliberately GitHub-QA-only, never a Netlify preview.
+if(netlify&&[branch,process.env.HEAD].includes('release/archive-research-20261206'))throw Error('Archive release candidate: local/GitHub QA only.');

@@ -1,0 +1,49 @@
+name: Archive research release candidate - NO deployment
+on:
+  push:
+    branches: [release/archive-research-20261206]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  public-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build allowlisted release candidate
+        run: CONTEXT=production node scripts/build_public_release.cjs
+      - name: Strict package, catalogue, privacy and security gates
+        run: |
+          CONTEXT=production node scripts/test_public_release_package.cjs
+          node tests/bluebook-release/test-catalogue-coverage.cjs . --static-only
+          node scripts/test_case_connections.cjs
+          node scripts/test_case_connection_evidence.cjs
+          node scripts/test_case_discovery_button.cjs
+          node scripts/test_case_press_coverage.cjs
+          node scripts/test_search_indexing.cjs
+          node scripts/test_security_hardening.cjs
+          node --test tests/sky-release/*.mjs
+      - name: Install pinned browser harness
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1 leaflet@1.9.4
+          test -x /usr/bin/google-chrome
+      - name: Test real browser locally (no live data or accounts)
+        run: |
+          node scripts/serve_public_release_qa.cjs >/tmp/dd-archive-qa.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS --max-time 2 http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS --max-time 2 http://127.0.0.1:4173/ >/dev/null
+          CHROME_PATH=/usr/bin/google-chrome node tests/bluebook-release/test-catalogue-coverage.cjs .
+          CHROME_PATH=/usr/bin/google-chrome node scripts/test_browser_release_smoke.cjs
+      - name: Preserve tested public-only build
+        uses: actions/upload-artifact@v4
+        with:
+          name: archive-research-release-candidate
+          path: .release-staging/public-site/
+          include-hidden-files: false
+          retention-days: 7
