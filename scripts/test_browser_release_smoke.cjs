@@ -356,18 +356,22 @@ async function selected(page,id){
 
   await page.goto(BASE+'/research/guest-preview.html',{waitUntil:'domcontentloaded',timeout:35000});
   await page.waitForSelector('.dd-site-dock-tab');
-  assert.equal(await page.locator('.dd-site-dock-tab').count(),13);
-  assert.equal(await page.locator('.dd-site-dock-tab[data-dd-tab="discussionsPage"]').count(),1);
-  pass('Research guest preview retains all thirteen navigation links');
+  // Production's newer dock includes Chat, Research, Who's Who and More.
+  // Keep checking every approved local destination explicitly, not a stale total.
+  const researchDockIds=['homePage','discover','archivePage','researchStudio','mapPage','clips','livePage','boards','witness','discussionsPage','watchRead','chatPage','profilePage','hub'];
+  assert.deepEqual((await page.locator('.dd-site-dock-tab[data-dd-tab]').evaluateAll(nodes=>nodes.map(n=>n.dataset.ddTab))).sort(),[...researchDockIds,'originalResearchPage','peopleDirectory'].sort());
+  assert.equal(await page.locator('.dd-guest-more-trigger').count(),1);
+  pass('Research guest preview retains all sixteen approved destinations plus More');
   const back=page.locator('.dd-site-dock-tab[data-dd-tab="hub"]');
+  if(!await back.isVisible())await page.locator('.dd-guest-more-trigger').click();
   await back.click({timeout:10000});
   await page.waitForURL('**/?dd_tab=hub',{timeout:10000});
   assert.equal(await selected(page,'hub'),'page');
   pass('Research dock returns through main site to Explore');
   await page.goto(BASE+'/research/index.html',{waitUntil:'domcontentloaded',timeout:35000});
   await page.waitForSelector('.dd-site-dock-tab[data-dd-tab="profilePage"]');
-  assert.equal(await page.locator('.dd-site-dock-tab').count(),13);
-  pass('Research entry preserves thirteen shared nav destinations');
+  assert.deepEqual((await page.locator('.dd-site-dock-tab[data-dd-tab]').evaluateAll(nodes=>nodes.map(n=>n.dataset.ddTab))).sort(),researchDockIds.slice().sort());
+  pass('Research entry preserves all fourteen approved shared nav destinations');
   await page.screenshot({path:path.join(OUTPUT,'mobile-research-entry-393px.png'),fullPage:false});
   // The responsive check catches horizontal content that breaks phone navigation.
   const widths=await page.evaluate(()=>({viewport:document.documentElement.clientWidth,
