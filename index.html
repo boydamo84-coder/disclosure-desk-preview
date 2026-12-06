@@ -3535,9 +3535,11 @@ async function ddLoadConnectionEvidence(){
 }
 
 function archiveConnections(item,mode='all',limit=12){
+ if(ddBlueBookCataloguePending(item))return [];
  return ddCaseConnectionsIndex?.search(item,{mode,limit})||[];
 }
 function ddCaseConnectionsHtml(item,mode='all'){
+ if(ddBlueBookCataloguePending(item))return '<p class="muted small">Catalogue reference only. Case connections require reviewed descriptive metadata and original documents.</p>';
  const matches=archiveConnections(item,mode,14);
  const missingPlace=!item?.city&&!item?.location&&(!Number.isFinite(Number(item?.lat))||!Number.isFinite(Number(item?.lon)));
  const scope=ddCaseConnectionsIndex?.size||historicalRecords.length;

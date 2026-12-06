@@ -11,6 +11,8 @@
  const stop=new Set(('ufo uap unidentified sighting sightings observed observation observations report reports reported case cases file files project official government archive archives record records history historical investigation investigations incident incidents event events flying object objects unknown unexplained research featured official usaf research source sources released document documents sighted sighting about from with and the for are was were into this that there their what where when near around above below north south east west ministry force national air military records public regional agency agencies state states story stories entry entries sightings recorded years year group data information collection collections forest woods woodland area region location personnel disputed reported reporting claimed claims sighting sightings encounter encounters observation observations documentado informe relato relatos objeto avistamento avistamentos relato anomalous ufos').split(/\s+/));
  const weakPlaces=new Set(['unknown','unknown location','location not verified','not specified','various','worldwide','global','multiple locations','united kingdom','england','united states','usa','brazil','france','canada','ireland','australia','united states of america','n/a']);
  const safeText=x=>String(x==null?'':x);
+ // Explicit catalogue-only references must not seed or receive speculative matches.
+ const catalogueOnly=r=>r?.catalogueMetadataPending===true||r?.catalogueDateUnresolved===true;
  function tokens(value){
   return [...new Set((safeText(value).toLocaleLowerCase('en-GB').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').match(/[\p{L}\p{N}]{4,}/gu)||[]).map(w=>w.replace(/s$/,'')).filter(w=>w.length>=4&&!stop.has(w)))].slice(0,65);
  }
@@ -62,7 +64,7 @@
  }
  function build(records,options={}){
 
-  const entries=(Array.isArray(records)?records:[]).filter(r=>r&&r.id!=null&&r.title).map(toEntry);
+  const entries=(Array.isArray(records)?records:[]).filter(r=>r&&r.id!=null&&r.title&&!catalogueOnly(r)).map(toEntry);
   const byId=new Map(),postings=new Map(),localityIndex=new Map(),geoIndex=new Map(),frequency=new Map();
   for(const e of entries){
    if(byId.has(e.id))continue;
@@ -163,6 +165,7 @@
     possibleDuplicate};
   }
   function search(item,options){
+   if(catalogueOnly(item))return [];
    const opts=options||{},limit=Math.max(1,Math.min(40,Number(opts.limit)||12));
    const mode=['all','nearby','similar','time'].includes(opts.mode)?opts.mode:'all';
    const target=byId.get(safeText(item&&item.id)) || (item&&item.id!=null?toEntry(item,-1):null);

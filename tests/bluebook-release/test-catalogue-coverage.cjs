@@ -41,6 +41,9 @@ for(const r of pending){
 assert.equal(box.ddArchiveDateLabel(records.find(r=>!r.catalogueMetadataPending)).startsWith('Record/event year:'),true);
 assert.match(html,/Number\.isInteger\(r\.year\)\|\|ddBlueBookCataloguePending\(r\)/);
 assert.match(html,/const researchable=next\.filter\(r=>!ddBlueBookCataloguePending\(r\)\)/);
+assert.match(html,/function archiveConnections\(item[^)]*\)\{\s*if\(ddBlueBookCataloguePending\(item\)\)return \[\]/);
+const conn=require(path.join(root,'assets/case-connections.js')).build([...pending,{id:'catalogue',title:'US National Archives catalogue',year:1947}]);
+assert.equal(conn.size,1);for(const r of pending)assert.deepEqual(conn.search(r),[]);
 assert.match(html,/if\(ddBlueBookCataloguePending\(r\)\)return \{newsMatches:\[\],videoMatches:\[\]\}/);
 for(const m of html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)){
  if(m[0].match(/type=["']application\/(?:ld\+json|json)["']/i)||!m[1].trim())continue;
