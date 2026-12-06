@@ -1,17 +1,17 @@
 {
-  "checkedAt": "2026-12-06T13:24:53.869833+00:00",
+  "checkedAt": "2026-12-06T21:29:24.982876+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 12,
-      "latestArticleAt": "2026-12-06T00:17:46+00:00"
+      "items": 35,
+      "latestArticleAt": "2026-12-06T18:41:09+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
       "items": 4,
-      "latestArticleAt": "2026-12-03T16:31:44+00:00"
+      "latestArticleAt": "2026-12-06T18:41:09+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
@@ -34,8 +34,8 @@
     {
       "source": "Search: UAP congress hearing when:7d",
       "status": "ok",
-      "items": 5,
-      "latestArticleAt": "2026-12-05T14:00:00+00:00"
+      "items": 6,
+      "latestArticleAt": "2026-12-06T11:00:00+00:00"
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -182,8 +182,9 @@
     },
     {
       "source": "NASA",
-      "status": "failed",
-      "items": 0
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "BBC Science",
