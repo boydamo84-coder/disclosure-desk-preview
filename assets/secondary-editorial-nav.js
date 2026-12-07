@@ -16,7 +16,7 @@
     ['discussionsPage', 'Discussions'], ['researchGear', 'Research Gear'], ['watchRead', 'Watch & Read'], ['chatPage', 'Chat'],
     ['profilePage', 'Profile'], ['hub', 'Help'],
   ];
-  const researchPage = /^\/(?:first-investigation|investigations|research-collaborations|pursue|foia-tracker|rendlesham-forest-1980|roswell-1947|sources|project-blue-book|nasa-uap-study|pentagon-navy-video-referral|foia-whs-27-f-0917|foia-pentagon-25-f-3215|uss-nimitz-2004|japan-airlines-1628|trans-en-provence-1981|uk-ufo-desk-closure|nara-uap-bulk-records|uap-congressional-hearings|aaro-uap-reports|go-fast-2015|socorro-1964|uss-jackson-2023)$/.test(page);
+  const researchPage = page === '/research-tools/sky/what-was-in-the-sky' || /^\/(?:first-investigation|investigations|research-collaborations|pursue|foia-tracker|rendlesham-forest-1980|roswell-1947|sources|project-blue-book|nasa-uap-study|pentagon-navy-video-referral|foia-whs-27-f-0917|foia-pentagon-25-f-3215|uss-nimitz-2004|japan-airlines-1628|trans-en-provence-1981|uk-ufo-desk-closure|nara-uap-bulk-records|uap-congressional-hearings|aaro-uap-reports|go-fast-2015|socorro-1964|uss-jackson-2023)$/.test(page);
   const current = page.startsWith('/people/') ? 'peopleDirectory' : researchPage ? 'originalResearchPage' : ({
     '/who-is-who': 'peopleDirectory',
     '/nasa-mike-gold': 'peopleDirectory',

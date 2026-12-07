@@ -27,6 +27,8 @@ async function orbitYear(year,signal){
  yearCache.set(year,result);return result;
 }
 const caseContext=globalThis.DDHistoricalSky.fromHash(location.hash);
+// Keep the archive case context in the URL when using the keyboard skip link.
+$('skySkip').addEventListener('click',e=>{e.preventDefault();$('main-content').focus();$('main-content').scrollIntoView({block:'start'});});
 const fixture={OBJECT_NAME:'VANGUARD 1 · historical verification fixture',NORAD_CAT_ID:5,EPOCH:'2000-06-27T18:50:19.733Z',INCLINATION:34.2682,RA_OF_ASC_NODE:348.7242,ECCENTRICITY:0.1859667,ARG_OF_PERICENTER:331.7664,MEAN_ANOMALY:19.3264,MEAN_MOTION:10.82419157,BSTAR:0.000028098,MEAN_MOTION_DOT:0.00000023,MEAN_MOTION_DDOT:0};
 function setCatalogue(prepared,name){
  catalogue=prepared;manualSource=name;invalidate();$('sourceMode').value='manual';
