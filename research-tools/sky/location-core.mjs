@@ -67,3 +67,54 @@ export function sourceRowContext(id,raw){
  try{wall(row.eventDate,'00:00')}catch{return null}
  return {id,reviewed:true,title:row.locality+' · UK MOD report',area:row.locality+(row.region?', '+row.region:'')+', United Kingdom',eventLabel:row.eventDate+' (reported date; time not mapped)',period:row.eventDate,localDate:row.eventDate,placeQuery:row.locality,country:'GB',source:row.source};
 }
+
+// Fixed, trusted geometry paths only; never inject arbitrary SVG or HTML.
+export function validateBasemap(value){
+ const keys=['land','lakes','rivers','countries','regions'];
+ if(value?.version!==2||!value.paths||Object.keys(value.paths).length!==keys.length)throw Error('Unexpected map data');
+ let bytes=0;for(const key of keys){const d=value.paths[key];
+  if(typeof d!=='string'||!d.length||d.length>1_000_000||!/^M[MLZ0-9.,]+$/.test(d))throw Error('Invalid map path');
+  bytes+=d.length;
+ }
+ if(bytes>3_000_000)throw Error('Map data is too large');
+ return value.paths;
+}
+const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
+// Place names are laid out in screen pixels, then projected back to map units.
+// This preserves a readable label size at every zoom and avoids colliding labels.
+export function layoutMapPlaces(places,view,viewportWidth,viewportHeight,selectedId=null){
+ const scale=Math.min(viewportWidth/view.w,viewportHeight/view.h);
+ if(!Number.isFinite(scale)||scale<=0)return {labels:[],nearby:[],scale:0};
+ const sw=view.w*scale,sh=view.h*scale,centreX=sw/2,centreY=sh/2;
+ if(sw<100||sh<50)return {labels:[],nearby:[],scale};
+ const points=[];
+ for(const place of places){
+  const x=(place.lon+180-view.x)*scale,y=(90-place.lat-view.y)*scale;
+  if(x<5||y<5||x>sw-5||y>sh-5)continue;
+  const chosen=selectedId!==null&&String(place.id)===String(selectedId);
+  const d=Math.hypot((x-centreX)/Math.max(1,sw),(y-centreY)/Math.max(1,sh));
+  // World and continental views prioritise larger cities; at local zoom, names of smaller towns become eligible.
+  const minimum=view.w>=100?500_000:view.w>=40?100_000:view.w>=16?25_000:0;
+  if(!chosen&&place.population<minimum)continue;
+  points.push({place,x,y,chosen,d,score:(chosen?1000:0)+Math.log10(1+place.population)-(view.w<=16?3:1)*d});
+ }
+ points.sort((a,b)=>b.score-a.score||a.d-b.d||String(a.place.id).localeCompare(String(b.place.id)));
+ const occupied=[],labels=[],limit=Math.min(38,Math.max(5,Math.floor(sw*sh/2700)));
+ for(const point of points){
+  if(labels.length>=limit)break;
+  const {place,x,y,chosen}=point;
+  const runes=Array.from(place.name),name=runes.length>27?runes.slice(0,26).join('')+'…':place.name;
+  const fontPx=chosen?13:12;
+  const textW=Math.min(sw-12,Math.max(24,Array.from(name).reduce((s,c)=>s+(c.codePointAt(0)>0x2ff?fontPx:fontPx*.69),0)+5));
+  const textH=fontPx+5,dot={x:x-4,y:y-4,w:8,h:8};
+  if(occupied.some(o=>overlaps(o,dot)))continue;
+  const placements=[{x:x+7,y:y-textH/2},{x:x-7-textW,y:y-textH/2},{x:x-textW/2,y:y-7-textH},{x:x-textW/2,y:y+7}];
+  const box=placements.map(b=>({...b,w:textW,h:textH})).find(b=>b.x>=2&&b.y>=2&&b.x+b.w<=sw-2&&b.y+b.h<=sh-2&&!occupied.some(o=>overlaps(o,b)));
+  if(!box)continue;
+  occupied.push(dot,box);
+  labels.push({place,name,x:view.x+x/scale,y:view.y+y/scale,tx:view.x+(box.x+2)/scale,ty:view.y+(box.y+fontPx+1)/scale,fontSize:fontPx/scale,radius:(chosen?4:2.8)/scale,chosen,box});
+ }
+ // Closest named places in the local view provide large, keyboard-accessible alternatives to map dots.
+ const nearby=(view.w<=16?points.slice().sort((a,b)=>Number(b.chosen)-Number(a.chosen)||a.d-b.d||b.score-a.score):points).slice(0,6).map(p=>p.place);
+ return {labels,nearby,scale};
+}

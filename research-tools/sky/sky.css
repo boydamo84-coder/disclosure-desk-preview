@@ -52,3 +52,10 @@
 .sky-main #useCaseDetails{background:#e1c18a;color:#142634;border-color:#e1c18a;margin:4px 0 8px}
 .sky-main .sky-orbital>summary .small{font-weight:400}
 @media(max-width:360px){.sky-main .sky-search-row{flex-wrap:wrap}.sky-main .sky-search-row button{width:100%}}
+.sky-main #mapCross,.sky-main #mapPin{pointer-events:none}
+.sky-main #mapCities .sky-map-place{cursor:pointer}
+.sky-main #mapCities text{font-family:system-ui,sans-serif;user-select:none}
+.sky-main #mapDataStatus{line-height:1.4;min-height:1.25em}
+.sky-main .sky-map-nearby{margin:10px 0 14px;border-top:1px solid var(--border);padding-top:5px}
+.sky-main #mapNearbyList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px}
+.sky-main #mapNearbyList button{font-size:.81rem;line-height:1.35;text-align:left;overflow-wrap:anywhere}

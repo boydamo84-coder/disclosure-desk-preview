@@ -5,6 +5,8 @@ module.exports = Object.freeze([
   'research-tools/sky/location-core.mjs',
   'research-tools/sky/places-v1/manifest.json',
   'research-tools/sky/places-v1/world-land.svg',
+  'research-tools/sky/map-v2/manifest.json',
+  'research-tools/sky/map-v2/world.json.gz',
   ...Array.from({length:8},(_,i)=>'research-tools/sky/places-v1/cities-'+i+'.json.gz'),
   'research-tools/sky/vendor/astronomy-engine/astronomy.browser.min.js',
   'research-tools/sky/history-v1/manifest.json',

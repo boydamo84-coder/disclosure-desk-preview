@@ -1,5 +1,5 @@
 import {prepare,prepareFile,predict,predictCelestial,parseObservation,polar,snapshot,SPACE_AGE} from './sky-core.mjs';
-import {landmarks,searchPlaces,validatePlaceRows,countryName,validZone,resolveTime,fieldsAtUTC,clampView,mapCoords,sourceRowContext} from './location-core.mjs';
+import {landmarks,searchPlaces,validatePlaceRows,countryName,validZone,resolveTime,fieldsAtUTC,clampView,mapCoords,sourceRowContext,validateBasemap,layoutMapPlaces} from './location-core.mjs';
 const $=id=>document.getElementById(id),svgNS='http://www.w3.org/2000/svg';
 let catalogue=null,last=null,source='User-imported orbital elements',manualSource='User-imported orbital elements',importSeq=0,runSeq=0,controller=null;
 const empty=prepare([]),yearCache=new Map();
@@ -31,7 +31,7 @@ let caseContext=globalThis.DDHistoricalSky.fromHash(location.hash);
 // Keep the archive case context in the URL when using the keyboard skip link.
 $('skySkip').addEventListener('click',e=>{e.preventDefault();$('main-content').focus();$('main-content').scrollIntoView({block:'start'});});
 // No geolocation permission, remote geocoder, query string, or coordinate request.
-let placePromise=null,searchSeq=0,locationSeq=0,pendingCase=false,selected=null,view=clampView(180,90,360);
+let placePromise=null,basePromise=null,mapPlaces=null,mapButtons=new Map(),mapLayers=new Map(),mapOpenSeq=0,searchSeq=0,locationSeq=0,pendingCase=false,selected=null,view=clampView(180,90,360);
 const placeName=p=>[p.name,p.district,p.region,countryName(p.country)].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ');
 async function fixedData(url,signal,limit){
  const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'force-cache'});
@@ -47,10 +47,53 @@ function allPlaces(){
  if(!placePromise){
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
   placePromise=Promise.all(Array.from({length:8},(_,i)=>fixedData('./places-v1/cities-'+i+'.json.gz',controller.signal,2_000_000).then(text=>validatePlaceRows(JSON.parse(text)))))
-    .then(parts=>[...landmarks,...parts.flat()]).catch(e=>{controller.abort();placePromise=null;throw e}).finally(()=>clearTimeout(timer));
+    .then(parts=>{mapPlaces=[...landmarks,...parts.flat()];if($('mapDetails').open)refreshMap();return mapPlaces}).catch(e=>{controller.abort();placePromise=null;throw e}).finally(()=>clearTimeout(timer));
  }
  return placePromise;
 }
+function loadBasemap(){
+ if(!basePromise){
+  const c=new AbortController(),timer=setTimeout(()=>c.abort(),20000);
+  basePromise=fixedData('./map-v2/world.json.gz',c.signal,3_000_000).then(text=>{
+   const data=validateBasemap(JSON.parse(text));$('mapBasemap').replaceChildren();mapLayers.clear();
+   const styles={land:{fill:'#294b5b',stroke:'#5d7b89','stroke-width':.65},lakes:{fill:'#102b40',stroke:'#638faa','stroke-width':.55},rivers:{fill:'none',stroke:'#679bb4','stroke-width':.65},regions:{fill:'none',stroke:'#8da6b5','stroke-width':.8,'stroke-dasharray':'3 2'},countries:{fill:'none',stroke:'#d7c197','stroke-width':1.1}};
+   for(const k of ['land','lakes','rivers','regions','countries']){
+    const node=svg('path',{d:data[k],...styles[k],'fill-rule':'evenodd','vector-effect':'non-scaling-stroke','stroke-linejoin':'round','pointer-events':'none'});
+    mapLayers.set(k,node);$('mapBasemap').append(node);
+   }
+   $('mapFallback').setAttribute('visibility','hidden');refreshMap();return true;
+  }).catch(e=>{basePromise=null;throw e}).finally(()=>clearTimeout(timer));
+ }
+ return basePromise;
+}
+function renderMapPlaces(){
+ if(!$('mapDetails').open)return;
+ $('mapCities').replaceChildren();mapButtons.clear();$('mapNearbyList').replaceChildren();$('mapNearby').hidden=true;
+ if(!mapPlaces)return;
+ const node=$('locationMap'),rect=node.getBoundingClientRect();
+ const {labels,nearby,scale}=layoutMapPlaces(mapPlaces,view,rect.width,rect.height,selected?.id??null);
+ if(!scale)return;
+ for(const row of labels){
+  const p=row.place,id=String(p.id),g=svg('g',{'data-map-place':id,'class':'sky-map-place'});
+  const dot=svg('circle',{cx:row.x,cy:row.y,r:row.radius,fill:row.chosen?'#f1d59f':'#a9d2f1',stroke:'#071a29','stroke-width':1,'vector-effect':'non-scaling-stroke'});
+  const text=svg('text',{x:row.tx,y:row.ty,'font-size':row.fontSize,'font-weight':row.chosen?'750':'600',fill:row.chosen?'#ffe2a3':'#edf3f6',stroke:'#0d2230','stroke-width':2.6/scale,'paint-order':'stroke','stroke-linejoin':'round'},row.name);
+  g.append(svg('title',{},placeName(p)),dot,text);$('mapCities').append(g);mapButtons.set(id,p);
+ }
+ $('mapNearby').hidden=!nearby.length;
+ for(const p of nearby){
+  const b=document.createElement('button');b.type='button';b.className='secondary sky-nearby-place';b.textContent=placeName(p);b.onclick=e=>{setLocation(p);if(e?.detail===0)$('mapNearbyHeading').focus({preventScroll:true})};$('mapNearbyList').append(b);
+ }
+}
+async function openMapData(seq){
+ if(!$('mapDetails').open)return;
+ $('mapDataStatus').textContent='Loading local geographic detail and place names…';
+ const [base,places]=await Promise.allSettled([loadBasemap(),allPlaces()]);
+ if(seq!==mapOpenSeq||!$('mapDetails').open)return;
+ $('mapDataStatus').textContent=base.status==='fulfilled'&&places.status==='fulfilled'?'Named localities · country and selected regional boundaries · major rivers and lakes.':base.status==='fulfilled'?'Geographic detail loaded; place names unavailable. Close and reopen to retry.':places.status==='fulfilled'?'Place names loaded; detailed basemap unavailable. Close and reopen to retry.':'Detailed map unavailable; pin and manual coordinates still work. Close and reopen to retry.';
+ refreshMap();
+}
+$('mapDetails').addEventListener('toggle',()=>{const seq=++mapOpenSeq;if($('mapDetails').open)openMapData(seq)});
+if(typeof ResizeObserver==='function')new ResizeObserver(()=>{if($('mapDetails').open)renderMapPlaces()}).observe($('locationMap'));
 function refreshMap(){
  const {x,y,w,h}=view,cx=x+w/2,cy=y+h/2;
  $('locationMap').setAttribute('viewBox',[x,y,w,h].join(' '));
@@ -58,6 +101,8 @@ function refreshMap(){
  $('mapPin').setAttribute('r',w*.012);
  $('mapPin').setAttribute('visibility',selected?'visible':'hidden');
  if(selected){$('mapPin').setAttribute('cx',selected.lon+180);$('mapPin').setAttribute('cy',90-selected.lat)}
+ for(const k of ['regions','rivers'])if(mapLayers.has(k))mapLayers.get(k).setAttribute('visibility',view.w>(k==='regions'?95:40)?'hidden':'visible');
+ renderMapPlaces();
  const c=mapCoords(cx,cy);$('mapStatus').textContent='Map centre: '+c.lat.toFixed(4)+'°, '+c.lon.toFixed(4)+'°';
 }
 function recenter(lat,lon,width=Math.min(view.w,8)){view=clampView(lon+180,90-lat,width);refreshMap()}
@@ -99,6 +144,8 @@ function selectPoint(x,y){
  const p=mapCoords(x,y);setLocation({lat:Number(p.lat.toFixed(4)),lon:Number(p.lon.toFixed(4)),zone:'',kind:'approximate map pin'},'Map pin');
 }
 $('locationMap').addEventListener('click',e=>{
+ const named=e.target?.closest?.('[data-map-place]'),p=named&&mapButtons.get(named.getAttribute('data-map-place'));
+ if(p){setLocation(p);return}
  const svg=$('locationMap'),matrix=svg.getScreenCTM();if(!matrix)return;
  const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(matrix.inverse());
  if(local.x<0||local.x>360||local.y<0||local.y>180)return;selectPoint(local.x,local.y);
