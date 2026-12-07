@@ -137,33 +137,84 @@ function safeImage(value){
   return u.href;
  }catch{return null}
 }
+// External hosts receive the visitor's connection information even without a referrer.
+const EXTERNAL_IMAGE_PREF='dd-forum-external-images-v1';
+let autoExternalImages=false;
+try{autoExternalImages=localStorage.getItem(EXTERNAL_IMAGE_PREF)==='allow'}catch{}
+const externalImageFrames=new WeakMap();
+function refreshExternalImagePreference(){
+ const button=$('ddForumImagePreference'),summary=$('ddForumImagePreferenceSummary');
+ if(summary)summary.textContent=autoExternalImages?'External images: automatic':'External images: ask first';
+ if(button){
+  button.textContent=autoExternalImages?'Turn off automatic external images':'Always show external images on this device';
+  button.setAttribute('aria-pressed',String(autoExternalImages));
+ }
+}
+function applyExternalImages(allow){
+ autoExternalImages=allow;
+ refreshExternalImagePreference();
+ for(const frame of document.querySelectorAll('[data-dd-forum-external-image]')){
+  const actions=externalImageFrames.get(frame);
+  if(actions){if(allow)actions.show(false);else actions.ask()}
+ }
+}
+function setExternalImages(allow){
+ try{if(allow)localStorage.setItem(EXTERNAL_IMAGE_PREF,'allow');else localStorage.removeItem(EXTERNAL_IMAGE_PREF)}catch{}
+ applyExternalImages(allow);
+}
+function mountExternalImagePreference(){
+ const anchor=$('ddForumStatus');if(!anchor||$('ddForumImagePreference'))return;
+ const settings=mk('details',undefined,'dd-forum-image-wrap');
+ const summary=mk('summary','External images: ask first','muted small');summary.id='ddForumImagePreferenceSummary';summary.style.padding='8px 10px';settings.append(summary);
+ const button=mk('button',undefined,'outline');button.type='button';button.id='ddForumImagePreference';
+ button.addEventListener('click',()=>setExternalImages(!autoExternalImages));
+ settings.append(mk('small','Member image hosts receive your IP address and request timing when images load. Choose automatic previews for this browser/device, or leave them off.','muted small'),button);
+ anchor.after(settings);
+ refreshExternalImagePreference();
+ window.addEventListener?.('storage',event=>{
+  if(event.key===EXTERNAL_IMAGE_PREF||event.key===null)applyExternalImages(event.key===EXTERNAL_IMAGE_PREF&&event.newValue==='allow');
+ });
+}
 function photo(parent,row){
  if(!row?.image_url)return;
  const url=safeImage(row.image_url);
  const frame=mk('div',undefined,'dd-forum-image-wrap');
+ let state='ask';
+ const note=mk('small','Member-supplied image · loading it contacts an external host, which can see your IP address. Verify the original source.','muted small');
+ const button=mk('button','Load external image','outline');button.type='button';
+ const always=mk('button','Always show on this device','outline');always.type='button';
+ always.addEventListener('click',()=>{setExternalImages(true);frame.querySelector('button')?.focus()});
+ function ask(){
+  state='ask';frame.replaceChildren(note,button);
+  if(!autoExternalImages)frame.append(always);
+ }
  function fallback(message){
-  frame.replaceChildren();
-  const note=mk('div',undefined,'dd-forum-image-fallback');
-  note.append(mk('strong',message),mk('small','Some image hosts block embedding or the link points to a web page.'));
+  state='error';frame.replaceChildren();
+  const details=mk('div',undefined,'dd-forum-image-fallback');
+  details.append(mk('strong',message),mk('small','Some image hosts block embedding or the link points to a web page.'));
   if(url){
    const a=mk('a','Open the original image ↗');
-   a.href=url;a.target='_blank';a.rel='noopener noreferrer nofollow ugc';note.append(a);
-  }else note.append(mk('small','A direct HTTPS image URL is required.'));
-  frame.append(note);
+   a.href=url;a.target='_blank';a.rel='noopener noreferrer nofollow ugc';details.append(a);
+  }else details.append(mk('small','A direct HTTPS image URL is required.'));
+  frame.append(details);
  }
+ function show(manual){
+  if(!url||state==='shown'||(!manual&&state==='error'))return;
+  state='shown';
+  const img=mk('img');img.decoding='async';img.referrerPolicy='no-referrer';
+  img.loading=manual?'eager':'lazy';img.alt='Community-supplied image · source unverified';
+  img.addEventListener('error',()=>{if(frame.contains(img)){const focused=frame.contains(document.activeElement);fallback('Image preview unavailable');if(focused)frame.querySelector('a')?.focus()}},{once:true});
+  const hide=mk('button','Hide external image','outline');hide.type='button';
+  hide.addEventListener('click',()=>{ask();button.focus()});
+  frame.replaceChildren(img,note,hide);img.src=url;
+  if(manual)hide.focus();
+ }
+ button.addEventListener('click',()=>show(true));
  if(!url)fallback('Image link unavailable');
  else{
-  const note=mk('small','Member-supplied image · loading it contacts an external host. Verify the original source.','muted small');
-  const button=mk('button','Load external image','outline');button.type='button';
-  button.addEventListener('click',()=>{
-   const img=mk('img');img.decoding='async';img.referrerPolicy='no-referrer';
-   img.alt='Community-supplied image · source unverified';
-   img.addEventListener('error',()=>{if(frame.contains(img)){fallback('Image preview unavailable');frame.querySelector('a')?.focus()}},{once:true});
-   const hide=mk('button','Hide external image','outline');hide.type='button';
-   hide.addEventListener('click',()=>{frame.replaceChildren(note,button);button.focus()});
-   frame.replaceChildren(img,note,hide);img.src=url;hide.focus();
-  });
-  frame.append(note,button);
+  frame.dataset.ddForumExternalImage='1';
+  externalImageFrames.set(frame,{show,ask});
+  if(autoExternalImages)show(false);else ask();
  }
  parent.append(frame);
 }
@@ -1037,6 +1088,7 @@ function init(){
  if(ready||!$('discussionsPage'))return;
  ready=true;
  const page=$('discussionsPage');page.removeAttribute('hidden');
+ mountExternalImagePreference();
  const witness=document.querySelector('.nav .tab[data-tab="witness"]');
  const tab=mk('button','', 'tab');tab.type='button';tab.dataset.tab='discussionsPage';
  tab.append(mk('span','☷','ico'),document.createTextNode('Discussions'));
