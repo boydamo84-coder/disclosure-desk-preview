@@ -174,6 +174,12 @@ export function snapshot(result,{includeLocation=false,source='User-imported orb
   candidates:result.above.slice(0,50).map(({id,title,epoch,ageHours,azimuth,elevation,rangeKm,separation})=>({id,title,epoch,ageHours,azimuth,elevation,rangeKm,...(finite(separation)?{separation}:{})})),
   caution:'Calculated positions, not observed objects or a confirmed identification. Visible brightness is not calculated. Time and calculated directions can indirectly reveal observer location even when exact coordinates are omitted.'};
  if(result.celestial)data.celestial=result.celestial;
+ if(result.researchBasis){
+  const {position,timeBasis,historicalTimeUncertain,zone}=result.researchBasis;
+  data.observationBasis={position,timeBasis,historicalTimeUncertain:!!historicalTimeUncertain};
+  // The timezone can indirectly expose the location. Export it only with explicit location opt-in.
+  if(includeLocation&&zone)data.observationBasis.timeZone=zone;
+ }
  if(result.orbitNote)data.orbitNote=result.orbitNote;
  if(includeLocation)data.observer=result.observer;
  if(result.target)data.target=result.target;

@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "placeSource": "https://download.geonames.org/export/dump/",
+  "licence": "CC BY 4.0",
+  "adaptation": "Selected populated places; reduced fields; administrative labels joined; coordinates rounded to four decimal places; reformatted and compressed.",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+  "mapSource": "https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/",
+  "mapLicence": "Public domain",
+  "retrieved": "2026-12-07",
+  "rows": 70200,
+  "columns": [
+    "GeoNames ID",
+    "name",
+    "ASCII alternative",
+    "country ISO",
+    "admin1",
+    "admin2",
+    "latitude",
+    "longitude",
+    "IANA timezone",
+    "population"
+  ],
+  "sourceSha256": {
+    "cities5000.zip": "cee3f1264663dddf767b0e700b0562e23e60ee600cd3d58d47f35d8955ee62a1",
+    "admin1CodesASCII.txt": "2e4867f5397acb056ea26377601b57af37cb4c81399770225018e9e439e91ad3",
+    "admin2Codes.txt": "7777f97cd30112d82330156b68a68fdf5dcc9be5ec4e410577776b7486e4a7da",
+    "land.geojson": "9e0729ee253ca7d7a5c4ae9395fb1902264c5377c52e224d13dd85010e2835d9"
+  },
+  "shards": [
+    {
+      "file": "cities-0.json.gz",
+      "rows": 9000,
+      "bytes": 243085,
+      "uncompressedBytes": 846475,
+      "sha256": "e0476dbf27f5b52888bcbf420ae6f51d7ac4c63641f0249c2256a36ac8cf1768"
+    },
+    {
+      "file": "cities-1.json.gz",
+      "rows": 9000,
+      "bytes": 250690,
+      "uncompressedBytes": 875955,
+      "sha256": "85b89108b273510380b897854cbccd8af517436cefb81008342350ece0e23d31"
+    },
+    {
+      "file": "cities-2.json.gz",
+      "rows": 9000,
+      "bytes": 225411,
+      "uncompressedBytes": 846164,
+      "sha256": "7d4d0a40b3a52c215b1b1019aef77672d90010bfdb22c9f49316d3876e841d75"
+    },
+    {
+      "file": "cities-3.json.gz",
+      "rows": 9000,
+      "bytes": 219936,
+      "uncompressedBytes": 894159,
+      "sha256": "b2ac25eac345a8c77576fd30cd24d69e40148999a52acd0f8d646c3f28d8558f"
+    },
+    {
+      "file": "cities-4.json.gz",
+      "rows": 9000,
+      "bytes": 241244,
+      "uncompressedBytes": 939883,
+      "sha256": "0f8043359d10417f9a3635d25f1fc9292d1053a2c7bcf33b26e057a6e3b80116"
+    },
+    {
+      "file": "cities-5.json.gz",
+      "rows": 9000,
+      "bytes": 249610,
+      "uncompressedBytes": 951324,
+      "sha256": "aba6a03c6574048130659dcebcd7acf43f11e8112d0cd806abd01a048ca621cd"
+    },
+    {
+      "file": "cities-6.json.gz",
+      "rows": 9000,
+      "bytes": 242452,
+      "uncompressedBytes": 917788,
+      "sha256": "ec3f65a732b981f44d6aacf50692d680111d413a89ab006b1ad2ef136020fda6"
+    },
+    {
+      "file": "cities-7.json.gz",
+      "rows": 7200,
+      "bytes": 221807,
+      "uncompressedBytes": 722142,
+      "sha256": "8511482705d1db13c072f9bc07922a5dfe90694f7142da03159dbb740c72aace"
+    }
+  ]
+}

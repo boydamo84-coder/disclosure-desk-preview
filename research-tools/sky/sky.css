@@ -35,3 +35,20 @@
 .sky-main .object span{color:var(--muted);font-size:.85rem}
 .sky-main .celestial strong{color:var(--sky-gold)}
 @media(max-width:560px){.sky-main .skyLayout,.sky-main .fields{grid-template-columns:minmax(0,1fr)}.sky-main .panel{padding:15px}.sky-main h1{line-height:1.14}.sky-main .timeControls button{min-width:56px}.sky-main .intro{font-size:.96rem}}
+.sky-main .sky-search-row{display:flex;align-items:stretch;gap:8px;margin:5px 0}
+.sky-main .sky-search-row input{min-width:0;flex:1;margin:0}
+.sky-main .sky-search-row button{flex:none;background:#e1c18a;color:#142634;border-color:#e1c18a}
+.sky-main .sky-place-results{display:grid;gap:6px;margin:8px 0}
+.sky-main .sky-place-option{display:block;text-align:left;color:var(--gold);background:#152c3e;border-color:#617989;font-size:.9rem;line-height:1.4;min-width:0}
+.sky-main .sky-selected-place{padding:10px 12px;border:1px solid #617989;background:#142e3d;border-radius:9px;color:#d9e4ed;margin:12px 0;font-size:.9rem;overflow-wrap:anywhere}
+.sky-main .sky-selected-place strong,.sky-main .sky-selected-place a{display:block;color:var(--gold)}
+.sky-main .sky-selected-place span{display:block}
+.sky-main :is(.sky-map-details,.sky-coordinate-details,.sky-orbital)>summary{cursor:pointer;min-height:44px;padding:10px 0;color:var(--gold);font-weight:650}
+.sky-main :is(.sky-map-details,.sky-coordinate-details){border-top:1px solid var(--border);margin:10px 0}
+.sky-main #locationMap{width:100%;max-height:430px;aspect-ratio:2;display:block;border:1px solid #617989;border-radius:8px;background:#0a1926;cursor:crosshair;touch-action:manipulation}
+.sky-main .mapControls{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.sky-main .mapControls button{flex:auto;min-width:44px;padding:7px}
+.sky-main .sky-time-preview{border:1px solid #617989;border-radius:9px;background:#142e3d;padding:10px;margin:12px 0}
+.sky-main #useCaseDetails{background:#e1c18a;color:#142634;border-color:#e1c18a;margin:4px 0 8px}
+.sky-main .sky-orbital>summary .small{font-weight:400}
+@media(max-width:360px){.sky-main .sky-search-row{flex-wrap:wrap}.sky-main .sky-search-row button{width:100%}}

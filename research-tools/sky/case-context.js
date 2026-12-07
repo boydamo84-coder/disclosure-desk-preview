@@ -3,11 +3,11 @@
  const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.DDHistoricalSky=api;
 })(typeof globalThis==='object'?globalThis:this,function(){
  const cases=Object.freeze({
-  'featured-rendlesham-1980':{title:'Rendlesham Forest',eventLabel:'December 1980 (multiple reported events)',period:'1980-12',area:'Rendlesham Forest, Suffolk, United Kingdom',source:'https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/'},
+  'featured-rendlesham-1980':{title:'Rendlesham Forest',eventLabel:'December 1980 (multiple reported events)',period:'1980-12',placeRef:'rendlesham-forest-visitor',area:'Rendlesham Forest, Suffolk, United Kingdom',source:'https://www.nationalarchives.gov.uk/explore-the-collection/explore-by-time-period/postwar/ufo-reports/'},
   'featured-nimitz-2004':{title:'USS Nimitz / Tic Tac',eventLabel:'November 2004',period:'2004-11',area:'Off Southern California; encounter position uncertain',source:'https://oversight.house.gov/wp-content/uploads/2023/07/David-Fravor-Statement-for-House-Oversight-Committee.pdf'},
-  'featured-roswell-1947':{title:'Roswell incident',eventLabel:'July 1947',period:'1947-07',area:'Roswell region, New Mexico, USA',source:'https://www.archives.gov/research/military/air-force/ufos',preSpaceAge:true},
+  'featured-roswell-1947':{title:'Roswell incident',eventLabel:'July 1947',period:'1947-07',placeRef:5488441,area:'Roswell region, New Mexico, USA',source:'https://www.archives.gov/research/military/air-force/ufos',preSpaceAge:true},
   'featured-jal-1628':{title:'Japan Airlines Flight 1628',eventLabel:'1986',period:'1986',area:'Alaska; aircraft route, not a single position',source:'https://www.archives.gov/research/topics/uaps/rg-collections'},
-  'featured-trans-en-provence-1981':{title:'Trans-en-Provence',eventLabel:'8 January 1981 (reported local date)',localDate:'1981-01-08',period:'1981-01-08',area:'Trans-en-Provence, Var, France',source:'https://www.cnes-geipan.fr/fr/node/48917'}
+  'featured-trans-en-provence-1981':{title:'Trans-en-Provence',eventLabel:'8 January 1981 (reported local date)',localDate:'1981-01-08',period:'1981-01-08',placeRef:2972058,area:'Trans-en-Provence, Var, France',source:'https://www.cnes-geipan.fr/fr/node/48917'}
  });
  for(const value of Object.values(cases))Object.freeze(value);
  const validId=id=>typeof id==='string'&&/^[A-Za-z0-9_-]{1,150}$/.test(id);

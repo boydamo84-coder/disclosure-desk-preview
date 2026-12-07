@@ -56,7 +56,29 @@
   dock.mount(nav, openTab);
   const editing = el => el?.matches('input:not([type=radio]):not([type=checkbox]):not([type=button]):not([type=submit]),textarea,select,[contenteditable=true]') ||
     el?.closest('[contenteditable=true]');
-  const syncKeyboard = () => document.body.classList.toggle('dd-web-keyboard-open', !!editing(document.activeElement));
+  // Keep the mobile dock hidden until a tap that blurs an input has finished.
+  // Restoring it on mousedown/focusin can cover the original button before click.
+  let restoreTimer;
+  const activePointers = new Set();
+  function syncKeyboard() {
+    clearTimeout(restoreTimer);
+    if (editing(document.activeElement)) {
+      document.body.classList.add('dd-web-keyboard-open');
+      return;
+    }
+    if (!document.body.classList.contains('dd-web-keyboard-open') || activePointers.size) return;
+    restoreTimer = setTimeout(() => {
+      if (!editing(document.activeElement) && !activePointers.size) document.body.classList.remove('dd-web-keyboard-open');
+    }, 200);
+  }
+  document.addEventListener('pointerdown', event => {
+    activePointers.add(event.pointerId);
+    clearTimeout(restoreTimer);
+  }, true);
+  function releasePointer(event) { activePointers.delete(event.pointerId); syncKeyboard(); }
+  document.addEventListener('pointerup', releasePointer, true);
+  document.addEventListener('pointercancel', releasePointer, true);
+  window.addEventListener('blur', () => { activePointers.clear(); syncKeyboard(); });
   document.addEventListener('focusin', syncKeyboard);
-  document.addEventListener('focusout', () => setTimeout(syncKeyboard, 50));
+  document.addEventListener('focusout', () => setTimeout(syncKeyboard, 0));
 })();

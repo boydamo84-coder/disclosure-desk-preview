@@ -1,4 +1,5 @@
 import {prepare,prepareFile,predict,predictCelestial,parseObservation,polar,snapshot,SPACE_AGE} from './sky-core.mjs';
+import {landmarks,searchPlaces,validatePlaceRows,countryName,validZone,resolveTime,fieldsAtUTC,clampView,mapCoords,sourceRowContext} from './location-core.mjs';
 const $=id=>document.getElementById(id),svgNS='http://www.w3.org/2000/svg';
 let catalogue=null,last=null,source='User-imported orbital elements',manualSource='User-imported orbital elements',importSeq=0,runSeq=0,controller=null;
 const empty=prepare([]),yearCache=new Map();
@@ -26,9 +27,106 @@ async function orbitYear(year,signal){
  if(yearCache.size>=2)yearCache.delete(yearCache.keys().next().value);
  yearCache.set(year,result);return result;
 }
-const caseContext=globalThis.DDHistoricalSky.fromHash(location.hash);
+let caseContext=globalThis.DDHistoricalSky.fromHash(location.hash);
 // Keep the archive case context in the URL when using the keyboard skip link.
 $('skySkip').addEventListener('click',e=>{e.preventDefault();$('main-content').focus();$('main-content').scrollIntoView({block:'start'});});
+// No geolocation permission, remote geocoder, query string, or coordinate request.
+let placePromise=null,searchSeq=0,locationSeq=0,pendingCase=false,selected=null,view=clampView(180,90,360);
+const placeName=p=>[p.name,p.district,p.region,countryName(p.country)].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ');
+async function fixedData(url,signal,limit){
+ const res=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer',redirect:'error',cache:'force-cache'});
+ if(!res.ok)throw Error('Local data unavailable');
+ const raw=await res.arrayBuffer();if(raw.byteLength>limit)throw Error('Local data exceeded its size limit');
+ if(new Uint8Array(raw)[0]!==31||new Uint8Array(raw)[1]!==139)return new TextDecoder().decode(raw);
+ if(typeof DecompressionStream!=='function')throw Error('This browser cannot load the compressed place index');
+ const reader=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip')).getReader(),chunks=[];let bytes=0;
+ while(true){const {done,value}=await reader.read();if(done)break;bytes+=value.byteLength;if(bytes>limit){await reader.cancel();throw Error('Local data exceeded its size limit')}chunks.push(value)}
+ return new Blob(chunks).text();
+}
+function allPlaces(){
+ if(!placePromise){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  placePromise=Promise.all(Array.from({length:8},(_,i)=>fixedData('./places-v1/cities-'+i+'.json.gz',controller.signal,2_000_000).then(text=>validatePlaceRows(JSON.parse(text)))))
+    .then(parts=>[...landmarks,...parts.flat()]).catch(e=>{controller.abort();placePromise=null;throw e}).finally(()=>clearTimeout(timer));
+ }
+ return placePromise;
+}
+function refreshMap(){
+ const {x,y,w,h}=view,cx=x+w/2,cy=y+h/2;
+ $('locationMap').setAttribute('viewBox',[x,y,w,h].join(' '));
+ $('mapCross').setAttribute('d','M'+(cx-w*.02)+' '+cy+'H'+(cx+w*.02)+'M'+cx+' '+(cy-h*.04)+'V'+(cy+h*.04));
+ $('mapPin').setAttribute('r',w*.012);
+ $('mapPin').setAttribute('visibility',selected?'visible':'hidden');
+ if(selected){$('mapPin').setAttribute('cx',selected.lon+180);$('mapPin').setAttribute('cy',90-selected.lat)}
+ const c=mapCoords(cx,cy);$('mapStatus').textContent='Map centre: '+c.lat.toFixed(4)+'°, '+c.lon.toFixed(4)+'°';
+}
+function recenter(lat,lon,width=Math.min(view.w,8)){view=clampView(lon+180,90-lat,width);refreshMap()}
+function updateTimePreview(){
+ const mode=$('timeMode').value||'local',zone=$('timeZone').value.trim();
+ $('zoneRow').hidden=mode==='utc';
+ try{
+  const r=resolveTime($('obsDate').value,$('obsTime').value,mode,zone,$('foldChoice').value);
+  const prior=$('foldChoice').value;
+  $('foldRow').hidden=r.candidates.length<2;$('foldChoice').replaceChildren();
+  if(r.candidates.length>1){
+   const label=document.createElement('option');label.value='';label.textContent='Choose a UTC instant';$('foldChoice').append(label);
+   for(const utc of r.candidates){const opt=document.createElement('option');opt.value=utc;opt.textContent=utc.replace('T',' ').replace('.000Z',' UTC');$('foldChoice').append(opt)}
+   $('foldChoice').value=r.candidates.includes(prior)?prior:'';
+  }else $('foldChoice').value='';
+  $('utcPreview').textContent=(r.utc?'Calculated UTC: '+r.utc.replace('T',' ').replace('.000Z',' UTC'):r.error)+(r.uncertain?' · Verify the historical time zone independently (before 1970).':'');
+  return r;
+ }catch(e){$('foldRow').hidden=true;$('foldChoice').value='';$('utcPreview').textContent=e.message;return {utc:null,error:e.message,candidates:[]}}
+}
+function cancelCaseSuggestion(){
+ if(pendingCase){pendingCase=false;++locationSeq;
+  $('casePrefillStatus').textContent='An edited observation cancelled the pending location suggestion. Use reported case details again if needed.';
+ }
+}
+function setLocation(p,label){
+ cancelCaseSuggestion();++searchSeq;++locationSeq;invalidate();selected=p;
+ $('placeResults').replaceChildren();$('placeStatus').textContent='Location selected. Search again to change it.';
+ $('lat').value=String(p.lat);$('lon').value=String(p.lon);
+ $('timeZone').value=validZone(p.zone)?p.zone:'';
+ $('foldChoice').value='';
+ $('selectedPlace').replaceChildren();
+ const strong=document.createElement('strong');strong.textContent=label||placeName(p);$('selectedPlace').append(strong);
+ const description=document.createElement('span');description.textContent=' · '+(p.kind||'user-selected point')+' · '+p.lat.toFixed(4)+'°, '+p.lon.toFixed(4)+'°'+($('timeZone').value?' · Suggested zone: '+$('timeZone').value:' · Choose the observation time zone or UTC.');$('selectedPlace').append(description);
+ if(p.source){const link=document.createElement('a');link.href=p.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Location source';$('selectedPlace').append(link)}
+ recenter(p.lat,p.lon);updateTimePreview();
+ $('calcStatus').textContent='Location selected. Confirm the observation date and time.';
+}
+function selectPoint(x,y){
+ const p=mapCoords(x,y);setLocation({lat:Number(p.lat.toFixed(4)),lon:Number(p.lon.toFixed(4)),zone:'',kind:'approximate map pin'},'Map pin');
+}
+$('locationMap').addEventListener('click',e=>{
+ const svg=$('locationMap'),matrix=svg.getScreenCTM();if(!matrix)return;
+ const point=svg.createSVGPoint();point.x=e.clientX;point.y=e.clientY;const local=point.matrixTransform(matrix.inverse());
+ if(local.x<0||local.x>360||local.y<0||local.y>180)return;selectPoint(local.x,local.y);
+});
+for(const [id,factor,dx,dy] of [['mapIn',.5,0,0],['mapOut',2,0,0],['mapLeft',1,-.3,0],['mapRight',1,.3,0],['mapUp',1,0,-.3],['mapDown',1,0,.3]]){
+ $(id).onclick=()=>{view=clampView(view.x+view.w/2+dx*view.w,view.y+view.h/2+dy*view.h,view.w*factor);refreshMap()};
+}
+$('mapReset').onclick=()=>{view=clampView(180,90,360);refreshMap()};
+$('mapCentre').onclick=()=>selectPoint(view.x+view.w/2,view.y+view.h/2);
+refreshMap();
+async function runPlaceSearch(query,country=''){
+ const seq=++searchSeq;const locSeq=locationSeq;
+ $('placeResults').replaceChildren();
+ if(query.trim().length<2){$('placeStatus').textContent='Enter at least two letters of a place name.';return}
+ $('placeStatus').textContent='Searching the local place index…';
+ try{
+  const special=searchPlaces(landmarks,query,12,country),exact=special.find(p=>p.alias.toLowerCase()===query.trim().toLowerCase()||p.name.toLowerCase()===query.trim().toLowerCase());
+  const matches=exact?[exact]:searchPlaces(await allPlaces(),query,12,country);
+  if(seq!==searchSeq||locSeq!==locationSeq)return;
+  $('placeStatus').textContent=matches.length?matches.length+' matching place'+(matches.length===1?'':'s')+' · choose the correct location.':'No matching towns or cities. Try a nearby larger place, use the map, or enter known coordinates.';
+  for(const p of matches){const b=document.createElement('button');b.type='button';b.className='sky-place-option';b.textContent=placeName(p)+' · '+p.kind;b.onclick=()=>{setLocation(p);$('placeResults').replaceChildren();$('placeStatus').textContent='Place selected. Refine the approximate coordinates if needed.'};$('placeResults').append(b)}
+ }catch(e){if(seq===searchSeq&&locSeq===locationSeq)$('placeStatus').textContent='Place index unavailable. Use the map or enter coordinates manually.'}
+}
+$('placeSearchForm').addEventListener('submit',e=>{e.preventDefault();cancelCaseSuggestion();++locationSeq;runPlaceSearch($('placeQuery').value)});
+$('placeQuery').addEventListener('input',()=>{cancelCaseSuggestion();++searchSeq;++locationSeq;$('placeResults').replaceChildren();$('placeStatus').textContent='Select Find places to search.'});
+$('timeMode').value='local';
+try{for(const zone of Intl.supportedValuesOf('timeZone')){const opt=document.createElement('option');opt.value=zone;$('zoneList').append(opt)}}catch{}
+function fillUTC(utc){const f=fieldsAtUTC(utc,$('timeMode').value,$('timeZone').value);$('obsDate').value=f.date;$('obsTime').value=f.time;$('foldChoice').value='';updateTimePreview();if(!$('foldRow').hidden){$('foldChoice').value=f.choice;updateTimePreview()}}
 const fixture={OBJECT_NAME:'VANGUARD 1 · historical verification fixture',NORAD_CAT_ID:5,EPOCH:'2000-06-27T18:50:19.733Z',INCLINATION:34.2682,RA_OF_ASC_NODE:348.7242,ECCENTRICITY:0.1859667,ARG_OF_PERICENTER:331.7664,MEAN_ANOMALY:19.3264,MEAN_MOTION:10.82419157,BSTAR:0.000028098,MEAN_MOTION_DOT:0.00000023,MEAN_MOTION_DDOT:0};
 function setCatalogue(prepared,name){
  catalogue=prepared;manualSource=name;invalidate();$('sourceMode').value='manual';
@@ -44,10 +142,11 @@ $('fixture').onclick=()=>{
  if(caseContext)return; ++importSeq;
  setCatalogue(prepare([fixture]),'Historical SGP4 verification fixture (not live)');
  // Observer near the historical reference position at epoch, illustrative only.
- $('lat').value='0';$('lon').value='150';$('height').value='0';$('utc').value='2000-06-27T18:50:20';
+ $('timeMode').value='utc';setLocation({lat:0,lon:150,zone:'',kind:'illustrative test point'},'Verification fixture');$('height').value='0';fillUTC('2000-06-27T18:50:20Z');
  $('az').value='';$('el').value='';
 };
-if(caseContext){
+function showCaseContext(){
+ if(!caseContext)return;
  $('caseContext').hidden=false;$('fixture').hidden=true;$('fixtureNote').hidden=true;
  $('caseTitle').textContent=caseContext.reviewed?caseContext.title:'Archive case '+caseContext.id;
  $('caseDate').textContent=caseContext.eventLabel?'Reported event period: '+caseContext.eventLabel:'No reviewed event date/time mapped for this case.';
@@ -55,9 +154,31 @@ if(caseContext){
  $('caseCaution').textContent=caseContext.preSpaceAge?'This reported event predates the first artificial Earth satellite in 1957; orbital tracking cannot explain this event. Meteor, weather and other historical research may still be relevant.':caseContext.reviewed?'The archived area and reported date do not establish a precise UTC instant or observer position. Enter only source-supported coordinates and time.':'Consult the original record. Catalogue dates are not assumed to be observed event dates.';
  if(caseContext.source){$('caseSource').href=caseContext.source;$('caseSource').hidden=false;}
  $('shareCaseLabel').hidden=false;
- // Do NOT default to current time for a historical case.
- $('utc').value='';
-}else $('utc').value=new Date().toISOString().slice(0,19);
+ $('caseRegistryAttribution').hidden=!caseContext.placeQuery;
+ $('useCaseDetails').hidden=!(caseContext.localDate||caseContext.placeRef||caseContext.placeQuery);
+}
+showCaseContext();
+// The source-reviewed geography registry is a fixed file: no case ID leaves the browser.
+if(caseContext&&!caseContext.reviewed&&/^uk-mod-ufo-\d{4}-p\d+-t\d+-r\d+$/.test(caseContext.id)){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+ fixedData('/data/source-row-geography.json',controller.signal,250000).then(text=>{
+  const reviewed=sourceRowContext(caseContext.id,JSON.parse(text));if(reviewed){caseContext=reviewed;showCaseContext()}
+ }).catch(()=>{}).finally(()=>clearTimeout(timer));
+}
+$('useCaseDetails').onclick=async()=>{
+ const c=caseContext;if(!c||!c.reviewed)return;
+ cancelCaseSuggestion();invalidate();const request=++locationSeq;
+ if(c.localDate){$('obsDate').value=c.localDate;$('obsTime').value='';$('foldChoice').value='';updateTimePreview()}
+ $('casePrefillStatus').textContent=(c.localDate?'Reported date filled; time remains blank. ':'No exact reported day or time is established here. ')+(c.placeRef?'Finding the approximate locality reference…':c.placeQuery?'Choose the correct reported town from the search results.':'Enter a source-supported location.');
+ if(c.placeRef){
+  pendingCase=true;
+  try{const p=landmarks.find(x=>x.id===c.placeRef)||(await allPlaces()).find(x=>x.id===c.placeRef);
+   if(request!==locationSeq)return;if(!p)throw Error('Reference unavailable');
+   pendingCase=false;setLocation(p);$('casePrefillStatus').textContent=(c.localDate?'Reported date was filled; verify the time. ':'Choose the reported date and time from the source. ')+'Approximate locality reference selected — not a verified witness location.';
+  }catch{if(request===locationSeq){pendingCase=false;$('casePrefillStatus').textContent='Location reference unavailable. Search or choose a map point manually; verify the reported date and time.'}}
+ }else if(c.placeQuery){$('placeQuery').value=c.placeQuery;runPlaceSearch(c.placeQuery,c.country||'')}
+};
+updateTimePreview();
 function svg(tag,attrs,text){
  const node=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
  if(text!==undefined)node.textContent=text;return node;
@@ -85,6 +206,7 @@ function render(r){
   }
  }else $('celestialStatus').textContent=r.celestial?.reason||'Astronomy model unavailable.';
  $('orbitStatus').textContent=r.orbitNote||'';
+ $('observationBasis').textContent=r.researchBasis?'Observation basis: '+r.researchBasis.position+' · '+r.researchBasis.timeBasis+(r.researchBasis.historicalTimeUncertain?' · pre-1970 timezone rules need independent verification.':'.') : '';
  const match=globalThis.DDHistoricalSky.timeCompatibility(caseContext,r.utc);
  if(caseContext){
   $('caseResultCaution').hidden=false;
@@ -95,10 +217,12 @@ function render(r){
  if(!r.above.length){const p=document.createElement('p');p.textContent='No above-horizon candidates from this calculation. This is not proof that the sky was empty.';items.append(p)}
 }
 $('observation').addEventListener('submit',async e=>{
- e.preventDefault();invalidate();++importSeq;const seq=runSeq;
+ e.preventDefault();cancelCaseSuggestion();invalidate();++importSeq;const seq=runSeq;
  try{
-  const raw=$('utc').value,utc=raw.length===16?raw+':00Z':raw+'Z';
+  const resolved=updateTimePreview();if(!resolved.utc)throw Error(resolved.error||'Enter an exact observation time.');const utc=resolved.utc;
   const input={latitude:$('lat').value,longitude:$('lon').value,heightM:$('height').value,utc,azimuth:$('az').value,elevation:$('el').value};
+  const researchBasis={position:selected?.kind||'manually entered coordinates (not independently verified)',timeBasis:$('timeMode').value==='local'?'local civil time converted using browser timezone rules':'user-entered UTC',historicalTimeUncertain:!!resolved.uncertain,
+   ...($('timeMode').value==='local'?{zone:$('timeZone').value.trim()}:{} )};
   const observation=parseObservation(input),year=new Date(observation.t).getUTCFullYear(),celestial=predictCelestial(input);
   let data=empty,note='',selectedSource='Astronomy Engine; no orbital catalogue';
   if(observation.t<SPACE_AGE){note='Before the first artificial Earth satellite (Sputnik 1, 4 October 1957). No artificial satellite candidates.';}
@@ -108,7 +232,7 @@ $('observation').addEventListener('submit',async e=>{
   }else if(year>=1980&&year<=2004){
    // Render astronomy immediately while the selected satellite archive loads.
    note='Loading selected historical satellite records…';
-   last={...predict(empty,input),celestial,orbitNote:note};render(last);$('calcStatus').textContent=note;
+   last={...predict(empty,input),celestial,orbitNote:note,researchBasis};render(last);$('calcStatus').textContent=note;
    $('export').disabled=true;
    const request=new AbortController();controller=request;const timeout=setTimeout(()=>request.abort(),12000);
    try{data=await orbitYear(year,request.signal);selectedSource='CelesTrak selected historical NORAD element sets, 1980–2004';
@@ -118,17 +242,29 @@ $('observation').addEventListener('submit',async e=>{
    if(seq!==runSeq)return;
   }else note='No automatic satellite data for this year. Import date-matched elements if available; astronomy is independent.';
   if(seq!==runSeq)return;
-  source=selectedSource;last={...predict(data,input),celestial,orbitNote:note};render(last);$('export').disabled=false;$('calcStatus').textContent='Calculation completed locally.';
+  source=selectedSource;last={...predict(data,input),celestial,orbitNote:note,researchBasis};render(last);$('export').disabled=false;$('calcStatus').textContent='Calculation completed locally.';
  }catch(e){if(seq===runSeq)$('calcStatus').textContent=e.message;}
 });
 // Editing an observation invalidates results rather than displaying obsolete predictions.
-$('observation').addEventListener('input',()=>{invalidate();$('calcStatus').textContent='Observation changed. Recalculate when ready.';});
+$('observation').addEventListener('input',e=>{
+ invalidate();$('calcStatus').textContent='Observation changed. Recalculate when ready.';
+ const id=e?.target?.id;
+ if(id==='timeZone'||id==='timeMode')cancelCaseSuggestion();
+ if(['lat','lon'].includes(id)){
+  cancelCaseSuggestion();++locationSeq;++searchSeq;$('placeResults').replaceChildren();$('placeStatus').textContent='Manual coordinates selected. Search again to change them.';selected=null;$('timeZone').value='';$('foldChoice').value='';
+  const lat=Number($('lat').value),lon=Number($('lon').value);
+  if($('lat').value!==''&&$('lon').value!==''&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180){selected={lat,lon};$('selectedPlace').textContent='Manually entered coordinates · '+lat+'°, '+lon+'° · Confirm the time zone.';recenter(lat,lon)}
+  else{$('selectedPlace').textContent='Enter valid latitude and longitude.';refreshMap()}
+ }
+ if(['obsDate','obsTime','timeMode','timeZone'].includes(id))$('foldChoice').value='';
+ updateTimePreview();
+});
 for(const [id,minutes] of [['backHour',-60],['backMinute',-1],['nextMinute',1],['nextHour',60]]){
  $(id).onclick=()=>{
-  const t=Date.parse($('utc').value+'Z');
-  if(!Number.isFinite(t)){$('calcStatus').textContent='Enter a valid UTC time first.';return}
+  const r=updateTimePreview(),t=Date.parse(r.utc);
+  if(!Number.isFinite(t)){$('calcStatus').textContent='Enter a valid, unambiguous time first.';return}
   const next=new Date(t+minutes*60000);
-  $('utc').value=next.toISOString().slice(0,19);
+  fillUTC(next.toISOString());
   $('observation').requestSubmit();
  };
 }
