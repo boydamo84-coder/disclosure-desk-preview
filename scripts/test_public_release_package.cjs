@@ -24,6 +24,7 @@ const statusShards=Object.entries(status.buckets).map(([bucket,entry])=>{
 assert.deepEqual(paths.filter(p=>p.startsWith('data/archive-research/discovery-status-')).sort(),statusShards.sort());
 const expectedNew=['data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
  'assets/case-context.js','assets/case-research-pack.js','assets/research-pack-ui.js','assets/case-discovery-updates.js',
+ 'assets/evidence-finder.js','assets/research-leaderboard.js','assets/research-leaderboard.css',
  'data/archive-research/connection-evidence.json','data/archive-research/update-index.json','data/archive-research/discovery-status.json',
  ...statusShards,...require('./research_sky_public_files.cjs'),
  ...research.cases.map(dossier=>'data/archive-research/'+dossier.id+'.json')];
@@ -46,7 +47,7 @@ for(const f of ['index.html','research-gear.html','assets/research-gear.css','an
 // Owner-approved text-only pilot. All five runtime gates must be production-only; previews and loopback stay disabled.
 assert.ok(!names.has('research/community-publication-preview.js'),'Local publication fixture must not ship');
 const communityCfg=fs.readFileSync(path.join(out,'assets/community-test-config.js'),'utf8');
-for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools']){
+for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools','evidenceFinder','researchLeaderboard']){
  const entries=[...communityCfg.matchAll(new RegExp('\\b'+flag+'\\s*:\\s*([^,}\\n]+)','g'))];
  assert.equal(entries.length,1,'Expected exactly one feature flag: '+flag);
  assert.equal(entries[0][1].trim().split('//')[0].trim(),'production','Unapproved community flag: '+flag);
@@ -55,7 +56,7 @@ const vm=require('node:vm');
 for(const host of ['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app','deploy-preview-1--uap-disclosure-desk.netlify.app','localhost','127.0.0.1','example.invalid','uapdisclosuredesk.com.evil.invalid']){
  const window={};vm.runInNewContext(communityCfg,{window,location:{hostname:host}},{timeout:1000});
  const live=['uapdisclosuredesk.com','www.uapdisclosuredesk.com','uap-disclosure-desk.netlify.app'].includes(host);
- for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools'])
+ for(const flag of ['researchPublishing','researchArticlePublishing','researchEngagement','researchModeration','researchAuthorTools','evidenceFinder','researchLeaderboard'])
   assert.equal(window.DD_COMMUNITY_FEATURES[flag],live,host+' '+flag);
  assert.notEqual(window.DD_COMMUNITY_FEATURES.researchPdfPreview,true,'No file upload in public config');
 }
