@@ -22,15 +22,24 @@ const statusShards=Object.entries(status.buckets).map(([bucket,entry])=>{
  updates.validateBucket(JSON.parse(bytes),bucket,entry,status,canonicalIds);return file;
 });
 assert.deepEqual(paths.filter(p=>p.startsWith('data/archive-research/discovery-status-')).sort(),statusShards.sort());
-const expectedNew=['data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
+const expectedNew=['data/dvids-playback-sources.json','data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
  'assets/case-context.js','assets/case-research-pack.js','assets/research-pack-ui.js','assets/case-discovery-updates.js',
  'assets/evidence-finder.js','assets/research-leaderboard.js','assets/research-leaderboard.css',
  'data/archive-research/connection-evidence.json','data/archive-research/update-index.json','data/archive-research/discovery-status.json',
  ...statusShards,...require('./research_sky_public_files.cjs'),
  ...research.cases.map(dossier=>'data/archive-research/'+dossier.id+'.json')];
-for(const name of expectedNew)assert(names.has(name),'Missing approved archive research asset '+name);
+for(const name of expectedNew)assert(names.has(name),'Missing approved public asset '+name);
 assert.equal(paths.length,(process.env.CONTEXT==='production'?179:180)+(themeEnabled?4:0)+expectedNew.length+5+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length+6+2,
  'Unexpected public file count');
+const dvidsPlayback=JSON.parse(fs.readFileSync(path.join(out,'data/dvids-playback-sources.json'),'utf8'));
+assert.equal(dvidsPlayback.version,1);
+assert(Object.keys(dvidsPlayback.sources).length>0,'Verified DVIDS playback metadata');
+for(const [id,value] of Object.entries(dvidsPlayback.sources)){
+ assert.match(id,/^\d{5,10}$/);
+ const url=new URL(value);
+ assert.equal(url.origin,'https://d34w7g4gy10iej.cloudfront.net');
+ assert(!url.username&&!url.password&&!url.search&&!url.hash&&url.pathname.startsWith('/video/')&&/\.mp4$/i.test(url.pathname),'Only publisher-linked MP4 URLs may ship');
+}
 for(const f of m.files){
  const bytes=fs.readFileSync(path.join(out,f.path));
  assert.equal(bytes.length,f.bytes,f.path);
