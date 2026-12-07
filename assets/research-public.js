@@ -105,6 +105,47 @@
     return notice;
   }
 
+  // Shared research is mounted only when a visitor opens one record's panel.
+  // Filtering, pagination and offline export never fan out status calls or jobs.
+  let activeFinder = null;
+  function closeRecordFinder() {
+    const old = activeFinder; activeFinder = null;
+    if (!old) return;
+    window.DDEvidenceFinder?.unmount(old);
+    old.open = false;
+  }
+  function recordFinder(record) {
+    const panel = element('details', null, 'dd-record-finder');
+    panel.dataset.finderRecord = 'pursue-' + record.key;
+    panel.append(element('summary', 'Evidence Finder · shared research'));
+    const description = element('p', 'Research this official record. Links, dates and source lineage are reviewed before publication; a catalogue record is not necessarily a separate sighting.', 'record-meta');
+    const status = element('p', '', 'record-meta'); status.setAttribute('role', 'status');
+    const check = element('button', 'Find evidence'); check.type = 'button';
+    let generation = 0;
+    async function activate() {
+      if (!panel.open || !panel.isConnected || activeFinder !== panel) return;
+      const token = ++generation;
+      check.disabled = true; status.textContent = 'Checking shared research status…';
+      const finder = window.DDEvidenceFinder;
+      try {
+        const mounted = await finder?.mount(panel, panel.dataset.finderRecord, {button:check,status,legacy:false,signIn:()=>location.assign('/?dd_tab=profilePage')});
+        if (token !== generation || !panel.open || !panel.isConnected || activeFinder !== panel) return;
+        status.textContent = mounted ? '' : 'Shared research is temporarily unavailable. Try again; the original record remains available above.';
+        if (!mounted) check.textContent = 'Check for updates';
+      } catch {
+        if (token === generation && activeFinder === panel && panel.open) status.textContent = 'Shared research is temporarily unavailable. Try again.';
+      } finally {if (token === generation && activeFinder === panel && panel.open) check.disabled = false;}
+    }
+    check.onclick = activate;
+    panel.append(description, check, status);
+    panel.addEventListener('toggle', () => {
+      if (!panel.open) {generation++; if (activeFinder === panel) {window.DDEvidenceFinder?.unmount(panel);activeFinder = null;} return;}
+      if (!panel.isConnected || activeFinder === panel) return;
+      closeRecordFinder(); activeFinder = panel; void activate();
+    });
+    return panel;
+  }
+
   function renderRecord(record, releaseDates, offline = false) {
     const card = element('article', null, 'record');
     card.id = 'record-' + record.key;
@@ -139,7 +180,7 @@
     } else {
       const notice = transferActions(record, record.key, actions);
       actions.append(link('Record link', '#' + card.id));
-      card.append(actions, element('small', 'W.NE references are stored on this device. Private Board collections and W.NE references stay on this device unless you use a separate backup workflow.'), notice);
+      card.append(actions, element('small', 'W.NE references are stored on this device. Private Board collections and W.NE references stay on this device unless you use a separate backup workflow.'), notice, recordFinder(record));
     }
     if (record.related?.length) {
       const list = element('ul');
@@ -257,6 +298,7 @@
         if (index > 0) matching.unshift(...matching.splice(index, 1));
       }
       shown = 0;
+      closeRecordFinder();
       results.replaceChildren();
       appendResults();
     }

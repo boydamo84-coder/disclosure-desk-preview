@@ -80,18 +80,19 @@
  const STALE=Symbol('stale'),UNSET=Symbol('unset');
  const pending=value=>!!value&&!value.researchPaused&&['queued','running','awaiting_review'].includes(value.state);
  const memberId=session=>typeof session?.user?.id==='string'&&!session.user.is_anonymous?session.user.id:null;
- async function mount(body,caseId){
+ async function mount(body,caseId,options={}){
   const db=getClient();if(!db||typeof caseId!=='string'||!idPattern.test(caseId))return;
-  const btn=body.querySelector('#ddCaseDiscoveryCheck'),status=body.querySelector('#ddCaseDiscoveryStatus');
+  const btn=options.button||body.querySelector('#ddCaseDiscoveryCheck'),status=options.status||body.querySelector('#ddCaseDiscoveryStatus');
   if(!btn||!status||!btn.isConnected)return;
   mounts.get(body)?.(); // replaced/reopened case: stop old observer and invalidate its work
-  const publishedClick=btn.onclick,document=body.ownerDocument,dialog=btn.closest?.('dialog');
+  const originalClick=btn.onclick,publishedClick=options.legacy===false?null:originalClick,document=body.ownerDocument,dialog=btn.closest?.('dialog');
   const live=document.createElement('div'),message=document.createElement('p'),list=document.createElement('ul');
   live.className='dd-evidence-finder-live muted small';message.setAttribute('role','status');live.append(message,list);status.before(live);
   const cta=document.createElement('button');cta.type='button';cta.className='dd-evidence-finder-signin outline';cta.textContent='Sign in / create account';cta.hidden=true;
-  const navigate=()=>typeof root.ddUserNavigateTo==='function'||!!document.querySelector?.('[data-tab="profilePage"]');
+  const navigate=()=>typeof options.signIn==='function'||typeof root.ddUserNavigateTo==='function'||!!document.querySelector?.('[data-tab="profilePage"]');
   if(navigate()){
    cta.onclick=()=>{
+    if(typeof options.signIn==='function'){options.signIn();return}
     // Navigate first so the archive close handler sees the cleared case
     // history state; closing first could incorrectly go back in history.
     if(typeof root.ddUserNavigateTo==='function')root.ddUserNavigateTo('profilePage');
@@ -117,7 +118,7 @@
    document.removeEventListener?.('visibilitychange',visibilityChanged);dialog?.removeEventListener?.('close',dispose);
    try{subscription?.unsubscribe?.()}catch{}
    if(mounts.get(body)===dispose)mounts.delete(body);
-   if(btn.isConnected){btn.onclick=publishedClick;labelButton('Check for updates');busy(false);btn.disabled=false}
+   if(btn.isConnected){btn.onclick=originalClick;labelButton('Check for updates');busy(false);btn.disabled=false}
    if(live.isConnected)live.remove();
   }
   mounts.set(body,dispose);
@@ -313,6 +314,7 @@
    }catch{if(connected())unavailable(false)}
    finally{await quick;working=false;if(connected()){btn.disabled=false;busy(false);if(hadFocus)focusIfLost(btn);planNext()}}
   };
+  return true;
  }
- return {mount,normalise,safeLink,buttonLabel,canRequest,nextCheckText};
+ return {mount,unmount:body=>mounts.get(body)?.(),normalise,safeLink,buttonLabel,canRequest,nextCheckText};
 });
