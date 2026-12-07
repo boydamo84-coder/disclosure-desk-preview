@@ -2,6 +2,9 @@
 // Browser-only orbital viewer and the exact vendored dependency set.
 module.exports = Object.freeze([
   'research-tools/sky/case-context.js',
+  'research-tools/sky/vendor/astronomy-engine/astronomy.browser.min.js',
+  'research-tools/sky/history-v1/manifest.json',
+  ...Array.from({length:25},(_,i)=>'research-tools/sky/history-v1/'+(1980+i)+'.tle.gz'),
   'research-tools/sky/sky-core.mjs',
   'research-tools/sky/sky-ui.mjs',
   'research-tools/sky/sky.css',

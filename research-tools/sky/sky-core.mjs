@@ -2,6 +2,9 @@
 import * as sat from './vendor/satellite-js/index.mjs';
 export const MODEL='satellite.js 6.0.1 · SGP4';
 export const MAX_ROWS=20000, MAX_AGE_HOURS=24;
+export const SPACE_AGE=Date.parse('1957-10-04T19:28:34Z');
+// Conservative day-level Mir re-entry cutoff: NASA record, 23 March 2001.
+const MIR_END=Date.parse('2001-03-23T00:00:00Z');
 const finite=(v)=>typeof v==='number'&&Number.isFinite(v);
 function num(value){
  if(typeof value!=='number'&&typeof value!=='string'||String(value).trim()==='')return NaN;
@@ -20,7 +23,7 @@ function record(raw){
  if(!/^\d{1,9}$/.test(id)||Number(id)<=0)return null;
  id=String(Number(id));
  const epoch=epochTime(raw.EPOCH);
- if(epoch===null)return null;
+ if(epoch===null||epoch<SPACE_AGE)return null;
  // CelesTrak omits known defaults. If the fields are present, require SGP4/Earth/TEME/UTC.
  for(const [k,v] of Object.entries({CENTER_NAME:'EARTH',REF_FRAME:'TEME',TIME_SYSTEM:'UTC',MEAN_ELEMENT_THEORY:'SGP4'}))
   if(raw[k]!==undefined&&String(raw[k]).toUpperCase()!==v)return null;
@@ -62,6 +65,7 @@ function tleRecord(line1,line2,title){
  const epochDay=Number(line1.slice(20,32)),start=Date.UTC(year,0,1),days=(Date.UTC(year+1,0,1)-start)/86400000;
  if(epochDay<1||epochDay>=days+1)return null;
  const ep=start+(epochDay-1)*86400000;
+ if(ep<SPACE_AGE)return null;
  const angle=(from,to,max)=>{const f=line2.slice(from,to).trim();return /^\d{1,3}\.\d{4}$/.test(f)&&Number(f)<=max};
  if(!angle(8,16,180)||!angle(17,25,360)||!angle(34,42,360)||!angle(43,51,360))return null;
  if(!/^\d{7}$/.test(line2.slice(26,33))||!/^\d{1,2}\.\d{8}$/.test(line2.slice(52,63).trim()))return null;
@@ -119,7 +123,7 @@ export function predict(prepared,input){
  // An epoch after the observation is not acceptable for historical reconstruction.
  for(const e of prepared.entries){
   const age=(o.t-e.epoch)/3600000;
-  if(age<0||age>MAX_AGE_HOURS){unusable++;continue}
+  if(o.t<SPACE_AGE||e.epoch<SPACE_AGE||(e.id==='16609'&&o.t>=MIR_END)||age<0||age>MAX_AGE_HOURS){unusable++;continue}
   if(!best.has(e.id)||best.get(e.id).epoch<e.epoch)best.set(e.id,e);
  }
  const above=[];let errors=0,below=0;
@@ -142,6 +146,23 @@ export function predict(prepared,input){
  above.sort((a,b)=>o.target?a.separation-b.separation||b.elevation-a.elevation:b.elevation-a.elevation);
  return {model:MODEL,utc:date.toISOString(),catalogueCount:prepared.inputCount,validEntries:prepared.entries.length,invalid:prepared.invalid,epochExcluded:unusable,uniqueUsable:best.size,below,errors,above,hasCoverage:best.size>errors,observer:{latitude:o.latitude,longitude:o.longitude,heightM:o.heightM},target:o.target};
 }
+// Geometric topocentric positions; neither refraction nor visible brightness is modelled.
+export function predictCelestial(input,engine=globalThis.Astronomy){
+ const o=parseObservation(input),date=new Date(o.t),year=date.getUTCFullYear();
+ if(year<1900||year>2100)return {available:false,reason:'Astronomy is supported for 1900–2100 UTC.',objects:[]};
+ if(!engine)return {available:false,reason:'Astronomy model unavailable.',objects:[]};
+ try{
+  const observer=new engine.Observer(o.latitude,o.longitude,o.heightM);
+  const objects=['Sun','Moon','Mercury','Venus','Mars','Jupiter','Saturn','Uranus','Neptune'].map(name=>{
+   const eq=engine.Equator(name,date,observer,true,true),h=engine.Horizon(date,observer,eq.ra,eq.dec);
+   if(!finite(h.azimuth)||!finite(h.altitude))throw Error('Invalid celestial position');
+   const row={title:name,azimuth:h.azimuth,elevation:h.altitude};
+   if(o.target)row.separation=separation(row,o.target);
+   return row;
+  });
+  return {available:true,model:'Astronomy Engine 2.1.19 · geometric horizon',objects};
+ }catch{return {available:false,reason:'Astronomy calculation failed.',objects:[]}}
+}
 export function polar(azimuth,elevation,radius=100){
  const r=radius*(90-elevation)/90,a=rad(azimuth);
  return {x:r*Math.sin(a),y:-r*Math.cos(a)};
@@ -151,7 +172,9 @@ export function snapshot(result,{includeLocation=false,source='User-imported orb
  const data={version:1,kind:'orbital-prediction',model:result.model,utc:result.utc,source:String(source).slice(0,200),
   coverage:{validEntries:result.validEntries,epochExcluded:result.epochExcluded,errors:result.errors,above:result.above.length},
   candidates:result.above.slice(0,50).map(({id,title,epoch,ageHours,azimuth,elevation,rangeKm,separation})=>({id,title,epoch,ageHours,azimuth,elevation,rangeKm,...(finite(separation)?{separation}:{})})),
-  caution:'Calculated positions, not observed objects or a confirmed identification. Visible brightness is not calculated.'};
+  caution:'Calculated positions, not observed objects or a confirmed identification. Visible brightness is not calculated. Time and calculated directions can indirectly reveal observer location even when exact coordinates are omitted.'};
+ if(result.celestial)data.celestial=result.celestial;
+ if(result.orbitNote)data.orbitNote=result.orbitNote;
  if(includeLocation)data.observer=result.observer;
  if(result.target)data.target=result.target;
  return data;

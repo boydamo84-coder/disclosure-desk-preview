@@ -89,8 +89,9 @@
     dialog.className = 'dd-dock-dialog';
     dialog.setAttribute('aria-labelledby', 'ddDockMoreTitle');
     trigger.setAttribute('aria-controls', dialog.id);
-    dialog.innerHTML = '<div class="dd-dock-panel"><div class="dd-dock-heading"><h2 id="ddDockMoreTitle">More destinations</h2><button type="button" data-dd-dock-close>Close</button></div><a class="dd-dock-search" href="/search">Search the Desk</a><button type="button" class="dd-dock-customize" aria-expanded="false" aria-controls="ddDockCustomize">⚙ Customise tabs</button><div id="ddDockCustomize" class="dd-dock-customize-panel" hidden><p class="dd-dock-customize-help">Home stays first. Choose five more tabs, and move them up or down to change their order. Other destinations remain in More.</p><ol class="dd-dock-slot-list" aria-label="Visible navigation order"></ol><p class="dd-dock-save-status" role="status"></p><div class="dd-dock-customize-actions"><button type="button" data-dd-reset>Reset defaults</button><button type="button" data-dd-cancel>Cancel</button><button type="button" data-dd-save>Save tabs</button></div></div><div class="dd-dock-links"></div></div>';
+    dialog.innerHTML = '<div class="dd-dock-panel"><div class="dd-dock-heading"><h2 id="ddDockMoreTitle">More destinations</h2><button type="button" data-dd-dock-close>Close</button></div><a class="dd-dock-search" href="/search">Search the Desk</a><section class="dd-dock-research-tools" aria-labelledby="ddDockResearchTitle"><h3 id="ddDockResearchTitle">Research tools</h3><a class="dd-dock-search" data-dd-sky-link href="/research-tools/sky/what-was-in-the-sky.html">What Was in the Sky?</a></section><button type="button" class="dd-dock-customize" aria-expanded="false" aria-controls="ddDockCustomize">⚙ Customise tabs</button><div id="ddDockCustomize" class="dd-dock-customize-panel" hidden><p class="dd-dock-customize-help">Home stays first. Choose five more tabs, and move them up or down to change their order. Other destinations remain in More.</p><ol class="dd-dock-slot-list" aria-label="Visible navigation order"></ol><p class="dd-dock-save-status" role="status"></p><div class="dd-dock-customize-actions"><button type="button" data-dd-reset>Reset defaults</button><button type="button" data-dd-cancel>Cancel</button><button type="button" data-dd-save>Save tabs</button></div></div><div class="dd-dock-links"></div></div>';
     const destinations=dialog.querySelector('.dd-dock-links'),close=dialog.querySelector('[data-dd-dock-close]');
+    const researchTools=dialog.querySelector('.dd-dock-research-tools');
     const customize=dialog.querySelector('.dd-dock-customize'),panel=dialog.querySelector('#ddDockCustomize'),slots=panel.querySelector('.dd-dock-slot-list'),saveStatus=panel.querySelector('.dd-dock-save-status');
     const seen=new WeakSet();let order=readOrder(),editing=null;
     function allTabs(){return [...rail.querySelectorAll(':scope > [data-tab]'),...destinations.querySelectorAll(':scope > [data-tab]')]}
@@ -126,10 +127,10 @@
       }
       if(focusIndex!==undefined){const row=slots.children[focusIndex+1];const focus=focusControl==='select'?row?.querySelector('select'):row?.querySelector('[data-move="'+focusControl+'"]:not(:disabled)')||row?.querySelector('select');focus?.focus()}
     }
-    function endEdit(){editing=null;panel.hidden=true;destinations.hidden=false;customize.setAttribute('aria-expanded','false');customize.focus({preventScroll:true})}
+    function endEdit(){editing=null;panel.hidden=true;destinations.hidden=false;researchTools.hidden=false;customize.setAttribute('aria-expanded','false');customize.focus({preventScroll:true})}
     customize.onclick=()=>{
       if(editing){endEdit();return}
-      editing=availableOrder(available(),order).filter(id=>id!=='homePage');saveStatus.textContent='';panel.hidden=false;destinations.hidden=true;customize.setAttribute('aria-expanded','true');renderEditor();slots.querySelector('select')?.focus();
+      editing=availableOrder(available(),order).filter(id=>id!=='homePage');saveStatus.textContent='';panel.hidden=false;destinations.hidden=true;researchTools.hidden=true;customize.setAttribute('aria-expanded','true');renderEditor();slots.querySelector('select')?.focus();
     };
     panel.querySelector('[data-dd-reset]').onclick=()=>{editing=primary.filter(id=>id!=='homePage');renderEditor();saveStatus.textContent='Default order restored. Save tabs to apply.'};
     panel.querySelector('[data-dd-cancel]').onclick=endEdit;
@@ -153,14 +154,14 @@
     });
     close.addEventListener('click', () => dialog.close());
     dialog.addEventListener('click', event => {
-      if (event.target !== dialog && !event.target.closest('[data-tab]')) return;
+      if (event.target !== dialog && !event.target.closest('[data-tab], [data-dd-sky-link]')) return;
       if (!dialog.open) return;
       dialog.close();
     });
     dialog.addEventListener('close', () => {
       if(dialog.open)return;
       trigger.setAttribute('aria-expanded', 'false');
-      editing=null;panel.hidden=true;destinations.hidden=false;customize.setAttribute('aria-expanded','false');
+      editing=null;panel.hidden=true;destinations.hidden=false;researchTools.hidden=false;customize.setAttribute('aria-expanded','false');
       if (document.activeElement === document.body || dialog.contains(document.activeElement)) trigger.focus({preventScroll: true});
     });
     window.addEventListener('popstate', () => { if (dialog.open) dialog.close(); });

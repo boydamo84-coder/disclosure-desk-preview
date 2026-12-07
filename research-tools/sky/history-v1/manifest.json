@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "title": "Selected CelesTrak historical NORAD TLE archive",
+  "source": "https://celestrak.org/norad/archives/",
+  "attribution": "Historical NORAD element sets, archived by CelesTrak; original US space surveillance tracking data (USSPACECOM, where applicable).",
+  "sampling": "First and last valid original element set per satellite per UTC day. Previous December 31 included for age checks at year boundaries; not a full catalogue.",
+  "lifetimeChecks": [
+    "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4012v8.pdf",
+    "https://www.nasa.gov/history/35-years-ago-launch-of-mir-space-stations-first-module/",
+    "https://www.nasa.gov/history/20-years-ago-space-station-mir-reenters-earths-atmosphere/",
+    "https://www.nasa.gov/international-space-station/zarya-module/"
+  ],
+  "retrieved": "2026-12-07",
+  "sources": [
+    {
+      "name": "NOAA 6",
+      "id": "11416",
+      "url": "https://celestrak.org/norad/archives/legacy/noaa-06.zip",
+      "sourceTextSha256": "04e6f29a86de68c6722360f46c703c4feda4b54325426e95b66aacc96ffa2568",
+      "firstEpoch": "1980-01-03T10:38:52.409Z",
+      "lastEpoch": "2004-12-31T16:54:27.243Z",
+      "validSourceRecords": 10485,
+      "rejectedSourceRecords": 3347,
+      "selectedRecords": 8866
+    },
+    {
+      "name": "NOAA 9",
+      "id": "15427",
+      "url": "https://celestrak.org/norad/archives/legacy/noaa-09.zip",
+      "sourceTextSha256": "b82a4ea10b4e3f0f2a8a441b706d74b3e8ec5afa2b229e7f7a218436f1219083",
+      "firstEpoch": "1984-12-14T19:56:31.409Z",
+      "lastEpoch": "2004-12-31T19:39:23.401Z",
+      "validSourceRecords": 12009,
+      "rejectedSourceRecords": 4186,
+      "selectedRecords": 9482
+    },
+    {
+      "name": "NOAA 12",
+      "id": "21263",
+      "url": "https://celestrak.org/norad/archives/legacy/noaa-12.zip",
+      "sourceTextSha256": "db2d678a2723ae0c6b82ce2123cbb7dd403bfa219250f8cf402f56349e2ad982",
+      "firstEpoch": "1991-05-15T04:46:54.403Z",
+      "lastEpoch": "2004-12-31T16:46:14.438Z",
+      "validSourceRecords": 11306,
+      "rejectedSourceRecords": 2765,
+      "selectedRecords": 8447
+    },
+    {
+      "name": "NOAA 15",
+      "id": "25338",
+      "url": "https://celestrak.org/norad/archives/legacy/noaa-15.zip",
+      "sourceTextSha256": "fd9f5b5f1915d0331dcb7dc113249b72189c6c7f1edec6828497ceb6ee9c4d6c",
+      "firstEpoch": "1998-05-14T01:23:23.504Z",
+      "lastEpoch": "2004-12-31T19:52:39.024Z",
+      "validSourceRecords": 5095,
+      "rejectedSourceRecords": 223,
+      "selectedRecords": 4231
+    },
+    {
+      "name": "Mir",
+      "id": "16609",
+      "url": "https://celestrak.org/norad/archives/legacy/mir.zip",
+      "sourceTextSha256": "8702b18b8cc97ddebc29c0d3add4dcb69a264220440289208dd440e9ab316d68",
+      "firstEpoch": "1986-02-20T00:15:39.128Z",
+      "lastEpoch": "2001-03-22T23:03:49.521Z",
+      "validSourceRecords": 16012,
+      "rejectedSourceRecords": 6321,
+      "selectedRecords": 9498
+    },
+    {
+      "name": "ISS (Zarya)",
+      "id": "25544",
+      "url": "https://celestrak.org/norad/archives/legacy/zarya.zip",
+      "sourceTextSha256": "6645df99d65a6ac95e92f0ef52ddb8903579299445f45bdbe4c3183d6e458285",
+      "firstEpoch": "1998-11-21T00:24:42.024Z",
+      "lastEpoch": "2004-12-31T23:19:22.018Z",
+      "validSourceRecords": 10133,
+      "rejectedSourceRecords": 81,
+      "selectedRecords": 4427
+    }
+  ],
+  "years": {
+    "1980": {
+      "file": "1980.tle.gz",
+      "records": 94,
+      "bytes": 4323,
+      "sha256": "d9b0ff4c9cbeeea92640774cbf5bde8dc364891c0d3bf091f6f17dfb5162e330"
+    },
+    "1981": {
+      "file": "1981.tle.gz",
+      "records": 103,
+      "bytes": 4621,
+      "sha256": "37ef43468f27d6240bb6ecff303a0ad551d4d8e76c4e04e70d0e63b4aa80a938"
+    },
+    "1982": {
+      "file": "1982.tle.gz",
+      "records": 84,
+      "bytes": 3839,
+      "sha256": "5bef7502cfcb51d4a70d6c287d4dd4155029277274c5f32e7e331b319123f351"
+    },
+    "1983": {
+      "file": "1983.tle.gz",
+      "records": 37,
+      "bytes": 1715,
+      "sha256": "bb81e1a9c56fbfdabb27a42714522c594a09880113b7381938f258d976cf459d"
+    },
+    "1984": {
+      "file": "1984.tle.gz",
+      "records": 39,
+      "bytes": 1810,
+      "sha256": "c1c3ae96e654ab9e7dd2b80af69837349d76b1b013003eb0eae17fbb28ebd62d"
+    },
+    "1985": {
+      "file": "1985.tle.gz",
+      "records": 82,
+      "bytes": 3685,
+      "sha256": "a894c51db952fa4ca000091c502460af43f7cb1f8f504f4cfd99be9a808e11c0"
+    },
+    "1986": {
+      "file": "1986.tle.gz",
+      "records": 469,
+      "bytes": 21154,
+      "sha256": "9fc621f02070c9e992b6242e25c14539b1031d1396208c6f21a28f737aa60af4"
+    },
+    "1987": {
+      "file": "1987.tle.gz",
+      "records": 691,
+      "bytes": 31134,
+      "sha256": "73b5914a65804b488c31df49bf35f8c4a3d0ce01b4c09aac9799526dd3f89c6f"
+    },
+    "1988": {
+      "file": "1988.tle.gz",
+      "records": 1005,
+      "bytes": 44327,
+      "sha256": "64c605c5bf2d676053ff4368b5efc70cdcd330e302688aacef3b894da1969802"
+    },
+    "1989": {
+      "file": "1989.tle.gz",
+      "records": 1107,
+      "bytes": 49945,
+      "sha256": "ae92ed7ac691fad18fc03f126b9116a2ae21ab6c8e3a119ebe6c4b9d4e1ab8e8"
+    },
+    "1990": {
+      "file": "1990.tle.gz",
+      "records": 1247,
+      "bytes": 55813,
+      "sha256": "c7db7809736a7a05e1fcd4ec0b51641db2eaa86bc4f246287404e387aec64572"
+    },
+    "1991": {
+      "file": "1991.tle.gz",
+      "records": 1619,
+      "bytes": 71151,
+      "sha256": "a77aac122c1d0d0873eaee3f9190b8fc7178521d98eb21fd8d94b36835f26b9b"
+    },
+    "1992": {
+      "file": "1992.tle.gz",
+      "records": 2026,
+      "bytes": 86872,
+      "sha256": "15602addca1400bdbca87901cf7ede36777a506c236a1c22c44aacc0389ef551"
+    },
+    "1993": {
+      "file": "1993.tle.gz",
+      "records": 1985,
+      "bytes": 85674,
+      "sha256": "fbf53a5383e46b56a0312343554aa5ad66926e460250f9e64449bd7efb9686e0"
+    },
+    "1994": {
+      "file": "1994.tle.gz",
+      "records": 2210,
+      "bytes": 97075,
+      "sha256": "6b1b0b61b277adea462986cc7543e011aa3930bfb36f1f24c4dc55c14864afe7"
+    },
+    "1995": {
+      "file": "1995.tle.gz",
+      "records": 2676,
+      "bytes": 115813,
+      "sha256": "7cedafb88386df28463dbee4f7b019eb4b6934add9a6bebe7fcfbf49b055003d"
+    },
+    "1996": {
+      "file": "1996.tle.gz",
+      "records": 2920,
+      "bytes": 125802,
+      "sha256": "a63a42e38d18f3c0e7e9e2fddaae481fff759ca76d3301445275eba21ae9295b"
+    },
+    "1997": {
+      "file": "1997.tle.gz",
+      "records": 2925,
+      "bytes": 125965,
+      "sha256": "2ca62fc7d8720369c2622b1db103674a8fd8e1bb47b62e9535888b4f0e52b7a8"
+    },
+    "1998": {
+      "file": "1998.tle.gz",
+      "records": 3443,
+      "bytes": 150609,
+      "sha256": "e8404140091530078215cd8bc5148c3dbc06c4a3522b42f23e4411f4b6973364"
+    },
+    "1999": {
+      "file": "1999.tle.gz",
+      "records": 4021,
+      "bytes": 178956,
+      "sha256": "198c7502c327302eda99d09163d858cd35a6e3a7b4681d108e07cf4d1228d148"
+    },
+    "2000": {
+      "file": "2000.tle.gz",
+      "records": 3774,
+      "bytes": 170178,
+      "sha256": "3d1fc35a46cf03e650d622849363ec9de69d365ef22188edf00a4944bad93d2e"
+    },
+    "2001": {
+      "file": "2001.tle.gz",
+      "records": 3144,
+      "bytes": 141265,
+      "sha256": "eb720ee413f6da23bd7db54e3ff32dc5af3684f86d3a44e32bab53260c547d88"
+    },
+    "2002": {
+      "file": "2002.tle.gz",
+      "records": 2913,
+      "bytes": 130394,
+      "sha256": "0128d71410b0b354bdfb318c36c9c7fc6bba73cb613e5370318a83c1d8d36c26"
+    },
+    "2003": {
+      "file": "2003.tle.gz",
+      "records": 3172,
+      "bytes": 140756,
+      "sha256": "27fc35864ea4dbd56240c9be211e3d6a9bc23de0f8dbc951447c81b01e838cae"
+    },
+    "2004": {
+      "file": "2004.tle.gz",
+      "records": 3283,
+      "bytes": 144332,
+      "sha256": "e9b350d263eabbe800392c2aa2fcf309940c4448052bd2aece761d335cfc4338"
+    }
+  }
+}
