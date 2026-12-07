@@ -139,8 +139,8 @@ function safeImage(value){
 }
 // External hosts receive the visitor's connection information even without a referrer.
 const EXTERNAL_IMAGE_PREF='dd-forum-external-images-v1';
-let autoExternalImages=false;
-try{autoExternalImages=localStorage.getItem(EXTERNAL_IMAGE_PREF)==='allow'}catch{}
+let autoExternalImages=true;
+try{autoExternalImages=localStorage.getItem(EXTERNAL_IMAGE_PREF)!=='deny'}catch{}
 const externalImageFrames=new WeakMap();
 function refreshExternalImagePreference(){
  const button=$('ddForumImagePreference'),summary=$('ddForumImagePreferenceSummary');
@@ -159,20 +159,20 @@ function applyExternalImages(allow){
  }
 }
 function setExternalImages(allow){
- try{if(allow)localStorage.setItem(EXTERNAL_IMAGE_PREF,'allow');else localStorage.removeItem(EXTERNAL_IMAGE_PREF)}catch{}
+ try{localStorage.setItem(EXTERNAL_IMAGE_PREF,allow?'allow':'deny')}catch{}
  applyExternalImages(allow);
 }
 function mountExternalImagePreference(){
  const anchor=$('ddForumStatus');if(!anchor||$('ddForumImagePreference'))return;
  const settings=mk('details',undefined,'dd-forum-image-wrap');
- const summary=mk('summary','External images: ask first','muted small');summary.id='ddForumImagePreferenceSummary';summary.style.padding='8px 10px';settings.append(summary);
+ const summary=mk('summary','External images: automatic','muted small');summary.id='ddForumImagePreferenceSummary';summary.style.padding='8px 10px';settings.append(summary);
  const button=mk('button',undefined,'outline');button.type='button';button.id='ddForumImagePreference';
  button.addEventListener('click',()=>setExternalImages(!autoExternalImages));
- settings.append(mk('small','Member image hosts receive your IP address and request timing when images load. Choose automatic previews for this browser/device, or leave them off.','muted small'),button);
+ settings.append(mk('small','Member image hosts receive your IP address and request timing when images load. Previews load automatically by default. You can turn them off for this browser/device.','muted small'),button);
  anchor.after(settings);
  refreshExternalImagePreference();
  window.addEventListener?.('storage',event=>{
-  if(event.key===EXTERNAL_IMAGE_PREF||event.key===null)applyExternalImages(event.key===EXTERNAL_IMAGE_PREF&&event.newValue==='allow');
+  if(event.key===EXTERNAL_IMAGE_PREF||event.key===null)applyExternalImages(event.key===null||event.newValue!=='deny');
  });
 }
 function photo(parent,row){
@@ -185,7 +185,7 @@ function photo(parent,row){
  const always=mk('button','Always show on this device','outline');always.type='button';
  always.addEventListener('click',()=>{setExternalImages(true);frame.querySelector('button')?.focus()});
  function ask(){
-  state='ask';frame.replaceChildren(note,button);
+  state='ask';note.textContent='Member-supplied image · loading it contacts an external host, which can see your IP address. Verify the original source.';frame.replaceChildren(note,button);
   if(!autoExternalImages)frame.append(always);
  }
  function fallback(message){
@@ -206,6 +206,7 @@ function photo(parent,row){
   img.addEventListener('error',()=>{if(frame.contains(img)){const focused=frame.contains(document.activeElement);fallback('Image preview unavailable');if(focused)frame.querySelector('a')?.focus()}},{once:true});
   const hide=mk('button','Hide external image','outline');hide.type='button';
   hide.addEventListener('click',()=>{ask();button.focus()});
+  note.textContent='Member-supplied image · source unverified.';
   frame.replaceChildren(img,note,hide);img.src=url;
   if(manual)hide.focus();
  }
