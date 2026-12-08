@@ -23,14 +23,18 @@ try{
   if(dims.width===390||dims.width===1280)await page.screenshot({path:'arcade-qa-screenshots/title-'+dims.width+'.png',fullPage:true});
   await page.locator('#options').click();await wait(page,'#overlay');await page.getByRole('checkbox',{name:'Sound effects'}).uncheck();await page.getByRole('checkbox',{name:'Game soundtrack'}).uncheck();await page.getByRole('checkbox',{name:'Training mode · wider gaps'}).check();await page.getByRole('button',{name:'Done',exact:true}).click();assert.equal(await page.locator('#bestMode').textContent(),'Classic training');
   await page.reload();await page.waitForFunction(()=>document.getElementById('bestMode').textContent==='Classic training');await page.locator('#launch').click();await wait(page,'#hud');assert.equal(await page.locator('#titleScreen').isVisible(),false);assert.equal(await page.locator('#speed').textContent(),'133 m/s');assert.ok(await page.locator('#sectorNext').textContent().then(t=>t.includes('12 GATES')));
+  // A wide flight zooms 60% without stretching; portrait remains unchanged.
+  await page.waitForFunction(wide=>{const c=document.getElementById('flightCanvas'),m=c.getContext('2d').getTransform();return Math.abs(m.d/(c.height/720)-(wide?1.6:1))<.001&&Math.abs(m.a-m.d)<.001},landscape);
   if(landscape){await page.waitForFunction(()=>{const c=document.getElementById('flightCanvas'),b=c.getBoundingClientRect();return Math.abs(b.width-innerWidth)<2&&Math.abs(b.height-innerHeight)<2&&Math.abs(c.width/c.height-b.width/b.height)<.01});assert.equal(await page.locator('#leaderboard').isVisible(),false)}
+
   await page.keyboard.press('Escape');await wait(page,'#overlay');const d=await page.locator('#distance').textContent();await page.waitForTimeout(400);assert.equal(await page.locator('#distance').textContent(),d,'distance advanced while paused');
+  if(landscape){const camera=await page.locator('#flightCanvas').evaluate(c=>{const m=c.getContext('2d').getTransform();return {top:-m.f/m.d,height:c.height/m.d}});assert.ok(camera.top>=0&&camera.top+camera.height<=720+.01,'camera must stay inside the physical corridor')}
   if(dims.width===1280){
    await page.setViewportSize({width:390,height:844});
-   await page.waitForFunction(()=>document.getElementById('flightCanvas').width/document.getElementById('flightCanvas').height<.7);
+   await page.waitForFunction(()=>{const c=document.getElementById('flightCanvas');return c.width/c.height<.7&&Math.abs(c.getContext('2d').getTransform().d/(c.height/720)-1)<.001});
    assert.equal(await page.locator('#distance').textContent(),d,'rotating while paused changed the run');
    await page.setViewportSize(dims);
-   await page.waitForFunction(()=>document.getElementById('flightCanvas').width/document.getElementById('flightCanvas').height>1.3);
+   await page.waitForFunction(()=>{const c=document.getElementById('flightCanvas');return c.width/c.height>1.3&&Math.abs(c.getContext('2d').getTransform().d/(c.height/720)-1.6)<.001});
    assert.equal(await page.locator('#distance').textContent(),d,'resizing back changed the run');
   }
   await page.getByRole('button',{name:'▶ Resume flight'}).click();if(touch){const b=await page.locator('#flightCanvas').boundingBox();await page.touchscreen.tap(b.x+b.width*.5,b.y+b.height*.5)}else await page.keyboard.press('Space');

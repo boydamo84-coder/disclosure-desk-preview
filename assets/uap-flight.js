@@ -5,7 +5,8 @@ const C=window.UAPFlight,$=id=>document.getElementById(id),canvas=$('flightCanva
 const W=C.W/1000,H=C.H/1000,X=C.X/1000,names=['NEVADA','NEON CITY','AURORA RANGE','LOW ORBIT'];
 // Camera-only geometry. The replay engine, flight speed, collision boxes and
 // score remain in the same fixed 480 × 720 logical course on every screen.
-let viewW=W,viewLeft=0,viewRight=W;
+const WIDE_FLIGHT_ZOOM=1.6;
+let viewW=W,viewH=H,viewLeft=0,viewRight=W,viewTop=0;
 function resizeCamera(){
  const b=canvas.getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
  if(b.width<1||b.height<1)return;
@@ -19,12 +20,23 @@ function resizeCamera(){
   py=Math.round(px*1.5);
  }
  if(canvas.width!==px||canvas.height!==py){canvas.width=px;canvas.height=py}
- viewW=H*canvas.width/canvas.height;
- // Leave extra scenery behind the craft so it stays near the left third,
- // while the rest of the field shows the upcoming course without stretching.
+ // Keep the launch screen and portrait framing unchanged. During widescreen
+ // flight, zoom uniformly and follow the craft vertically only as needed.
+ // The actual ceiling, floor, obstacles and replay physics do not move.
+ const zoom=wide&&mode!=='title'&&s?WIDE_FLIGHT_ZOOM:1;
+ const nextH=H/zoom;
+ const y=s?s.y/1000:H/2,clampTop=v=>Math.max(0,Math.min(H-nextH,v));
+ if(nextH!==viewH)viewTop=clampTop(y-nextH/2);
+ viewH=nextH;
+ if(zoom===1)viewTop=0;
+ else if(y<viewTop+viewH*.30)viewTop=clampTop(y-viewH*.30);
+ else if(y>viewTop+viewH*.70)viewTop=clampTop(y-viewH*.70);
+ viewW=viewH*canvas.width/canvas.height;
+ // The craft remains near the left third; additional space is a camera view,
+ // not a wider simulation or an altered collision zone.
  viewLeft=-Math.max(0,viewW-W)*.30;viewRight=viewLeft+viewW;
- const scale=canvas.height/H;
- ctx.setTransform(scale,0,0,scale,-viewLeft*scale,0);
+ const scale=canvas.height/viewH;
+ ctx.setTransform(scale,0,0,scale,-viewLeft*scale,-viewTop*scale);
 }
 const art=['nevada','city','aurora','orbit'].map(name=>{const im=new Image();im.src='/assets/uap-'+name+'.webp';return im});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,7 +171,7 @@ function hud(){if(!s)return;const sector=C.sector(s),next=milestone(s),elapsed=s
 }
 function overlay(title,copy,children=[]){previousFocus=document.activeElement;const card=$('overlayCard');card.replaceChildren(tag('span','ESCAPE EARTH','flight-mode'),tag('h2',title));if(copy)card.append(tag('p',copy));card.append(...children);show('overlay',true);card.querySelector('button')?.focus()}
 function closeOverlay(){show('overlay',false);previousFocus?.focus?.({preventScroll:true})}
-function begin(training=false,session=null,routeSeed=null,rapid=rapidSelected()){s=C.create(session?.seed||routeSeed||seed(),training,rapid);flightBest=stats[bestKey(training,rapid)];pbShown=false;pbUntil=0;show('pbToast',false);rankSession=session;mode='running';tap=true;acc=0;lastTime=performance.now();fx=[];trail=[];previousSector=0;sectorStartTick=-999;finishFlash=0;noticeUntil=0;noticeText='';renderDirty=true;musicOffset=0;closeOverlay();document.body.classList.add('flight-active');show('titleScreen',false);show('hud',true);show('sectorProgress',true);film();audioReady();sound('start');ambience(true);hud();$('viewport').focus({preventScroll:true});}
+function begin(training=false,session=null,routeSeed=null,rapid=rapidSelected()){s=C.create(session?.seed||routeSeed||seed(),training,rapid);viewTop=(H-viewH)/2;flightBest=stats[bestKey(training,rapid)];pbShown=false;pbUntil=0;show('pbToast',false);rankSession=session;mode='running';tap=true;acc=0;lastTime=performance.now();fx=[];trail=[];previousSector=0;sectorStartTick=-999;finishFlash=0;noticeUntil=0;noticeText='';renderDirty=true;musicOffset=0;closeOverlay();document.body.classList.add('flight-active');show('titleScreen',false);show('hud',true);show('sectorProgress',true);film();audioReady();sound('start');ambience(true);hud();$('viewport').focus({preventScroll:true});}
 function title(){s=null;rankSession=null;mode='title';tap=false;renderDirty=true;fx=[];trail=[];acc=0;ambience(false);document.body.classList.remove('flight-active');closeOverlay();show('titleScreen',true);show('hud',false);show('sectorProgress',false);show('sectorBanner',false);show('hint',false);show('pbToast',false);film();updateStats();$('launch').focus({preventScroll:true})}
 function musicOptions(){const row=tag('label','Game soundtrack','setting'),check=document.createElement('input');check.type='checkbox';check.checked=settings.music;check.setAttribute('aria-label','Game soundtrack');check.onchange=()=>{settings.music=check.checked;save('dd_uap_settings_v2',settings);if(!settings.music)ambience(false);else if(!navigator.connection?.saveData)preloadMusic().catch(()=>{})};row.append(check);const key=trackMode(),choice=tag('label',(key==='rapid'?'Rapid':'Classic')+' music','setting'),select=tag('select');select.setAttribute('aria-label','Soundtrack choice');for(const [id,track] of Object.entries(TRACKS)){const o=tag('option',track.name);o.value=id;select.append(o)}select.value=settings.tracks[key];select.onchange=()=>{if(!Object.hasOwn(TRACKS,select.value))return;settings.tracks[key]=select.value;save('dd_uap_settings_v2',settings);ambience(false);musicOffset=0;if(settings.music)preloadMusic().catch(()=>{})};choice.append(select);const vol=tag('label','Music volume','setting'),slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=settings.musicVolume;slider.setAttribute('aria-label','Music volume');slider.oninput=()=>{settings.musicVolume=Number(slider.value);save('dd_uap_settings_v2',settings);if(musicGain)musicGain.gain.setTargetAtTime(settings.musicVolume/100,audio.currentTime,.05)};vol.append(slider);return [row,choice,vol]}
 function pause(){if(mode!=='running')return;mode='paused';tap=false;show('pbToast',false);ambience(false);renderDirty=true;overlay('Flight paused','The craft is holding its position.',[button('▶ Resume flight',()=>{closeOverlay();mode='running';acc=0;lastTime=performance.now();$('viewport').focus({preventScroll:true});audioReady();ambience(true)},'primary'),...musicOptions(),button('Return to launch screen',title)])}
