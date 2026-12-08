@@ -19,3 +19,21 @@ const control=C.create(1);C.step(control,true);for(let i=0;i<3;i++)C.step(contro
 let distance=0;for(let i=1;i<=C.MAX_TICKS;i++)distance+=C.speed(i);assert.equal(Math.floor(distance/1000),202806);
 console.log('PASS mission cap, training, replay validation, hazard spacing, three milestone thresholds and speed ramp');
 if(process.env.WRITE_ARCADE_REPLAYS)require('fs').writeFileSync(process.env.WRITE_ARCADE_REPLAYS,JSON.stringify(runs));
+const rapidRuns=[];
+for(const seed of seeds){
+ const n=autopilot(seed,false,true),s=skilledPilot(seed,false,90,true);
+ assert.ok(n.gates>=10);assert.ok(s.gates>=12);
+ for(const r of [n,s]){
+  assert.deepEqual(C.replay(seed,r.taps,r.tick,false,true),r);
+  assert.equal(C.replay(seed,r.taps,r.tick-1,false,true),null);
+  rapidRuns.push({seed,tick:r.tick,taps:r.taps,distance:C.distance(r),gates:r.gates,rapid:true});
+ }
+ console.log('PASS Rapid',seed,'heuristic',n.gates,C.distance(n),'skilled',s.gates,C.distance(s),'reason',s.reason);
+}
+assert.ok(rapidRuns.filter(r=>r.gates>=48).length>=5,'multiple pilots can reach orbit at rapid speed');
+const rapidTraining=skilledPilot(982191,true,60,true);assert.ok(rapidTraining.gates>=28);assert.deepEqual(C.replay(rapidTraining.seed,rapidTraining.taps,rapidTraining.tick,true,true),rapidTraining);
+assert.equal(C.speed(1,false,true),8000);assert.equal(C.speed(C.MAX_TICKS,false,true),15000);
+assert.equal(C.gate(123,20,150,false,true).gap-C.gate(123,20,150,false,false).gap,32000);
+let rapidDistance=0;for(let i=1;i<=C.MAX_TICKS;i++)rapidDistance+=C.speed(i,false,true);
+console.log('Rapid theoretical maximum metres',Math.floor(rapidDistance/1000));
+if(process.env.WRITE_ARCADE_REPLAYS)require('fs').writeFileSync(process.env.WRITE_ARCADE_REPLAYS,JSON.stringify([...runs.map(r=>({...r,rapid:false})),...rapidRuns]));
