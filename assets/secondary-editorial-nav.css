@@ -125,3 +125,32 @@ body:has(#ddAndroidEditorialNav) #ddWebSecondaryNav { display: none; }
 
 .dd-dock-search{display:flex;min-height:44px;align-items:center;justify-content:center;border:1px solid #71899b;background:#213849;color:#f0d7a4;text-decoration:none;border-radius:9px;font-weight:750;padding:7px;margin:8px 0;box-sizing:border-box}
 .dd-dock-search:focus-visible{outline:3px solid #f2d69e;outline-offset:2px}
+
+/* Keep the seven shared dock destinations compact and identical on Home and
+   editorial pages. The legacy Home .tab rule allowed mid-word wrapping. */
+#ddHomeDock.dd-site-dock {
+  padding: 6px max(5px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(5px, env(safe-area-inset-left, 0px));
+  font-family: system-ui, sans-serif;
+}
+.dd-site-dock .nav-inner { gap: 0; }
+.dd-site-dock .nav-inner > .tab {
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 0;
+  font: 600 clamp(9px, 2.45vw, 12px)/1.2 system-ui, sans-serif;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.dd-site-dock .nav-inner > .tab .ico {
+  display: block;
+  margin: 0 0 3px;
+}
+.dd-site-dock .nav-inner > .tab[data-tab="discussionsPage"] {
+  white-space: nowrap;
+}
+@media (max-width: 479px) {
+  .dd-site-dock .nav-inner > .tab[data-tab="discussionsPage"] {
+    font-size: clamp(8.4px, 2.36vw, 11px);
+    letter-spacing: -0.18px;
+  }
+}
