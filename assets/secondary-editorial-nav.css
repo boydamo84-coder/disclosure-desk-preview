@@ -149,10 +149,15 @@ body:has(#ddAndroidEditorialNav) #ddWebSecondaryNav { display: none; }
   white-space: nowrap;
 }
 @media (max-width: 600px) {
-  .dd-site-dock .nav-inner { display: flex; justify-content: space-between; }
-  .dd-site-dock .nav-inner > .tab { flex: 1 1 0; }
+  .dd-site-dock .nav-inner {
+    grid-template-columns: minmax(0,1fr) minmax(0,var(--dd-slot2,1fr)) minmax(0,var(--dd-slot3,1fr)) minmax(0,var(--dd-slot4,1fr)) minmax(0,var(--dd-slot5,1fr)) minmax(0,var(--dd-slot6,1fr)) minmax(0,1fr);
+  }
+  .dd-site-dock .nav-inner:has(> [data-tab="discussionsPage"]:nth-child(2)) { --dd-slot2: 1.27fr; }
+  .dd-site-dock .nav-inner:has(> [data-tab="discussionsPage"]:nth-child(3)) { --dd-slot3: 1.27fr; }
+  .dd-site-dock .nav-inner:has(> [data-tab="discussionsPage"]:nth-child(4)) { --dd-slot4: 1.27fr; }
+  .dd-site-dock .nav-inner:has(> [data-tab="discussionsPage"]:nth-child(5)) { --dd-slot5: 1.27fr; }
+  .dd-site-dock .nav-inner:has(> [data-tab="discussionsPage"]:nth-child(6)) { --dd-slot6: 1.27fr; }
   .dd-site-dock .nav-inner > .tab[data-tab="discussionsPage"] {
-    flex: 1.27 1 0;
     font-size: clamp(8.4px, 2.36vw, 12px);
     letter-spacing: -0.25px;
   }
