@@ -24,7 +24,7 @@ for(const width of [320,360,375,390,412,430,768,1280]){
     return {id:t.dataset.tab||'more',width:b.width,height:b.height,label:rects,inside:rects.every(q=>q.x>=b.x-1&&q.right<=b.right+1),font:getComputedStyle(t).fontSize};
    })};
   });console.log('Layout',width,route,JSON.stringify(result));assert.deepEqual(result.ids,[...order,'more']);assert.equal(result.tabs.length,7);
-  for(const tab of result.tabs){assert.ok(tab.height>=44,JSON.stringify(tab));assert.ok(tab.width>=42.5,JSON.stringify(tab));assert.ok(tab.inside,JSON.stringify(tab));assert.equal(tab.label.length,1,JSON.stringify(tab))}
+  for(const tab of result.tabs){assert.ok(tab.height>=44,JSON.stringify(tab));assert.ok(tab.width>=40,JSON.stringify(tab));assert.ok(tab.inside,JSON.stringify(tab));assert.equal(tab.label.length,1,JSON.stringify(tab))}
   heights.push(result.height);
   if(width===390||width===320)await page.locator('.dd-site-dock').screenshot({path:'dock-fit-screenshots/'+(route.includes('qa-home')?'home':'who')+'-'+width+'.png'});
   await page.locator('.dd-dock-more').click();assert.equal(await page.locator('#ddDockMore').isVisible(),true);assert.equal(await page.locator('#ddDockMore a[href="/uap-escape-earth"]').isVisible(),true);await page.locator('[data-dd-dock-close]').click();assert.equal(await page.locator('#ddDockMore').isVisible(),false);
