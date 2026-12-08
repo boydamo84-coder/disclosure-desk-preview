@@ -1,0 +1,22 @@
+name: Rapid arcade QA
+on:
+  push:
+    branches: ['feature/uap-rapid-mode-20261208']
+jobs:
+  arcade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/uap-flight-core.test.cjs
+      - run: node scripts/build_public_release.cjs
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/uap-flight-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rapid-screenshots
+          path: arcade-qa-screenshots/
