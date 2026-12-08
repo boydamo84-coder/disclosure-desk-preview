@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://uapdisclosuredesk.com/</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://uapdisclosuredesk.com/news</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/news</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/research-edition</loc></url>
   <url><loc>https://uapdisclosuredesk.com/sources</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/investigations</loc></url>
+  <url><loc>https://uapdisclosuredesk.com/investigations</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/research-collaborations</loc></url>
   <url><loc>https://uapdisclosuredesk.com/pursue</loc></url>
   <url><loc>https://uapdisclosuredesk.com/baass-ten-month-report</loc></url>
@@ -19,21 +19,21 @@
   <url><loc>https://uapdisclosuredesk.com/site-updates</loc></url>
   <url><loc>https://uapdisclosuredesk.com/first-investigation</loc></url>
   <url><loc>https://uapdisclosuredesk.com/world-uap-programmes</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/project-blue-book</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/nasa-uap-study</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/pentagon-navy-video-referral</loc></url>
+  <url><loc>https://uapdisclosuredesk.com/project-blue-book</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/nasa-uap-study</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/pentagon-navy-video-referral</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/foia-whs-27-f-0917</loc></url>
   <url><loc>https://uapdisclosuredesk.com/foia-pentagon-25-f-3215</loc></url>
   <url><loc>https://uapdisclosuredesk.com/nasa-mike-gold</loc></url>
   <url><loc>https://uapdisclosuredesk.com/david-fravor-hearing</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/uss-nimitz-2004</loc></url>
+  <url><loc>https://uapdisclosuredesk.com/uss-nimitz-2004</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/japan-airlines-1628</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/trans-en-provence-1981</loc></url>
+  <url><loc>https://uapdisclosuredesk.com/trans-en-provence-1981</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/uk-ufo-desk-closure</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/nara-uap-bulk-records</loc></url>
-  <url><loc>https://uapdisclosuredesk.com/uap-congressional-hearings</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/nara-uap-bulk-records</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/uap-congressional-hearings</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/aaro-uap-reports</loc><lastmod>2026-12-01</lastmod></url>
-  <url><loc>https://uapdisclosuredesk.com/go-fast-2015</loc><lastmod>2026-12-01</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/go-fast-2015</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/socorro-1964</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/uss-jackson-2023</loc><lastmod>2026-12-01</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/people/alex-dietrich</loc></url>
@@ -103,5 +103,7 @@
   <url><loc>https://uapdisclosuredesk.com/people/walter-scott</loc></url>
   <url><loc>https://uapdisclosuredesk.com/people/warren-randolph</loc></url>
   <url><loc>https://uapdisclosuredesk.com/people/william-brazel</loc></url>
+  <url><loc>https://uapdisclosuredesk.com/investigations/chile-sefaa-november-2026</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://uapdisclosuredesk.com/investigations/kaikoura-lights-1978</loc><lastmod>2026-12-08</lastmod></url>
   <url><loc>https://uapdisclosuredesk.com/research-gear</loc></url>
 </urlset>

@@ -44,15 +44,22 @@ assert.match(read('guide.html'), /<h2>What is a UAP\? UFO and UAP meanings<\/h2>
 assert.match(read('guide.html'), /UAP means Unidentified Anomalous Phenomena; UFO means Unidentified Flying Object/);
 assert.match(read('rendlesham-forest-1980.html'), /<h1>Rendlesham Forest UFO incident \(1980\)/);
 assert.match(read('roswell-1947.html'), /<h1>Roswell UFO incident \(1947\)/);
-assert.match(read('project-blue-book.html'), /<h1>Project Blue Book files and records<\/h1>/);
+assert.match(read('project-blue-book.html'), /<h1>Project Blue Book: how to investigate the original UFO case files<\/h1>/);
 assert.match(read('sources.html'), /Brazil UFO files — Objeto Voador Não Identificado/);
 for (const name of ['rendlesham-forest-1980','roswell-1947']) {
   assert.match(read(name+'.html'), /Editorial sign-off pending/, 'Do not imply editorial approval');
 }
-for (const loc of read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)) {
-  const pathname = new URL(loc[1]).pathname;
+const canonicalUrls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
+assert.equal(new Set(canonicalUrls).size, canonicalUrls.length, 'Sitemap must list each canonical once');
+const researchGearUrl = 'https://uapdisclosuredesk.com/research-gear';
+assert.ok(canonicalUrls.includes(researchGearUrl), 'Include the reviewed Research Gear guide');
+assert.ok(!canonicalUrls.includes('https://uapdisclosuredesk.com/uap-escape-earth'), 'Keep the arcade utility outside the editorial sitemap');
+for (const loc of canonicalUrls) {
+  const pathname = new URL(loc).pathname;
   const file = pathname === '/' ? 'index.html' : pathname.slice(1)+'.html';
   assert.doesNotMatch(read(file).split('</head>')[0], /<meta\s+name="keywords"/i, 'No meta keyword stuffing '+file);
 }
-assert.equal((read('sitemap.xml').match(/<loc>/g) || []).length, 26+Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length, 'Do not publish thin or duplicate pages');
+const additionalPages = Object.keys(require('./build_public_discovery.cjs').extraPages(root)).length;
+const baselineRoutes = canonicalUrls.filter(url => url !== researchGearUrl);
+assert.equal(baselineRoutes.length, 26 + additionalPages, 'Keep the other approved sitemap routes');
 console.log('PASS SEO: '+catalogue.records.length+' static government record links, '+publicPeople.length+' public directory entries, direct research links, glossary, truthful editorial status, expanded canonical destinations, unchanged private boundaries');

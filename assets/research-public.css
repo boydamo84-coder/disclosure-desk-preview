@@ -104,3 +104,14 @@ footer { padding-block: 22px; border-top: 1px solid var(--border); color: var(--
 @media(max-width:600px){body.dd-web-secondary-nav .top .navigation{display:none}.top .wrap{padding-block:9px}.dd-catalogue-compact{padding-top:12px}.dd-catalogue-compact h1{font-size:clamp(27px,7.5vw,38px);line-height:1.13;margin:8px 0}.dd-catalogue-compact>p{margin:6px 0}.dd-public-short-intro{font-size:14px;line-height:1.4}.dd-catalogue-filters{margin:8px 0;padding:10px}.dd-catalogue-filters label{font-size:13px}.dd-catalogue-compact .status{margin:6px 0;font-size:14px}.dd-catalogue-filters .actions button{padding:7px 9px}}
 
 .dd-record-finder{margin-top:12px;border-top:1px solid rgba(130,160,180,.35);padding-top:10px}.dd-record-finder summary{cursor:pointer;min-height:44px;display:list-item;padding:11px 0;font-weight:650}.dd-record-finder button{min-height:44px;margin:4px 8px 4px 0}.dd-record-finder .dd-evidence-finder-live{overflow-wrap:anywhere}.dd-record-finder .dd-evidence-finder-live ul{padding-left:20px}
+
+/* Published document reviews: control reading measure and isolate table overflow. */
+.dd-editorial-article h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); max-width: 30ch; }
+.dd-editorial-body { max-width: 83ch; overflow-wrap: anywhere; }
+.dd-editorial-body h2 { margin-block: 1.7em .65em; }
+.dd-editorial-body h3 { margin-block: 1.4em .65em; }
+.dd-editorial-body li { margin-block: .45em; }
+.dd-editorial-body .dd-editorial-table { overflow-x: auto; margin-block: 1.2em; }
+.dd-editorial-body table { border-collapse: collapse; width: 100%; min-width: 34rem; font-size: .94rem; }
+.dd-editorial-body th, .dd-editorial-body td { border: 1px solid var(--border); padding: .65em; vertical-align: top; text-align: left; }
+.dd-editorial-body th { background: var(--surface); }

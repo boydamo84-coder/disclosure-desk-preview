@@ -3,7 +3,9 @@
 // Only deliberately selected public records and editorial text are used here.
 const fs = require('node:fs');
 const path = require('node:path');
-const {extraPages,publicPeople}=require('./build_editorial_pages.cjs');
+const {extraPages:baseExtraPages,publicPeople}=require('./build_editorial_pages.cjs');
+const {articles,additions}=require('./editorial_release_20261208.cjs');
+const extraPages = root => ({...baseExtraPages(root),...additions});
 const origin = 'https://uapdisclosuredesk.com';
 const blueBook = 'https://www.archives.gov/research/military/air-force/ufos';
 const nasaReport = 'https://www.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report-0.pdf';
@@ -103,6 +105,8 @@ function links(entries) {
   return '<ul>' + entries.map(([label, url]) => '<li><a href="' + escape(url) + '">' + escape(label) + '</a></li>').join('') + '</ul>';
 }
 function pageHtml(slug, info) {
+  const article = articles[slug];
+  if(article) info={...info,heading:article.heading,title:article.title,description:article.description,tag:'Original research · Document review'};
   const canonical = origin + '/' + slug;
   const title = escape((info.title || info.heading) + ' | UAPDisclosureDesk');
   const description = escape(info.description);
@@ -110,7 +114,8 @@ function pageHtml(slug, info) {
   const image = origin + '/assets/share-' + (isProfile ? 'people' : 'research') + '.jpg';
   const alt = 'UAPDisclosureDesk emblem and ' + (isProfile ? 'Who’s Who' : 'Original Research') + ' wordmark on a navy background';
   const schema = JSON.stringify({
-    '@context': 'https://schema.org', '@type': info.profile ? 'ProfilePage' : 'WebPage',
+    '@context': 'https://schema.org', '@type': article ? 'Article' : info.profile ? 'ProfilePage' : 'WebPage',
+    ...(article ? {headline:article.heading, dateModified:article.modified, ...(article.published?{datePublished:article.published}:{}), author:{'@type':'Organization',name:'UAPDisclosureDesk editorial research',url:origin+'/investigations'}, publisher:{'@type':'Organization',name:'UAPDisclosureDesk',url:origin+'/'},mainEntityOfPage:canonical}:{}),
     ...(info.profile ? {mainEntity:{'@type':'Person',name:info.profile}} : {}),
     name: (info.title || info.heading) + ' | UAPDisclosureDesk', description: info.description,
     url: canonical, isPartOf: {'@type': 'WebSite', name: 'UAPDisclosureDesk', url: origin + '/'}
@@ -132,14 +137,14 @@ ${info.personId?'<script defer src="/assets/research-public.js?v=launch-acceptan
 </head><body><a class="skip" href="#main-content">Skip to content</a>
 <header class="top"><div class="wrap"><a class="brand" href="/"><img src="/assets/disclosure-desk-mark.svg" alt="">UAPDisclosureDesk</a>
 <nav class="navigation" aria-label="Research navigation"><a href="/investigations">Original Research</a><a href="/sources">Sources &amp; Archives</a><a href="/guide">Help</a></nav></div></header>
-<main class="wrap" id="main-content" tabindex="-1"><article><p class="record-id">${escape(info.tag)}</p>
+<main class="wrap" id="main-content" tabindex="-1"><article${article?' class="dd-editorial-article"':''}><p class="record-id">${escape(info.tag)}</p>
 ${info.personId?'<p class="actions"><a class="action" id="ddProfileDirectoryReturn" href="/who-is-who">‹ Back to directory</a><a class="action" id="ddProfileInteractive" data-person="'+escape(info.personId)+'" href="/who-is-who?person='+escape(info.personId)+'">Open interactive profile</a></p>':''}
 <h1>${escape(info.heading)}</h1><p class="intro">${description}</p>
-<p class="muted">${info.profile ? 'Public profile summary · Editorial review ongoing' : 'Source summary'} · 1 December 2026</p>
+<p class="muted">${article?'UAPDisclosureDesk editorial research · '+(article.published?'Published':'Updated')+' <time datetime="'+article.modified+'">8 December 2026</time>':(info.profile ? 'Public profile summary · Editorial review ongoing' : 'Source summary')+' · 1 December 2026'}</p>${article?'\n<p class="muted">AI-assisted source review; evidence limits and source provenance are stated in the article. Corrections are invited.</p>':''}
 ${info.personId?'<nav class="panel block dd-summary-toc" aria-label="Profile contents"><strong>On this profile</strong><ul>'+info.sections.map(([h],i)=>'<li><a href="#profile-section-'+i+'">'+escape(h)+'</a></li>').join('')+(info.milestones.length?'<li><a href="#profile-timeline">Attributed involvement timeline</a></li>':'')+'<li><a href="#primary-sources">Sources &amp; attribution</a></li><li><a href="#continue-researching">Related research</a></li></ul></nav>':''}
-${info.sections.map(([heading, paragraph],i) => '<section class="panel block" id="profile-section-'+i+'"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
+${article?'<div class="dd-editorial-body">'+article.body+'</div>':info.sections.map(([heading, paragraph],i) => '<section class="panel block" id="profile-section-'+i+'"><h2>' + escape(heading) + '</h2>' + (Array.isArray(paragraph)?paragraph:[paragraph]).map(p=>'<p>'+escape(p)+'</p>').join('') + '</section>').join('\n')}
 ${info.personId&&info.milestones.length?'<section id="profile-timeline" class="panel block"><h2>Attributed involvement timeline</h2><p class="muted">Dates and statements are attributed to the linked source or existing editorial notes. They do not independently verify the underlying event. Editorial review remains ongoing.</p><ol class="timeline">'+info.milestones.map(m=>'<li><strong>'+escape(m.date)+' · '+escape(m.title)+'</strong><p>'+escape(m.detail||'')+'</p><a href="'+escape(m.source)+'">Read cited source</a> <div class="actions"><button type="button" data-profile-copy data-citation-detail="'+escape(info.citationDetails?.[m.source]||'')+'">Copy citation</button><span role="status" class="muted small"></span></div></li>').join('')+'</ol></section>':''}
-<section id="primary-sources" class="panel block"><h2>Sources and attribution</h2>${info.personId?'<ol class="dd-profile-citations">'+info.sources.map(([label,url])=>'<li><a href="'+escape(url)+'">'+escape(label)+'</a><div class="actions"><button type="button" data-profile-copy data-citation-detail="'+escape(info.citationDetails?.[url]||'')+'">Copy citation</button><span role="status" class="muted"></span></div></li>').join('')+'</ol>':links(info.sources)}</section>
+${article&&!info.sources.length?'':'<section id="primary-sources" class="panel block"><h2>Sources and attribution</h2>'+ (info.personId?'<ol class="dd-profile-citations">'+info.sources.map(([label,url])=>'<li><a href="'+escape(url)+'">'+escape(label)+'</a><div class="actions"><button type="button" data-profile-copy data-citation-detail="'+escape(info.citationDetails?.[url]||'')+'">Copy citation</button><span role="status" class="muted"></span></div></li>').join('')+'</ol>':links(info.sources))+'</section>'}
 <section class="block" id="continue-researching"><h2>Continue researching</h2>${links(info.related)}</section>
 </article></main><footer><div class="wrap"><a href="/investigations">Original Research</a> · <a href="/sources">Sources &amp; Archives</a> · <a href="/site-updates">Site Updates</a> · <a href="/privacy">Privacy</a></div></footer>
 </body></html>\n`;

@@ -14,8 +14,8 @@ module.exports=function newsPage(root){
  Object.assign(data,{'@type':'CollectionPage',name:seo.news.title,description:seo.news.description,url:seo.news.url});
  replace(schema[0],'<script type="application/ld+json">'+JSON.stringify(data)+'</script>');
  replace('href="#homePage">Skip to content','href="#discover">Skip to content');
- replace('<section id="homePage" tabindex=','<section id="homePage" class="hidden" tabindex=');
- replace('<section id="discover" class="hidden" tabindex=','<section id="discover" tabindex=');
+ replace('<section id="homePage" tabindex="-1" role="main"','<section id="homePage" class="hidden" tabindex="-1"');
+ replace('<section id="discover" class="hidden" tabindex="-1"','<section id="discover" tabindex="-1" role="main"');
  replace('<h1 id="ddHomeHeading">Challenge the claims.<br>Not the people.</h1>','<h2 id="ddHomeHeading">Challenge the claims.<br>Not the people.</h2>');
  replace('<h2 id="ddNewsHeading">Latest UAP &amp; UFO news</h2>','<h1 id="ddNewsHeading">Latest UAP &amp; UFO news</h1>');
  const rows=JSON.parse(fs.readFileSync(path.join(root,'data/news-alerts.json'),'utf8')).filter(r=>r.headline&&!/\|\s*(?:movies?|film|cinema|television|tv reviews?)\s*$|\b(?:movie|film|cinema|tv) review\b/i.test(r.headline)&&(!/\b(?:bigfoot|sasquatch|cryptids?|yeti|loch ness monster|chupacabra|mothman)\b/i.test(r.headline)||/\b(?:uaps?|ufos?|unidentified (?:anomalous|aerial|flying))\b/i.test(r.headline))&&r.source&&r.date&&/^https:\/\//i.test(r.publisherUrl||r.url||'')&&Number.isFinite(Date.parse(r.date))).sort((a,b)=>Date.parse(b.date)-Date.parse(a.date)).slice(0,6);

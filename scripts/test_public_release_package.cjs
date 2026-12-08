@@ -22,7 +22,11 @@ const statusShards=Object.entries(status.buckets).map(([bucket,entry])=>{
  updates.validateBucket(JSON.parse(bytes),bucket,entry,status,canonicalIds);return file;
 });
 assert.deepEqual(paths.filter(p=>p.startsWith('data/archive-research/discovery-status-')).sort(),statusShards.sort());
-const expectedNew=['data/dvids-playback-sources.json','data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
+// The reviewed arcade is shipped as a utility. It is excluded from the canonical sitemap.
+const expectedArcade=['uap-escape-earth.html','assets/uap-flight-core.js','assets/uap-flight.js','assets/uap-flight.css',
+ 'assets/uap-night-flight.mp3','assets/uap-orbital-pulse.mp3','assets/uap-nevada.webp','assets/uap-city.webp',
+ 'assets/uap-aurora.webp','assets/uap-orbit.webp'];
+const expectedNew=[...expectedArcade,'data/dvids-playback-sources.json','data/source-row-geography.json','assets/archive-research.js','assets/archive-research.css','assets/archive-community-evidence.js','data/archive-research/index.json',
  'assets/case-context.js','assets/case-research-pack.js','assets/research-pack-ui.js','assets/case-discovery-updates.js',
  'assets/evidence-finder.js','assets/research-leaderboard.js','assets/research-leaderboard.css',
  'data/archive-research/connection-evidence.json','data/archive-research/update-index.json','data/archive-research/discovery-status.json',
