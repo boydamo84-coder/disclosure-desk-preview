@@ -23,7 +23,7 @@ for(const width of [320,360,375,390,412,430,768,1280]){
     const b=t.getBoundingClientRect(),nodes=[...t.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim());const rects=nodes.flatMap(n=>{const r=document.createRange();r.selectNodeContents(n);return [...r.getClientRects()].map(q=>({x:q.x,right:q.right,y:q.y,height:q.height}))});
     return {id:t.dataset.tab||'more',width:b.width,height:b.height,label:rects,inside:rects.every(q=>q.x>=b.x-1&&q.right<=b.right+1),font:getComputedStyle(t).fontSize};
    })};
-  });assert.deepEqual(result.ids,[...order,'more']);assert.equal(result.tabs.length,7);
+  });console.log('Layout',width,route,JSON.stringify(result));assert.deepEqual(result.ids,[...order,'more']);assert.equal(result.tabs.length,7);
   for(const tab of result.tabs){assert.ok(tab.height>=44,JSON.stringify(tab));assert.ok(tab.width>=42.5,JSON.stringify(tab));assert.ok(tab.inside,JSON.stringify(tab));assert.equal(tab.label.length,1,JSON.stringify(tab))}
   heights.push(result.height);
   if(width===390||width===320)await page.locator('.dd-site-dock').screenshot({path:'dock-fit-screenshots/'+(route.includes('qa-home')?'home':'who')+'-'+width+'.png'});
