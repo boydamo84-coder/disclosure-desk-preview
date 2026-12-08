@@ -18,7 +18,7 @@ const rawGeoRecords=['data/curated-historical-cases.json','data/historical-news-
 if(Object.keys(geoRegistry).sort().join('|')!=='rows|version'||geoRegistry.version!==1||!Array.isArray(geoRegistry.rows)||
  require('../assets/case-research-pack.js').sourceGeography(rawGeoRecords,geoRegistry).size!==geoRegistry.rows.length)
  throw Error('Invalid source-row geography registry; refusing public package');
-const webExt=new Set(['.html','.js','.mjs','.txt','.css','.svg','.png','.jpg','.jpeg','.webp','.gif','.ico','.woff2']);
+const webExt=new Set(['.html','.js','.mjs','.txt','.css','.svg','.png','.jpg','.jpeg','.webp','.gif','.ico','.woff2','.mp3']);
 const files=[];
 // Explicitly excluded development-only worksheet. It remains executable in its
 // isolated fixture, but is never copied into the candidate public website.
@@ -44,7 +44,7 @@ function copy(rel){
 // must never silently make it publicly accessible on a subsequent deploy.
 const approvedWeb=Object.freeze({
  assets:[
-  'uap-flight-core.js','uap-flight.js','uap-flight.css','uap-nevada.webp','uap-city.webp','uap-aurora.webp','uap-orbit.webp',
+  'uap-flight-core.js','uap-flight.js','uap-flight.css','uap-night-flight.mp3','uap-nevada.webp','uap-city.webp','uap-aurora.webp','uap-orbit.webp',
   'universal-search.js','universal-search.css','news-source-type.js',
   'archive-research.js','archive-research.css','case-context.js','case-research-pack.js','research-pack-ui.js','case-discovery-updates.js','evidence-finder.js','research-leaderboard.js','research-leaderboard.css','archive-community-evidence.js','baass-source-link.js','research-spotlight.js','research-public.css','research-gear.css','research-public.js','discussion-hosts.js','host-recommendations.js','who-private-worksheet-m76.js','media-submissions.js','community-polish.css','secondary-editorial-nav.css','secondary-editorial-nav.js','site-dock.js','share-desk.jpg','share-research.jpg','share-people.jpg','house-sponsorship.css','house-sponsorship.js','house-bds-solutions.webp','house-bds-business.webp','house-dd-evidence.webp','house-dd-investigation.webp','house-sponsor-your-business.webp','site-ad-layout-m01.css','site-ad-layout-m01.js','site-adsterra-m02.js','case-comment-moderation.js','case-connections.js','evidence-dna.js','research-snapshots.js','research-graph-view.js','research-graph-view.css','research-board-integration.js','person-case-links.js','people-directory.js','world-uap-programmes.js','who-archive-return.js','source-verification.js','who-international-programmes-m68.js','source-outreach-digest-m68.js','source-outreach-digest-m68.css','page-help.js','case-discussions.js','chat-tab-ui.js','community-discussions.js',
   'community-test-config.js','community-article.js','community-research.js','community-votes.js','confirmation-dialog.js','disclosure-desk-mark.svg',

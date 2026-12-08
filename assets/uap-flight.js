@@ -5,39 +5,49 @@ const C=window.UAPFlight,$=id=>document.getElementById(id),canvas=$('flightCanva
 const W=C.W/1000,H=C.H/1000,X=C.X/1000,names=['NEVADA','NEON CITY','AURORA RANGE','LOW ORBIT'];
 const art=['nevada','city','aurora','orbit'].map(name=>{const im=new Image();im.src='/assets/uap-'+name+'.webp';return im});
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const defaults={sound:true,music:false,motion:reduced,video:!reduced,training:false,haptics:false};
+const defaults={sound:true,music:true,motion:reduced,video:!reduced,training:false,haptics:false};
+const threats=['SCANNER GATES','PATROL DRONES','PULSE MINES','ASTEROID FIELDS'];
 function read(k,fallback){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v??fallback}catch{return fallback}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-let settings={...defaults,...read('dd_uap_settings_v1',{})},stats=read('dd_uap_stats_v1',{best:0,training:0,runs:0});
+const oldSettings=read('dd_uap_settings_v1',{}),legacyStats=read('dd_uap_stats_v1',{best:0,training:0,runs:0});
+let settings={...defaults,...oldSettings,music:true,...read('dd_uap_settings_v2',{})},stats=read('dd_uap_stats_v2',{best:0,training:0,runs:0});
+settings.musicVolume=Number.isFinite(settings.musicVolume)?Math.max(0,Math.min(100,settings.musicVolume)):32;
 for(let k of Object.keys(defaults))settings[k]=!!settings[k];for(let k of ['best','training','runs'])stats[k]=Number.isFinite(stats[k])?Math.max(0,Math.floor(stats[k])):0;
-let mode='title',s=null,rankSession=null,rankPending=false,period='daily',lastTime=0,acc=0,tap=false,fx=[],trail=[],audio,oscillator,gain,previousSector=0,sectorFlash=0,finishFlash=0,menuTime=0,rankVersion=0,profileReady=false,memberName='',previousFocus=null;
+let mode='title',s=null,rankSession=null,rankPending=false,period='daily',lastTime=0,acc=0,tap=false,fx=[],trail=[],audio,musicSource,musicGain,musicBuffer,musicBytes,musicPromise,musicOffset=0,musicStart=0,musicEpoch=0,previousSector=0,sectorStartTick=-999,finishFlash=0,noticeUntil=0,noticeText='',renderDirty=true,menuTime=0,rankVersion=0,legacyBoard=false,profileReady=false,memberName='',previousFocus=null;
 const best=()=>settings.training?stats.training:stats.best,seed=()=>1+Math.floor(Math.random()*999998);
 const tag=(name,value,cls)=>{const n=document.createElement(name);if(value!==undefined)n.textContent=value;if(cls)n.className=cls;return n};
 const button=(label,fn,style='secondary')=>{const b=tag('button',label,'btn '+style);b.type='button';b.onclick=fn;return b};
 const show=(id,on)=>{$(id).hidden=!on};
 const number=n=>Math.floor(n).toLocaleString('en-GB');
 function setText(id,v){if($(id).textContent!==String(v))$(id).textContent=v}
-function updateStats(){setText('personalBest',number(best())+' m');setText('bestMode',settings.training?'Training flight':'Standard flight');setText('runCount',number(stats.runs)+' completed flights on this device')}
+function updateStats(){setText('personalBest',number(best())+' m');setText('bestMode',settings.training?'Training flight':'Standard flight');setText('runCount',number(stats.runs)+' completed flights on this course');if(legacyStats.best>0)setText('legacyBest','Original course best: '+number(legacyStats.best)+' m');setText('launch',settings.training?'▶ Launch training':'▶ Launch flight')}
 function status(id,text,err=false){setText(id,text);$(id).classList.toggle('error',err)}
 function film(){const v=$('menuFilm');const on=settings.video&&!settings.motion&&!reduced&&mode==='title'&&!document.hidden&&!navigator.connection?.saveData;v.hidden=!on;if(on){if(!v.getAttribute('src'))v.src='/data/nightfall.mp4';v.play().catch(()=>{v.hidden=true})}else v.pause()}
 $('menuFilm').addEventListener('error',()=>{$('menuFilm').hidden=true});
 function audioReady(){if(!settings.sound&&!settings.music)return;try{audio ||=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{})}catch{}}
-function sound(type){if(!settings.sound||!audio||audio.state!=='running')return;try{const f={boost:[176,420,.15],gate:[550,850,.14],sector:[392,1046,.32],crash:[170,45,.3],start:[300,600,.2]}[type];if(!f)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=type==='crash'?'triangle':'sine';o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+f[2]);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+f[2]+.02)}catch{}}
-function ambience(on){try{if(oscillator){oscillator.stop();oscillator=null}if(!on||!settings.music||!audio)return;oscillator=audio.createOscillator();gain=audio.createGain();oscillator.type='sine';oscillator.frequency.value=55;gain.gain.value=.035;oscillator.connect(gain);gain.connect(audio.destination);oscillator.start()}catch{}}
+function sound(type){if(!settings.sound||!audio||audio.state!=='running')return;try{const f={boost:[176,420,.15],gate:[550,850,.14],sector:[392,1046,.32],near:[465,625,.13],victory:[440,1320,.65],crash:[170,45,.3],start:[300,600,.2]}[type];if(!f)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type=type==='crash'?'triangle':'sine';o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+f[2]);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.07,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+f[2]);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+f[2]+.02)}catch{}}
+// The Runway score is crossfaded offline and decoded once. AudioBufferSourceNode
+// loops the decoded samples without re-seeking an HTML audio element.
+function preloadMusic(){if(!musicBytes){musicBytes=fetch('/assets/uap-night-flight.mp3',{cache:'force-cache'}).then(r=>{if(!r.ok)throw Error('Score unavailable');return r.arrayBuffer()}).catch(e=>{musicBytes=null;throw e})}return musicBytes}
+function loadMusic(){if(musicBuffer)return Promise.resolve(musicBuffer);if(!musicPromise)musicPromise=preloadMusic().then(b=>audio.decodeAudioData(b.slice(0))) .then(b=>{for(let ch=0;ch<b.numberOfChannels;ch++){const z=b.getChannelData(ch),n=Math.min(128,z.length-1),diff=z[0]-z[z.length-1];for(let i=0;i<n;i++){const w=(1-Math.cos(Math.PI*i/(n-1)))/2;z[z.length-n+i]+=diff*w}}return musicBuffer=b}).catch(e=>{musicPromise=null;throw e});return musicPromise}
+function stopMusic(){if(!musicSource)return;try{musicOffset=(musicOffset+Math.max(0,audio.currentTime-musicStart))%musicBuffer.duration;musicGain.gain.cancelScheduledValues(audio.currentTime);musicGain.gain.setTargetAtTime(0,audio.currentTime,.018);musicSource.stop(audio.currentTime+.08)}catch{}musicSource=null;musicGain=null}
+function ambience(on){const epoch=++musicEpoch;stopMusic();if(!on||!settings.music||!audio)return;loadMusic().then(buffer=>{if(epoch!==musicEpoch||mode!=='running'||!settings.music)return;const source=audio.createBufferSource(),g=audio.createGain();source.buffer=buffer;source.loop=true;source.loopStart=0;source.loopEnd=buffer.duration;g.gain.value=0;g.gain.setTargetAtTime(settings.musicVolume/100,audio.currentTime,.1);source.connect(g);g.connect(audio.destination);musicSource=source;musicGain=g;musicStart=audio.currentTime;source.start(0,musicOffset%buffer.duration)}).catch(()=>{})}
 function vibrate(ms){if(settings.haptics)try{navigator.vibrate?.(ms)}catch{}}
 const grad=(x,y,x2,y2,stops)=>{const g=ctx.createLinearGradient(x,y,x2,y2);stops.forEach(([v,c])=>g.addColorStop(v,c));return g};
 const ellipse=(x,y,rx,ry,fill,stroke,line=1)=>{ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.lineWidth=line;ctx.strokeStyle=stroke;ctx.stroke()}};
 function glow(x,y,r,color){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,color);g.addColorStop(1,'#00000000');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
 function rect(x,y,w,h,fill,r=0,stroke){if(w<=0||h<=0)return;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
 function line(x,y,x2,y2,col,w=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
-function background(sector,time,d=0){
- const im=art[sector],ground=['#071327','#120b2f','#073037','#06142b'][sector];
- ctx.fillStyle='#030a15';ctx.fillRect(0,0,W,H);
- if(im.complete&&im.naturalWidth){const size=H*1.06,offset=settings.motion?0:Math.sin((d/1100)+time*.035)*38;ctx.drawImage(im,(W-size)/2+offset,-14,size,size)}
- else ctx.fillStyle=grad(0,0,0,H,[[0,ground],[1,'#040a15']]),ctx.fillRect(0,0,W,H);
+function background(sector,time,d=0,from=sector,blend=1){
+ const ground=['#071327','#120b2f','#073037','#06142b'];
+ const layer=(i,alpha)=>{if(alpha<=0)return;const im=art[i];ctx.globalAlpha=alpha;
+ if(im.complete&&im.naturalWidth){const size=H*1.10,offset=settings.motion?0:Math.sin(d/1000+time*.04)*43;ctx.drawImage(im,(W-size)/2+offset,-22,size,size)}
+ else {ctx.fillStyle=grad(0,0,0,H,[[0,ground[i]],[1,'#040a15']]);ctx.fillRect(0,0,W,H)}ctx.globalAlpha=1};
+ ctx.fillStyle='#030a15';ctx.fillRect(0,0,W,H);layer(from,1);if(sector!==from)layer(sector,blend);
  ctx.fillStyle=grad(0,0,0,H,[[0,'#03081630'],[.18,'#0308160d'],[.70,'#0308161a'],[1,'#03081692']]);ctx.fillRect(0,0,W,H);
- if(!settings.motion){for(let i=0;i<37;i++){let x=((i*151+68-d*.15-time*(4+i%3))%W+W)%W,y=(i*109+42)%H;ctx.globalAlpha=.15+.24*(1+Math.sin(time*.9+i))/2;ellipse(x,y,.6+i%3*.25,.6+i%3*.25,'#cfebff')}ctx.globalAlpha=1}
- // Thin red/blue perimeter strips are genuine collision boundaries, not scenery.
+ if(!settings.motion){for(let i=0;i<44;i++){const factor=.25+(i%4)*.19,x=((i*151+68-d*factor-time*(4+i%3))%W+W)%W,y=(i*109+42)%H;ctx.globalAlpha=.13+.23*(1+Math.sin(time*.9+i))/2;
+  if(mode!=='title'&&i%4===0){const length=6+Math.min(22,(C.speed(s.tick,s.training)-4000)/300);line(x,y,x+length,y,'#9ccffc',.8)}
+  else ellipse(x,y,.6+i%3*.25,.6+i%3*.25,'#cfebff')}ctx.globalAlpha=1}
  if(mode!=='title'){for(const y of [26,H-26]){line(0,y,W,y,'#7dc0dc40',1.3);for(let i=0;i<7;i++)line(i*83,y,i*83+12,y,'#c7ecff8a',2)}}
 }
 function saucer(x,y,angle,scale=1,boost=false,t=0){
@@ -72,59 +82,108 @@ function gates(time){
  if(x>0&&x<W){ctx.globalAlpha=.48;const mid=g.center/1000;for(let k=0;k<3;k++){line(x+21,mid-8+k*7,x+27,mid-4+k*7,'#8debf5',1.5)}ctx.globalAlpha=1}
  }
 }
+function hazardArt(o,t){
+ const x=(o.at-s.d)/1000,y=o.y/1000,rx=o.rx/1000,ry=o.ry/1000;if(x<-60||x>W+60)return;
+ ctx.save();ctx.translate(x,y);
+ const edge=o.kind==='drone'?'#ff7588':o.kind==='mine'?'#ffca77':'#b7bde9';ctx.strokeStyle=edge;ctx.globalAlpha=.58;ctx.lineWidth=1.2;ctx.beginPath();ctx.ellipse(0,0,rx+2,ry+2,0,0,Math.PI*2);ctx.stroke();ctx.globalAlpha=1;
+ if(o.kind==='drone'){
+  if(!settings.motion)glow(0,0,rx+19,'#f13d6c42');
+  line(-rx,-ry*.35,rx,-ry*.35,'#fc798d',1.4);
+  ellipse(-rx*.72,0,rx*.29,ry*.23,grad(-rx,-ry,0,ry,[[0,'#b4c5d7'],[1,'#273243']]),'#718ca4');
+  ellipse(rx*.72,0,rx*.29,ry*.23,grad(0,-ry,rx,ry,[[0,'#b4c5d7'],[1,'#273243']]),'#718ca4');
+  ellipse(0,0,rx*.67,ry*.85,grad(0,-ry,0,ry,[[0,'#9faabf'],[.34,'#495668'],[1,'#121827']]),'#d1e2f3');
+  rect(-rx*.38,-ry*.25,rx*.76,ry*.48,'#f16a70',3,'#ffd2c1');
+  ellipse(0,0,ry*.20,ry*.20,'#fff1ce');
+  if(!settings.motion)line(-rx,ry*.5,rx,ry*.5,'#ff8d785f',2);
+ }else if(o.kind==='mine'){
+  if(!settings.motion)glow(0,0,rx+18,'#f6b44755');
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;line(Math.cos(a)*rx*.68,Math.sin(a)*ry*.68,Math.cos(a)*rx,Math.sin(a)*ry,'#e7b16e',2)}
+  ellipse(0,0,rx*.77,ry*.77,grad(-rx,-ry,rx,ry,[[0,'#e1ceab'],[.42,'#61533d'],[1,'#201b25']]),'#f4c380',1.5);
+  ellipse(0,0,rx*.43,ry*.43,'#f9ad50','#ffe2a1',1.4);ellipse(0,0,rx*.19,ry*.19,'#fff4bd');
+  if(!settings.motion){ctx.strokeStyle='#ffbe6b80';ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,0,rx+3+(Math.sin(t*4)+1)*4,0,Math.PI*2);ctx.stroke()}
+ }else{
+  const rot=settings.motion?o.variant*.45:t*.4+o.variant;ctx.rotate(rot);
+  if(!settings.motion)glow(0,0,rx+12,'#a5b5ef26');
+  ctx.beginPath();for(let i=0;i<9;i++){const a=i*2*Math.PI/9,k=.79+((i*7+o.variant*3)%5)*.045;const xx=Math.cos(a)*rx*k,yy=Math.sin(a)*ry*k;i?ctx.lineTo(xx,yy):ctx.moveTo(xx,yy)}ctx.closePath();
+  ctx.fillStyle=grad(-rx,-ry,rx,ry,[[0,'#c4b8b1'],[.25,'#7d7884'],[.7,'#393d52'],[1,'#141c2e']]);ctx.fill();ctx.strokeStyle='#a6a2bd';ctx.lineWidth=1;ctx.stroke();
+  ellipse(-rx*.27,-ry*.18,rx*.25,ry*.23,'#4b4c61','#868393');ellipse(rx*.32,ry*.21,rx*.18,ry*.16,'#333748','#686b7d');
+ }
+ ctx.restore()
+}
+function drawHazards(t){const first=Math.max(0,Math.floor((s.d-C.FIRST)/C.SPACING)-1);for(let i=first;i<=first+4;i++)for(const o of C.hazards(s.seed,i,s.tick,s.training))hazardArt(o,t)}
 function particles(x,y,n,color){if(settings.motion)return;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2;fx.push({x,y,vx:Math.cos(a)*(19+Math.random()*80),vy:Math.sin(a)*(19+Math.random()*70),life:.5+Math.random()*.4,color})}if(fx.length>100)fx=fx.slice(-100)}
 function render(delta){
  const dpr=Math.min(2,window.devicePixelRatio||1);const b=canvas.getBoundingClientRect();const actual=Math.max(480,Math.min(1080,Math.floor(Math.min(b.width,b.height/1.5)*dpr)));if(canvas.width!==actual){canvas.width=actual;canvas.height=Math.round(actual*1.5)}
  ctx.setTransform(canvas.width/W,0,0,canvas.height/H,0,0);
  if(mode==='title'||!s){menuTime+=delta;background(0,menuTime);saucer(W/2,200+(settings.motion?0:Math.sin(menuTime*1.6)*10),-.06,2.7,false,menuTime);return}
- const sector=C.sector(s),t=s.tick/C.FPS;background(sector,t,s.d/1000);gates(t);
- if(!settings.motion){if(mode==='running'){trail.push({x:X,y:s.y/1000,life:.45});if(trail.length>18)trail.shift()}for(let i=0;i<trail.length;i++){const p=trail[i];p.x-=delta*(s.training?110:150);p.life-=delta;ctx.globalAlpha=Math.max(0,p.life/.45)*.37;ellipse(p.x-12,p.y+6,Math.max(1,p.life*8),2.4,'#73edff')}trail=trail.filter(p=>p.life>0);ctx.globalAlpha=1}
+ const sector=C.sector(s),t=s.tick/C.FPS,transition=Math.max(0,Math.min(1,(s.tick-sectorStartTick)/120)),blend=settings.motion?1:transition*transition*(3-2*transition);background(sector,t,s.d/1000,sector>0&&blend<1?sector-1:sector,blend);gates(t);drawHazards(t);
+ if(!settings.motion){if(mode==='running'){trail.push({x:X,y:s.y/1000,life:.45});if(trail.length>18)trail.shift()}for(let i=0;i<trail.length;i++){const p=trail[i];p.x-=delta*C.speed(s.tick,s.training)*C.FPS/1000;p.life-=delta;ctx.globalAlpha=Math.max(0,p.life/.45)*.37;ellipse(p.x-12,p.y+6,Math.max(1,p.life*8),2.4,'#73edff')}trail=trail.filter(p=>p.life>0);ctx.globalAlpha=1}
  if(mode!=='result'||finishFlash>.1)saucer(X,s.y/1000,Math.max(-.28,Math.min(.37,s.vy/36000)),.8,s.boost,t);
  for(const p of fx){p.life-=delta;p.x+=p.vx*delta;p.y+=p.vy*delta;ctx.globalAlpha=Math.max(0,p.life)*.9;ellipse(p.x,p.y,1.7,1.7,p.color)}ctx.globalAlpha=1;fx=fx.filter(p=>p.life>0);
- if(sectorFlash>0){sectorFlash-=delta;ctx.globalAlpha=Math.min(1,sectorFlash);rect(56,H*.43,W-112,67,'#071623d9',8,'#7dd9e5');ctx.textAlign='center';ctx.fillStyle='#d9faff';ctx.font='bold 12px system-ui';ctx.fillText('SECTOR '+String(sector+1).padStart(2,'0')+' UNLOCKED',W/2,H*.43+21);ctx.font='bold 23px system-ui';ctx.fillText(names[sector],W/2,H*.43+47);ctx.globalAlpha=1}
- if(finishFlash>0){finishFlash-=delta;ctx.globalAlpha=Math.max(0,finishFlash)*.5;ctx.fillStyle='#b9faff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
+ if(finishFlash>0&&!settings.motion){finishFlash-=delta;ctx.globalAlpha=Math.max(0,finishFlash)*.5;ctx.fillStyle='#b9faff';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
 }
-function hud(){if(!s)return;setText('distance',number(C.distance(s)));setText('gates',s.gates);setText('sectorLabel',String(C.sector(s)+1).padStart(2,'0')+' / '+names[C.sector(s)]);setText('hudBest',number(s.training?stats.training:stats.best)+' m');show('hint',s.tick<135)}
+function milestone(s){const sec=C.sector(s);return sec<3?C.MILESTONES[sec+1]:s.gates<60?60:60+20*(Math.floor((s.gates-60)/20)+1)}
+function hud(){if(!s)return;const sector=C.sector(s),next=milestone(s),elapsed=s.tick-sectorStartTick;
+ setText('distance',number(C.distance(s)));setText('gates',s.gates);setText('sectorLabel',String(sector+1).padStart(2,'0')+' / '+names[sector]);setText('hudBest',number(s.training?stats.training:stats.best)+' m');setText('speed',number(C.speed(s.tick,s.training)*C.FPS/1000)+' m/s');setText('gateTarget','of '+next+' gates');
+ const last=sector<3?C.MILESTONES[sector]:s.gates<60?48:next-20,progress=(s.gates-last)/(next-last);$('sectorFill').style.width=(Math.min(1,progress)*100)+'%';
+ const text=sector>0&&elapsed>=0&&elapsed<120?'SECTOR '+(sector+1)+' · '+threats[sector]+' AHEAD':s.tick<noticeUntil?noticeText:sector<3?'NEXT: '+names[sector+1]+' · '+(next-s.gates)+' GATES':'ORBIT MILESTONE · '+(next-s.gates)+' GATES TO '+next;
+ setText('sectorNext',text);show('hint',s.tick<135);show('sectorBanner',false);
+ const p=s.d+C.X,i=Math.max(0,Math.floor((p-C.FIRST)/C.SPACING));let threat=null;
+ for(let j=i;j<=i+2;j++)for(const h of C.hazards(s.seed,j,s.tick,s.training)){const ahead=h.at-p;if(ahead>0&&ahead<570000&&(!threat||ahead<threat.ahead))threat={ahead,kind:h.kind}}
+ show('hazardAlert',!!threat);if(threat)setText('hazardAlert','▸ '+({drone:'PATROL DRONE',mine:'PULSE MINE',asteroid:'ASTEROID FIELD'}[threat.kind])+' AHEAD');
+}
 function overlay(title,copy,children=[]){previousFocus=document.activeElement;const card=$('overlayCard');card.replaceChildren(tag('span','ESCAPE EARTH','flight-mode'),tag('h2',title));if(copy)card.append(tag('p',copy));card.append(...children);show('overlay',true);card.querySelector('button')?.focus()}
 function closeOverlay(){show('overlay',false);previousFocus?.focus?.({preventScroll:true})}
-function begin(training=false,session=null){s=C.create(session?.seed||seed(),training);rankSession=session;mode='running';tap=true;acc=0;lastTime=performance.now();fx=[];trail=[];previousSector=0;sectorFlash=0;finishFlash=0;closeOverlay();document.body.classList.add('flight-active');show('titleScreen',false);show('hud',true);film();audioReady();sound('start');ambience(true);hud();$('viewport').focus({preventScroll:true});}
-function title(){s=null;rankSession=null;mode='title';tap=false;fx=[];trail=[];acc=0;ambience(false);document.body.classList.remove('flight-active');closeOverlay();show('titleScreen',true);show('hud',false);show('hint',false);film();updateStats();$('launch').focus({preventScroll:true})}
-function pause(){if(mode!=='running')return;mode='paused';tap=false;ambience(false);overlay('Flight paused','The craft is holding its position.',[button('▶ Resume flight',()=>{closeOverlay();mode='running';acc=0;lastTime=performance.now();$('viewport').focus({preventScroll:true});audioReady();ambience(true)},'primary'),button('Return to launch screen',title)])}
-function finish(){mode='result';tap=false;ambience(false);sound('crash');vibrate(70);particles(X,s.y/1000,25,'#81e8fa');finishFlash=.3;
- const m=C.distance(s),k=s.training?'training':'best',record=m>stats[k];stats[k]=Math.max(m,stats[k]);stats.runs++;save('dd_uap_stats_v1',stats);updateStats();
- const d=tag('div',number(m)+' m','result-distance'),a=tag('div',undefined,'stat-line');const left=tag('span','Gates cleared'),right=tag('span','Sector');left.append(tag('b',String(s.gates)));right.append(tag('b',names[C.sector(s)]));a.append(left,right);
- const note=tag('p',rankSession?'Verifying this ranked flight…':record?'New personal best!':'Distance saved on this device.','flight-status');note.id='resultStatus';
- overlay(record?'New record!':s.reason==='mission complete'?'Mission complete!':'Signal lost',s.reason==='obstacle'?'You clipped a scanner gate.':s.reason==='boundary'?'You left the flight corridor.':'You reached the maximum mission duration.',[d,a,note,button(rankSession?'Fly ranked again':'▶ Fly again',()=>rankSession?requestRanked():begin(settings.training),'primary'),button('Return to launch screen',title)]);
- if(rankSession)submitRanked(s,rankSession,note);
+function begin(training=false,session=null,routeSeed=null){s=C.create(session?.seed||routeSeed||seed(),training);rankSession=session;mode='running';tap=true;acc=0;lastTime=performance.now();fx=[];trail=[];previousSector=0;sectorStartTick=-999;finishFlash=0;noticeUntil=0;noticeText='';renderDirty=true;musicOffset=0;closeOverlay();document.body.classList.add('flight-active');show('titleScreen',false);show('hud',true);show('sectorProgress',true);film();audioReady();sound('start');ambience(true);hud();$('viewport').focus({preventScroll:true});}
+function title(){s=null;rankSession=null;mode='title';tap=false;renderDirty=true;fx=[];trail=[];acc=0;ambience(false);document.body.classList.remove('flight-active');closeOverlay();show('titleScreen',true);show('hud',false);show('sectorProgress',false);show('sectorBanner',false);show('hint',false);film();updateStats();$('launch').focus({preventScroll:true})}
+function musicOptions(){const row=tag('label','Night Flight soundtrack','setting'),check=document.createElement('input');check.type='checkbox';check.checked=settings.music;check.setAttribute('aria-label','Night Flight soundtrack');check.onchange=()=>{settings.music=check.checked;save('dd_uap_settings_v2',settings);if(!settings.music)stopMusic()};row.append(check);const vol=tag('label','Music volume','setting'),slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=settings.musicVolume;slider.setAttribute('aria-label','Music volume');slider.oninput=()=>{settings.musicVolume=Number(slider.value);save('dd_uap_settings_v2',settings);if(musicGain)musicGain.gain.setTargetAtTime(settings.musicVolume/100,audio.currentTime,.05)};vol.append(slider);return [row,vol]}
+function pause(){if(mode!=='running')return;mode='paused';tap=false;ambience(false);renderDirty=true;overlay('Flight paused','The craft is holding its position.',[button('▶ Resume flight',()=>{closeOverlay();mode='running';acc=0;lastTime=performance.now();$('viewport').focus({preventScroll:true});audioReady();ambience(true)},'primary'),...musicOptions(),button('Return to launch screen',title)])}
+function finish(){mode='result';tap=false;ambience(false);const completed=s.reason==='mission complete';sound(completed?'victory':'crash');if(!completed)vibrate(70);particles(X,s.y/1000,completed?30:25,completed?'#ffe3ab':'#81e8fa');finishFlash=settings.motion?0:.3;renderDirty=true;
+ const run=s,session=rankSession,m=C.distance(run),k=run.training?'training':'best',old=stats[k],record=m>old;stats[k]=Math.max(m,old);stats.runs++;save('dd_uap_stats_v2',stats);updateStats();
+ const d=tag('div',number(m)+' m','result-distance'),a=tag('div',undefined,'stat-line');const left=tag('span','Gates cleared'),right=tag('span','Sector'),near=tag('span','Close calls');left.append(tag('b',String(run.gates)));right.append(tag('b',names[C.sector(run)]));near.append(tag('b',String(run.near)));a.append(left,right,near);
+ const next=milestone(run),target=tag('p',completed?'You survived the entire mission!':C.sector(run)<3?'Only '+(next-run.gates)+' gates to '+names[C.sector(run)+1]+'.':'Next orbit milestone: '+(next-run.gates)+' gates to '+next+'.','result-goal');
+ const diff=tag('p',old===0?'First record on this course.':record?'Personal best improved by '+number(m-old)+' m.':number(old-m)+' m short of your personal best.','result-goal');
+ const note=tag('p',session?'Verifying this ranked flight…':record?'New personal best!':'Distance saved on this device.','flight-status');note.id='resultStatus';
+ const retry=button(session?'Fly ranked again':run.training?'▶ Train again':'▶ Fly again',()=>session?startRanked(retry):begin(run.training),'primary');
+ if(session)retry.disabled=true;
+ const buttons=[retry];if(!session)buttons.push(button('Retry same route',()=>begin(run.training,null,run.seed)));
+ overlay(completed?'Mission complete!':record?'New record!':'Signal lost',({'obstacle':'You clipped a scanner gate.','boundary':'You left the flight corridor.','drone':'A patrol drone intercepted your craft.','mine':'You struck a pulse mine.','asteroid':'Your craft collided with an asteroid.','mission complete':'You escaped Earth and completed the full ten-minute mission.'}[run.reason]||'Signal lost.'),[d,a,target,diff,note,...buttons,button('Return to launch screen',title)]);
+ if(session)submitRanked(run,session,note).finally(()=>{const delay=Math.max(0,(session.started||0)+8400-Date.now());if(delay>0){const until=Date.now()+delay;const step=()=>{if(!retry.isConnected)return;const left=Math.max(0,Math.ceil((until-Date.now())/1000));retry.textContent=left?'Next ranked flight in '+left+'s':'Fly ranked again';retry.disabled=left>0;if(left)setTimeout(step,250)};step()}else retry.disabled=false});
 }
 function tick(now){const delta=Math.min(.12,Math.max(0,(now-lastTime)/1000||0));lastTime=now;
- if(mode==='running'){acc+=delta;let loops=0;while(acc>=1/C.FPS&&loops++<5){const last=s.gates;C.step(s,tap);tap=false;acc-=1/C.FPS;if(s.boost){sound('boost');particles(X-10,s.y/1000+5,3,'#63cdeb')}if(s.gates>last){sound('gate');vibrate(15);particles(X,s.y/1000,9,'#ffe3ab')}if(C.sector(s)>previousSector){previousSector=C.sector(s);sectorFlash=2.5;sound('sector')}if(s.crashed){finish();break}}hud()}
- render(delta);requestAnimationFrame(tick)
+ if(mode==='running'){acc+=delta;let loops=0;while(acc>=1/C.FPS&&loops++<5){const last=s.gates,near=s.near,accepted=tap&&s.tick+1-s.lastBoost>=5;C.step(s,accepted);if(accepted)tap=false;acc-=1/C.FPS;
+ if(s.boost){sound('boost');particles(X-10,s.y/1000+5,3,'#63cdeb')}
+ if(s.gates>last){sound('gate');vibrate(15);particles(X,s.y/1000,9,'#ffe3ab');if(s.gates>=60&&s.gates%20===0){noticeText='ORBIT MILESTONE · '+s.gates+' GATES';noticeUntil=s.tick+75;sound('sector')}}
+ if(s.near>near){noticeText='CLOSE CALL! · '+s.near+' TOTAL';noticeUntil=s.tick+45;sound('near')}
+ if(C.sector(s)>previousSector){previousSector=C.sector(s);sectorStartTick=s.tick;sound('sector')}if(s.crashed){finish();break}}hud()}
+ if(mode==='running'||mode==='title'&&!settings.motion||renderDirty||finishFlash>0||fx.length){render(delta);renderDirty=false}
+ requestAnimationFrame(tick)
 }
 function boost(){if(mode==='running'){tap=true;audioReady()}}
 $('viewport').addEventListener('pointerdown',e=>{if(mode==='running'&&!e.target.closest('button,input,a')){e.preventDefault();boost()}},{passive:false});
 window.addEventListener('keydown',e=>{if(e.key==='Tab'&&!$('overlay').hidden){const list=[...$('overlayCard').querySelectorAll('button:not(:disabled),input:not(:disabled),a[href]')];if(list.length){const i=list.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();list.at(-1).focus()}else if(!e.shiftKey&&(i<0||i===list.length-1)){e.preventDefault();list[0].focus()}}return}if((e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')&&mode==='running'&&!e.target.closest('button,input,select')){e.preventDefault();if(!e.repeat)boost()}else if(e.key==='Escape'){if(mode==='running')pause();else if(mode==='paused'){$('overlayCard').querySelector('button')?.click()}else if(mode==='title'&&!$('overlay').hidden)closeOverlay()}});
 window.addEventListener('blur',()=>{if(mode==='running')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='running')pause();film()});
-$('pause').onclick=pause;$('launch').onclick=()=>begin(settings.training);$('ranked').onclick=requestRanked;
-$('options').onclick=()=>{const rows=[];for(const [key,label] of [['sound','Sound effects'],['music','Ambient engine tone'],['video','Cinematic menu loop'],['motion','Reduce motion / effects'],['training','Training mode · wider gaps'],['haptics','Touch vibration']]){const row=tag('label',label,'setting'),inp=document.createElement('input');inp.type='checkbox';inp.checked=settings[key];inp.setAttribute('aria-label',label);inp.onchange=()=>{settings[key]=inp.checked;save('dd_uap_settings_v1',settings);updateStats();film();audioReady()};row.append(inp);rows.push(row)}overlay('Flight options','Training is local-only. Ranked flights always use standard physics.',[...rows,button('Done',closeOverlay,'primary')])};
-$('how').onclick=()=>overlay('How to fly','Tap anywhere in the game field, or press Space / ↑ / W, to pulse upward. Release and gravity pulls you down. Fly through the illuminated gaps, stay inside the corridor and survive as long as possible.',[tag('p','The gaps shrink and the craft speeds up. Five gates unlock each new cinematic sector. Training mode is more forgiving.'),button('Ready for takeoff',closeOverlay,'primary')]);
+$('pause').onclick=pause;$('launch').onclick=()=>begin(settings.training);$('training').onclick=()=>begin(true);$('ranked').onclick=requestRanked;
+$('options').onclick=()=>{const rows=[];for(const [key,label] of [['sound','Sound effects'],['music','Night Flight soundtrack'],['video','Cinematic menu loop'],['motion','Reduce motion / effects'],['training','Training mode · wider gaps'],['haptics','Touch vibration']]){const row=tag('label',label,'setting'),inp=document.createElement('input');inp.type='checkbox';inp.checked=settings[key];inp.setAttribute('aria-label',label);inp.onchange=()=>{settings[key]=inp.checked;save('dd_uap_settings_v2',settings);updateStats();film();audioReady();renderDirty=true};row.append(inp);rows.push(row)}const vol=tag('label','Music volume','setting'),slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=settings.musicVolume;slider.setAttribute('aria-label','Music volume');slider.oninput=()=>{settings.musicVolume=Number(slider.value);save('dd_uap_settings_v2',settings);if(musicGain)musicGain.gain.setTargetAtTime(settings.musicVolume/100,audio.currentTime,.05)};vol.append(slider);rows.splice(2,0,vol);overlay('Flight options','Training is local-only. Ranked flights always use standard physics.',[...rows,button('Done',closeOverlay,'primary')])};
+$('how').onclick=()=>overlay('How to fly','Tap anywhere in the game field, or press Space / ↑ / W, to pulse upward. Release and gravity pulls you down. Fly through the illuminated gaps, stay inside the corridor and survive as long as possible.',[tag('p','The course gets faster as you fly. Reach 12, 28 and 48 cleared gates to unlock new sectors. Dodge red patrol drones, amber pulse mines and asteroids between scanner gates. Training mode is more forgiving.'),button('Ready for takeoff',closeOverlay,'primary')]);
 $('leaderLink').onclick=()=>{$('leaderboard').scrollIntoView({behavior:settings.motion?'instant':'smooth',block:'start'});$('refreshRanks').focus({preventScroll:true})};
 // Board uses the same signed-in browser account as Disclosure Desk. Only public display names are ranked.
 // Never send local records or a score claimed by the browser; submit replay input ticks only.
 const db=window.supabase?.createClient('https://omqxizswzcwgzqaczlhe.supabase.co','sb_publishable_ed7rP98Oi1_NYNd9hKDFgQ_FC3lan_X',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 async function rpc(name,args={}){if(!db)throw Error('Rankings unavailable. Local flight still works.');const {data,error}=await db.rpc(name,args);if(error)throw Error(error.message||'Rankings unavailable');return data}
-async function profile(){if(!db)return;try{const p=await rpc('dd_arcade_pilot_v1');profileReady=p?.eligible===true;memberName=typeof p?.name==='string'?p.name:'';show('hideScores',p?.visible===true);setText('profileLink',profileReady?'Manage public profile':'Sign in / set public name')}catch{profileReady=false;memberName=''}}
-async function board(){const ver=++rankVersion;status('rankStatus','Connecting to flight control…');$('ranks').replaceChildren();try{const rows=await rpc('dd_arcade_ranks_v1',{p_period:period});if(ver!==rankVersion)return;if(!Array.isArray(rows))throw Error('Invalid rankings response');if(!rows.length){status('rankStatus','No ranked flights yet. Be the first!');return}status('rankStatus','Live rankings · '+(period==='daily'?'UTC today':period==='weekly'?'Last 7 UTC days':'All time'));for(let i=0;i<Math.min(rows.length,20);i++){const r=rows[i];if(typeof r.name!=='string'||!Number.isInteger(r.distance)||r.distance<0)continue;const li=tag('li');li.append(tag('span',String(i+1)),tag('strong',r.name),tag('b',number(r.distance)+' m'));$('ranks').append(li)}}catch{if(ver===rankVersion)status('rankStatus','Leaderboard unavailable. Local flight still works.',true)}}
+async function profile(){if(!db)return;try{const p=await rpc('dd_arcade_pilot_v2');profileReady=p?.eligible===true;memberName=typeof p?.name==='string'?p.name:'';show('hideScores',p?.visible===true);setText('profileLink',profileReady?'Manage public profile':'Sign in / set public name')}catch{profileReady=false;memberName=''}}
+async function board(){const ver=++rankVersion;status('rankStatus','Connecting to flight control…');$('ranks').replaceChildren();try{const rows=await rpc(legacyBoard?'dd_arcade_ranks_v1':'dd_arcade_ranks_v2',{p_period:period});if(ver!==rankVersion)return;if(!Array.isArray(rows))throw Error('Invalid rankings response');if(!rows.length){status('rankStatus','No ranked flights yet. Be the first!');return}status('rankStatus',(legacyBoard?'Original course':'Flight course 02')+' · '+(period==='daily'?'UTC today':period==='weekly'?'Last 7 UTC days':'All time'));for(let i=0;i<Math.min(rows.length,20);i++){const r=rows[i];if(typeof r.name!=='string'||!Number.isInteger(r.distance)||r.distance<0)continue;const li=tag('li');li.append(tag('span',String(i+1)),tag('strong',r.name),tag('b',number(r.distance)+' m'));$('ranks').append(li)}}catch{if(ver===rankVersion)status('rankStatus','Leaderboard unavailable. Local flight still works.',true)}}
 document.querySelectorAll('[data-period]').forEach(b=>b.onclick=()=>{period=b.dataset.period;document.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));board()});
-$('refreshRanks').onclick=()=>{board();profile()};$('hideScores').onclick=async()=>{if(!confirm('Hide your name and scores from the public arcade rankings? Your local best will remain.'))return;try{await rpc('dd_arcade_hide_v1');profile();board()}catch{status('rankStatus','Unable to hide scores right now. Please retry.',true)}};
+$('legacyBoard').onclick=()=>{legacyBoard=!legacyBoard;$('legacyBoard').setAttribute('aria-pressed',String(legacyBoard));setText('legacyBoard',legacyBoard?'Show current course':'View original course records');board()};
+$('refreshRanks').onclick=()=>{board();profile()};$('hideScores').onclick=async()=>{if(!confirm('Hide your name and scores from the public arcade rankings? Your local best will remain.'))return;try{await rpc('dd_arcade_hide_v2');profile();board()}catch{status('rankStatus','Unable to hide scores right now. Please retry.',true)}};
+async function startRanked(b){if(rankPending)return;rankPending=true;if(b)b.disabled=true;try{const r=await rpc('dd_arcade_start_v2');if(b&&(!b.isConnected||$('overlay').hidden))return;if(typeof r?.ticket!=='string'||!Number.isInteger(r.seed))throw Error('Flight control returned an invalid ticket');begin(false,{ticket:r.ticket,seed:r.seed,started:Date.now()})}catch{if(b&&(!b.isConnected||$('overlay').hidden))return;overlay('Ranked flight unavailable','The scoreboard could be offline or a recent ticket is still active. You can still play locally.',[button('Launch locally',()=>begin(settings.training),'primary'),button('Back to launch',title)])}finally{rankPending=false;if(b?.isConnected)b.disabled=false}}
 async function requestRanked(){
- if(rankPending)return;rankPending=true;$('ranked').disabled=true;$('launch').disabled=true;audioReady();
+ if(rankPending)return;rankPending=true;$('ranked').disabled=true;$('launch').disabled=true;$('training').disabled=true;audioReady();
  try{await profile();if(!profileReady){title();overlay('Join the rankings','Sign in to your Disclosure Desk account and enable a public profile name. You can play locally without an account.',[button('Play locally',()=>begin(settings.training),'primary'),button('Go to profile',()=>location.assign('/?dd_tab=profilePage')),button('Cancel',closeOverlay)]);return}
- // Explicit choice explains publication before a ticket is created.
- overlay('Ranked flight','Your public profile name ('+memberName+') and verified distance will appear on the leaderboard. You can hide your scores any time.',[button('Agree & launch',async()=>{const b=$('overlayCard').querySelector('button');b.disabled=true;try{const r=await rpc('dd_arcade_start_v1');if(!b.isConnected||$('overlay').hidden)return;if(typeof r?.ticket!=='string'||!Number.isInteger(r.seed))throw Error('Flight control returned an invalid ticket');begin(false,{ticket:r.ticket,seed:r.seed})}catch{if(!b.isConnected||$('overlay').hidden)return;overlay('Ranked flight unavailable','The scoreboard could be offline or a recent ticket is still active. You can still play locally.',[button('Launch locally',()=>begin(settings.training),'primary'),button('Back to launch',title)])}},'primary'),button('Cancel',title)]);
- }finally{rankPending=false;$('ranked').disabled=false;$('launch').disabled=false}
+ overlay('Ranked flight','Your public profile name ('+memberName+') and verified distance will appear on the Flight Course 02 leaderboard. You can hide your scores any time.',[button('Agree & launch',()=>startRanked($('overlayCard').querySelector('button')),'primary'),button('Cancel',title)]);
+ }finally{rankPending=false;$('ranked').disabled=false;$('launch').disabled=false;$('training').disabled=false}
 }
-async function submitRanked(run,session,note){try{const r=await rpc('dd_arcade_submit_v1',{p_ticket:session.ticket,p_taps:run.taps,p_tick:run.tick});if(!r?.accepted||r.distance!==C.distance(run))throw Error('Verification failed');note.textContent='Verified ranked score · '+number(r.distance)+' m';board();profile()}catch{note.textContent='Score not submitted. Local personal best is saved.'}}
+async function submitRanked(run,session,note){try{const r=await rpc('dd_arcade_submit_v2',{p_ticket:session.ticket,p_taps:run.taps,p_tick:run.tick});if(!r?.accepted||r.distance!==C.distance(run))throw Error('Verification failed');note.textContent='Verified ranked score · '+number(r.distance)+' m';legacyBoard=false;setText('legacyBoard','View original course records');$('legacyBoard').setAttribute('aria-pressed','false');board();profile()}catch{note.textContent='Score not submitted. Local personal best is saved.'}}
 db?.auth.onAuthStateChange(()=>{setTimeout(profile,0)});profile();board();window.addEventListener('online',()=>{profile();board()});
-updateStats();film();requestAnimationFrame(tick);
+art.forEach(im=>im.addEventListener('load',()=>{renderDirty=true}));window.addEventListener('resize',()=>{renderDirty=true});updateStats();film();if(settings.music&&!navigator.connection?.saveData)(window.requestIdleCallback||((fn)=>setTimeout(fn,1200)))(()=>preloadMusic().catch(()=>{}));requestAnimationFrame(tick);
 })();
