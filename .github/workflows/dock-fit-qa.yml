@@ -1,0 +1,23 @@
+name: Compact mobile dock QA
+on:
+  push:
+    branches: ['fix/shared-dock-fit-20261208']
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build_public_release.cjs
+      - run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+      - run: node tests/dock-fit.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dock-fit-screenshots
+          path: dock-fit-screenshots/
