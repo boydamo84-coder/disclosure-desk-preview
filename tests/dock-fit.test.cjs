@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),http=require('node:http'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 const root=path.resolve('.release-staging/public-site'),home=fs.readFileSync(path.join(root,'index.html'),'utf8');
-const styles=[...home.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>|<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m=>m[0]).filter(t=>!t.includes('https://')).join('\n');
+const styles=[...home.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>|<link\b[^>]*rel=["']stylesheet["'][^>]*>/gi)].map(m=>m[0]).filter(t=>t.startsWith('<style')||!t.includes('https://')).join('\n');
 const nav=home.match(/<nav class="nav" id="ddHomeDock"[\s\S]*?<\/nav>/)[0].replace('</div></nav>','<button class="tab" data-tab="discussionsPage">Discussions</button><button class="tab" data-tab="chatPage">Chat</button></div></nav>');
 const fixture='<!doctype html><html><head><meta name="viewport" content="width=device-width, initial-scale=1">'+styles+'</head><body><main>Home navigation fixture, actual production styles and nodes</main>'+nav+'<script src="/assets/site-dock.js"></script></body></html>';
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.json':'application/json','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg'};
