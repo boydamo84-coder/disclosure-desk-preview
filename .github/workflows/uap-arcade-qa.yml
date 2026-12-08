@@ -1,0 +1,28 @@
+name: UAP arcade release QA
+on:
+  push:
+    branches: ['feature/uap-escape-earth-20261208']
+jobs:
+  arcade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Deterministic flight bots
+        run: node tests/uap-flight-core.test.cjs
+      - name: Offline public release package
+        run: node scripts/build_public_release.cjs
+      - name: Install browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+      - name: Real browser controls and layouts
+        run: node tests/uap-flight-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: uap-arcade-qa-screenshots
+          path: arcade-qa-screenshots/
