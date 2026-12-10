@@ -18,3 +18,5 @@ jobs:
       - run: npm install --no-save --no-package-lock --ignore-scripts playwright
       - run: npx playwright install --with-deps chromium
       - run: node tests/uap-flight-browser.cjs
+
+# Explicit push triggers the isolated QA run; no production deployment in this workflow.
