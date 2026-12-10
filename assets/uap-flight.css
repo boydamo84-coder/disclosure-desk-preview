@@ -78,3 +78,47 @@
  .title-screen .mode-picker{margin-bottom:5px}
  .flight-tip{margin-top:5px}
 }
+
+/* HUD and full-screen presentation only: canvas camera and flight rules are unchanged. */
+.hud{bottom:0}
+.hud .wide-label{display:none}
+.hud-buttons{display:flex;flex-direction:column;gap:5px;flex:none;pointer-events:none}
+.hud-buttons button{pointer-events:auto;touch-action:manipulation}
+.hud #fullscreen{font-size:21px;line-height:1}
+.hud .sector-progress{left:4px;right:4px;bottom:12px}
+@media(max-width:760px){.hud .sector-progress{bottom:max(11px,env(safe-area-inset-bottom,0px))}}
+.viewport:fullscreen,.viewport:-webkit-full-screen{width:100vw!important;height:100dvh!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;background:#040a15}
+.flight-fullscreen{overflow:hidden;overscroll-behavior:none}
+.flight-fullscreen .flight-header,.flight-fullscreen .rank-side,.flight-fullscreen .credits,.flight-fullscreen #ddWebSecondaryNav{display:none!important}
+.flight-fullscreen .flight-shell{padding:0;max-width:none;height:100dvh}
+.flight-fullscreen .arcade-layout{display:block}
+.flight-fullscreen .game-frame{width:100vw;border:0;border-radius:0;box-shadow:none}
+.flight-fullscreen .game-frame:before{border-radius:0}
+.flight-fullscreen .viewport{width:100vw;height:100dvh;min-height:0;max-height:none;aspect-ratio:auto}
+@media (orientation:landscape){
+ .hud{bottom:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.83fr) minmax(0,.68fr) minmax(0,1.9fr) minmax(0,1.04fr) auto;align-items:center;gap:clamp(3px,1vw,12px);padding:4px 7px;border:1px solid #83b4cd50;border-radius:11px;background:#071523b8;box-shadow:0 3px 14px #02081066;backdrop-filter:blur(7px)}
+ .hud-primary{display:contents}
+ .hud .wide-label{display:block}
+ .hud-distance{order:1}.hud-speed{order:2}.hud-gates{order:3}.hud-sector{order:4}.hud-best{order:5}.hud-buttons{order:6}
+ .hud .hud-item,.hud-distance,.hud-speed,.hud-sector{min-width:0;padding:0 0 0 5px;border:0;border-left:1px solid #83b4cd28;border-radius:0;background:none;box-shadow:none;text-align:left;white-space:nowrap}
+ .hud-distance{border-left:0;padding-left:0}
+ .hud small{display:block;font-size:clamp(7px,1vw,10px);font-weight:750;color:#b6cede;line-height:1.15;letter-spacing:.05em;text-transform:uppercase}
+ .hud .hud-item strong,.hud-distance strong,.hud #speed,.hud #sectorLabel{display:block;margin:2px 0 0;font-size:clamp(10px,1.55vw,20px);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+ .hud #sectorLabel{font-size:clamp(9px,1.25vw,15px);color:#7aebf5}
+ .hud #speed{color:#e5c38b}
+ .hud .hud-item .hud-sub{font-size:clamp(7px,.9vw,10px);margin-top:2px}
+ .hud .sector-progress{position:static;padding:0;margin:2px 0 0;background:none;border:0;border-radius:0}
+ .hud .sector-progress #sectorNext{font-size:clamp(6px,.8vw,10px);margin:0 0 2px;line-height:1.15;letter-spacing:0;text-align:left;white-space:normal}
+ .hud .sector-track{height:3px}
+ .hud .sector-progress .hazard-alert{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);background:#0a1928dc;border:1px solid #ffcf9b60;border-radius:7px;padding:4px 9px;font-size:10px;white-space:nowrap}
+ .hud-buttons{flex-direction:row;gap:4px;align-items:center}
+ .hud-buttons button{min-width:44px;min-height:44px;border-radius:8px;background:#102238a8}
+ .sector-banner{top:max(72px,calc(env(safe-area-inset-top,0px) + 66px))}
+ .pb-toast{top:max(76px,calc(env(safe-area-inset-top,0px) + 70px))}
+ .hint{bottom:12px}
+}
+@media (orientation:landscape) and (max-width:600px){
+ .hud{left:max(4px,env(safe-area-inset-left,0px));right:max(4px,env(safe-area-inset-right,0px));gap:3px;padding:3px 4px}
+ .hud .hud-item,.hud-speed,.hud-sector{padding-left:3px}
+ .hud-buttons{gap:2px}
+}

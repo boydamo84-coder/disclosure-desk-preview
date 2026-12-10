@@ -42,6 +42,36 @@ try{
   await page.waitForFunction(()=>!document.getElementById('overlay').hidden&&document.getElementById('resultStatus'),{},{timeout:10000});assert.ok(await page.locator('#resultStatus').textContent());assert.equal(await page.getByRole('button',{name:'Retry same route'}).isVisible(),true);assert.ok(await page.locator('.result-goal').first().textContent());await page.getByRole('button',{name:'Return to launch screen'}).click();await page.getByRole('button',{name:'7 days',exact:true}).click();await page.waitForFunction(()=>document.getElementById('ranks').textContent.includes('QA pilot'));assert.ok((await page.locator('#ranks').textContent()).includes('6,543 m'));await page.locator('#legacyBoard').click();await page.waitForFunction(()=>document.getElementById('ranks').textContent.includes('Original pilot'));await page.locator('#legacyBoard').click();await page.waitForFunction(()=>document.getElementById('ranks').textContent.includes('QA pilot'));
   await page.locator('#ranked').click();await wait(page,'#overlay');assert.equal(await page.getByRole('heading',{name:'Join the rankings'}).isVisible(),true);await page.getByRole('button',{name:'Cancel',exact:true}).click();assert.deepEqual(errs,[]);console.log('PASS',dims.width+'×'+dims.height,'layout, settings persistence, controls, pause, game over, leaderboard and guest consent');await ctx.close();
  }
+
+ // Landscape telemetry + full-screen for both modes, with native Chromium
+ // fullscreen on desktop and touch emulation, and the unsupported-API fallback.
+ for(const dims of [{width:1280,height:800},{width:844,height:390},{width:568,height:320}]){
+  for(const selected of ['classic','rapid']){
+   const touch=dims.width<900,ctx=await browser.newContext({viewport:dims,hasTouch:touch,reducedMotion:'reduce'});
+   const page=await ctx.newPage(),errs=[];page.on('pageerror',e=>errs.push(e.message));
+   await page.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:mock(false)}));
+   const fallback=dims.width===568;
+   await page.addInitScript(fallback=>{localStorage.setItem('dd_uap_settings_v2',JSON.stringify({music:false,sound:false,video:false}));if(fallback){Object.defineProperty(Element.prototype,'requestFullscreen',{value:undefined,configurable:true});Object.defineProperty(Element.prototype,'webkitRequestFullscreen',{value:undefined,configurable:true})}},fallback);
+   await page.goto(base+'/uap-escape-earth.html');await page.locator('[data-mode='+selected+']').click();await page.locator('#launch').click();
+   await page.waitForFunction(()=>{const c=document.getElementById('flightCanvas'),m=c.getContext('2d').getTransform();return Math.abs(m.d/(c.height/720)-1.6)<.001});
+   const checkHud=async()=>{const a=await page.evaluate(()=>{const h=document.getElementById('hud'),b=h.getBoundingClientRect(),ids=['distance','speed','gates','sectorLabel','hudBest','pause','fullscreen'];return {height:b.height,width:b.width,items:ids.map(id=>{const e=document.getElementById(id),r=e.getBoundingClientRect();return {id,left:r.left,right:r.right,top:r.top,bottom:r.bottom,sw:e.scrollWidth,cw:e.clientWidth}}),left:b.left,right:b.right,top:b.top,bottom:b.bottom}});assert.ok(a.height<=76,JSON.stringify(a));for(const q of a.items){assert.ok(q.left>=a.left-1&&q.right<=a.right+1&&q.top>=a.top-1&&q.bottom<=a.bottom+1,q.id+' outside HUD');}for(let i=1;i<a.items.length;i++)assert.ok(a.items[i].left>=a.items[i-1].right-1,'HUD order/overlap '+JSON.stringify(a));assert.ok(await page.locator('#sectorProgress').isVisible());};
+   await checkHud();assert.equal(await page.locator('#speed').textContent(),selected==='rapid'?'240 m/s':'168 m/s');
+   await page.locator('#pause').click();await wait(page,'#overlay');const d=await page.locator('#distance').textContent();
+   const toggle=page.locator('#overlayCard [data-flight-fullscreen]');if(touch)await toggle.tap();else await toggle.click();
+   await page.waitForFunction(()=>document.body.classList.contains('flight-fullscreen'));
+   if(!fallback)assert.equal(await page.evaluate(()=>document.fullscreenElement?.id),'viewport');
+   else assert.equal(await page.evaluate(()=>!!document.fullscreenElement),false);
+   assert.equal(await page.locator('#fullscreen').getAttribute('aria-pressed'),'true');
+   await page.waitForFunction(()=>{const c=document.getElementById('flightCanvas'),b=c.getBoundingClientRect(),m=c.getContext('2d').getTransform();return Math.abs(b.width-innerWidth)<2&&Math.abs(b.height-innerHeight)<2&&Math.abs(m.d/(c.height/720)-1.6)<.001});
+   assert.equal(await page.locator('#distance').textContent(),d);await checkHud();
+   if(touch)await toggle.tap();else await toggle.click();
+   await page.waitForFunction(()=>!document.body.classList.contains('flight-fullscreen'));assert.equal(await page.locator('#distance').textContent(),d);
+   await page.getByRole('button',{name:'▶ Resume flight'}).click();await page.waitForFunction(d=>document.getElementById('distance').textContent!==d,d);
+   await page.locator('#pause').click();await page.getByRole('button',{name:'Return to launch screen'}).click();assert.equal(await page.locator('#leaderboard').isVisible(),true);assert.deepEqual(errs,[]);await ctx.close();
+   console.log('PASS',dims.width+'×'+dims.height,selected,'single-row HUD, fullscreen enter/exit, zoom, pause preservation and leaderboard return',fallback?'fallback':'native');
+  }
+ }
+
  const ctx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});const page=await ctx.newPage();await page.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:mock(true)}));await page.goto(base+'/uap-escape-earth.html');await page.locator('#ranked').click();await page.getByRole('button',{name:'Agree & launch'}).click();await page.waitForFunction(()=>document.getElementById('resultStatus')?.textContent.includes('Verified ranked score'),{},{timeout:10000});const call=await page.evaluate(()=>window.__rpc.find(x=>x.name==='dd_arcade_submit_v2'));assert.deepEqual(Object.keys(call.args).sort(),['p_taps','p_tick','p_ticket']);assert.equal(call.args.p_ticket,'test-only');assert.ok(await page.locator('#resultStatus').textContent());const retry=page.getByRole('button',{name:/Next ranked flight in|Fly ranked again/});assert.equal(await retry.isVisible(),true);console.log('PASS opted-in ranked replay submission, no client-claimed score, safe retry timing');await ctx.close();
  const rapidCtx=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});
  const rapidPage=await rapidCtx.newPage();await rapidPage.route('**/supabase.js',r=>r.fulfill({contentType:'text/javascript',headers:{'access-control-allow-origin':'*'},body:mock(true)}));

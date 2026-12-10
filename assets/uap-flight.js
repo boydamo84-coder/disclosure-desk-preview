@@ -169,12 +169,54 @@ function hud(){if(!s)return;const sector=C.sector(s),next=milestone(s),elapsed=s
  for(let j=i;j<=i+2;j++)for(const h of C.hazards(s.seed,j,s.tick,s.training,s.rapid)){const ahead=h.at-p;if(ahead>0&&ahead<(s.rapid?760000:570000)&&(!threat||ahead<threat.ahead))threat={ahead,kind:h.kind}}
  show('hazardAlert',!!threat);if(threat)setText('hazardAlert','▸ '+({drone:'PATROL DRONE',mine:'PULSE MINE',asteroid:'ASTEROID FIELD'}[threat.kind])+' AHEAD');
 }
-function overlay(title,copy,children=[]){previousFocus=document.activeElement;const card=$('overlayCard');card.replaceChildren(tag('span','ESCAPE EARTH','flight-mode'),tag('h2',title));if(copy)card.append(tag('p',copy));card.append(...children);show('overlay',true);card.querySelector('button')?.focus()}
+function overlay(title,copy,children=[]){previousFocus=document.activeElement;const card=$('overlayCard');card.replaceChildren(tag('span','ESCAPE EARTH','flight-mode'),tag('h2',title));if(copy)card.append(tag('p',copy));card.append(...children);syncFullscreen();show('overlay',true);card.querySelector('button')?.focus()}
 function closeOverlay(){show('overlay',false);previousFocus?.focus?.({preventScroll:true})}
+
+// Use the native Fullscreen API where available. The expanded-view fallback
+// fills the visible browser viewport without pretending to hide browser chrome.
+const fullscreenViewport=$('viewport');
+let expandedFallback=false,fullscreenPending=false;
+const nativeFullscreen=()=>document.fullscreenElement||document.webkitFullscreenElement;
+function syncFullscreen(){
+ const active=nativeFullscreen()===fullscreenViewport||expandedFallback;
+ document.body.classList.toggle('flight-fullscreen',active);
+ for(const b of document.querySelectorAll('[data-flight-fullscreen]')){
+  const label=active?(expandedFallback?'Exit expanded view':'Exit full screen'):'Enter full screen';
+  b.setAttribute('aria-label',label);b.setAttribute('aria-pressed',String(active));b.title=label;
+  b.textContent=b.id==='fullscreen'?(active?'↙':'⛶'):label;
+ }
+ renderDirty=true;
+}
+async function leaveFullscreen(){
+ expandedFallback=false;
+ try{if(nativeFullscreen()===fullscreenViewport){const exit=document.exitFullscreen||document.webkitExitFullscreen;if(exit)await exit.call(document)}}catch{}
+ syncFullscreen();
+}
+async function toggleFullscreen(){
+ if(fullscreenPending)return;
+ fullscreenPending=true;
+ try{
+  if(nativeFullscreen()===fullscreenViewport||expandedFallback)await leaveFullscreen();
+  else{
+   const request=fullscreenViewport.requestFullscreen||fullscreenViewport.webkitRequestFullscreen;
+   if(request){try{await request.call(fullscreenViewport)}catch{expandedFallback=true}}
+   else expandedFallback=true;
+   syncFullscreen();
+  }
+ }finally{
+  fullscreenPending=false;
+  if(mode==='running')fullscreenViewport.focus({preventScroll:true});
+ }
+}
+function fullscreenMenuButton(){const b=button('Enter full screen',toggleFullscreen);b.dataset.flightFullscreen='';return b}
+$('fullscreen').addEventListener('click',toggleFullscreen);
+document.addEventListener('fullscreenchange',syncFullscreen);
+document.addEventListener('webkitfullscreenchange',syncFullscreen);
+
 function begin(training=false,session=null,routeSeed=null,rapid=rapidSelected()){s=C.create(session?.seed||routeSeed||seed(),training,rapid);viewTop=(H-viewH)/2;flightBest=stats[bestKey(training,rapid)];pbShown=false;pbUntil=0;show('pbToast',false);rankSession=session;mode='running';tap=true;acc=0;lastTime=performance.now();fx=[];trail=[];previousSector=0;sectorStartTick=-999;finishFlash=0;noticeUntil=0;noticeText='';renderDirty=true;musicOffset=0;closeOverlay();document.body.classList.add('flight-active');show('titleScreen',false);show('hud',true);show('sectorProgress',true);film();audioReady();sound('start');ambience(true);hud();$('viewport').focus({preventScroll:true});}
-function title(){s=null;rankSession=null;mode='title';tap=false;renderDirty=true;fx=[];trail=[];acc=0;ambience(false);document.body.classList.remove('flight-active');closeOverlay();show('titleScreen',true);show('hud',false);show('sectorProgress',false);show('sectorBanner',false);show('hint',false);show('pbToast',false);film();updateStats();$('launch').focus({preventScroll:true})}
+function title(){s=null;rankSession=null;mode='title';void leaveFullscreen();tap=false;renderDirty=true;fx=[];trail=[];acc=0;ambience(false);document.body.classList.remove('flight-active');closeOverlay();show('titleScreen',true);show('hud',false);show('sectorProgress',false);show('sectorBanner',false);show('hint',false);show('pbToast',false);film();updateStats();$('launch').focus({preventScroll:true})}
 function musicOptions(){const row=tag('label','Game soundtrack','setting'),check=document.createElement('input');check.type='checkbox';check.checked=settings.music;check.setAttribute('aria-label','Game soundtrack');check.onchange=()=>{settings.music=check.checked;save('dd_uap_settings_v2',settings);if(!settings.music)ambience(false);else if(!navigator.connection?.saveData)preloadMusic().catch(()=>{})};row.append(check);const key=trackMode(),choice=tag('label',(key==='rapid'?'Rapid':'Classic')+' music','setting'),select=tag('select');select.setAttribute('aria-label','Soundtrack choice');for(const [id,track] of Object.entries(TRACKS)){const o=tag('option',track.name);o.value=id;select.append(o)}select.value=settings.tracks[key];select.onchange=()=>{if(!Object.hasOwn(TRACKS,select.value))return;settings.tracks[key]=select.value;save('dd_uap_settings_v2',settings);ambience(false);musicOffset=0;if(settings.music)preloadMusic().catch(()=>{})};choice.append(select);const vol=tag('label','Music volume','setting'),slider=document.createElement('input');slider.type='range';slider.min=0;slider.max=100;slider.value=settings.musicVolume;slider.setAttribute('aria-label','Music volume');slider.oninput=()=>{settings.musicVolume=Number(slider.value);save('dd_uap_settings_v2',settings);if(musicGain)musicGain.gain.setTargetAtTime(settings.musicVolume/100,audio.currentTime,.05)};vol.append(slider);return [row,choice,vol]}
-function pause(){if(mode!=='running')return;mode='paused';tap=false;show('pbToast',false);ambience(false);renderDirty=true;overlay('Flight paused','The craft is holding its position.',[button('▶ Resume flight',()=>{closeOverlay();mode='running';acc=0;lastTime=performance.now();$('viewport').focus({preventScroll:true});audioReady();ambience(true)},'primary'),...musicOptions(),button('Return to launch screen',title)])}
+function pause(){if(mode!=='running')return;mode='paused';tap=false;show('pbToast',false);ambience(false);renderDirty=true;overlay('Flight paused','The craft is holding its position.',[button('▶ Resume flight',()=>{closeOverlay();mode='running';acc=0;lastTime=performance.now();$('viewport').focus({preventScroll:true});audioReady();ambience(true)},'primary'),...musicOptions(),fullscreenMenuButton(),button('Return to launch screen',title)])}
 function finish(){mode='result';tap=false;show('pbToast',false);ambience(false);const completed=s.reason==='mission complete';sound(completed?'victory':'crash');if(!completed)vibrate(70);particles(X,s.y/1000,completed?30:25,completed?'#ffe3ab':'#81e8fa');finishFlash=settings.motion?0:.3;renderDirty=true;
  const run=s,session=rankSession,m=C.distance(run),k=bestKey(run.training,run.rapid),old=stats[k],record=m>old;stats[k]=Math.max(m,old);stats[run.rapid?'rapidRuns':'runs']++;save('dd_uap_stats_v2',stats);updateStats();
  const d=tag('div',number(m)+' m','result-distance'),a=tag('div',undefined,'stat-line');const left=tag('span','Gates cleared'),right=tag('span','Sector'),near=tag('span','Close calls');left.append(tag('b',String(run.gates)));right.append(tag('b',names[C.sector(run)]));near.append(tag('b',String(run.near)));a.append(left,right,near);
@@ -184,7 +226,7 @@ function finish(){mode='result';tap=false;show('pbToast',false);ambience(false);
  const retry=button(session?'Fly ranked again':run.training?'▶ Train again':'▶ Fly again',()=>session?startRanked(retry,run.rapid):begin(run.training,null,null,run.rapid),'primary');
  if(session)retry.disabled=true;
  const buttons=[retry];if(!session)buttons.push(button('Retry same route',()=>begin(run.training,null,run.seed,run.rapid)));
- overlay(completed?'Mission complete!':record?'New personal best!':'Signal lost',({'obstacle':'You clipped a scanner gate.','boundary':'You left the flight corridor.','drone':'A patrol drone intercepted your craft.','mine':'You struck a pulse mine.','asteroid':'Your craft collided with an asteroid.','mission complete':'You escaped Earth and completed the full ten-minute mission.'}[run.reason]||'Signal lost.'),[d,a,target,diff,note,...buttons,button('Return to launch screen',title)]);
+ overlay(completed?'Mission complete!':record?'New personal best!':'Signal lost',({'obstacle':'You clipped a scanner gate.','boundary':'You left the flight corridor.','drone':'A patrol drone intercepted your craft.','mine':'You struck a pulse mine.','asteroid':'Your craft collided with an asteroid.','mission complete':'You escaped Earth and completed the full ten-minute mission.'}[run.reason]||'Signal lost.'),[d,a,target,diff,note,...buttons,fullscreenMenuButton(),button('Return to launch screen',title)]);
  if(session)submitRanked(run,session,note).finally(()=>{const delay=Math.max(0,(session.started||0)+8400-Date.now());if(delay>0){const until=Date.now()+delay;const step=()=>{if(!retry.isConnected)return;const left=Math.max(0,Math.ceil((until-Date.now())/1000));retry.textContent=left?'Next ranked flight in '+left+'s':'Fly ranked again';retry.disabled=left>0;if(left)setTimeout(step,250)};step()}else retry.disabled=false});
 }
 function tick(now){const delta=Math.min(.12,Math.max(0,(now-lastTime)/1000||0));lastTime=now;
