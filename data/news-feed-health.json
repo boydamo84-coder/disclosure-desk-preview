@@ -1,40 +1,38 @@
 {
-  "checkedAt": "2026-12-10T03:41:31.390328+00:00",
+  "checkedAt": "2026-12-10T18:56:19.914843+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
-      "status": "ok",
-      "items": 16,
-      "latestArticleAt": "2026-12-08T22:26:36+00:00"
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
+      "status": "ok",
+      "items": 6,
+      "latestArticleAt": "2026-12-09T20:13:12+00:00"
+    },
+    {
+      "source": "Search: UFO disclosure when:7d",
+      "status": "ok",
+      "items": 13,
+      "latestArticleAt": "2026-12-10T14:42:00+00:00"
+    },
+    {
+      "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
       "items": 4,
       "latestArticleAt": "2026-12-08T20:32:21+00:00"
     },
     {
-      "source": "Search: UFO disclosure when:7d",
-      "status": "ok",
-      "items": 14,
-      "latestArticleAt": "2026-12-09T20:13:12+00:00"
-    },
-    {
-      "source": "Search: AARO Pentagon UFO when:7d",
-      "status": "ok",
-      "items": 5,
-      "latestArticleAt": "2026-12-08T20:32:21+00:00"
-    },
-    {
       "source": "Search: UFO sightings when:7d",
-      "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-07T19:35:00+00:00"
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: UAP congress hearing when:7d",
       "status": "ok",
-      "items": 5,
+      "items": 3,
       "latestArticleAt": "2026-12-06T11:00:00+00:00"
     },
     {
@@ -69,14 +67,15 @@
     },
     {
       "source": "Search: UFO UAP Ireland UK Canada when:7d",
-      "status": "failed",
-      "items": 0
-    },
-    {
-      "source": "Search: Ireland",
       "status": "empty",
       "items": 0,
       "latestArticleAt": null
+    },
+    {
+      "source": "Search: Ireland",
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-10T05:30:00+00:00"
     },
     {
       "source": "Search: France",
@@ -110,9 +109,9 @@
     },
     {
       "source": "Search: Canada",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-12-03T16:31:44+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Australia",
@@ -157,9 +156,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Italy when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Italy",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: India",
