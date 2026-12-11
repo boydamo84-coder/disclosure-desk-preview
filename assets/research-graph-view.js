@@ -4,13 +4,13 @@
  if(!S)return;
  const el=(tag,label,cls)=>{const n=document.createElement(tag);if(label)n.textContent=label;if(cls)n.className=cls;return n};
  const button=(label,fn)=>{const n=el('button',label,'outline');n.type='button';n.onclick=fn;return n};
- const colors={person:'#47364e',case:'#204d69',claim:'#344353',document:'#164b50'};
- const labels={person:'Public individuals',case:'Case dossiers',claim:'Draft claim summaries',document:'Cited source pages'};
+ const colors={person:'#47364e',case:'#204d69',claim:'#344353',document:'#164b50',organisation:'#51442b'};
+ const labels={person:'People',case:'Case dossiers',claim:'Claims / hypotheses',document:'Cited source pages',organisation:'Organisations'};
  const positions=g=>{
   const groups=Object.keys(labels).map(type=>g.nodes.filter(n=>n.type===type));
   const max=Math.max(1,...groups.map(a=>a.length)),height=86+max*68;
   let map=new Map;groups.forEach((rows,x)=>rows.forEach((n,y)=>map.set(n.id,{x:18+x*280,y:50+y*68,w:262,h:54})));
-  return {map,height,width:1140};
+  return {map,height,width:1420};
  };
  const wrapLabel=(s,n=30)=>s.length>n?s.slice(0,n-1)+'…':s;
  function draw(g){
