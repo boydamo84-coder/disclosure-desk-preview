@@ -18,9 +18,21 @@
   for(const [key,value] of [['source-publisher',s.publisher],['source-locator',s.locator],['source-date',s.date]])if(value)p.append(document.createTextNode(' · '),field('span',key,value));
   return p
  }
+ function graphicOverview(title,rows){
+  const shown=rows.slice(0,12),canvas=el('canvas');canvas.width=1000;canvas.height=145+shown.length*86;
+  const ctx=canvas.getContext('2d');if(!ctx)return null;
+  ctx.fillStyle='#09111a';ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.font='bold 19px system-ui';ctx.fillStyle='#e4c58b';ctx.fillText('UAP DISCLOSURE DESK / TIMELINE',30,34);
+  ctx.font='bold 23px system-ui';ctx.fillStyle='#eef0f1';ctx.fillText(title.slice(0,72),30,69,940);
+  ctx.font='15px system-ui';ctx.fillStyle='#b4c2ce';ctx.fillText('Research chronology · '+shown.length+' of '+rows.length+' events shown · sources below',30,103);
+  ctx.strokeStyle='#d9c18e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(142,130);ctx.lineTo(142,canvas.height-25);ctx.stroke();
+  shown.forEach((row,i)=>{const y=125+i*86;ctx.fillStyle='#132737';ctx.fillRect(165,y,805,76);ctx.fillStyle='#d9c18e';ctx.beginPath();ctx.arc(142,y+25,6,0,Math.PI*2);ctx.fill();ctx.font='15px system-ui';ctx.fillText(S.dateLabel(row),25,y+30,105);ctx.fillStyle='#eef0f1';ctx.font='17px system-ui';const words=row.title.split(/\s+/);let line='',lines=[];for(const word of words){if(ctx.measureText(line+' '+word).width>760&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,2).forEach((v,j)=>ctx.fillText(v.slice(0,115)+(j===1&&lines.length>2?'…':''),185,y+23+j*21,765));ctx.fillStyle='#a3b4c2';ctx.font='12px system-ui';ctx.fillText(row.sources.length+' linked source(s)',185,y+66)});
+  const figure=el('figure',undefined,'dd-research-figure'),image=el('img');image.src=canvas.toDataURL('image/jpeg',.72);image.alt='Timeline overview: '+title+'; complete chronology and source citations follow.';figure.append(image,el('figcaption','Timeline overview · '+shown.length+' of '+rows.length+' events · complete editable chronology and citations follow.'));return figure;
+ }
  function timelineBlock(title,rows,layout){
   const block=el('div');block.dataset.wneResearchTimeline=layout;
   block.append(field('h2','title',title),el('p','Private research chronology — sourced event dates retain their recorded precision; edits are your research notes, not public archive corrections.'));
+  if(layout==='graphic'){const overview=graphicOverview(title,rows);if(overview)block.append(overview)}
   const container=el(layout==='table'?'table':'ol');
   if(layout==='table'){
    const head=el('thead'),r=el('tr');for(const x of ['Date as recorded','Event and private notes','Sources / provenance'])r.append(el('th',x));head.append(r);container.append(head);
@@ -121,7 +133,7 @@
   let value;try{value=existing?readBlock(existing):{title:'Research timeline',rows:[],layout:'chronology'}}catch(e){window.WNEDialogs?.notice(e.message);return}
   const ctx=shell(existing?'Edit timeline':'Insert research timeline'),{dlg,status}=ctx;
   try{ctx.owner=await owner();await ensure(ctx)}catch(e){status.textContent=e.message;return}
-  const title=input(value.title,160),layout=el('select');layout.add(new Option('Visual chronology','chronology'));layout.add(new Option('Table','table'));layout.value=value.layout;
+  const title=input(value.title,160),layout=el('select');layout.add(new Option('Visual chronology','chronology'));layout.add(new Option('Table','table'));layout.add(new Option('Branded graphic + editable chronology','graphic'));layout.value=value.layout;
   const tabs=el('div',undefined,'dd-wne-research-row'),available=el('div'),entries=el('div'),preview=el('div',undefined,'dd-wne-timeline-preview'),filter=input('',180);
   filter.placeholder='Filter selected events (view only)';filter.setAttribute('aria-label','Filter selected timeline events');
   let rows=value.rows,activeEdit=null;
