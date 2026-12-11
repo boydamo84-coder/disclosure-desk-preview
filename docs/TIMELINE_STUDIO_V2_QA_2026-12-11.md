@@ -1,0 +1,12 @@
+# Timeline Studio V2 — development QA
+
+Reviewed runtime commit: `866ca8aa4564b23a3acf78de318d4d673fbf7229`.
+
+## Implemented
+Board-backed timeline editing, preservation of multiple HTTPS source citations and full supported event titles, date grouping, horizontal/vertical/chronological flow/source relationship views, archive-catalogue draft generator, evidence categories (researcher assigned, not independently verified), selection restoration after editing, JSON import and merging, SVG/PNG/HTML/JSON exports, browser print/PDF, notes-free sharing with JSON fallback for oversized URLs, private-board duplication, W.NE branded graphic overview with complete editable chronology and citations.
+
+## Executed checks
+All 30 assertions in ten researcher-persona scenarios returned true; JavaScript syntax compilation passed for studio, W.NE snapshots, and shared snapshot schema. Tests were a mixture of source inspection and isolated function execution using mocked URL and archive-date adapters, not ten independent agents, real users, browser or Android sessions. Tested archive draft date precision and caveats, ordering and invalid date rejection, full title and secondary source preservation, locator preservation in private data, HTML/SVG escaping and source links, view/group/zoom control presence, evidence labels and export, merge/dedup/network control presence, W.NE integration code and Markdown secondary citation, reduced-motion/list/label presence, note and locator exclusion, oversized-share fallback and duplicate-board controls.
+
+## Remaining release gates
+Real desktop and mobile browser interaction, including touch, keyboard, modal focus and accessibility; share links (including long URLs, Unicode, fresh sessions and malicious input); actual downloads, PNG rendering and native print PDF; account switching and board storage/backup round trip; W.NE editable graphic insertion, undo, save/reopen and document exports. Existing legacy HTTP citations are not supported by the new HTTPS-only Studio path; verify source retention before promotion. The source relationship view groups events by cited source; it is not a full arbitrary entity graph editor. Card sizing/period grouping are not pinch-to-zoom. W.NE graphic shows up to twelve events with the full text chronology below. Community public gallery remains unimplemented: needs explicit opt-in, moderation, privacy and publish/unpublish controls. No production deployment performed.
