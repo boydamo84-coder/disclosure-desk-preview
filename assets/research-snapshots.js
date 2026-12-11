@@ -35,7 +35,7 @@
   const src=(Array.isArray(v.sources)?v.sources:[]).slice(0,16).map(source).filter(Boolean);
   if(safeUrl(v.sourceUrl)&&!src.some(s=>s.url===safeUrl(v.sourceUrl)))src.unshift(source({url:v.sourceUrl,title:v.sourceTitle||'Original source'}));
   const sources=src.filter((s,i)=>src.findIndex(t=>t.url===s.url&&t.locator===s.locator)===i).slice(0,16);
-  return {date:di.date,datePrecision:di.datePrecision,title,note:text(v.note,2000),sourceUrl:sources[0]?.url||'',sources,archiveEventId:text(v.archiveEventId,240),caseLabel:text(v.caseLabel,180),originalDate:text(v.originalDate,120)};
+  return {date:di.date,datePrecision:di.datePrecision,title,note:text(v.note,2000),...(v.evidenceType&&["Unclassified","Official record","Witness testimony","Scientific analysis","News reporting","Disputed claim","Researcher hypothesis","Other"].includes(v.evidenceType)?{evidenceType:v.evidenceType}:{}),sourceUrl:sources[0]?.url||'',sources,archiveEventId:text(v.archiveEventId,240),caseLabel:text(v.caseLabel,180),originalDate:text(v.originalDate,120)};
  }
  const timeline=rows=>(Array.isArray(rows)?rows:[]).slice(0,250).map(timelineEvent).filter(Boolean);
  function graph(v){
