@@ -40,7 +40,7 @@
  const timeline=rows=>(Array.isArray(rows)?rows:[]).slice(0,250).map(timelineEvent).filter(Boolean);
  function graph(v){
   if(!v||!Array.isArray(v.nodes)||!Array.isArray(v.edges)||!v.nodes.length||v.nodes.length>100||v.edges.length>260)return null;
-  const nodes=[],ids=new Set(),types=['case','person','claim','document'],statuses=['editorial-draft','draft-needs-review','context-only','source-page-unassessed','reviewed','proposed','disputed'];
+  const nodes=[],ids=new Set(),types=['case','person','claim','document','organisation'],statuses=['editorial-draft','draft-needs-review','context-only','source-page-unassessed','reviewed','proposed','disputed'];
   for(const n of v.nodes){
    const id=text(n?.id,240),label=text(n?.label,240);
    if(!id||!label||ids.has(id)||!types.includes(n.type))return null;
