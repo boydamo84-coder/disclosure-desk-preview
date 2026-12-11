@@ -44,6 +44,7 @@
    const content=el(layout==='table'?'td':'div');content.append(field('p','event',row.title));
    if(row.note)content.append(field('p','note',row.note));
    const provenance=el(layout==='table'?'td':'div');
+   if(row.evidenceType&&row.evidenceType!=='Unclassified')provenance.append(field('p','evidence-type',row.evidenceType),el('small','Researcher-assigned category; not independent verification.'));
    if(row.caseLabel)provenance.append(field('p','case',row.caseLabel));
    if(row.originalDate)provenance.append(field('p','recorded','Recorded source date: '+row.originalDate));
    if(row.archiveEventId)provenance.append(field('p','event-id','Archive reference: '+row.archiveEventId));
@@ -57,7 +58,7 @@
   const find=(node,f)=>node.querySelector('[data-wne-timeline-field="'+f+'"]')?.textContent||'';
   const rows=[...block.querySelectorAll('[data-wne-timeline-row]')].map(n=>{
    const sources=[...n.querySelectorAll('[data-wne-timeline-field="source"]')].map(p=>{const a=p.querySelector('a');return {title:a?.textContent||p.firstChild?.textContent,url:a?.href||find(p,'source-url'),publisher:find(p,'source-publisher'),locator:find(p,'source-locator'),date:find(p,'source-date')}});
-   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),note:find(n,'note'),caseLabel:find(n,'case'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
+   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),note:find(n,'note'),caseLabel:find(n,'case'),evidenceType:find(n,'evidence-type'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
   });
   if(rows.some(r=>!r))throw Error('A date or event in the selected timeline is invalid. Correct it directly before editing.');
   return {title:find(block,'title')||'Research timeline',rows,layout:block.dataset.wneResearchTimeline};
