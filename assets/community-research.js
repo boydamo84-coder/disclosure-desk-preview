@@ -812,6 +812,7 @@ function mountPdfPilot(){
 }
 
 nav.hidden=false;
+if(new URLSearchParams(location.search).get('dd_timeline_filter')==='1')$('ddCRSearch').value='Timeline:';
 const moderation=mountModeration(),authorTools=mountAuthor(),pdfPilot=mountPdfPilot();
 const blocks=engagementEnabled?safetyList(false,()=>!page.hidden,()=>void refresh()):null;
 if(blocks)status.before(blocks.root);

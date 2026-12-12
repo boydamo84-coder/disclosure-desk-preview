@@ -1,0 +1,23 @@
+name: Isolated Timeline Studio browser QA
+on:
+  push:
+    branches: ['feature/timeline-studio-production-base-20261211']
+permissions:
+  contents: read
+jobs:
+  timeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/dd-timeline-studio.js
+      - run: node --check research/wne-research-snapshots.js
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/timeline-studio-browser.cjs
+      - run: node tests/timeline-wne-browser.cjs
+      - run: node tests/timeline-publish-browser.cjs
+      - run: node scripts/build_public_release.cjs

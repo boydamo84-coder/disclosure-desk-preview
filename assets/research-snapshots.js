@@ -35,16 +35,16 @@
   const src=(Array.isArray(v.sources)?v.sources:[]).slice(0,16).map(source).filter(Boolean);
   if(safeUrl(v.sourceUrl)&&!src.some(s=>s.url===safeUrl(v.sourceUrl)))src.unshift(source({url:v.sourceUrl,title:v.sourceTitle||'Original source'}));
   const sources=src.filter((s,i)=>src.findIndex(t=>t.url===s.url&&t.locator===s.locator)===i).slice(0,16);
-  return {date:di.date,datePrecision:di.datePrecision,title,note:text(v.note,2000),sourceUrl:sources[0]?.url||'',sources,archiveEventId:text(v.archiveEventId,240),caseLabel:text(v.caseLabel,180),originalDate:text(v.originalDate,120)};
+  return {date:di.date,datePrecision:di.datePrecision,title,note:text(v.note,2000),...(v.evidenceType&&["Unclassified","Official record","Witness testimony","Scientific analysis","News reporting","Disputed claim","Researcher hypothesis","Other"].includes(v.evidenceType)?{evidenceType:v.evidenceType}:{}),sourceUrl:sources[0]?.url||'',sources,archiveEventId:text(v.archiveEventId,240),caseLabel:text(v.caseLabel,180),originalDate:text(v.originalDate,120)};
  }
  const timeline=rows=>(Array.isArray(rows)?rows:[]).slice(0,250).map(timelineEvent).filter(Boolean);
  function graph(v){
   if(!v||!Array.isArray(v.nodes)||!Array.isArray(v.edges)||!v.nodes.length||v.nodes.length>100||v.edges.length>260)return null;
-  const nodes=[],ids=new Set(),types=['case','person','claim','document'],statuses=['editorial-draft','draft-needs-review','context-only','source-page-unassessed','reviewed','proposed','disputed'];
+  const nodes=[],ids=new Set(),types=['case','person','claim','document','organisation'],statuses=['editorial-draft','draft-needs-review','context-only','source-page-unassessed','reviewed','proposed','disputed'];
   for(const n of v.nodes){
    const id=text(n?.id,240),label=text(n?.label,240);
    if(!id||!label||ids.has(id)||!types.includes(n.type))return null;
-   ids.add(id);nodes.push({id,label,type:n.type,reviewStatus:statuses.includes(n.reviewStatus)?n.reviewStatus:'context-only',...(safeUrl(n.url)?{url:safeUrl(n.url)}:{})});
+   ids.add(id);nodes.push({id,label,type:n.type,reviewStatus:statuses.includes(n.reviewStatus)?n.reviewStatus:'context-only',...(Number.isFinite(n.x)&&Number.isFinite(n.y)?{x:Math.max(0,Math.min(1,n.x)),y:Math.max(0,Math.min(1,n.y))}:{}),...(safeUrl(n.url)?{url:safeUrl(n.url)}:{})});
   }
   const edges=[];
   for(const e of v.edges){
