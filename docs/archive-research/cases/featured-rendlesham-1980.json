@@ -1,7 +1,7 @@
 {
   "id": "featured-rendlesham-1980",
   "label": "Rendlesham Forest (1980)",
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-12",
   "summary": "The January 1981 memo gives a near-contemporary account of observations on separate nights. Later broadcasts, MoD correspondence and explanations have different evidentiary roles.",
   "sources": [
     {
@@ -64,6 +64,54 @@
       "url": "https://cdn.nationalarchives.gov.uk/documents/podcast-transcript.pdf#page=5",
       "locator": "PDF page 5, paragraph beginning “One file also includes a letter”",
       "context": "The officer described strong Orfordness lighthouse beams and unusual visual effects in some weather conditions. This retrospective attributed explanation is a hypothesis to test against sightline, timing and witness positions, not a determination of every reported light."
+    },
+    {
+      "id": "hansard-1983",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "RAF Woodbridge (Alleged Incident)",
+      "publisher": "UK Parliament · Hansard",
+      "date": "1983-10-24",
+      "attribution": "UK Parliament · Hansard",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1983/oct/24/raf-woodbridge-alleged-incident",
+      "locator": "Written parliamentary answer dated 1983-10-24",
+      "context": "Minister confirms having seen Halt's memorandum and describes the department's defence-significance position."
+    },
+    {
+      "id": "hansard-1996",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Unidentified Objects (Rendlesham Forest)",
+      "publisher": "UK Parliament · Hansard",
+      "date": "1996-06-10",
+      "attribution": "UK Parliament · Hansard",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1996/jun/10/unidentified-objects-rendlesham-forest",
+      "locator": "Written parliamentary answer dated 1996-06-10",
+      "context": "Minister describes MoD holdings as the USAF report, internal staffing papers and public correspondence."
+    },
+    {
+      "id": "hansard-1997",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Lieutenant Colonel Charles Halt: Memorandum",
+      "publisher": "UK Parliament · Hansard",
+      "date": "1997-10-14",
+      "attribution": "UK Parliament · Hansard",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/1997/oct/14/lieutenant-colonel-charles-halt",
+      "locator": "Written parliamentary answer dated 1997-10-14",
+      "context": "Minister describes the MoD assessment and says no official assessment of the reported radiation readings was recorded."
+    },
+    {
+      "id": "hansard-2001",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Rendlesham Forest Incident",
+      "publisher": "UK Parliament · Hansard",
+      "date": "2001-10-16",
+      "attribution": "UK Parliament · Hansard",
+      "url": "https://api.parliament.uk/historic-hansard/written-answers/2001/oct/16/rendlesham-forest-incident",
+      "locator": "Written parliamentary answer dated 2001-10-16",
+      "context": "Minister says MoD had no evidence of further official USAF investigation or unusual radar returns; this describes the files held."
     }
   ],
   "timeline": [
@@ -76,6 +124,20 @@
       ]
     },
     {
+      "date": "1980-12",
+      "text": "Halt's later memorandum relays reports from personnel on an earlier night; these passages are second-hand within his account.",
+      "sources": [
+        "halt-memo"
+      ]
+    },
+    {
+      "date": "1980-12",
+      "text": "Halt's memorandum also describes observations by his own party on a later night, distinct from the initial reports.",
+      "sources": [
+        "halt-memo"
+      ]
+    },
+    {
       "date": "1981-01-13",
       "text": "Halt dates a memorandum to the British authorities.",
       "sources": [
@@ -83,8 +145,50 @@
       ]
     },
     {
+      "date": "1983-10-24",
+      "text": "Sir Patrick Wall raises the memorandum in Parliament; the minister confirms he has seen it and outlines the defence assessment approach.",
+      "sources": [
+        "hansard-1983"
+      ]
+    },
+    {
+      "date": "1996-06-10",
+      "text": "A parliamentary answer describes MoD's holdings as the USAF report alongside internal papers and public correspondence.",
+      "sources": [
+        "hansard-1996"
+      ]
+    },
+    {
+      "date": "1997-10-14",
+      "text": "Lord Gilbert states that the MoD assessed the memorandum as lacking defence significance and that no recorded official assessment of the radiation measurements existed.",
+      "sources": [
+        "hansard-1997"
+      ]
+    },
+    {
+      "date": "1999",
+      "text": "A Suffolk police inspector describes lighthouse beams and weather-related visual effects in correspondence; this is a retrospective proposed explanation, not a resolution of every observation.",
+      "sources": [
+        "archives-police-lighthouse"
+      ]
+    },
+    {
+      "date": "2001-10-16",
+      "text": "Lord Bach states that the MoD held Halt's memorandum but had no evidence of another official USAF investigation, and its records showed no unusual radar returns.",
+      "sources": [
+        "hansard-2001"
+      ]
+    },
+    {
       "date": "2010-08",
       "text": "The archive opens DEFE 24/1995/1, which the later research guide identifies as containing interviews with Penniston and Halt.",
+      "sources": [
+        "mod-file-guide"
+      ]
+    },
+    {
+      "date": "2011-08",
+      "text": "The National Archives research guide identifies the correspondence files, interview transcripts and MoD position statement for further examination.",
       "sources": [
         "mod-file-guide"
       ]
