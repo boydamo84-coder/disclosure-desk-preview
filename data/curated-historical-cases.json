@@ -341,5 +341,40 @@
     "kind": "Documented historical case",
     "category": "Historical investigations",
     "dateType": "Reported period"
+  },
+  {
+    "id": "featured-washington-dc-1952",
+    "title": "FEATURED INVESTIGATION · Washington, D.C. (1952)",
+    "year": 1952,
+    "endYear": 1953,
+    "source": "US National Archives / PURSUE",
+    "kind": "Featured investigation",
+    "category": "Military encounters",
+    "url": "https://prologue.blogs.archives.gov/2019/12/19/saucers-over-washington-the-history-of-project-blue-book/",
+    "description": "A source-linked chronology of the July 1952 radar and visual reports, Air Force public response and subsequent archival history. Release 09 documents are catalogue-level leads pending page or timestamp review. Common dates or shared archival provenance are not proof of a single event or anomalous origin.",
+    "dateType": "Reported July 1952 episodes; later institutional review and December 2026 release",
+    "evidenceStatus": "Official archival provenance; new file contents pending detailed review",
+    "sources": [
+      {
+        "title": "Saucers Over Washington: the History of Project Blue Book",
+        "url": "https://prologue.blogs.archives.gov/2019/12/19/saucers-over-washington-the-history-of-project-blue-book/",
+        "type": "Archive guide"
+      },
+      {
+        "title": "Public Interest in UFOs Persists 50 Years After Project Blue Book Termination",
+        "url": "https://www.archives.gov/news/articles/project-blue-book-50th-anniversary",
+        "type": "Archive guide"
+      },
+      {
+        "title": "Project Blue Book: Spotting UFOs in the Film Record",
+        "url": "https://unwritten-record.blogs.archives.gov/2013/09/30/project-blue-book-looking-to-the-film-record/",
+        "type": "Archive guide"
+      },
+      {
+        "title": "PURSUE Release 09 public catalogue",
+        "url": "https://uapdisclosuredesk.com/pursue",
+        "type": "Archive guide"
+      }
+    ]
   }
 ]
