@@ -25,6 +25,59 @@
  function pending(id){return localStorage.getItem(dayKey(id));}
  function label(parent,text,input){const l=el('label');l.style.cssText='display:grid;gap:5px;margin:10px 0';input.style.cssText='width:100%;box-sizing:border-box;padding:8px';l.append(el('span',text),input);parent.append(l);}
  function action(label,fn){const b=el('button',label);b.type='button';b.onclick=fn;return b;}
+ // Timeline submissions use precisely the existing Community Research publication
+ // table, authenticated account verification, consent and unresolved-attempt marker.
+ function timelinePayload(data){
+  if(!data||!Array.isArray(data.events)||!data.events.length||data.events.length>250)throw Error('Choose between 1 and 250 timeline events.');
+  const title='Timeline: '+String(data.title||'Research chronology').trim().slice(0,150);
+  const refs=new Map(),nodes=[{tag:'p',children:['Researcher-created chronology. Dates and categories are attributed entries, not independent verification.']}];
+  const rows=[];
+  for(const e of data.events){
+   const event=window.DDResearchSnapshots?.timelineEvent(e);if(!event)throw Error('Invalid timeline event.');
+   const label=window.DDResearchSnapshots.dateLabel(event),children=[{tag:'strong',children:[label+' — '+event.title]}];
+   if(event.evidenceType&&event.evidenceType!=='Unclassified')children.push({tag:'p',children:['Researcher-assigned evidence category: '+event.evidenceType]});
+   for(const src of event.sources){const safe=article.referenceURL(src.url),name=src.title.replace(/[\r\n|]/g,' ').slice(0,200);if(safe&&!refs.has(safe))refs.set(safe,name+' | '+safe);children.push({tag:'p',children:['Source: '+name+' — '+src.url+(safe?'':' (legacy HTTP or non-eligible public link; displayed as text)')]})}
+   rows.push({tag:'li',children});
+  }
+  nodes.push({tag:'ol',children:rows});
+  if(refs.size>100)throw Error('The Community Research publication limit is 100 distinct HTTPS references. Publish a smaller timeline.');
+  const body_text=article.encode(nodes),references_text=[...refs.values()].join('\n');
+  if(references_text.length>20000||new TextEncoder().encode(body_text+references_text).length>180000)throw Error('Timeline exceeds the public article size limit. Choose a smaller chronology.');
+  return Object.freeze({title,abstract:data.events.length+' dated research entries with source attribution. Researcher-created timeline; inclusion does not establish verification.',category:'Historical research',body_text,references_text,consent:true});
+ }
+ async function openTimeline(data){
+  if(activeAttempt||dialog?.open)return;
+  dialog=el('dialog');dialog.setAttribute('aria-label','Publish community timeline');dialog.style.cssText='width:min(760px,94vw);max-height:88dvh;overflow:auto;padding:18px;border:1px solid #977f55;border-radius:12px;background:#0b131c;color:#eef0f1;overflow-wrap:anywhere';
+  const own=dialog;document.body.append(own);own.addEventListener('close',()=>own.remove(),{once:true});own.append(el('h2','Publish community timeline'),el('p','Checking member account…'));own.showModal();
+  try{
+   const actor=await identity();if(!own.open)return;
+   const exact=timelinePayload(data);own.replaceChildren(el('h2',exact.title),el('p','This exact chronology will become public immediately under your public username if server checks pass. Five distinct eligible member reports hide the published version pending moderator review. Urgent safety, privacy or copyright concerns can be escalated immediately.'));
+   const preview=el('section');preview.style.cssText='max-height:45vh;overflow:auto;border:1px solid #977f55;padding:12px';article.render(preview,exact.body_text);own.append(preview);
+   if(exact.references_text){const refs=el('div');article.renderReferences(refs,exact.references_text);own.append(el('h3','Public references'),refs)}
+   const status=el('p');status.setAttribute('role','status');const agree=el('input');agree.type='checkbox';const rules=el('label');rules.append(agree,document.createTextNode(' I reviewed this exact public timeline, have permission to publish it, have excluded confidential and unnecessary personal information, and accept Community Rules and Terms.'));
+   const policy=el('p');for(const [name,path] of [['Community Rules','/community-rules'],['Terms','/terms'],['Privacy','/privacy']]){const a=el('a',name);a.href=path;a.target='_blank';a.rel='noopener noreferrer';policy.append(a,document.createTextNode(' · '))}
+   const close=action('Close',()=>own.close()),publish=action('Publish timeline publicly',()=>void send());publish.disabled=true;let busy=false;
+   agree.onchange=()=>publish.disabled=!agree.checked||busy||!!pending(actor.id);own.append(policy,rules,publish,close,status);
+   if(pending(actor.id))status.textContent='A previous publication has an unconfirmed result. Check My Published Research before retrying.';
+   async function send(){
+    if(busy||activeAttempt||!agree.checked||!own.open||pending(actor.id))return;busy=true;activeAttempt=true;publish.disabled=close.disabled=agree.disabled=true;let sent=false;status.textContent='Checking and publishing timeline…';
+    try{
+     const current=await identity();if(!own.open||current.id!==actor.id||current.gen!==actor.gen||generation!==current.gen||!agree.checked)throw Error('Account or consent changed. Nothing sent.');
+     const request_token=crypto.randomUUID();if(pending(actor.id))throw Error('An unresolved submission already exists.');
+     localStorage.setItem(dayKey(actor.id),request_token);if(pending(actor.id)!==request_token)throw Error('Could not protect against duplicate submission.');
+     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);let response;sent=true;
+     try{response=await fetch(new URL('/rest/v1/dd_cr2_submissions?select=id,status,version_no',origin),{method:'POST',redirect:'error',credentials:'omit',cache:'no-store',signal:controller.signal,headers:{apikey:cfg.publishableKey,Authorization:'Bearer '+current.token,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify({...exact,request_token,expected_account:actor.id})})}finally{clearTimeout(timer)}
+     if(response.status>=500||response.status===408||response.status===409)throw Error('Unconfirmed publication.');
+     if(!response.ok){localStorage.removeItem(dayKey(actor.id));sent=false;throw Error('Submission rejected. Check account, content and publication limits.')}
+     const rows=await response.json();if(!Array.isArray(rows)||rows.length!==1||!uuid.test(rows[0].id)||rows[0].status!=='published')throw Error('Unconfirmed publication.');
+     localStorage.removeItem(dayKey(actor.id));if(!own.open||generation!==current.gen)return;
+     const href=new URL('https://uapdisclosuredesk.com/');href.searchParams.set('dd_tab','communityResearchPage');href.searchParams.set('dd_publication',rows[0].id);const link=el('a','View public timeline');link.href=href.href;own.replaceChildren(el('h2','Timeline published'),el('p','Publication confirmed by the server. Community reporting and owner moderation apply.'),link,action('Close',()=>own.close()));
+    }catch(e){if(own.open&&generation===actor.gen){status.textContent=sent?'Publication outcome unknown. Check My Published Research; do not retry.':e.message;close.disabled=false;}}
+    finally{busy=false;activeAttempt=false}
+   }
+  }catch(e){if(own.open)own.replaceChildren(el('p',e.message),action('Close',()=>own.close()))}
+ }
+ window.DDCommunityTimelinePublish=Object.freeze({open:openTimeline});
  function init(){
   const menu=document.getElementById('wne-file-menu');if(!menu||document.getElementById('dd-community-article-publish'))return;
   const open=action('Submit to Community Research',()=>void show());open.id='dd-community-article-publish';open.setAttribute('role','menuitem');
