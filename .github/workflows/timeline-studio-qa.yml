@@ -1,7 +1,7 @@
 name: Isolated Timeline Studio browser QA
 on:
   push:
-    branches: ['feature/timeline-studio-production-base-20261211', 'feature/timeline-case-demos-20261212']
+    branches: ['feature/timeline-studio-production-base-20261211', 'feature/timeline-case-demos-20261212', 'research/pursue09-washington-timeline-20261212']
 permissions:
   contents: read
 jobs:
