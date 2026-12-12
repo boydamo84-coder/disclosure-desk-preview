@@ -264,7 +264,7 @@
     if (publicIndex) publicIndex.open = false;
     const dates = new Map(data.releases.map(item => [item.number, item.date]));
     find('archive-provenance').append(document.createTextNode(' Snapshot through ' +
-      displayDate(data.releases.at(-1).date) + '. '),
+      displayDate((data.release09Provenance ? data.releases.find(r=>r.number===8) : data.releases.at(-1)).date) + '. '),
       link('Catalogue snapshot and checksums', data.sourceSnapshot), document.createTextNode('.'));
     if(data.release09Provenance) find('archive-provenance').append(document.createTextNode(' Release 09 is separately indexed from verified-access hosted PDF copies and official DVIDS pages; the previous checksum applies to Releases 01–08. '),link('Release 09 cross-reference',data.release09Provenance.crossReference));
     for (const [number] of [...dates].reverse()) release.add(new Option(label(number), number));
