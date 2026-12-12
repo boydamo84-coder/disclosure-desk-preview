@@ -1,7 +1,7 @@
 name: Isolated Timeline Studio browser QA
 on:
   push:
-    branches: ['feature/timeline-studio-production-base-20261211']
+    branches: ['feature/timeline-studio-production-base-20261211', 'feature/timeline-case-demos-20261212']
 permissions:
   contents: read
 jobs:
@@ -21,3 +21,4 @@ jobs:
       - run: node tests/timeline-wne-browser.cjs
       - run: node tests/timeline-publish-browser.cjs
       - run: node scripts/build_public_release.cjs
+      - run: node scripts/test_public_release_package.cjs
