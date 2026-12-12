@@ -4,7 +4,7 @@ from collections import Counter
 BASE="https://uap-evidence.boyddigitalstudios.workers.dev"
 OUT=pathlib.Path("release09-acquisition");OUT.mkdir(exist_ok=True)
 def get(url, headers=None):
-    return ur.urlopen(ur.Request(url,headers={"User-Agent":"DisclosureDesk evidence verification/1.0",**(headers or {})}),timeout=25)
+    return ur.urlopen(ur.Request(url,headers={"User-Agent":"Mozilla/5.0 (compatible; DisclosureDesk research verification)",**(headers or {})}),timeout=25)
 def main():
     files=[];seen=set();cursor=None
     for _ in range(20):
@@ -24,11 +24,10 @@ def main():
     assert files
     def probe(f):
         try:
-            with ur.urlopen(ur.Request(f["url"],method="HEAD",headers={"Origin":"https://uapdisclosuredesk.com"}),timeout=25) as r:
-                assert r.status==200 and int(r.headers["Content-Length"])==f["bytes"]
-                assert r.headers.get("Access-Control-Allow-Origin")=="*"
-                mime=r.headers["Content-Type"]
+            mime=None
             with get(f["url"],{"Range":"bytes=0-31"}) as r:
+                mime=r.headers["Content-Type"]
+                assert r.headers.get("Access-Control-Allow-Origin")=="*"
                 assert r.status==206 and r.headers["Content-Range"]==f"bytes 0-{min(31,f['bytes']-1)}/{f['bytes']}"
                 b=r.read(32)
                 assert len(b)==min(32,f["bytes"])
