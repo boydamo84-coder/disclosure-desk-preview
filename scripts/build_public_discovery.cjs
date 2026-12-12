@@ -159,12 +159,12 @@ function pursueIndex(root) {
       const url = new URL(record.source);
       return /^r\d{2}-[a-z0-9-]{2,75}$/.test(record.key) &&
         url.protocol === 'https:' && !url.username && !url.password &&
-        ['www.war.gov', 'www.dvidshub.net'].includes(url.host);
+        (['www.war.gov', 'www.dvidshub.net'].includes(url.host) || (record.release===9&&record.hostedCopy===true&&(url.origin==='https://uap-evidence.boyddigitalstudios.workers.dev'&&url.pathname==='/file'&&!url.hash&&url.searchParams.size===1&&/^(?:(?:release[-_ ]?0?9|documents|docs|files)\/)*(?:DOW|FAA|NARA)-UAP-D\d{3}[-_ ].+\.pdf$/i.test(url.searchParams.get('key')||''))));
     } catch { return false; }
   });
   return '<details id="archive-public-index" class="panel block" open><summary>Browse all ' +
-    safe.length + ' official record links by release</summary>' +
-    '<p class="muted">Expand a release to find its catalogue titles and record identifiers. The links open the originating government records; no additional claims or copies are added here.</p>' +
+    safe.length + ' record links by release</summary>' +
+    '<p class="muted">Expand a release to find its catalogue titles and record identifiers. Links open government records or clearly marked preserved copies. Release 09 hosted copies use filename-derived metadata.</p>' +
     catalogue.releases.slice().reverse().map(release => {
       const records = safe.filter(record => record.release === release.number);
       const label = 'Release ' + String(release.number).padStart(2, '0') + ' · ' + release.date +
@@ -172,7 +172,7 @@ function pursueIndex(root) {
       return '<details class="dd-public-release"><summary>' + escape(label) + '</summary><ul>' +
         records.map(record => '<li><a href="' + escape(record.source) + '">' + escape(record.title) + '</a>' +
           '<small class="record-meta"> · ' + escape([record.identifier && !record.title.includes(record.identifier) ? record.identifier : '',
-            record.agency, record.kind].filter(Boolean).join(' · ')) + '</small></li>').join('') +
+            record.agency, record.kind, record.hostedCopy?'Preserved PDF copy':''].filter(Boolean).join(' · ')) + '</small></li>').join('') +
         '</ul></details>';
     }).join('') + '</details>';
 }
