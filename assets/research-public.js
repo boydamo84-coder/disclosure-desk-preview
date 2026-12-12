@@ -41,7 +41,7 @@
     try {
       const url = new URL(value);
       if (url.protocol === 'https:' && !url.username && !url.password &&
-          ['www.war.gov', 'www.dvidshub.net'].includes(url.host)) return url.href;
+          (['www.war.gov', 'www.dvidshub.net'].includes(url.host) || (url.origin==='https://uap-evidence.boyddigitalstudios.workers.dev'&&url.pathname==='/file'&&!url.hash&&url.searchParams.size===1&&/^(?:(?:release[-_ ]?0?9|documents|docs|files)\/)*(?:DOW|FAA|NARA)-UAP-D\d{3}[-_ ].+\.pdf$/i.test(url.searchParams.get('key')||'')))) return url.href;
     } catch {}
     return null;
   };
@@ -160,8 +160,9 @@
     if (record.virin) identity.push('VIRIN ' + record.virin);
     card.append(element('p', identity.filter(Boolean).join(' · '), 'record-meta'));
     const actions = element('div', null, 'actions');
-    const original = link('Open original ' + record.kind.toLowerCase(), safeOriginal(record.source), 'action');
+    const original = link(record.hostedCopy ? 'Open preserved PDF' : 'Open original ' + record.kind.toLowerCase(), safeOriginal(record.source), 'action');
     actions.append(original);
+    if(record.hostedCopy){card.append(element('p','Hosted copy · filename-derived metadata; original-file identity not independently confirmed.','record-meta'));actions.append(link('Official PURSUE catalogue','https://www.war.gov/UFO/','action'));if(record.originalSource&&safeOriginal(record.originalSource))actions.append(link('Original government PDF',safeOriginal(record.originalSource),'action'));}
     if (!offline && record.identifier === "DOW-UAP-D172") {
       original.target = '_blank';
       original.rel = 'noopener noreferrer';
