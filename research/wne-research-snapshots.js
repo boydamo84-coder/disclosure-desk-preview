@@ -19,15 +19,18 @@
   return p
  }
  function graphicOverview(title,rows){
-  const shown=rows.slice(0,12),canvas=el('canvas');canvas.width=1000;canvas.height=145+shown.length*86;
+  const shown=rows.slice(0,12),canvas=el('canvas');canvas.width=1000;canvas.height=130+Math.ceil(shown.length/3)*280;
   const ctx=canvas.getContext('2d');if(!ctx)return null;
+  const colors={'Official record':'#e4c58b','Witness testimony':'#80c6d8','Scientific analysis':'#92cbb1','News reporting':'#c4b3ea','Disputed claim':'#efa799','Researcher hypothesis':'#c8b4ed'},palette=row=>colors[row.evidenceType]||'#adc2d0';
   ctx.fillStyle='#09111a';ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.font='bold 19px system-ui';ctx.fillStyle='#e4c58b';ctx.fillText('UAP DISCLOSURE DESK / TIMELINE',30,34);
+  ctx.font='bold 19px system-ui';ctx.fillStyle='#e4c58b';ctx.fillText('UAP DISCLOSURE DESK / GRAPHIC TIMELINE',30,34);
   ctx.font='bold 23px system-ui';ctx.fillStyle='#eef0f1';ctx.fillText(title.slice(0,72),30,69,940);
-  ctx.font='15px system-ui';ctx.fillStyle='#b4c2ce';ctx.fillText('Research chronology · '+shown.length+' of '+rows.length+' events shown · sources below',30,103);
-  ctx.strokeStyle='#d9c18e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(142,130);ctx.lineTo(142,canvas.height-25);ctx.stroke();
-  shown.forEach((row,i)=>{const y=125+i*86;ctx.fillStyle='#132737';ctx.fillRect(165,y,805,76);ctx.fillStyle='#d9c18e';ctx.beginPath();ctx.arc(142,y+25,6,0,Math.PI*2);ctx.fill();ctx.font='15px system-ui';ctx.fillText(S.dateLabel(row),25,y+30,105);ctx.fillStyle='#eef0f1';ctx.font='17px system-ui';const words=row.title.split(/\s+/);let line='',lines=[];for(const word of words){if(ctx.measureText(line+' '+word).width>760&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,2).forEach((v,j)=>ctx.fillText(v.slice(0,115)+(j===1&&lines.length>2?'…':''),185,y+23+j*21,765));ctx.fillStyle='#a3b4c2';ctx.font='12px system-ui';ctx.fillText(row.sources.length+' linked source(s)',185,y+66)});
-  const figure=el('figure',undefined,'dd-research-figure'),image=el('img');image.src=canvas.toDataURL('image/jpeg',.72);image.alt='Timeline overview: '+title+'; complete chronology and source citations follow.';figure.append(image,el('figcaption','Timeline overview · '+shown.length+' of '+rows.length+' events · complete editable chronology and citations follow.'));return figure;
+  ctx.font='15px system-ui';ctx.fillStyle='#b4c2ce';ctx.fillText(shown.length+' of '+rows.length+' events · complete editable chronology and sources below',30,103);
+  for(let offset=0;offset<shown.length;offset+=3){
+   const spine=130+Math.floor(offset/3)*280+128;ctx.strokeStyle='#d9c18e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(30,spine);ctx.lineTo(970,spine);ctx.stroke();
+   shown.slice(offset,offset+3).forEach((row,j)=>{const i=offset+j,x=42+j*312,cx=x+146,above=row.graphicLane==='above'||(row.graphicLane!=='below'&&i%2===0),top=above?spine-120:spine+20,c=palette(row);ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,spine);ctx.lineTo(cx,above?top+100:top);ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,spine,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#152836';ctx.fillRect(x,top,292,100);ctx.strokeRect(x,top,292,100);ctx.fillStyle=c;ctx.font='bold 14px system-ui';ctx.fillText(S.dateLabel(row),x+12,top+20,268);ctx.fillStyle='#eef0f1';ctx.font='16px system-ui';const words=(row.graphicLabel||row.title).split(/\s+/);let line='',lines=[];for(const word of words){if(ctx.measureText(line+' '+word).width>260&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,2).forEach((v,k)=>ctx.fillText(v.slice(0,100)+(k===1&&lines.length>2?'…':''),x+12,top+43+k*18,268));ctx.fillStyle='#b4c2ce';ctx.font='12px system-ui';ctx.fillText(row.sources.length+' source(s) · '+(row.evidenceType||'Unclassified'),x+12,top+87,268)});
+  }
+  const figure=el('figure',undefined,'dd-research-figure'),image=el('img');image.src=canvas.toDataURL('image/jpeg',.8);image.alt='Graphic timeline: '+title+'; complete chronology and source citations follow.';figure.append(image,el('figcaption','Graphic timeline · '+shown.length+' of '+rows.length+' events · alternating positions and labels retained; complete editable chronology and citations follow. Thumbnails are omitted.'));return figure;
  }
  function timelineBlock(title,rows,layout){
   const block=el('div');block.dataset.wneResearchTimeline=layout;
@@ -41,7 +44,7 @@
   for(const row of rows){
    const n=el(layout==='table'?'tr':'li');n.dataset.wneTimelineRow='true';
    const date=field(layout==='table'?'td':'strong','date',S.dateLabel(row));
-   const content=el(layout==='table'?'td':'div');content.append(field('p','event',row.title));
+   const content=el(layout==='table'?'td':'div');content.append(field('p','event',row.title));if(row.graphicLabel)content.append(field('p','graphic-label',row.graphicLabel));if(row.graphicLane&&row.graphicLane!=='auto')content.append(field('small','graphic-lane',row.graphicLane));
    if(row.note)content.append(field('p','note',row.note));
    const provenance=el(layout==='table'?'td':'div');
    if(row.evidenceType&&row.evidenceType!=='Unclassified')provenance.append(field('p','evidence-type',row.evidenceType),el('small','Researcher-assigned category; not independent verification.'));
@@ -58,7 +61,7 @@
   const find=(node,f)=>node.querySelector('[data-wne-timeline-field="'+f+'"]')?.textContent||'';
   const rows=[...block.querySelectorAll('[data-wne-timeline-row]')].map(n=>{
    const sources=[...n.querySelectorAll('[data-wne-timeline-field="source"]')].map(p=>{const a=p.querySelector('a');return {title:a?.textContent||p.firstChild?.textContent,url:a?.href||find(p,'source-url'),publisher:find(p,'source-publisher'),locator:find(p,'source-locator'),date:find(p,'source-date')}});
-   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),note:find(n,'note'),caseLabel:find(n,'case'),evidenceType:find(n,'evidence-type'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
+   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),graphicLabel:find(n,'graphic-label'),graphicLane:find(n,'graphic-lane'),note:find(n,'note'),caseLabel:find(n,'case'),evidenceType:find(n,'evidence-type'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
   });
   if(rows.some(r=>!r))throw Error('A date or event in the selected timeline is invalid. Correct it directly before editing.');
   return {title:find(block,'title')||'Research timeline',rows,layout:block.dataset.wneResearchTimeline};
@@ -145,11 +148,11 @@
    }status.textContent=rows.length+' selected event(s).';render()
   };
   function form(row,save,cancel){
-   const form=el('div',undefined,'dd-wne-pick-row'),date=input(row?S.dateLabel(row):'',10);date.placeholder='YYYY, YYYY-MM or YYYY-MM-DD';const event=input(row?.title||'',500),note=textarea(row?.note);
+   const form=el('div',undefined,'dd-wne-pick-row'),date=input(row?S.dateLabel(row):'',10);date.placeholder='YYYY, YYYY-MM or YYYY-MM-DD';const event=input(row?.title||'',500),note=textarea(row?.note),short=input(row?.graphicLabel||'',100),lane=el('select');for(const [v,t] of [['auto','Automatic'],['above','Above line'],['below','Below line']])lane.add(new Option(t,v));lane.value=row?.graphicLane||'auto';
    const url=input('',1800);url.type='url';url.placeholder='https://… (optional)';
-   form.append(label('Date (preserve known precision)',date),label('Event',event),label('Private notes',note),label('Additional source URL',url));
+   form.append(label('Date (preserve known precision)',date),label('Event',event),label('Graphic short label',short),label('Graphic position',lane),label('Private notes',note),label('Additional source URL',url));
    if(row?.sources.length){const src=el('div');src.append(el('small','Existing source citations (retained):'));row.sources.forEach(s=>src.append(sourceLine(s)));form.append(src)}
-   form.append(btn('Save event',()=>{if(url.value&&!S.safeUrl(url.value)){status.textContent='Enter a valid public HTTP(S) source URL or leave blank.';return}const result=S.timelineEvent({...row,date:date.value,datePrecision:undefined,title:event.value,note:note.value,sources:[...(row?.sources||[]),...(url.value?[{url:url.value,title:'Additional private research reference'}]:[])]});if(!result){status.textContent='Enter a valid year, month, or day and event title.';return}save(result)}),btn('Cancel edit',cancel));return form;
+   form.append(btn('Save event',()=>{if(url.value&&!S.safeUrl(url.value)){status.textContent='Enter a valid public HTTP(S) source URL or leave blank.';return}const result=S.timelineEvent({...row,date:date.value,datePrecision:undefined,title:event.value,graphicLabel:short.value,graphicLane:lane.value,note:note.value,sources:[...(row?.sources||[]),...(url.value?[{url:url.value,title:'Additional private research reference'}]:[])]});if(!result){status.textContent='Enter a valid year, month, or day and event title.';return}save(result)}),btn('Cancel edit',cancel));return form;
   }
   function render(){
    entries.replaceChildren();const q=filter.value.toLowerCase();
