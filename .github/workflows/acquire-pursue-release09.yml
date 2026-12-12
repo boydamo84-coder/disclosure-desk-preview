@@ -16,6 +16,23 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/verify_pursue_r2_catalogue.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check assets/research-public.js
+      - run: node scripts/build_public_release.cjs
+      - run: node scripts/test_public_release_package.cjs
+      - name: Confirm Release 09 catalogue and rendered index
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'),assert=require('assert/strict');
+          const d=JSON.parse(fs.readFileSync('data/pursue-index.json'));
+          assert.equal(d.records.length,602);assert.equal(new Set(d.records.map(x=>x.key)).size,602);
+          const r=d.records.filter(x=>x.release===9);assert.equal(r.length,81);assert.equal(r.filter(x=>x.hostedCopy).length,78);assert.equal(r.filter(x=>x.kind==='Audio').length,3);
+          const html=fs.readFileSync('.release-staging/public-site/pursue.html','utf8');for(const x of r)assert.ok(html.includes(x.identifier),x.identifier);
+          const home=fs.readFileSync('.release-staging/public-site/index.html','utf8');assert.ok(home.includes('602 records · Releases 01–09'));
+          console.log('PASS all 81 Release 09 IDs in static public catalogue and 602-record archive shortcut');
+          NODE
       - uses: actions/upload-artifact@v4
         if: always()
         with:
