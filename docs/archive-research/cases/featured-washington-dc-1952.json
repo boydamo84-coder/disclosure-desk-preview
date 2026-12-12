@@ -1,0 +1,294 @@
+{
+  "id": "featured-washington-dc-1952",
+  "label": "Washington, D.C. (1952)",
+  "reviewedOn": "2026-12-12",
+  "summary": "A source-linked chronology of the July 1952 radar and visual reports, Air Force public response and subsequent archival history. Release 09 documents are catalogue-level leads pending page or timestamp review. Common dates or shared archival provenance are not proof of a single event or anomalous origin.",
+  "sources": [
+    {
+      "id": "nara-blue-book-history",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "Saucers Over Washington: the History of Project Blue Book",
+      "publisher": "US National Archives",
+      "date": "2019-12-19",
+      "attribution": "US National Archives",
+      "url": "https://prologue.blogs.archives.gov/2019/12/19/saucers-over-washington-the-history-of-project-blue-book/",
+      "locator": "Paragraphs on programme origins, July 19 record NAID 595553, and termination",
+      "context": "Retrospective institutional history identifies the case and distinguishes the programme's conclusions from the reported sightings."
+    },
+    {
+      "id": "nara-collection",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "Public Interest in UFOs Persists 50 Years After Project Blue Book Termination",
+      "publisher": "US National Archives",
+      "date": "2019-12-17",
+      "attribution": "US National Archives",
+      "url": "https://www.archives.gov/news/articles/project-blue-book-50th-anniversary",
+      "locator": "Caption for NAID 595553, chart NAID 595542, paragraph on 1975 transfer",
+      "context": "Identifies a contemporary cartoon associated with July 19 reports, the monthly frequency chart and archival custody; neither graphic is direct sensor data."
+    },
+    {
+      "id": "nara-film",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "Project Blue Book: Spotting UFOs in the Film Record",
+      "publisher": "US National Archives",
+      "date": "2013-09-30",
+      "attribution": "US National Archives",
+      "url": "https://unwritten-record.blogs.archives.gov/2013/09/30/project-blue-book-looking-to-the-film-record/",
+      "locator": "Film 111-LC-30875, caption July 31 1952, and paragraphs on prior press conference",
+      "context": "The archive identifies a filmed statement on July 31, two days after the press conference. These are distinct media records."
+    },
+    {
+      "id": "history-reconstruction",
+      "section": "press",
+      "basis": "retrospective-reporting",
+      "title": "When UFOs Buzzed the White House and the Air Force Blamed the Weather",
+      "publisher": "HISTORY",
+      "date": null,
+      "attribution": "HISTORY",
+      "url": "https://www.history.com/articles/ufos-washington-white-house-air-force-coverup",
+      "locator": "Sections on July 19 and July 26 radar reports and the subsequent press conference",
+      "context": "Later journalistic reconstruction, not original radar logs. Its dramatic language and numerical claims require checking against contemporary sources."
+    },
+    {
+      "id": "cia-history",
+      "section": "analysis",
+      "basis": "research-analysis",
+      "title": "CIA's Role in the Study of UFOs, 1947–90",
+      "publisher": "Gerald K. Haines / Studies in Intelligence",
+      "date": "1997",
+      "attribution": "Gerald K. Haines / Studies in Intelligence",
+      "url": "https://sgp.fas.org/library/ciaufo.html",
+      "locator": "Robertson Panel, 1952–53 section",
+      "context": "Reproduced CIA historical study; describes the January 14–17, 1953 panel. Later institutional account, not a contemporaneous radar record."
+    },
+    {
+      "id": "release09",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "PURSUE Release 09 public catalogue",
+      "publisher": "U.S. government",
+      "date": "2026-12-11",
+      "attribution": "U.S. government",
+      "url": "https://uapdisclosuredesk.com/pursue",
+      "locator": "Release 09 filter, records D214–D267, D277, and PR171–173",
+      "context": "Local public catalogue, with hosted PDF copies and links to government media. Dates and titles from catalogue metadata only; original-file identity and content require separate inspection."
+    },
+    {
+      "id": "dow-uap-d215",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-D215, Air Intelligence Information Report Washington D.C (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Department of War",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
+      "locator": "Release 09 catalogue identifier DOW-UAP-D215; page or audio timestamp not yet reviewed",
+      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-d265",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-D265, Project Blue Book July 1952 File Folder 1 Washington DC (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Department of War",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_+Washington_DC-1952.pdf",
+      "locator": "Release 09 catalogue identifier DOW-UAP-D265; page or audio timestamp not yet reviewed",
+      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-d266",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-D266, Project Blue Book July 1952 File Folder 2 Washington DC (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Department of War",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D266-+Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
+      "locator": "Release 09 catalogue identifier DOW-UAP-D266; page or audio timestamp not yet reviewed",
+      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-d267",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-D267, General Samford Press Conference Transcript Washington DC (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Department of War",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
+      "locator": "Release 09 catalogue identifier DOW-UAP-D267; page or audio timestamp not yet reviewed",
+      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-pr171",
+      "section": "media",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952",
+      "publisher": "Department of War",
+      "date": "1952-07-29",
+      "attribution": "Department of War",
+      "url": "https://www.dvidshub.net/video/1032655",
+      "locator": "Release 09 catalogue identifier DOW-UAP-PR171; page or audio timestamp not yet reviewed",
+      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-pr172",
+      "section": "media",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952",
+      "publisher": "Department of War",
+      "date": "1952-07-29",
+      "attribution": "Department of War",
+      "url": "https://www.dvidshub.net/video/1032660",
+      "locator": "Release 09 catalogue identifier DOW-UAP-PR172; page or audio timestamp not yet reviewed",
+      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "access": "limited"
+    },
+    {
+      "id": "dow-uap-pr173",
+      "section": "media",
+      "basis": "archive-guide",
+      "title": "DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952",
+      "publisher": "Department of War",
+      "date": "1952-07-29",
+      "attribution": "Department of War",
+      "url": "https://www.dvidshub.net/video/1032662",
+      "locator": "Release 09 catalogue identifier DOW-UAP-PR173; page or audio timestamp not yet reviewed",
+      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "access": "limited"
+    }
+  ],
+  "timeline": [
+    {
+      "date": "1952",
+      "text": "The Air Force establishes Project Blue Book following Sign and Grudge. Its purpose includes collecting and evaluating reports.",
+      "sources": [
+        "nara-blue-book-history"
+      ]
+    },
+    {
+      "date": "1952-07-19",
+      "text": "The first widely reported Washington-area radar and visual episode begins. National Archives identifies a July 19 case-associated record; the later press reconstruction describes airport personnel reporting unfamiliar radar returns.",
+      "sources": [
+        "nara-collection",
+        "history-reconstruction"
+      ]
+    },
+    {
+      "date": "1952-07-20",
+      "text": "The first overnight reporting episode continues into the following morning, according to later reconstruction. Original event logs and independently timed observations remain to be reconciled.",
+      "sources": [
+        "history-reconstruction"
+      ]
+    },
+    {
+      "date": "1952-07-26",
+      "text": "A second weekend of radar and light reports prompts Air Force investigation, according to later historical reporting. This does not establish that the same object was involved.",
+      "sources": [
+        "history-reconstruction"
+      ]
+    },
+    {
+      "date": "1952-07-27",
+      "text": "Press coverage follows the second overnight episode. The relationship between individual reports and proposed atmospheric effects remains a research question.",
+      "sources": [
+        "history-reconstruction"
+      ]
+    },
+    {
+      "date": "1952-07-29",
+      "text": "The Air Force holds a press conference addressing the surge of reports; later accounts describe temperature inversions as a proposed radar explanation. The newly indexed transcript and audio parts are leads for exact wording, not independent accounts.",
+      "sources": [
+        "nara-film",
+        "history-reconstruction"
+      ]
+    },
+    {
+      "date": "1952-07-31",
+      "text": "The Air Force films a separate statement by Major General John Samford, archived as 111-LC-30875. National Archives identifies the date and distinguishes it from the earlier briefing.",
+      "sources": [
+        "nara-film"
+      ]
+    },
+    {
+      "date": "1952-12-31",
+      "text": "Project Blue Book Status Report No. 8 is dated December 31. National Archives identifies the report and a chart of report frequency during the summer of 1952.",
+      "sources": [
+        "nara-blue-book-history",
+        "nara-collection"
+      ]
+    },
+    {
+      "date": "1953-01-14",
+      "text": "The CIA-convened Robertson Panel begins its review according to the later CIA historical study; its remit is broader than Washington alone.",
+      "sources": [
+        "cia-history"
+      ]
+    },
+    {
+      "date": "1953-01-17",
+      "text": "The panel concludes its meetings, according to that study. Its assessments are not an independent identification of every Washington radar return.",
+      "sources": [
+        "cia-history"
+      ]
+    },
+    {
+      "date": "1969-12",
+      "text": "The Air Force orders termination of Project Blue Book, as recorded in the National Archives history.",
+      "sources": [
+        "nara-blue-book-history"
+      ]
+    },
+    {
+      "date": "1975",
+      "text": "Air Force UFO investigation records transfer to the National Archives, according to its account of the collection.",
+      "sources": [
+        "nara-collection"
+      ]
+    },
+    {
+      "date": "2013-09-30",
+      "text": "National Archives publishes its film-record guide explaining the distinction between the July 29 conference and July 31 filmed statement.",
+      "sources": [
+        "nara-film"
+      ]
+    },
+    {
+      "date": "2019-12-19",
+      "text": "National Archives publishes its Blue Book historical overview, including the July 19 Washington record identifier and December status report.",
+      "sources": [
+        "nara-blue-book-history"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "text": "PURSUE Release 09 adds Washington-area intelligence and case files, two July 1952 folders, a press conference transcript and three associated audio records. These are newly catalogued source leads, not new sightings or confirmed independent corroboration.",
+      "sources": [
+        "release09",
+        "dow-uap-d215",
+        "dow-uap-d265",
+        "dow-uap-d266",
+        "dow-uap-d267",
+        "dow-uap-pr171",
+        "dow-uap-pr172",
+        "dow-uap-pr173"
+      ]
+    }
+  ],
+  "questions": [
+    "Extract the exact sighting dates, report dates and page locators from D215–D266 before assigning individual reports to either weekend.",
+    "Compare D267 with PR171–173 using transcript pages and audio timestamps; treat them as one reporting chain.",
+    "Match Blue Book folder identifiers to NARA file units and detect duplicate copies across releases.",
+    "Compare radar and visual reports separately against contemporaneous meteorological and radar records; test proposed explanations without assuming a common cause."
+  ]
+}
