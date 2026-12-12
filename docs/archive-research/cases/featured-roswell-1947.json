@@ -1,7 +1,7 @@
 {
   "id": "featured-roswell-1947",
   "label": "Roswell (1947)",
-  "reviewedOn": "2026-12-01",
+  "reviewedOn": "2026-12-12",
   "summary": "The local press documents the military announcement and the ranch worker’s account of finding debris. The Air Force’s Project Mogul explanation comes from a later investigation.",
   "sources": [
     {
@@ -71,14 +71,99 @@
       "url": "https://unwritten-record.blogs.archives.gov/2014/07/07/the-roswell-reports-what-crashed-in-the-desert/",
       "locator": "Catalogue links for the Air Force source data and audiovisual research files",
       "context": "The National Archives identifies the source data and interviews compiled for the later Air Force investigation."
+    },
+    {
+      "id": "nara-press-history",
+      "section": "official",
+      "basis": "archive-guide",
+      "title": "National Archives historical review of the 1947 press trail",
+      "publisher": "U.S. National Archives",
+      "date": "2017-07-05",
+      "attribution": "U.S. National Archives",
+      "url": "https://text-message.blogs.archives.gov/2017/07/05/see-something-say-something-ufo-reporting-requirements-office-of-military-government-for-bavaria-germany-may-1948/",
+      "locator": "Roswell discussion and newspaper bibliography",
+      "context": "Retrospective archival account of discovery, recovery and changing public statements; not a new eyewitness account."
+    },
+    {
+      "id": "nara-blue-book-guide",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Project Blue Book archival guide: Roswell incident",
+      "publisher": "U.S. National Archives",
+      "date": null,
+      "attribution": "U.S. National Archives",
+      "url": "https://www.archives.gov/research/military/air-force/ufos",
+      "locator": "The Roswell Incident section",
+      "context": "Summarizes the 1994 audit and Air Force research. NARA reports no Roswell documentation located in the Blue Book files."
+    },
+    {
+      "id": "gao-record-search",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Government Records: Results of a Search for Records Concerning the 1947 Crash Near Roswell, New Mexico",
+      "publisher": "U.S. Government Accountability Office",
+      "date": "1995-07-28",
+      "attribution": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/nsiad-95-187",
+      "locator": "NSIAD-95-187, report landing page and linked full report",
+      "context": "Congressional records-search report; documents the scope of the investigation, not independent physical testing of debris."
+    },
+    {
+      "id": "gao-mj12",
+      "section": "official",
+      "basis": "official-analysis",
+      "title": "Comments on Majestic 12 Material",
+      "publisher": "U.S. Government Accountability Office",
+      "date": "1995-07-28",
+      "attribution": "U.S. Government Accountability Office",
+      "url": "https://www.gao.gov/products/154832",
+      "locator": "Highlights and linked report",
+      "context": "GAO reports agencies found no evidence of executive-branch origin for the material; the Air Force identified a purported 1980 message as forged."
     }
   ],
   "timeline": [
+    {
+      "date": "1947-06-14",
+      "text": "According to the later NARA reconstruction of the press record, Brazel first encountered debris on the ranch.",
+      "sources": [
+        "nara-press-history",
+        "rd-record-july-9"
+      ]
+    },
+    {
+      "date": "1947-07-04",
+      "text": "The archival reconstruction dates Brazel's collection of some debris to this day.",
+      "sources": [
+        "nara-press-history"
+      ]
+    },
+    {
+      "date": "1947-07-05",
+      "text": "Brazel reportedly learned of contemporary flying-disc stories and considered a possible connection.",
+      "sources": [
+        "nara-press-history"
+      ]
+    },
+    {
+      "date": "1947-07-07",
+      "text": "Brazel brought material to Roswell and contacted Sheriff George Wilcox; military intelligence personnel became involved, according to NARA's reconstruction.",
+      "sources": [
+        "nara-press-history"
+      ]
+    },
     {
       "date": "1947-07-08",
       "text": "The Roswell Army Air Field announcement is reported in local press.",
       "sources": [
         "rd-record-july-8"
+      ]
+    },
+    {
+      "date": "1947-07-08",
+      "text": "At Fort Worth, Brigadier General Roger Ramey described the recovered material as lightweight and the public explanation shifted to a weather balloon.",
+      "sources": [
+        "nara-press-history",
+        "ny-times-july-9"
       ]
     },
     {
@@ -90,10 +175,101 @@
       ]
     },
     {
+      "date": "1947-07-10",
+      "text": "National newspaper coverage reported that headquarters had criticized the premature announcement; this establishes a press trail rather than the identity of the debris.",
+      "sources": [
+        "nara-press-history"
+      ]
+    },
+    {
+      "date": "1990-11-19",
+      "text": "The later Air Force research collection includes an interview catalogued by NARA for this date, associated with Glenn Dennis; the interview's existence does not validate his claims.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "1991-07-24",
+      "text": "A recorded interview with Gerald Anderson enters the later Air Force source collection.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "1991-09-27",
+      "text": "The source collection includes interviews with Jed Roberts, Marilyn Strickland and Alice Knight.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "1994-02",
+      "text": "At Representative Steven Schiff's request, GAO begins an audit seeking records of the incident and examining their handling.",
+      "sources": [
+        "nara-blue-book-guide"
+      ]
+    },
+    {
+      "date": "1994-09-08",
+      "text": "Air Force Secretary Sheila Widnall announces completion of the Air Force records study.",
+      "sources": [
+        "nara-blue-book-guide"
+      ]
+    },
+    {
       "date": "1995",
       "text": "The Air Force publishes the compiled report presenting Project Mogul as its most likely explanation.",
       "sources": [
         "roswell-mogul-report"
+      ]
+    },
+    {
+      "date": "1995-05-26",
+      "text": "The Air Force records an interview with retired Colonel David D. Fulgham concerning a separate 1959 accident; its relevance to later Roswell narratives is an interpretation.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "1995-06-23",
+      "text": "Retired Colonel Joseph Kittinger is interviewed for the later research collection.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "1995-07-28",
+      "text": "GAO releases its congressional records-search report.",
+      "sources": [
+        "gao-record-search"
+      ]
+    },
+    {
+      "date": "1995-07-28",
+      "text": "GAO separately reports agency assessments of the alleged Majestic 12 documents, finding no evidence of executive-branch origin.",
+      "sources": [
+        "gao-mj12"
+      ]
+    },
+    {
+      "date": "1997",
+      "text": "The Air Force releases its follow-up report, Case Closed, addressing later narratives; the archival record of that conclusion is distinct from independent corroboration.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "2014-07-07",
+      "text": "NARA publishes a guide to its Roswell interviews, audiovisual materials and later Air Force reports.",
+      "sources": [
+        "roswell-nara-source-files"
+      ]
+    },
+    {
+      "date": "2017-07-05",
+      "text": "NARA publishes an archival review reconstructing the contemporary newspaper coverage and military statements.",
+      "sources": [
+        "nara-press-history"
       ]
     }
   ],
