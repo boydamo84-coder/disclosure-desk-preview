@@ -20,7 +20,7 @@
  }
  function graphicOverview(title,rows){
   const shown=rows.slice(0,12),canvas=el('canvas');canvas.width=1000;canvas.height=130+Math.ceil(shown.length/3)*280;
-  const ctx=canvas.getContext('2d');if(!ctx)return null;
+  const ctx=canvas.getContext('2d');if(!ctx)return null;const thumbnails=[];
   const colors={'Official record':'#e4c58b','Witness testimony':'#80c6d8','Scientific analysis':'#92cbb1','News reporting':'#c4b3ea','Disputed claim':'#efa799','Researcher hypothesis':'#c8b4ed'},palette=row=>colors[row.evidenceType]||'#adc2d0';
   ctx.fillStyle='#09111a';ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.font='bold 19px system-ui';ctx.fillStyle='#e4c58b';ctx.fillText('UAP DISCLOSURE DESK / GRAPHIC TIMELINE',30,34);
@@ -28,14 +28,14 @@
   ctx.font='15px system-ui';ctx.fillStyle='#b4c2ce';ctx.fillText(shown.length+' of '+rows.length+' events · complete editable chronology and sources below',30,103);
   for(let offset=0;offset<shown.length;offset+=3){
    const spine=130+Math.floor(offset/3)*280+128;ctx.strokeStyle='#d9c18e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(30,spine);ctx.lineTo(970,spine);ctx.stroke();
-   shown.slice(offset,offset+3).forEach((row,j)=>{const i=offset+j,x=42+j*312,cx=x+146,above=row.graphicLane==='above'||(row.graphicLane!=='below'&&i%2===0),top=above?spine-120:spine+20,c=palette(row);ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,spine);ctx.lineTo(cx,above?top+100:top);ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,spine,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#152836';ctx.fillRect(x,top,292,100);ctx.strokeRect(x,top,292,100);ctx.fillStyle=c;ctx.font='bold 14px system-ui';ctx.fillText(S.dateLabel(row),x+12,top+20,268);ctx.fillStyle='#eef0f1';ctx.font='16px system-ui';const words=(row.graphicLabel||row.title).split(/\s+/);let line='',lines=[];for(const word of words){if(ctx.measureText(line+' '+word).width>260&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,2).forEach((v,k)=>ctx.fillText(v.slice(0,100)+(k===1&&lines.length>2?'…':''),x+12,top+43+k*18,268));ctx.fillStyle='#b4c2ce';ctx.font='12px system-ui';ctx.fillText(row.sources.length+' source(s) · '+(row.evidenceType||'Unclassified'),x+12,top+87,268)});
+   shown.slice(offset,offset+3).forEach((row,j)=>{const i=offset+j,x=42+j*312,cx=x+146,above=row.graphicLane==='above'||(row.graphicLane!=='below'&&i%2===0),top=above?spine-120:spine+20,c=palette(row);ctx.strokeStyle=c;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cx,spine);ctx.lineTo(cx,above?top+100:top);ctx.stroke();ctx.fillStyle=c;ctx.beginPath();ctx.arc(cx,spine,6,0,Math.PI*2);ctx.fill();ctx.fillStyle='#152836';ctx.fillRect(x,top,292,100);ctx.strokeRect(x,top,292,100);ctx.fillStyle=c;ctx.font='bold 14px system-ui';ctx.fillText(S.dateLabel(row),x+12,top+20,row.graphicImage?220:268);ctx.fillStyle='#eef0f1';ctx.font='16px system-ui';const words=(row.graphicLabel||row.title).split(/\s+/);let line='',lines=[];for(const word of words){if(ctx.measureText(line+' '+word).width>(row.graphicImage?218:260)&&line){lines.push(line);line=word}else line+=(line?' ':'')+word}if(line)lines.push(line);lines.slice(0,2).forEach((v,k)=>ctx.fillText(v.slice(0,100)+(k===1&&lines.length>2?'…':''),x+12,top+43+k*18,row.graphicImage?218:268));ctx.fillStyle='#b4c2ce';ctx.font='12px system-ui';ctx.fillText(row.sources.length+' source(s) · '+(row.evidenceType||'Unclassified'),x+12,top+87,268);if(row.graphicImage){thumbnails.push({src:row.graphicImage,x:x+244,y:top+8})}});
   }
-  const figure=el('figure',undefined,'dd-research-figure'),image=el('img');image.src=canvas.toDataURL('image/jpeg',.8);image.alt='Graphic timeline: '+title+'; complete chronology and source citations follow.';figure.append(image,el('figcaption','Graphic timeline · '+shown.length+' of '+rows.length+' events · alternating positions and labels retained; complete editable chronology and citations follow. Thumbnails are omitted.'));return figure;
+  const figure=el('figure',undefined,'dd-research-figure'),image=el('img');image.src=canvas.toDataURL('image/jpeg',.8);image.alt='Graphic timeline: '+title+'; complete chronology and source citations follow.';figure.append(image,el('figcaption','Graphic timeline · '+shown.length+' of '+rows.length+' events · alternating positions and labels retained; complete editable chronology and citations follow. Thumbnails from the selected private events are included when available.'));figure.graphicReady=Promise.all(thumbnails.map(async t=>{try{const photo=new Image();photo.src=t.src;await photo.decode();ctx.save();ctx.beginPath();ctx.arc(t.x+19,t.y+19,19,0,Math.PI*2);ctx.clip();ctx.drawImage(photo,t.x,t.y,38,38);ctx.restore();}catch{/* Invalid image remains omitted. */}})).then(()=>{image.src=canvas.toDataURL('image/jpeg',.8)});return figure;
  }
  function timelineBlock(title,rows,layout){
   const block=el('div');block.dataset.wneResearchTimeline=layout;
   block.append(field('h2','title',title),el('p','Private research chronology — sourced event dates retain their recorded precision; edits are your research notes, not public archive corrections.'));
-  if(layout==='graphic'){const overview=graphicOverview(title,rows);if(overview)block.append(overview)}
+  if(layout==='graphic'){const overview=graphicOverview(title,rows);if(overview){block.append(overview);block.graphicReady=overview.graphicReady}}
   const container=el(layout==='table'?'table':'ol');
   if(layout==='table'){
    const head=el('thead'),r=el('tr');for(const x of ['Date as recorded','Event and private notes','Sources / provenance'])r.append(el('th',x));head.append(r);container.append(head);
@@ -44,7 +44,7 @@
   for(const row of rows){
    const n=el(layout==='table'?'tr':'li');n.dataset.wneTimelineRow='true';
    const date=field(layout==='table'?'td':'strong','date',S.dateLabel(row));
-   const content=el(layout==='table'?'td':'div');content.append(field('p','event',row.title));if(row.graphicLabel)content.append(field('p','graphic-label',row.graphicLabel));if(row.graphicLane&&row.graphicLane!=='auto')content.append(field('small','graphic-lane',row.graphicLane));
+   const content=el(layout==='table'?'td':'div');content.append(field('p','event',row.title));if(row.graphicLabel)content.append(field('p','graphic-label',row.graphicLabel));if(row.graphicLane&&row.graphicLane!=='auto')content.append(field('small','graphic-lane',row.graphicLane));if(row.graphicImage){const thumb=field('img','graphic-image');thumb.src=row.graphicImage;thumb.alt='Event thumbnail: '+(row.graphicLabel||row.title);thumb.width=64;thumb.height=64;content.append(thumb)}
    if(row.note)content.append(field('p','note',row.note));
    const provenance=el(layout==='table'?'td':'div');
    if(row.evidenceType&&row.evidenceType!=='Unclassified')provenance.append(field('p','evidence-type',row.evidenceType),el('small','Researcher-assigned category; not independent verification.'));
@@ -61,7 +61,7 @@
   const find=(node,f)=>node.querySelector('[data-wne-timeline-field="'+f+'"]')?.textContent||'';
   const rows=[...block.querySelectorAll('[data-wne-timeline-row]')].map(n=>{
    const sources=[...n.querySelectorAll('[data-wne-timeline-field="source"]')].map(p=>{const a=p.querySelector('a');return {title:a?.textContent||p.firstChild?.textContent,url:a?.href||find(p,'source-url'),publisher:find(p,'source-publisher'),locator:find(p,'source-locator'),date:find(p,'source-date')}});
-   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),graphicLabel:find(n,'graphic-label'),graphicLane:find(n,'graphic-lane'),note:find(n,'note'),caseLabel:find(n,'case'),evidenceType:find(n,'evidence-type'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
+   return S.timelineEvent({date:find(n,'date'),title:find(n,'event'),graphicLabel:find(n,'graphic-label'),graphicLane:find(n,'graphic-lane'),graphicImage:n.querySelector('[data-wne-timeline-field="graphic-image"]')?.getAttribute('src'),note:find(n,'note'),caseLabel:find(n,'case'),evidenceType:find(n,'evidence-type'),originalDate:find(n,'recorded').replace(/^Recorded source date: /,''),archiveEventId:find(n,'event-id').replace(/^Archive reference: /,''),sources});
   });
   if(rows.some(r=>!r))throw Error('A date or event in the selected timeline is invalid. Correct it directly before editing.');
   return {title:find(block,'title')||'Research timeline',rows,layout:block.dataset.wneResearchTimeline};
@@ -140,7 +140,7 @@
   const title=input(value.title,160),layout=el('select');layout.add(new Option('Visual chronology','chronology'));layout.add(new Option('Table','table'));layout.add(new Option('Branded graphic + editable chronology','graphic'));layout.value=value.layout;
   const tabs=el('div',undefined,'dd-wne-research-row'),available=el('div'),entries=el('div'),preview=el('div',undefined,'dd-wne-timeline-preview'),filter=input('',180);
   filter.placeholder='Filter selected events (view only)';filter.setAttribute('aria-label','Filter selected timeline events');
-  let rows=value.rows,activeEdit=null;
+  let rows=value.rows,activeEdit=null,inserting=false;
   const add=items=>{
    const added=Array.isArray(items)?items:[items];for(const r of added){
     if(!r||rows.length>=100)continue;
@@ -169,12 +169,12 @@
   const showPrivate=()=>{ctx.pane++;available.replaceChildren(form(null,r=>{add(r);showPrivate()},()=>available.replaceChildren()))};
   tabs.append(btn('Archive cases',()=>void archive(ctx,available,add)),btn('Private Boards',()=>void boards(ctx,'timeline',add,available).catch(e=>status.textContent=e.message)),btn('Add private event',showPrivate));
   const insert=btn(existing?'Update timeline':'Insert timeline',async()=>{
-   if(activeEdit!==null){status.textContent='Save or cancel the event you are editing first.';return}
+   if(inserting)return;if(activeEdit!==null){status.textContent='Save or cancel the event you are editing first.';return}
    if(!rows.length){status.textContent='Add at least one event.';return}
-   try{await ensure(ctx);const block=timelineBlock(title.value.trim()||'Research timeline',rows,layout.value);
+   inserting=true;insert.disabled=true;try{await ensure(ctx);const block=timelineBlock(title.value.trim()||'Research timeline',rows,layout.value);await block.graphicReady;await ensure(ctx);
     if(existing)tools.replaceBlockAt(pending,existing,block);else tools.insertBlockAt(pending,block);
     dlg.close();window.WNEWordDocument?.toast('Timeline '+(existing?'updated':'inserted')+' · sources retained');
-   }catch(e){status.textContent=e.message}
+   }catch(e){status.textContent=e.message}finally{inserting=false;insert.disabled=false}
   });
   insert.className='dd-wne-snapshot-submit';title.oninput=layout.onchange=filter.oninput=render;
   dlg.append(label('Timeline title',title),label('Layout',layout),tabs,available,el('h3','Selected events'),filter,btn('Sort chronologically',()=>{rows.sort((a,b)=>a.date.localeCompare(b.date));activeEdit=null;render()}),entries,preview,insert);render();
