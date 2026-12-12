@@ -1,0 +1,30 @@
+name: Private Graphic Timeline visual screenshots
+on:
+  push:
+    branches: ['feature/graphic-timeline-20261212']
+    paths:
+      - 'tests/graphic-timeline-visual-preview.cjs'
+      - '.github/workflows/graphic-timeline-visual-preview.yml'
+permissions:
+  contents: read
+jobs:
+  screenshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-package-lock --ignore-scripts playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/build_public_release.cjs
+      - run: node tests/graphic-timeline-visual-preview.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graphic-timeline-screenshots
+          path: .graphic-timeline-screenshots/*.png
+          include-hidden-files: true
+          retention-days: 14
+          if-no-files-found: error
