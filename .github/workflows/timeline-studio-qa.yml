@@ -19,4 +19,5 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tests/timeline-studio-browser.cjs
       - run: node tests/timeline-wne-browser.cjs
+      - run: node tests/timeline-publish-browser.cjs
       - run: node scripts/build_public_release.cjs
