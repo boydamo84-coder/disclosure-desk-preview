@@ -44,7 +44,7 @@
   for(const n of v.nodes){
    const id=text(n?.id,240),label=text(n?.label,240);
    if(!id||!label||ids.has(id)||!types.includes(n.type))return null;
-   ids.add(id);nodes.push({id,label,type:n.type,reviewStatus:statuses.includes(n.reviewStatus)?n.reviewStatus:'context-only',...(safeUrl(n.url)?{url:safeUrl(n.url)}:{})});
+   ids.add(id);nodes.push({id,label,type:n.type,reviewStatus:statuses.includes(n.reviewStatus)?n.reviewStatus:'context-only',...(Number.isFinite(n.x)&&Number.isFinite(n.y)?{x:Math.max(0,Math.min(1,n.x)),y:Math.max(0,Math.min(1,n.y))}:{}),...(safeUrl(n.url)?{url:safeUrl(n.url)}:{})});
   }
   const edges=[];
   for(const e of v.edges){
