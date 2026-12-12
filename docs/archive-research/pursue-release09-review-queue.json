@@ -1,0 +1,818 @@
+{
+  "created": "2026-12-12",
+  "release": 9,
+  "total": 81,
+  "note": "Catalogue metadata triage only; candidate clusters are not verified links. Never count transcript and recording as independent corroboration. All 81 records remain pending content review.",
+  "records": [
+    {
+      "recordId": "pursue-r09-dow-uap-d214",
+      "identifier": "DOW-UAP-D214",
+      "title": "DOW-UAP-D214, US Air Force Flying Discs File (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d215",
+      "identifier": "DOW-UAP-D215",
+      "title": "DOW-UAP-D215, Air Intelligence Information Report Washington D.C (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d216",
+      "identifier": "DOW-UAP-D216",
+      "title": "DOW-UAP-D216, Air Intelligence Information Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D216-+Air_Intelligence_Information_Report_Washington_+DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d217",
+      "identifier": "DOW-UAP-D217",
+      "title": "DOW-UAP-D217, Air Intelligence Information Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D217-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d218",
+      "identifier": "DOW-UAP-D218",
+      "title": "DOW-UAP-D218, Air Intelligence Information Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D218-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d219",
+      "identifier": "DOW-UAP-D219",
+      "title": "DOW-UAP-D219, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D219-+Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d220",
+      "identifier": "DOW-UAP-D220",
+      "title": "DOW-UAP-D220, Air Intelligence Information Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D220-Air_Intelligence_Information_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d221",
+      "identifier": "DOW-UAP-D221",
+      "title": "DOW-UAP-D221, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D221-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d222",
+      "identifier": "DOW-UAP-D222",
+      "title": "DOW-UAP-D222, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D222-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d223",
+      "identifier": "DOW-UAP-D223",
+      "title": "DOW-UAP-D223, Air Intelligence Information Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D223-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d224",
+      "identifier": "DOW-UAP-D224",
+      "title": "DOW-UAP-D224, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D224-Air_Intelligence_Information_Report_+Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d225",
+      "identifier": "DOW-UAP-D225",
+      "title": "DOW-UAP-D225, Air Intelligence Information Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d226",
+      "identifier": "DOW-UAP-D226",
+      "title": "DOW-UAP-D226, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D226-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d227",
+      "identifier": "DOW-UAP-D227",
+      "title": "DOW-UAP-D227, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D227-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d228",
+      "identifier": "DOW-UAP-D228",
+      "title": "DOW-UAP-D228, Air Intelligence Information Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D228-Air_Intelligence_Information_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d229",
+      "identifier": "DOW-UAP-D229",
+      "title": "DOW-UAP-D229, Flying Object Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D229-Flying_Object_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d230",
+      "identifier": "DOW-UAP-D230",
+      "title": "DOW-UAP-D230, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D230-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d231",
+      "identifier": "DOW-UAP-D231",
+      "title": "DOW-UAP-D231, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D231-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d232",
+      "identifier": "DOW-UAP-D232",
+      "title": "DOW-UAP-D232, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D232-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d233",
+      "identifier": "DOW-UAP-D233",
+      "title": "DOW-UAP-D233, Excerpt from USAF UFO Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D233-Excerpt_from_USAF_UFO_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d234",
+      "identifier": "DOW-UAP-D234",
+      "title": "DOW-UAP-D234, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D234-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d235",
+      "identifier": "DOW-UAP-D235",
+      "title": "DOW-UAP-D235, Flying Object Report Virginia and West Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d236",
+      "identifier": "DOW-UAP-D236",
+      "title": "DOW-UAP-D236, Flying Object Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D236-Flying_Object_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d237",
+      "identifier": "DOW-UAP-D237",
+      "title": "DOW-UAP-D237, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D237-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d238",
+      "identifier": "DOW-UAP-D238",
+      "title": "DOW-UAP-D238, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D238-+Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d239",
+      "identifier": "DOW-UAP-D239",
+      "title": "DOW-UAP-D239, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D239-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d240",
+      "identifier": "DOW-UAP-D240",
+      "title": "DOW-UAP-D240, Flying Object Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D240-Flying_Object_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d241",
+      "identifier": "DOW-UAP-D241",
+      "title": "DOW-UAP-D241, Flying Object Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D241-Flying_Object_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d242",
+      "identifier": "DOW-UAP-D242",
+      "title": "DOW-UAP-D242, Flying Object Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D242-Flying_Object_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d243",
+      "identifier": "DOW-UAP-D243",
+      "title": "DOW-UAP-D243, Flying Object Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D243-Flying_Object_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d244",
+      "identifier": "DOW-UAP-D244",
+      "title": "DOW-UAP-D244, Flying Object Report Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D244-Flying_Object_Report_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d245",
+      "identifier": "DOW-UAP-D245",
+      "title": "DOW-UAP-D245, Flying Object Report Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D245-Flying_Object_Report_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d246",
+      "identifier": "DOW-UAP-D246",
+      "title": "DOW-UAP-D246, Flying Object Report Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D246-Flying_Object_Report_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d247",
+      "identifier": "DOW-UAP-D247",
+      "title": "DOW-UAP-D247, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D247-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d248",
+      "identifier": "DOW-UAP-D248",
+      "title": "DOW-UAP-D248, Project Blue Book Case File Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D248-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d249",
+      "identifier": "DOW-UAP-D249",
+      "title": "DOW-UAP-D249, Project Blue Book Case File Maryland (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D249-Project_Blue_Book_Case_File_Maryland-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d250",
+      "identifier": "DOW-UAP-D250",
+      "title": "DOW-UAP-D250, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D250-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d251",
+      "identifier": "DOW-UAP-D251",
+      "title": "DOW-UAP-D251, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D251-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d252",
+      "identifier": "DOW-UAP-D252",
+      "title": "DOW-UAP-D252, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D252-Project_Blue_Book_Case_File_Washington_+DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d253",
+      "identifier": "DOW-UAP-D253",
+      "title": "DOW-UAP-D253, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D253-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d254",
+      "identifier": "DOW-UAP-D254",
+      "title": "DOW-UAP-D254, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D254-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d255",
+      "identifier": "DOW-UAP-D255",
+      "title": "DOW-UAP-D255, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D255-Project_Blue_Book_Case_File_Washington_+DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d256",
+      "identifier": "DOW-UAP-D256",
+      "title": "DOW-UAP-D256, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D256-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d257",
+      "identifier": "DOW-UAP-D257",
+      "title": "DOW-UAP-D257, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D257-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d258",
+      "identifier": "DOW-UAP-D258",
+      "title": "DOW-UAP-D258, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D258-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d259",
+      "identifier": "DOW-UAP-D259",
+      "title": "DOW-UAP-D259, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D259-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d260",
+      "identifier": "DOW-UAP-D260",
+      "title": "DOW-UAP-D260, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D260-Project_Blue_Book_Case_File_Washington_DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d261",
+      "identifier": "DOW-UAP-D261",
+      "title": "DOW-UAP-D261, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d262",
+      "identifier": "DOW-UAP-D262",
+      "title": "DOW-UAP-D262, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D262-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d263",
+      "identifier": "DOW-UAP-D263",
+      "title": "DOW-UAP-D263, Project Blue Book Case File Virginia (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D263-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d264",
+      "identifier": "DOW-UAP-D264",
+      "title": "DOW-UAP-D264, Project Blue Book Case File Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D264-Project_Blue_Book_Case_File_Washington_+DC-1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d265",
+      "identifier": "DOW-UAP-D265",
+      "title": "DOW-UAP-D265, Project Blue Book July 1952 File Folder 1 Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_+Washington_DC-1952.pdf",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d266",
+      "identifier": "DOW-UAP-D266",
+      "title": "DOW-UAP-D266, Project Blue Book July 1952 File Folder 2 Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D266-+Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d267",
+      "identifier": "DOW-UAP-D267",
+      "title": "DOW-UAP-D267, General Samford Press Conference Transcript Washington DC (1952)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d268",
+      "identifier": "DOW-UAP-D268",
+      "title": "DOW-UAP-D268, US Navy Aviation Hazard Report Atlantic Ocean (2013)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D268-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d269",
+      "identifier": "DOW-UAP-D269",
+      "title": "DOW-UAP-D269, US Navy Aviation Hazard Report Atlantic Ocean (2013)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D269-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d270",
+      "identifier": "DOW-UAP-D270",
+      "title": "DOW-UAP-D270, US Navy Aviation Hazard Report Atlantic Ocean (2014)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D270-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d271",
+      "identifier": "DOW-UAP-D271",
+      "title": "DOW-UAP-D271, US-Navy Aviation Hazard Report Atlantic Ocean (2013)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D271-US-Navy_Aviation_Hazard_Report_Atlantic_Ocean-2013.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d272",
+      "identifier": "DOW-UAP-D272",
+      "title": "DOW-UAP-D272, US Navy Aviation Hazard Report Atlantic Ocean (2014)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D272-+US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d273",
+      "identifier": "DOW-UAP-D273",
+      "title": "DOW-UAP-D273, US Navy Aviation Hazard Report Atlantic Ocean (2014)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D273-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d274",
+      "identifier": "DOW-UAP-D274",
+      "title": "DOW-UAP-D274, US Navy Aviation Hazard Report Atlantic Ocean (2019)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D274-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2019.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d275",
+      "identifier": "DOW-UAP-D275",
+      "title": "DOW-UAP-D275, US Navy Aviation Hazard Report Atlantic Ocean (2014)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D275-US_Navy_Aviation_Hazard_Report_Atlantic_Ocean-2014.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d276",
+      "identifier": "DOW-UAP-D276",
+      "title": "DOW-UAP-D276, MFR Reviewed UAP Smoke",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D276-MFR_Reviewed_UAP_Smoke.pdf",
+      "priority": "normal",
+      "cluster": "AARO memorandum (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-d277",
+      "identifier": "DOW-UAP-D277",
+      "title": "DOW-UAP-D277, Flying Sacuers March 1948 to July 1952",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D277-Flying_Sacuers_March_1948_to_July_1952.pdf",
+      "priority": "normal",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d001",
+      "identifier": "FAA-UAP-D001",
+      "title": "FAA-UAP-D001, SkyWatch Incident Report Atlantic Ocean (2015)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D001-SkyWatch_Incident_Report_Atlantic_Ocean-2015.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d002",
+      "identifier": "FAA-UAP-D002",
+      "title": "FAA-UAP-D002, SkyWatch Incident Report Atlantic Ocean (2016)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D002-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d003",
+      "identifier": "FAA-UAP-D003",
+      "title": "FAA-UAP-D003, SkyWatch Incident Report Atlantic Ocean (2016)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D003-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d004",
+      "identifier": "FAA-UAP-D004",
+      "title": "FAA-UAP-D004, SkyWatch Incident Report Atlantic Ocean (2016)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D004-SkyWatch_Incident_Report_Atlantic_Ocean-2016.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d005",
+      "identifier": "FAA-UAP-D005",
+      "title": "FAA-UAP-D005, SkyWatch Incident Report Atlantic Ocean (2020)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D005-SkyWatch_Incident_Report_Atlantic_Ocean-2020.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d006",
+      "identifier": "FAA-UAP-D006",
+      "title": "FAA-UAP-D006, SkyWatch Incident Report Pacific Ocean (2022)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D006-SkyWatch_Incident_Report_Pacific_Ocean-2022.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d007",
+      "identifier": "FAA-UAP-D007",
+      "title": "FAA-UAP-D007, SkyWatch Incident Report Virginia (2023)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D007-SkyWatch_Incident_Report_Virginia-2023.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d008",
+      "identifier": "FAA-UAP-D008",
+      "title": "FAA-UAP-D008, SkyWatch Incident Report Vermont (2023)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D008-SkyWatch_Incident_Report_Vermont-2023.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d009",
+      "identifier": "FAA-UAP-D009",
+      "title": "FAA-UAP-D009, SkyWatch Incident Report Arizona (2023)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D009-SkyWatch_Incident_Report_Arizona-2023.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d010",
+      "identifier": "FAA-UAP-D010",
+      "title": "FAA-UAP-D010, SkyWatch Incident Report California (2023)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D010-SkyWatch_Incident_Report_California-2023.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d011",
+      "identifier": "FAA-UAP-D011",
+      "title": "FAA-UAP-D011, SkyWatch Incident Report Florida (2024)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D011-SkyWatch_Incident_Report_Florida-2024.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-faa-uap-d012",
+      "identifier": "FAA-UAP-D012",
+      "title": "FAA-UAP-D012, SkyWatch Incident Report California (2024)",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=FAA-UAP-D012-SkyWatch_Incident_Report_California-2024.pdf",
+      "priority": "normal",
+      "cluster": "aviation reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-nara-uap-d001",
+      "identifier": "NARA-UAP-D001",
+      "title": "NARA-UAP-D001, George W Bush Presidential Library Informal Correspondence Concerning UFO Recovery 2006",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=NARA-UAP-D001-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_UFO_Recovery_2006.pdf",
+      "priority": "normal",
+      "cluster": "historical correspondence (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-nara-uap-d002",
+      "identifier": "NARA-UAP-D002",
+      "title": "NARA-UAP-D002, George W Bush Presidential Library Informal Correspondence Concerning a Flying Disk Observation 2004",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=NARA-UAP-D002-George_W_Bush_Presidential_Library_Informal_Correspondence_Concerning_a_Flying_Disk_Observation_2004.pdf",
+      "priority": "normal",
+      "cluster": "historical correspondence (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-pr171",
+      "identifier": "DOW-UAP-PR171",
+      "title": "DOW-UAP-PR171, General Samford Press Conference, Part 1, Washington, D.C., 1952",
+      "url": "https://www.dvidshub.net/video/1032655",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-pr172",
+      "identifier": "DOW-UAP-PR172",
+      "title": "DOW-UAP-PR172, General Samford Press Conference, Part 2, Washington, D.C., 1952",
+      "url": "https://www.dvidshub.net/video/1032660",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    },
+    {
+      "recordId": "pursue-r09-dow-uap-pr173",
+      "identifier": "DOW-UAP-PR173",
+      "title": "DOW-UAP-PR173, General Samford Press Conference, Part 3, Washington, D.C., 1952",
+      "url": "https://www.dvidshub.net/video/1032662",
+      "priority": "high",
+      "cluster": "Washington 1952 / regional reporting (candidate)",
+      "status": "pending-content-review",
+      "next": "Inspect original pages or audio; extract dates, page/time locators, reporting chain and uncertainty; check duplicates and existing cases before proposing links."
+    }
+  ]
+}
