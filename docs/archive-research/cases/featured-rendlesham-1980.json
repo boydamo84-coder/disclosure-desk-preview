@@ -121,84 +121,120 @@
       "sources": [
         "halt-memo",
         "mod-file-guide"
-      ]
+      ],
+      "graphicLabel": "Unusual lights reported",
+      "evidenceType": "Witness testimony",
+      "graphicIcon": "eye"
     },
     {
       "date": "1980-12",
       "text": "Halt's later memorandum relays reports from personnel on an earlier night; these passages are second-hand within his account.",
       "sources": [
         "halt-memo"
-      ]
+      ],
+      "graphicLabel": "Earlier-night accounts relayed",
+      "evidenceType": "Other",
+      "graphicIcon": "eye"
     },
     {
       "date": "1980-12",
       "text": "Halt's memorandum also describes observations by his own party on a later night, distinct from the initial reports.",
       "sources": [
         "halt-memo"
-      ]
+      ],
+      "graphicLabel": "Halt describes later observations",
+      "evidenceType": "Witness testimony",
+      "graphicIcon": "eye"
     },
     {
       "date": "1981-01-13",
       "text": "Halt dates a memorandum to the British authorities.",
       "sources": [
         "halt-memo"
-      ]
+      ],
+      "graphicLabel": "Halt memorandum dated",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1983-10-24",
       "text": "Sir Patrick Wall raises the memorandum in Parliament; the minister confirms he has seen it and outlines the defence assessment approach.",
       "sources": [
         "hansard-1983"
-      ]
+      ],
+      "graphicLabel": "Parliament questions memorandum",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1996-06-10",
       "text": "A parliamentary answer describes MoD's holdings as the USAF report alongside internal papers and public correspondence.",
       "sources": [
         "hansard-1996"
-      ]
+      ],
+      "graphicLabel": "MoD describes its records",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1997-10-14",
       "text": "Lord Gilbert states that the MoD assessed the memorandum as lacking defence significance and that no recorded official assessment of the radiation measurements existed.",
       "sources": [
         "hansard-1997"
-      ]
+      ],
+      "graphicLabel": "Defence assessment disclosed",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1999",
       "text": "A Suffolk police inspector describes lighthouse beams and weather-related visual effects in correspondence; this is a retrospective proposed explanation, not a resolution of every observation.",
       "sources": [
         "archives-police-lighthouse"
-      ]
+      ],
+      "graphicLabel": "Lighthouse explanation proposed",
+      "evidenceType": "Other",
+      "graphicIcon": "question"
     },
     {
       "date": "2001-10-16",
       "text": "Lord Bach states that the MoD held Halt's memorandum but had no evidence of another official USAF investigation, and its records showed no unusual radar returns.",
       "sources": [
         "hansard-2001"
-      ]
+      ],
+      "graphicLabel": "Radar and USAF records discussed",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "2010-08",
       "text": "The archive opens DEFE 24/1995/1, which the later research guide identifies as containing interviews with Penniston and Halt.",
       "sources": [
         "mod-file-guide"
-      ]
+      ],
+      "graphicLabel": "Interview file opened",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "2011-08",
       "text": "The National Archives research guide identifies the correspondence files, interview transcripts and MoD position statement for further examination.",
       "sources": [
         "mod-file-guide"
-      ]
+      ],
+      "graphicLabel": "National Archives research guide",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "2013-11-20",
       "text": "ITV Anglia announces a programme revisiting the case.",
       "sources": [
         "itv-anglia-2013"
-      ]
+      ],
+      "graphicLabel": "ITV revisits the case",
+      "evidenceType": "News reporting",
+      "graphicIcon": "news"
     }
   ],
   "questions": [
