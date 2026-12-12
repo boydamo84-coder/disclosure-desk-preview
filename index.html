@@ -5499,7 +5499,7 @@ document.querySelectorAll('[data-copy-foia-citation]').forEach(button=>button.ad
  try{await navigator.clipboard.writeText(text);button.textContent='✓ Citation copied'}
  catch(_){const field=button.parentElement.querySelector('textarea')||document.createElement('textarea');field.readOnly=true;field.value=text;field.setAttribute('aria-label','Citation text to copy');if(!field.isConnected)button.parentElement.append(field);field.focus();field.select();button.textContent='Select and copy citation'}
 }));
-</script><script defer src="/assets/house-sponsorship.js?v=launch-acceptance"></script><script defer src="/assets/dd-timeline-studio.js?v=timeline-library-20261211"></script></body></html>
+</script><script defer src="/assets/house-sponsorship.js?v=launch-acceptance"></script><script defer src="/research/community-article-publish.js?v=timeline-publication-20261212"></script><script defer src="/assets/dd-timeline-studio.js?v=timeline-publication-20261212"></script></body></html>
 <style id="dd-m60-coverage-style">
 .dd-news-more-coverage{margin:9px 0 5px;border:1px solid #576777;border-radius:9px;background:#101f2c;color:#d8e2e7;font:12px system-ui}
 .dd-news-more-coverage summary{padding:10px 12px;cursor:pointer;font-weight:700;color:#e1c590;list-style:inside}
