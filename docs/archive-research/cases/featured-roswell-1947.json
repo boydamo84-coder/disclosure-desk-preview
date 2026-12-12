@@ -128,35 +128,50 @@
       "sources": [
         "nara-press-history",
         "rd-record-july-9"
-      ]
+      ],
+      "graphicLabel": "Ranch debris reportedly found",
+      "evidenceType": "Other",
+      "graphicIcon": "pin"
     },
     {
       "date": "1947-07-04",
       "text": "The archival reconstruction dates Brazel's collection of some debris to this day.",
       "sources": [
         "nara-press-history"
-      ]
+      ],
+      "graphicLabel": "Debris collected",
+      "evidenceType": "Other",
+      "graphicIcon": "pin"
     },
     {
       "date": "1947-07-05",
       "text": "Brazel reportedly learned of contemporary flying-disc stories and considered a possible connection.",
       "sources": [
         "nara-press-history"
-      ]
+      ],
+      "graphicLabel": "Flying-disc reports reach Brazel",
+      "evidenceType": "Other",
+      "graphicIcon": "news"
     },
     {
       "date": "1947-07-07",
       "text": "Brazel brought material to Roswell and contacted Sheriff George Wilcox; military intelligence personnel became involved, according to NARA's reconstruction.",
       "sources": [
         "nara-press-history"
-      ]
+      ],
+      "graphicLabel": "Sheriff and military contacted",
+      "evidenceType": "Other",
+      "graphicIcon": "document"
     },
     {
       "date": "1947-07-08",
       "text": "The Roswell Army Air Field announcement is reported in local press.",
       "sources": [
         "rd-record-july-8"
-      ]
+      ],
+      "graphicLabel": "Army announcement reported",
+      "evidenceType": "News reporting",
+      "graphicIcon": "news"
     },
     {
       "date": "1947-07-08",
@@ -164,7 +179,10 @@
       "sources": [
         "nara-press-history",
         "ny-times-july-9"
-      ]
+      ],
+      "graphicLabel": "Weather-balloon explanation issued",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1947-07-09",
@@ -172,105 +190,150 @@
       "sources": [
         "rd-record-july-9",
         "ny-times-july-9"
-      ]
+      ],
+      "graphicLabel": "Brazel interview published",
+      "evidenceType": "News reporting",
+      "graphicIcon": "news"
     },
     {
       "date": "1947-07-10",
       "text": "National newspaper coverage reported that headquarters had criticized the premature announcement; this establishes a press trail rather than the identity of the debris.",
       "sources": [
         "nara-press-history"
-      ]
+      ],
+      "graphicLabel": "Headquarters criticism reported",
+      "evidenceType": "News reporting",
+      "graphicIcon": "news"
     },
     {
       "date": "1990-11-19",
       "text": "The later Air Force research collection includes an interview catalogued by NARA for this date, associated with Glenn Dennis; the interview's existence does not validate his claims.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Glenn Dennis interview archived",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1991-07-24",
       "text": "A recorded interview with Gerald Anderson enters the later Air Force source collection.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Gerald Anderson interview recorded",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1991-09-27",
       "text": "The source collection includes interviews with Jed Roberts, Marilyn Strickland and Alice Knight.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Further interviews recorded",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1994-02",
       "text": "At Representative Steven Schiff's request, GAO begins an audit seeking records of the incident and examining their handling.",
       "sources": [
         "nara-blue-book-guide"
-      ]
+      ],
+      "graphicLabel": "GAO records audit begins",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1994-09-08",
       "text": "Air Force Secretary Sheila Widnall announces completion of the Air Force records study.",
       "sources": [
         "nara-blue-book-guide"
-      ]
+      ],
+      "graphicLabel": "Air Force study completed",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1995",
       "text": "The Air Force publishes the compiled report presenting Project Mogul as its most likely explanation.",
       "sources": [
         "roswell-mogul-report"
-      ]
+      ],
+      "graphicLabel": "Project Mogul explanation published",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1995-05-26",
       "text": "The Air Force records an interview with retired Colonel David D. Fulgham concerning a separate 1959 accident; its relevance to later Roswell narratives is an interpretation.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Separate accident interview recorded",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1995-06-23",
       "text": "Retired Colonel Joseph Kittinger is interviewed for the later research collection.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Kittinger interview recorded",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1995-07-28",
       "text": "GAO releases its congressional records-search report.",
       "sources": [
         "gao-record-search"
-      ]
+      ],
+      "graphicLabel": "GAO records-search report",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1995-07-28",
       "text": "GAO separately reports agency assessments of the alleged Majestic 12 documents, finding no evidence of executive-branch origin.",
       "sources": [
         "gao-mj12"
-      ]
+      ],
+      "graphicLabel": "GAO assesses Majestic 12 material",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "1997",
       "text": "The Air Force releases its follow-up report, Case Closed, addressing later narratives; the archival record of that conclusion is distinct from independent corroboration.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "Air Force follow-up report",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "2014-07-07",
       "text": "NARA publishes a guide to its Roswell interviews, audiovisual materials and later Air Force reports.",
       "sources": [
         "roswell-nara-source-files"
-      ]
+      ],
+      "graphicLabel": "National Archives source guide",
+      "evidenceType": "Official record",
+      "graphicIcon": "document"
     },
     {
       "date": "2017-07-05",
       "text": "NARA publishes an archival review reconstructing the contemporary newspaper coverage and military statements.",
       "sources": [
         "nara-press-history"
-      ]
+      ],
+      "graphicLabel": "Historical press record reviewed",
+      "evidenceType": "Other",
+      "graphicIcon": "document"
     }
   ],
   "questions": [
