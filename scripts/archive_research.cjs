@@ -139,8 +139,11 @@ function build(root, extraPages = []) {
     }
     let previous = '';
     for (const event of timeline) {
-      assert(Object.keys(event).every(key => ['date','text','sources'].includes(key)) &&
+      assert(Object.keys(event).every(key => ['date','text','sources','graphicLabel','graphicIcon','evidenceType'].includes(key)) &&
         date(event.date) && previous <= event.date && text(event.text) &&
+        (event.graphicLabel === undefined || text(event.graphicLabel,100)) &&
+        (event.graphicIcon === undefined || ['auto','document','eye','science','news','question','star','clock','pin'].includes(event.graphicIcon)) &&
+        (event.evidenceType === undefined || ['Unclassified','Official record','Witness testimony','Scientific analysis','News reporting','Disputed claim','Researcher hypothesis','Other'].includes(event.evidenceType)) &&
         Array.isArray(event.sources) && event.sources.length > 0 &&
         event.sources.every(source => sourceIds.has(source)), 'invalid timeline event '+caseId);
       previous = event.date;
