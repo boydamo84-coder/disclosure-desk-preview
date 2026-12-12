@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-12-12T02:51:29.571992+00:00",
+  "checkedAt": "2026-12-12T18:04:01.314782+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 42,
-      "latestArticleAt": "2026-12-12T02:21:35+00:00"
+      "items": 53,
+      "latestArticleAt": "2026-12-12T16:42:17+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 8,
+      "items": 9,
       "latestArticleAt": "2026-12-12T01:50:44+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 17,
-      "latestArticleAt": "2026-12-12T02:21:35+00:00"
+      "items": 7,
+      "latestArticleAt": "2026-12-12T05:17:43+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 5,
+      "items": 7,
       "latestArticleAt": "2026-12-12T01:50:44+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 30,
-      "latestArticleAt": "2026-12-12T02:16:56+00:00"
+      "items": 32,
+      "latestArticleAt": "2026-12-12T16:42:17+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-12T01:27:02+00:00"
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -110,9 +110,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Canada when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Canada",
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-07T19:00:35+00:00"
     },
     {
       "source": "Search: Australia",
