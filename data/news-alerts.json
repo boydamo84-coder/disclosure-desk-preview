@@ -1,5 +1,14 @@
 [
   {
+    "id": "808cd3556bbab0ea9ac2",
+    "headline": "As UFO scare swept D.C., military quietly logged sightings, too",
+    "source": "The Washington Post",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmxPd1JjT193S0NrSmh3MWR0WkhXMDN3aHhrLU9fN3FnVmJyYm9yOElLME5xMHhtTXhYc0lscjBCUU50dHhtc3I2a3lLaXZkOWw4b3hNWUJ3MWhFbVNwUlQ4dDQtbDBNbkFUSWV2X0FGZk5Ib1lxQmxtcUM2RDJRQVNtVFljSFJWbTVNRS11c2tPYUNobHpPdnRIcTZlSGhleHhLaFVFLVh2RVpD?oc=5",
+    "date": "2026-12-11T21:00:00+00:00",
+    "category": "UAP",
+    "priority": "major"
+  },
+  {
     "id": "1bdab9fa73d5e834d284",
     "headline": "New UFO files include report on mysterious \"smoke-like object\" flying close to the ground: \"What was that?\"",
     "source": "CBS News",
@@ -8,15 +17,6 @@
     "category": "UAP",
     "priority": "standard",
     "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/11/9adfb2e5-4283-4df1-91ef-37c1cea059aa/thumbnail/1200x630/24973b802a4ed6ce8ab8d3b500530a23/screenshot-2026-12-11-at-10-53-25-am.png"
-  },
-  {
-    "id": "808cd3556bbab0ea9ac2",
-    "headline": "As UFO scare swept D.C., military quietly logged sightings, too",
-    "source": "The Washington Post",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmxPd1JjT193S0NrSmh3MWR0WkhXMDN3aHhrLU9fN3FnVmJyYm9yOElLME5xMHhtTXhYc0lscjBCUU50dHhtc3I2a3lLaXZkOWw4b3hNWUJ3MWhFbVNwUlQ4dDQtbDBNbkFUSWV2X0FGZk5Ib1lxQmxtcUM2RDJRQVNtVFljSFJWbTVNRS11c2tPYUNobHpPdnRIcTZlSGhleHhLaFVFLVh2RVpD?oc=5",
-    "date": "2026-12-11T08:47:44+00:00",
-    "category": "UAP",
-    "priority": "major"
   },
   {
     "id": "9e23e28ff749d7023bbb",
@@ -106,7 +106,8 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static.independent.co.uk/2026/10/30/8/18/iStock-2233436478.jpeg?trim=49,0,49,0&width=1200&height=800&crop=1200:800"
+    "imageUrl": "https://static.independent.co.uk/2026/10/30/8/18/iStock-2233436478.jpeg?trim=49,0,49,0&width=1200&height=800&crop=1200:800",
+    "publisherUrl": "https://www.independent.co.uk/bulletin/news/bigfoot-files-montana-washington-trump-b3088994.html"
   },
   {
     "id": "81a98d7606bfff4bab56",
