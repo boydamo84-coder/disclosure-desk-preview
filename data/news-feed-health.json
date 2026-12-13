@@ -1,41 +1,39 @@
 {
-  "checkedAt": "2026-12-12T18:04:01.314782+00:00",
+  "checkedAt": "2026-12-13T07:31:58.813615+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 53,
-      "latestArticleAt": "2026-12-12T16:42:17+00:00"
+      "items": 59,
+      "latestArticleAt": "2026-12-13T05:17:48+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 9,
-      "latestArticleAt": "2026-12-12T01:50:44+00:00"
+      "items": 11,
+      "latestArticleAt": "2026-12-12T16:55:35+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
-      "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-12T05:17:43+00:00"
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-12T01:50:44+00:00"
+      "items": 8,
+      "latestArticleAt": "2026-12-13T05:17:48+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 32,
-      "latestArticleAt": "2026-12-12T16:42:17+00:00"
+      "items": 36,
+      "latestArticleAt": "2026-12-13T05:17:48+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-12-12T01:27:02+00:00"
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -57,9 +55,8 @@
     },
     {
       "source": "Search: UFO UAP Australia New Zealand when:7d",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
@@ -112,7 +109,7 @@
     {
       "source": "Search: Canada",
       "status": "ok",
-      "items": 1,
+      "items": 2,
       "latestArticleAt": "2026-12-07T19:00:35+00:00"
     },
     {
