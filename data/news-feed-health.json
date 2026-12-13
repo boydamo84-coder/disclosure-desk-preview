@@ -1,39 +1,41 @@
 {
-  "checkedAt": "2026-12-13T07:31:58.813615+00:00",
+  "checkedAt": "2026-12-13T23:08:16.740957+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 59,
-      "latestArticleAt": "2026-12-13T05:17:48+00:00"
+      "items": 65,
+      "latestArticleAt": "2026-12-13T23:01:45+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 11,
-      "latestArticleAt": "2026-12-12T16:55:35+00:00"
+      "items": 12,
+      "latestArticleAt": "2026-12-12T18:57:51+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
-      "status": "failed",
-      "items": 0
+      "status": "ok",
+      "items": 27,
+      "latestArticleAt": "2026-12-13T13:44:27+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 8,
-      "latestArticleAt": "2026-12-13T05:17:48+00:00"
+      "items": 2,
+      "latestArticleAt": "2026-12-11T16:08:00+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
       "items": 36,
-      "latestArticleAt": "2026-12-13T05:17:48+00:00"
+      "latestArticleAt": "2026-12-13T09:02:32+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
-      "status": "failed",
-      "items": 0
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-12T01:27:02+00:00"
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -55,8 +57,9 @@
     },
     {
       "source": "Search: UFO UAP Australia New Zealand when:7d",
-      "status": "failed",
-      "items": 0
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
@@ -110,7 +113,7 @@
       "source": "Search: Canada",
       "status": "ok",
       "items": 2,
-      "latestArticleAt": "2026-12-07T19:00:35+00:00"
+      "latestArticleAt": "2026-12-13T12:31:45+00:00"
     },
     {
       "source": "Search: Australia",
