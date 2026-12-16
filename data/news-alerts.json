@@ -87,8 +87,7 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static.independent.co.uk/2026/11/20/18/06/10-PER-USE-PLEASE-FLAG-REUSE-TO-PIC-DESK.jpg?trim=44,4,29,0&width=1200&height=800&crop=1200:800",
-    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/bigfoot-files-released-forest-service-b3088947.html"
+    "imageUrl": "https://static.independent.co.uk/2026/11/20/18/06/10-PER-USE-PLEASE-FLAG-REUSE-TO-PIC-DESK.jpg?trim=44,4,29,0&width=1200&height=800&crop=1200:800"
   },
   {
     "id": "c40c64fc154d8cbc2872",
@@ -118,7 +117,8 @@
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQS2VYcjNvQndKb1g5bnlOQzk1cnJiQms0cFdIdmlvUngwNzVqZFBoaGFVbHU3U1FRVEtULWlNT1ZUbWJYZktuREoxbXBzWk5MVHRqTjlIRzd2dnZSUU1sX0hRc2Nfd0E0ZHQ2Q09TWkhTY2ZPbHU5c3h2N0F3R1V1U1pLZUJsTWxIQ2xPNVFRVXBOUU9oc2Y4cTRLbzUwNzhLQUhSdWYxblB1VXQtVExzRmN3?oc=5",
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
-    "priority": "standard"
+    "priority": "standard",
+    "publisherUrl": "https://www.washingtonpost.com/nation/2026/11/20/bigfoot-believers-get-boost-an-unlikely-ally-us-forest-service/"
   },
   {
     "id": "ef5451dc29b01efcda3f",
@@ -139,7 +139,8 @@
     "date": "2026-10-24T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://static.independent.co.uk/2026/10/24/8/54/Screenshot-2026-10-24-at-09-09-18.png?trim=0,0,0,74&width=1200&height=800&crop=1200:800"
+    "imageUrl": "https://static.independent.co.uk/2026/10/24/8/54/Screenshot-2026-10-24-at-09-09-18.png?trim=0,0,0,74&width=1200&height=800&crop=1200:800",
+    "publisherUrl": "https://www.independent.co.uk/news/world/americas/pentagon-ufo-files-triangles-us-trump-b3072621.html"
   },
   {
     "id": "e229969c3fd10be8998b",
@@ -149,7 +150,8 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/10/24/4b232dc1-0eaa-48c7-b9a5-0e31dbdb485b/thumbnail/1200x630/bdf3eb6e5abef557ec702fa5a11fa07e/04e5a4aa97488fc37c8a47617cf1e3db.png"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/10/24/4b232dc1-0eaa-48c7-b9a5-0e31dbdb485b/thumbnail/1200x630/bdf3eb6e5abef557ec702fa5a11fa07e/04e5a4aa97488fc37c8a47617cf1e3db.png",
+    "publisherUrl": "https://www.cbsnews.com/losangeles/video/new-ufo-files-from-the-pentagon-detail-sightings-over-catalina-island/"
   },
   {
     "id": "49b4639821a22bbed2e8",
@@ -159,7 +161,8 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png"
+    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png",
+    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-triangular-craft/"
   },
   {
     "id": "a43e61ef63ff51e85916",
@@ -351,8 +354,7 @@
     "date": "2026-08-07T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg",
-    "publisherUrl": "https://www.bbc.com/news/articles/ce8kr7p2pmdo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg"
   },
   {
     "id": "b2fcbe81b93c328747b6",
