@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-17T20:33:12.653604+00:00",
+  "checkedAt": "2026-12-17T23:53:15.845153+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
       "items": 32,
-      "latestArticleAt": "2026-12-17T19:54:42+00:00"
+      "latestArticleAt": "2026-12-17T12:36:44+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
@@ -16,19 +16,19 @@
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 8,
-      "latestArticleAt": "2026-12-17T19:54:42+00:00"
+      "items": 35,
+      "latestArticleAt": "2026-12-17T18:30:00+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-17T18:30:00+00:00"
+      "items": 2,
+      "latestArticleAt": "2026-12-11T16:08:00+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 13,
+      "items": 14,
       "latestArticleAt": "2026-12-16T22:27:09+00:00"
     },
     {
@@ -111,9 +111,9 @@
     },
     {
       "source": "Search: Canada",
-      "status": "ok",
-      "items": 2,
-      "latestArticleAt": "2026-12-14T14:43:26+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Australia",
