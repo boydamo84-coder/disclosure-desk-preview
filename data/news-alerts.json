@@ -405,7 +405,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://www.imdb.com/news/ni66155796/?ref_=nmnw_art_perm",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "f5bdfd84f26eec75dab6",
@@ -415,7 +417,9 @@
     "date": "2026-12-15T20:04:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://en.protothema.gr/wp-content/uploads/2026/12/fakeloi_ufo_mk.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "102babccfa7f1af036b3",
@@ -461,7 +465,9 @@
     "date": "2026-12-15T18:41:27+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1846505/alien.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "ede2ccae0a04db8bd719",
@@ -483,7 +489,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://nypost.com/2026/12/15/us-news/2006-ufo-email-to-white-house-official-claims-us-recovered-alien-body-in-1960s/",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "c2e674d6c53da50fb7eb",
@@ -493,7 +501,9 @@
     "date": "2026-12-15T15:12:24+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1850665/ross-coulthart.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "482e7c7a0bc7da74f7fd",
@@ -513,7 +523,9 @@
     "date": "2026-12-15T11:00:51+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/05/ufo-declassified-flight-01.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "967f485f08ae2a28e3b6",
@@ -523,7 +535,9 @@
     "date": "2026-12-15T10:15:07+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://herald.wales/wp-content/uploads/2026/02/8959b678-53a5-46a2-b4db-44d68651406e.jpeg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "00389a8ccc09d1771073",
@@ -555,7 +569,9 @@
     "date": "2026-12-15T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.rte.ie/images/002579aa-1600.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "798895dbc1efa54f24e6",
@@ -609,7 +625,8 @@
     "date": "2026-12-14T14:43:26+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "country": "Canada"
   },
   {
     "id": "06029c6cadba43befac9",
@@ -1188,6 +1205,16 @@
         "source": "Hays Post",
         "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hRXNmd3RUUm0tTS16ZmF3dUlXeGVWTUpBZ29RaGNSd0RHTmxsVlQ3b19DTUhucmpFcW9ISG1QMjBFd3JWd0tpUXNLeXNyalowQUNZaXhPaVo0UFpKZ0ZXakJyX182cDlnQ0JoUGI4NFU?oc=5",
         "date": "2026-12-12T01:15:47+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      },
+      {
+        "id": "ed55a9eb0f663ecfec55",
+        "headline": "🎥Pentagon releases 9th batch of UFO files",
+        "source": "North Platte Post",
+        "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5pZlNmLUlUS1MwclpKN012LTNYd0lTRHgzTnRFbWtjVlFiRHdRR2lLSHNSN1lnVEU5NjduaU4tRmpUREhmek1ZeWUtZ0VCLVkyUzhLS3VDVGhKNzlFbThpOFVJYkxYNlZMRUlrZmgwcU9tYl9VRC11UGxn?oc=5",
+        "date": "2026-12-12T01:15:34+00:00",
         "category": "UAP",
         "priority": "standard",
         "desc": "Read the source article for details."
