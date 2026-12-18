@@ -1,8 +1,8 @@
 {
   "id": "featured-washington-dc-1952",
   "label": "Washington, D.C. (1952)",
-  "reviewedOn": "2026-12-12",
-  "summary": "A source-linked chronology of the July 1952 radar and visual reports, Air Force public response and subsequent archival history. Release 09 documents are catalogue-level leads pending page or timestamp review. Common dates or shared archival provenance are not proof of a single event or anomalous origin.",
+  "reviewedOn": "2026-12-18",
+  "summary": "Source-linked chronology of July 1952 radar and visual reports, public response and archival history. Release 09 original PDF records reviewed at record level; long folders selectively indexed, transcript read, and direct audio verification pending. Claims, source chains and atmospheric hypotheses remain distinct.",
   "sources": [
     {
       "id": "nara-blue-book-history",
@@ -79,54 +79,54 @@
     {
       "id": "dow-uap-d215",
       "section": "official",
-      "basis": "archive-guide",
+      "basis": "primary-document",
       "title": "DOW-UAP-D215, Air Intelligence Information Report Washington D.C (1952)",
       "publisher": "Department of War",
       "date": "1952",
       "attribution": "Department of War",
       "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D215-Air_Intelligence_Information_Report_Washington_D.C-1952.pdf",
-      "locator": "Release 09 catalogue identifier DOW-UAP-D215; page or audio timestamp not yet reviewed",
-      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
-      "access": "limited"
+      "locator": "PDF page(s) 1–11",
+      "context": "Andrews AFB report: mixed visual observations and radar returns; tower calls with Washington, and brief reported radar return. Witness statements include possible stars. No measured physical object or established linkage between lights and returns.",
+      "access": "reviewed"
     },
     {
       "id": "dow-uap-d265",
       "section": "official",
-      "basis": "archive-guide",
+      "basis": "primary-document",
       "title": "DOW-UAP-D265, Project Blue Book July 1952 File Folder 1 Washington DC (1952)",
       "publisher": "Department of War",
       "date": "1952",
       "attribution": "Department of War",
       "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D265-Project_Blue_Book_July_1952_File_Folder_1_+Washington_DC-1952.pdf",
-      "locator": "Release 09 catalogue identifier DOW-UAP-D265; page or audio timestamp not yet reviewed",
-      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
-      "access": "limited"
+      "locator": "PDF page(s) 25–26,29–41,44–51,53,55–57,60–64,66,90–91,212–213",
+      "context": "Washington case dossier: Aug 29 Capt James technical analysis pp29,39–40 says evidence insufficient for definitive explanation, considers anomalous radar propagation plausible; weather data available only for July 26. Later official letter pp55–56 expresses stronger inversion/mirage conclusion. pp44–51 include Andrews witness statements, pp62–63 Barnes narrative, pp212–213 Fournet/Holcomb account and caveats about absent official interceptor reports. 228-page dossier indexed by extracted text with selected pages inspected. Hypothesis and later official conclusion are not independently demonstrated measurements; duplicates other release reports.",
+      "access": "partial"
     },
     {
       "id": "dow-uap-d266",
       "section": "official",
-      "basis": "archive-guide",
+      "basis": "primary-document",
       "title": "DOW-UAP-D266, Project Blue Book July 1952 File Folder 2 Washington DC (1952)",
       "publisher": "Department of War",
       "date": "1952",
       "attribution": "Department of War",
       "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D266-+Project_Blue_Book_July_1952_File_Folder_2_Washington_DC-1952.pdf",
-      "locator": "Release 09 catalogue identifier DOW-UAP-D266; page or audio timestamp not yet reviewed",
-      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
-      "access": "limited"
+      "locator": "PDF page(s) 1,2–6,20,27–30,35–36,93–104,109,149–150,182",
+      "context": "Mixed file includes Kensington July 27 telegram p1, Washington second-weekend traffic/radar log pp27–30, telephone reports pp35–36, contemporaneous press pp93–104, Langley radar message p109 and Andrews July 26 report p150. 182-page dossier indexed by extracted text with selected pages inspected; noisy OCR, source reports and news clippings must remain differentiated. Not one event.",
+      "access": "partial"
     },
     {
       "id": "dow-uap-d267",
       "section": "official",
-      "basis": "archive-guide",
+      "basis": "primary-document",
       "title": "DOW-UAP-D267, General Samford Press Conference Transcript Washington DC (1952)",
       "publisher": "Department of War",
       "date": "1952",
       "attribution": "Department of War",
       "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D267-General_Samford_Press_Conference_Transcript_Washington_DC-1952.pdf",
-      "locator": "Release 09 catalogue identifier DOW-UAP-D267; page or audio timestamp not yet reviewed",
-      "context": "Preserved PDF copy, header and partial access checked previously. File title only, not a content finding; no page-level review yet.",
-      "access": "limited"
+      "locator": "PDF page(s) 1–29",
+      "context": "Samford press briefing: pp1–3 broader report statistics and lack of adequate measurements; pp4–7 refraction/inversion discussion and insufficient triangulation; pp10–11 uncertainties; p14 Riverdale reporter account; pp15–19 reporting bias and proposed camera studies; pp20–21 interception/radar limitations; pp23–26 testimony and unresolved reported encounters; pp27–29 qualification of conclusions. Transcript records official statements and questions, not independent verification of every observation. 20% relates to broad reports, not DC-specific cases. Three audio records are the same source chain.",
+      "access": "reviewed"
     },
     {
       "id": "dow-uap-pr171",
@@ -137,8 +137,8 @@
       "date": "1952-07-29",
       "attribution": "Department of War",
       "url": "https://www.dvidshub.net/video/1032655",
-      "locator": "Release 09 catalogue identifier DOW-UAP-PR171; page or audio timestamp not yet reviewed",
-      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "locator": "D267 pp1–9; transcript labels approx 09:12–09:56 and 10:48–22:15",
+      "context": "Transcript records earlier simultaneous observations without positional fix, refraction discussion, and uncertainty of triangulation between National and Andrews. Original recording retrieved and hash checked; audio present, but this model cannot hear returned media. Timestamps from D267 only, not independently confirmed against audio. Duration 29m21s.",
       "access": "limited"
     },
     {
@@ -150,8 +150,8 @@
       "date": "1952-07-29",
       "attribution": "Department of War",
       "url": "https://www.dvidshub.net/video/1032660",
-      "locator": "Release 09 catalogue identifier DOW-UAP-PR172; page or audio timestamp not yet reviewed",
-      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "locator": "D267 pp10–22; transcript labels approx 01:25–03:00",
+      "context": "Transcript reports uncertainty about inversion as cause, Riverdale account, reporting bias, proposed camera-based investigation, and interceptor limitations. Original recording retrieved and hash checked; audio present, but this model cannot hear returned media. Timestamps from D267 only, not independently confirmed against audio. Duration 33m54s.",
       "access": "limited"
     },
     {
@@ -163,9 +163,61 @@
       "date": "1952-07-29",
       "attribution": "Department of War",
       "url": "https://www.dvidshub.net/video/1032662",
-      "locator": "Release 09 catalogue identifier DOW-UAP-PR173; page or audio timestamp not yet reviewed",
-      "context": "Official publisher link identified in catalogue; not listened to in this review. Parts of one press conference are not independent corroboration.",
+      "locator": "D267 pp23–29; transcript labels approx 00:00–03:52 and 03:52–07:58",
+      "context": "Transcript records Patterson and Barnes/pilot accounts discussed as unresolved or insufficiently measured, classification and interception questions. Original recording retrieved and hash checked; audio present, but this model cannot hear returned media. Timestamps from D267 only, not independently confirmed against audio. Duration 16m14s.",
       "access": "limited"
+    },
+    {
+      "id": "dow-uap-d214",
+      "section": "official",
+      "title": "DOW-UAP-D214, US Air Force Flying Discs File (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Contemporaneous US Air Force/Civil Aeronautics Administration record",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D214-US_Air_Force_Flying_Discs_File-1952.pdf",
+      "basis": "primary-document",
+      "locator": "PDF page(s) 32–35,53–54,93–94,108,114–116,177–179,288–289,311",
+      "context": "Air Force Flying Discs correspondence volume: July 24 memo pp288–289 records report influx, reporting procedures and publicity effects; pp114–115 August 8 proposal to exploit saucer publicity against foreign adversaries, forwarded August 12 for consideration, not proof of adoption; pp177–179 second Washington weekend report describes partial direct and relayed observations, with inversion uncertainty. 325-page dossier indexed by extracted text, sampled substantive sections; low-quality OCR and numerous image-only pages, not exhaustive case-level review. No evidence of execution of proposal in cited pages.",
+      "access": "partial"
+    },
+    {
+      "id": "dow-uap-d216",
+      "section": "official",
+      "title": "DOW-UAP-D216, Air Intelligence Information Report Washington DC (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Contemporaneous US Air Force/Civil Aeronautics Administration record",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D216-+Air_Intelligence_Information_Report_Washington_+DC-1952.pdf",
+      "basis": "primary-document",
+      "locator": "PDF page(s) 1–7",
+      "context": "Washington National tower interviews and dispatch/log letter dated July 21; Barnes and Wilson describe radar returns and reports of lights from crews. Mixed observations and reported radar estimates; phone reporting overlaps Andrews; not proof of a physical object.",
+      "access": "reviewed"
+    },
+    {
+      "id": "dow-uap-d225",
+      "section": "official",
+      "title": "DOW-UAP-D225, Air Intelligence Information Report Washington DC (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Contemporaneous US Air Force/Civil Aeronautics Administration record",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D225-Air_Intelligence_Information_Report_Washington_DC-1952.pdf",
+      "basis": "primary-document",
+      "locator": "PDF page(s) 1–8,10–11",
+      "context": "Second-weekend Andrews report pp1–2 and separate statements pp3–7: Harrison visual light reports; controller radar description with erratic returns, some subsequently identified as aircraft; airdrome officer relays calls and Carlson describes intermittent observation, B-25 pilot reportedly saw nothing. Forwarding endorsements 31 July and 1 Aug. Radar and visual reports do not establish common object or physical cause; shared telephone relays not independent.",
+      "access": "reviewed"
+    },
+    {
+      "id": "dow-uap-d235",
+      "section": "official",
+      "title": "DOW-UAP-D235, Flying Object Report Virginia and West Virginia (1952)",
+      "publisher": "Department of War",
+      "date": "1952",
+      "attribution": "Contemporaneous US Air Force/Civil Aeronautics Administration record",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D235-Flying_Object_Report_Virginia_and_West_Virginia-1952.pdf",
+      "basis": "primary-document",
+      "locator": "PDF page(s) 3",
+      "context": "Relay from Barnes via Thomas: Capital 807 light reports and tower radar returns. Same reporting chain as National tower interview; not independent evidence.",
+      "access": "reviewed"
     }
   ],
   "timeline": [
@@ -178,39 +230,56 @@
     },
     {
       "date": "1952-07-19",
-      "text": "The first widely reported Washington-area radar and visual episode begins. National Archives identifies a July 19 case-associated record; the later press reconstruction describes airport personnel reporting unfamiliar radar returns.",
+      "text": "Washington National controller reports unfamiliar radar returns beginning on the first overnight episode; D216 preserves tower interviews and dispatch material, and D235 relays Barnes’s account. These overlapping records are not independent confirmation of a physical object.",
       "sources": [
-        "nara-collection",
-        "history-reconstruction"
+        "dow-uap-d216",
+        "dow-uap-d235",
+        "dow-uap-d265",
+        "nara-collection"
       ]
     },
     {
       "date": "1952-07-20",
-      "text": "The first overnight reporting episode continues into the following morning, according to later reconstruction. Original event logs and independently timed observations remain to be reconciled.",
+      "text": "Andrews personnel report lights and intermittent radar observations, including negative checks and possible ordinary explanations. D215 and D216 were compiled July 22; their calls between facilities create a shared reporting chain.",
       "sources": [
-        "history-reconstruction"
+        "dow-uap-d215",
+        "dow-uap-d216",
+        "dow-uap-d265"
+      ]
+    },
+    {
+      "date": "1952-07-24",
+      "text": "An internal Air Force memo reports increased submission volume following publicity about the first weekend, and records previously unexplained reports and reporting procedures. This is evidence of reporting effects, not the cause of the radar returns.",
+      "sources": [
+        "dow-uap-d214"
       ]
     },
     {
       "date": "1952-07-26",
-      "text": "A second weekend of radar and light reports prompts Air Force investigation, according to later historical reporting. This does not establish that the same object was involved.",
+      "text": "Second weekend: Andrews report and contemporaneous Fournet/Holcomb account describe radar and visual reports, incomplete observations, and interceptions with mixed or negative results. Some returns were later identified as aircraft; not all reported lights were tied to radar targets.",
       "sources": [
-        "history-reconstruction"
+        "dow-uap-d225",
+        "dow-uap-d214",
+        "dow-uap-d265",
+        "dow-uap-d266"
       ]
     },
     {
       "date": "1952-07-27",
-      "text": "Press coverage follows the second overnight episode. The relationship between individual reports and proposed atmospheric effects remains a research question.",
+      "text": "Fournet/Holcomb record notes slight inversion and unstable radar returns; Holcomb did not initially attribute certain strong returns to the inversion. Official interceptor reports and interviews with commercial pilots were not yet available. The underlying cause remained uncertain in this account.",
       "sources": [
-        "history-reconstruction"
+        "dow-uap-d214",
+        "dow-uap-d265"
       ]
     },
     {
       "date": "1952-07-29",
-      "text": "The Air Force holds a press conference addressing the surge of reports; later accounts describe temperature inversions as a proposed radar explanation. The newly indexed transcript and audio parts are leads for exact wording, not independent accounts.",
+      "text": "Samford briefing addresses radar and visual reports. D267 records broader unresolved-report statistics, practical limits of radar and visual measurements, and consideration of atmospheric propagation. Its three audio parts represent the same briefing; audio timing remains to be verified.",
       "sources": [
-        "nara-film",
-        "history-reconstruction"
+        "dow-uap-d267",
+        "dow-uap-pr171",
+        "dow-uap-pr172",
+        "dow-uap-pr173"
       ]
     },
     {
@@ -218,6 +287,13 @@
       "text": "The Air Force films a separate statement by Major General John Samford, archived as 111-LC-30875. National Archives identifies the date and distinguishes it from the earlier briefing.",
       "sources": [
         "nara-film"
+      ]
+    },
+    {
+      "date": "1952-08-29",
+      "text": "Capt James technical analysis in D265 (pp29, 39–40) finds insufficient scientific data for a definitive explanation; anomalous radar propagation is plausible. Weather observations are available for July 26 only. Later official correspondence expresses a stronger inversion/mirage conclusion, distinct from the contemporary qualified analysis.",
+      "sources": [
+        "dow-uap-d265"
       ]
     },
     {
@@ -272,23 +348,22 @@
     },
     {
       "date": "2026-12-11",
-      "text": "PURSUE Release 09 adds Washington-area intelligence and case files, two July 1952 folders, a press conference transcript and three associated audio records. These are newly catalogued source leads, not new sightings or confirmed independent corroboration.",
+      "text": "PURSUE Release 09 includes Washington case records, multi-document dossiers, the conference transcript and three audio parts. Subsequent December 18 source review identifies repeat reports and original dated documents; release date is not sighting date.",
       "sources": [
         "release09",
         "dow-uap-d215",
+        "dow-uap-d216",
+        "dow-uap-d225",
         "dow-uap-d265",
         "dow-uap-d266",
-        "dow-uap-d267",
-        "dow-uap-pr171",
-        "dow-uap-pr172",
-        "dow-uap-pr173"
+        "dow-uap-d267"
       ]
     }
   ],
   "questions": [
-    "Extract the exact sighting dates, report dates and page locators from D215–D266 before assigning individual reports to either weekend.",
-    "Compare D267 with PR171–173 using transcript pages and audio timestamps; treat them as one reporting chain.",
-    "Match Blue Book folder identifiers to NARA file units and detect duplicate copies across releases.",
-    "Compare radar and visual reports separately against contemporaneous meteorological and radar records; test proposed explanations without assuming a common cause."
+    "Continue review of the long files D214/D265/D266/D277, including unreadable scans, attachments and page-by-page event indexing.",
+    "Confirm D267 transcript time ranges by listening directly to the original PR171–173 recordings; treat as one source chain.",
+    "Match source identifiers to NARA file units and validate existing archive case IDs before applying links.",
+    "Compare separately dated radar and visual reports with contemporaneous weather and radar records; do not assume a common cause."
   ]
 }
