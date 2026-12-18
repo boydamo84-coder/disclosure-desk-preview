@@ -20,6 +20,23 @@
       1761.4597,
       2033.865167,
       973.539233
+    ],
+    "recordingsLibrary": [
+      {
+        "filename": "DOW-UAP-PR171.mp4",
+        "libraryFileId": "libfile_68fc700d2d6881919629ee16290621be",
+        "bytes": 214424391
+      },
+      {
+        "filename": "DOW-UAP-PR172.mp4",
+        "libraryFileId": "libfile_885df990f10c8191a3de6be23d681728",
+        "bytes": 280709827
+      },
+      {
+        "filename": "DOW-UAP-PR173.mp4",
+        "libraryFileId": "libfile_30ffcd9573908191a008c0cd3d2c9d0c",
+        "bytes": 149824365
+      }
     ]
   },
   "records": [
@@ -1253,7 +1270,8 @@
         "id": "DOW-UAP-PR171",
         "original_filename": "DOW-UAP-PR171.mp4",
         "sha256": "37ac6f1f5ed56099ed774a6caa394c97e63031a5eb8c2a975ba6e54e820fd31d",
-        "size": 214424391
+        "size": 214424391,
+        "libraryFileId": "libfile_68fc700d2d6881919629ee16290621be"
       },
       "sourcePageCount": null,
       "embeddedTextPagesOver40Chars": null
@@ -1272,7 +1290,8 @@
         "id": "DOW-UAP-PR172",
         "original_filename": "DOW-UAP-PR172.mp4",
         "sha256": "118eb191c468772782c8927ff7ba755e598e441e277d699180fa7750012127a8",
-        "size": 280709827
+        "size": 280709827,
+        "libraryFileId": "libfile_885df990f10c8191a3de6be23d681728"
       },
       "sourcePageCount": null,
       "embeddedTextPagesOver40Chars": null
@@ -1291,7 +1310,8 @@
         "id": "DOW-UAP-PR173",
         "original_filename": "DOW-UAP-PR173.mp4",
         "sha256": "9a5d9c61e45afdf83448da16add4de2be2eb7febd989fba023acecab333379a8",
-        "size": 149824365
+        "size": 149824365,
+        "libraryFileId": "libfile_30ffcd9573908191a008c0cd3d2c9d0c"
       },
       "sourcePageCount": null,
       "embeddedTextPagesOver40Chars": null
