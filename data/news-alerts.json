@@ -14,7 +14,7 @@
   {
     "id": "06b6a544c58588625f82",
     "headline": "After the Chinese Balloon, Three UFO Shootdowns Yielded No Debris",
-    "source": "curiosmos.com",
+    "source": "Curiosmos",
     "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5sWC1xTDZfZHJyN1gwM0h6ZHdqT244Z05CRmF1VDBuSHBNZU53SzVUODRWTlZVUHJKclBMQ0RpcU9oTGFnVTgxd1l6eXRKbWpwQjU3OE5VUVlyVzRnTF9pby1xTGwzcy1OZEZPX0xpelBETmot?oc=5",
     "date": "2026-12-19T11:00:00+00:00",
     "category": "UAP",
@@ -70,13 +70,25 @@
   {
     "id": "56f4cd9c3a8628526855",
     "headline": "Rendlesham Forest UFO Files Show How Britain Assessed the Lights",
-    "source": "curiosmos.com",
+    "source": "Curiosmos",
     "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBSZ2dMelM1aTN0cUlVR3JWVnd4dWwyY0I2d05wWmxsU081YXd5S0FGc1RZLVdDdFh0ZWdkRzhhZ0dVbHM3bTZEMTFiTTQ5UmNmVFVhQ0NMNk5aOEsxRi1FcnV6d2wwSmFOelE?oc=5",
     "date": "2026-12-18T21:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
     "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/rendlesham-trail.webp",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "6804bee9483bed9ac7ae",
+    "headline": "Three Files Account for More Than Half the Pages in the Bush Library’s UAP Collection",
+    "source": "Curiosmos",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1lUVNsNWpkWG5iMXRsOHdXQ2cxNEVVb1FPYjRYZkhsRmtZRHh3ZUFsOEgzOW5UM0p3V2ZRX3hpSURzUGFnVXZ2Y2YwMTFYT0ZMdmNEbWRUajg?oc=5",
+    "date": "2026-12-18T15:30:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/bush-library-dallas.webp",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -158,6 +170,18 @@
         "desc": "Read the source article for details."
       }
     ]
+  },
+  {
+    "id": "4ae0601b2e245f3197f9",
+    "headline": "Video: Pilots Spot Puzzling UFOs Over Oklahoma",
+    "source": "Coast to Coast AM",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQUEd6SVhmdW9kRlBGbXUyX211WjVvY0VleV8xWjNKb2h1NnJlUE1FeExWUUVoS1dWM3VnUDk2ZzF3el9nbmRLbHRWN0FwNlNISVlQWEdNMzlpZ09LTmE3WENrX2dxV1hXMzJRV0ZnX0RXVWY4dTYzT3JHN05WdzRYYW1oOGNXcExLOHJNZVFB?oc=5",
+    "date": "2026-12-17T19:22:23+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://i.iheart.com/v3/re/new_assets/63e2d7afe691370b61b932c5?ops=gravity(%22north%22),fit(1200,675),quality(65)",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "62ea3272cc96c2530712",
@@ -280,6 +304,18 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
+    "id": "eba66db5e329278eddd6",
+    "headline": "Who Is Anna Paulina Luna? Her Request for 46 UFO Videos, Explained",
+    "source": "Curiosmos",
+    "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5kMHR2ZWUzVldoaHdSaGM3c3VPLVFPbzBpMDc1LVJWY0tFc1g3UWdvcGNhN21GNDM3U0V3c254Y094SlBpTzVSa2M1cXU1SFlxcEE?oc=5",
+    "date": "2026-12-16T20:00:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/anna-paulina-luna.webp",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
     "id": "baecbb6dc3682c8bb44b",
     "headline": "A UFO hunt and a plea for Lucy Letby: the best law books for 2027",
     "source": "The Times",
@@ -335,9 +371,7 @@
     "date": "2026-12-16T17:22:13+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://images.timesnownews.com/thumb/msid-156685380,thumbsize-763968,width-1280,height-720,resizemode-75/156685380.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "fb7990ec92809cc4db99",
@@ -347,9 +381,7 @@
     "date": "2026-12-16T17:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://bigthink.com/wp-content/uploads/2026/12/aliens-microscope_lead_2500x1406_e79bac.jpg?resize=1200,630",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "f2c6393e6184b51e33b7",
@@ -359,9 +391,7 @@
     "date": "2026-12-16T16:31:34+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://www.roscommonherald.ie/cms_media/module_img/7755/3877538_13_articledetail_iStock-501124314.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "21f255b1669d2c2bdb99",
@@ -411,9 +441,7 @@
     "date": "2026-12-16T14:05:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://assets.newsweek.com/wp-content/uploads/2026/12/GettyImages-1540163.jpg?w=1200&crop=1",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "82306053aecce6bfb099",
@@ -553,9 +581,7 @@
     "date": "2026-12-15T18:41:27+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://d.ibtimes.co.uk/en/full/1846505/alien.png",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "ede2ccae0a04db8bd719",
@@ -685,9 +711,7 @@
     "date": "2026-12-14T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/rayburn-hearing-building.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "6aa78aca1fe6ca70d0cc",
@@ -813,9 +837,7 @@
     "date": "2026-12-14T05:46:07+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://i.iheart.com/v3/re/assets.getty/6b1f3201a1c22e3e1ebdefcf?ops=gravity(%22north%22),fit(1200,675),quality(65)",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "49be334cab316e189095",
@@ -6914,48 +6936,6 @@
     "source": "New York Post",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQOVVTYUhMZVNWNFVrV2d4bjdMdllNZ3hfMnJFNDU4UmtuUXd6c0Q1bi1nS18xZVUxbVFEWGpCTGJxb1NhbW92bjlPbDZUbERaak1LMldVem5GRkpDZWhWYkZPdkxLWTN5Umk5b0ViMndJY291SHZjc2xJV0Q0aXVXMzdtU1VCUFRYT01RTVBqY3RPVEVQMHBCNGRVTmNuakFlSWNLQVh1dGs?oc=5",
     "date": "2026-11-01T03:00:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "0cf574b9d393fc7ca87d",
-    "headline": "Machines above Moston and lights over Levenshulme: Every UFO reported over Greater Manchester mapped",
-    "source": "Manchester Evening News",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZVYzWjhwTm5yOE5Jd3pPQW1OdWRmS0l0UTIyN3JlclhOdm9mOFFBT2daeFA3eWRZTGZUUURzajVRV09tUWRGb0pZQnZJeEdHVERPWERFMXNkZVFJNFRMNERUUVlpSHdWMkRSYXZRR0tyVmRMaExlWjJzQ0o4MkE3TVJTcTJJbWQ2OHZkUEYtSU1TRnlMRkI5c3duajQ1Q0xGSFdTWlpXaDFqaVFEWmpjZ9IBtgFBVV95cUxQVkhfWHY1TnlhVzZuUHRILUVQUWZiNC1DdVBsZVlKekxLRWdSNHVLTE15OFN1R2RRVVc2MzdqN29FTUtNV2xBVngzLWowMk9kNUl5RWE1Q2VrYzFkR05VTngzYkI2YkRCTUUtYlpMWVlOQWUtTTd1Q2xxYUJOYkJaY190cDdTMFkxWGt1cUx2WlF0Y3JGaGt0eTh1bXNjSHBzby1hYXNObnB1Nm84T1RneUoyX25mdw?oc=5",
-    "date": "2026-10-31T17:09:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "79230d16b494d190ea4a",
-    "headline": "UFO Disclosure Rocked as Podcaster Kelly Chase Alleges Drugging and a Secret 'Military Abduction'",
-    "source": "International Business Times UK",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPbFE0QVlkcnRtb21zLTl2OUFzNTM2MzNuNERKc1FjaGlCaFphY1B6Q2xzTHlQZFA5cmllUlY2WndkSWVrSk9fcjFsZ3BQLU03My11cjFNQnAtVTV2VmJwTU9Uc3lWN0RhUndQSDRsNnJHdUJqNHE5bmEyTGMwRG9EdkZqQzhka1BIUTM0YjN1YTczQXgzZ3Mwa3JhOXhrR2Iya09NRlV6dzlWNlpUcmM4SkV2QnRqX09uVnlsZw?oc=5",
-    "date": "2026-10-31T15:40:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details.",
-    "relatedCoverage": [
-      {
-        "id": "d97b1801ea6de5693b1e",
-        "headline": "UFO disclosure rocked as Kelly Chase alleges drugging and deception",
-        "source": "Cybernews",
-        "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1MRmViT2ZTakttdGw0aEZkaTV4ZE5zQkgxeDVKeTZFMGt6c1VkRk5sR1NSbHhhdzJHaUJsYS1VR1A0c1ltNHZwSTFiSEVhOTNpQzlzdTc0NUhzM3ZES3Zmcm5HR2ZFUDRFRUhTNS0zaG1JbEg3?oc=5",
-        "date": "2026-10-30T15:04:09+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details."
-      }
-    ]
-  },
-  {
-    "id": "87c775e4c2393c609f23",
-    "headline": "19 reported 'black triangle' UFO sightings across Leicestershire mapped",
-    "source": "Leicester Mercury",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPdU0yTmN3V0k2Uks5UWdaRzRXamRfU05yZkdUM3NmUjJxQ2xPWHplMi0xa1pjSXZpckZDbDBSc3AzM2RVR0ZxNk9zNXhUd3k4bC1LQXJEMzZCclR2QzVIN3o5ZE1zcHBuZjkwaUIyTU9heWMzZk12SVhxNFJESmNkeU1XRU9JVFpCUk55V0xyUktMZWdk0gGaAUFVX3lxTE5sXzktY0RtX3YtMTRlRl9TWmpDeEt5M3R3cXpacGk4UkR6Y3d3YXBwLVRVbm8yMXNqZ2tZX2pGM2xqNHlIWG1SNnVLRnZibDY0RFhYWTFZMU1MS19xMDlLYWU5aTRfVE8yWlFoQTVmX2VSSEJWeUV5alVPT051M2QySV9Jc3pPN1RfWVlSZExoOU5PUGZUWm4zY1E?oc=5",
-    "date": "2026-10-31T15:19:00+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details."
