@@ -1,7 +1,7 @@
 {
   "id": "featured-washington-dc-1952",
   "label": "Washington, D.C. (1952)",
-  "reviewedOn": "2026-12-18",
+  "reviewedOn": "2026-12-19",
   "summary": "Source-linked chronology of July 1952 radar and visual reports, public response and archival history. Release 09 original PDF records reviewed at record level; long folders selectively indexed, transcript read, and direct audio verification pending. Claims, source chains and atmospheric hypotheses remain distinct.",
   "sources": [
     {
@@ -218,6 +218,18 @@
       "locator": "PDF page(s) 3",
       "context": "Relay from Barnes via Thomas: Capital 807 light reports and tower radar returns. Same reporting chain as National tower interview; not independent evidence.",
       "access": "reviewed"
+    },
+    {
+      "id": "dow-uap-d261",
+      "section": "official",
+      "basis": "original-document",
+      "title": "DOW-UAP-D261, Project Blue Book Case File Virginia (1952)",
+      "publisher": "US Air Force / PURSUE Release 09",
+      "date": "1952-08-13",
+      "attribution": "Langley AFB / Project Blue Book",
+      "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
+      "locator": "PDF pp1–17; preserved archive SHA-256 1cc91540e551bbe59900317a48457b80911869bee39abcefad45d92d01a8ac3c",
+      "context": "PDF pp1–17 inspected (handwritten pp2–10,15–17 visually). Summers couple reported seven lights on 11 August in Hampton; pp11–14 message and IB-23-52 report dated 13 August describe negative interception and estimated speeds/altitudes, not measured. Separate Whitlow questionnaire pp2–10 records 12 August with marginal date uncertainty, one aircraft-like light changing orange to reddish orange, zigzag motion, about 30 seconds, children drew attention; no independent identity or linkage to Summers established. P15 worksheet records no ground radar or airborne observation, scramble without contact; p16 marks possibly balloon, good source/report, notes Norfolk release timing too long and possible irregular Dahlgren launch. P17 weather sheet dated 14 August, inversion 5–6000 ft, sparse winds data. D228 repeats Summers report, not independent corroboration. Questionnaire date uncertain and differs in number, duration and colour behaviour; retain as separate candidate, not confirmation. P17 date differs from incident; p14 contemporaneous weather report is distinct. Balloon hypothesis not demonstrated; no measured range or speed. No established connection to July Washington events."
     }
   ],
   "timeline": [
@@ -287,6 +299,13 @@
       "text": "The Air Force films a separate statement by Major General John Samford, archived as 111-LC-30875. National Archives identifies the date and distinguishes it from the earlier briefing.",
       "sources": [
         "nara-film"
+      ]
+    },
+    {
+      "date": "1952-08-11",
+      "text": "Regional candidate, Hampton: Summers seven-light report; D228 and D261 share the same report chain. Negative interception; possible balloon evaluation not demonstrated. Separate uncertain-date Whitlow attachment is not corroboration.",
+      "sources": [
+        "dow-uap-d261"
       ]
     },
     {

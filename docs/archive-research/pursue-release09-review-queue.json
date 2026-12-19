@@ -2,7 +2,7 @@
   "created": "2026-12-12",
   "release": 9,
   "total": 81,
-  "note": "2026-12-18: all 81 originals recovered and checksum-indexed. 71 record-level PDF source reviews complete, 7 scoped PDF reviews require further attachment/page work, 3 transcript-reviewed recordings awaiting direct playback. Retain pending status for incomplete records. Release date is distinct from dates of incidents and reports. Source descriptions are not proof; shared chains and the three conference parts must not multiply corroboration.",
+  "note": "2026-12-18: all 81 originals recovered and checksum-indexed. 71 record-level PDF source reviews complete, 7 scoped PDF reviews require further attachment/page work, 3 transcript-reviewed recordings awaiting direct playback. Retain pending status for incomplete records. Release date is distinct from dates of incidents and reports. Source descriptions are not proof; shared chains and the three conference parts must not multiply corroboration. 2026-12-19: D261 completed after visual attachment review; 72 complete, 6 scoped PDFs and 3 audio pending.",
   "records": [
     {
       "recordId": "pursue-r09-dow-uap-d214",
@@ -1045,18 +1045,18 @@
       "url": "https://uap-evidence.boyddigitalstudios.workers.dev/file?key=DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
       "priority": "normal",
       "cluster": "Washington 1952 / regional reporting (candidate)",
-      "status": "pending-content-review",
-      "next": "Continue from preserved PDF archive; inspect remaining relevant page images, attachments or handwritten text and resolve flagged linkage; retain pending until verified.",
+      "status": "source-reviewed",
+      "next": "Record-level review complete; retain separate questionnaire candidate and unresolved identity.",
       "review": {
-        "status": "scoped-source-review",
-        "reviewedOn": "2026-12-18",
-        "locator": "1–2,10,14,16–17",
-        "eventDateAsRecorded": "1952-08-11",
-        "documentDateAsRecorded": "date not established",
+        "status": "source-reviewed",
+        "reviewedOn": "2026-12-19",
+        "locator": "1–17",
+        "eventDateAsRecorded": "1952-08-11 (Summers); 1952-08-12 as written, uncertain (Whitlow)",
+        "documentDateAsRecorded": "1952-08-13 (IB-23-52); 1952-08-14 (weather sheet); questionnaire completion date uncertain",
         "releaseDate": "2026-12-11",
-        "summary": "Hampton seven lights record card and questionnaire; p14 repeats D228 statement from same couple; evaluation/weather sheets pp16–17 include possible balloon interpretation and weather context.",
-        "limitations": "Same event as D228; interpretation not demonstrated; questionnaire and handwritten weather sheet require further reading.",
-        "relatedRecords": "D228",
+        "summary": "PDF pp1–17 inspected (handwritten pp2–10,15–17 visually). Summers couple reported seven lights on 11 August in Hampton; pp11–14 message and IB-23-52 report dated 13 August describe negative interception and estimated speeds/altitudes, not measured. Separate Whitlow questionnaire pp2–10 records 12 August with marginal date uncertainty, one aircraft-like light changing orange to reddish orange, zigzag motion, about 30 seconds, children drew attention; no independent identity or linkage to Summers established. P15 worksheet records no ground radar or airborne observation, scramble without contact; p16 marks possibly balloon, good source/report, notes Norfolk release timing too long and possible irregular Dahlgren launch. P17 weather sheet dated 14 August, inversion 5–6000 ft, sparse winds data.",
+        "limitations": "D228 repeats Summers report, not independent corroboration. Questionnaire date uncertain and differs in number, duration and colour behaviour; retain as separate candidate, not confirmation. P17 date differs from incident; p14 contemporaneous weather report is distinct. Balloon hypothesis not demonstrated; no measured range or speed. No established connection to July Washington events.",
+        "relatedRecords": "D228 (same Summers report); Whitlow attachment separate candidate",
         "sourceSha256": "1cc91540e551bbe59900317a48457b80911869bee39abcefad45d92d01a8ac3c"
       }
     },
@@ -1787,11 +1787,11 @@
       }
     }
   ],
-  "lastReviewed": "2026-12-18",
+  "lastReviewed": "2026-12-19",
   "sourceReviewPath": "docs/archive-research/pursue-release09-source-reviews.json",
   "sourceReviewCounts": {
-    "scoped-source-review": 7,
-    "source-reviewed": 71,
+    "scoped-source-review": 6,
+    "source-reviewed": 72,
     "transcript-reviewed-audio-pending": 3
   },
   "pdfArchiveLibraryId": "libfile_0c24d5fd09688191b2c9ecb849db2065"

@@ -1,10 +1,10 @@
 {
   "release": 9,
-  "reviewedOn": "2026-12-18",
-  "scope": "Initial record-level source review; selected page evidence, not exhaustive full-page transcription. Every record accounted for, 78 original PDF files inspected; 3 original recordings acquired but audio cannot be heard by active model; transcript reviewed. Scoped reviews and audio remain pending. No production release.",
+  "reviewedOn": "2026-12-19",
+  "scope": "Initial record-level source review; selected page evidence, not exhaustive full-page transcription. Every record accounted for, 78 original PDF files inspected; 3 original recordings acquired but audio cannot be heard by active model; transcript reviewed. Scoped reviews and audio remain pending. No production release. 2026-12-19: D261 attachment review completed; counts updated.",
   "counts": {
-    "scoped-source-review": 7,
-    "source-reviewed": 71,
+    "scoped-source-review": 6,
+    "source-reviewed": 72,
     "transcript-reviewed-audio-pending": 3
   },
   "provenance": {
@@ -935,14 +935,14 @@
     },
     {
       "identifier": "DOW-UAP-D261",
-      "reviewStatus": "scoped-source-review",
-      "eventDateAsRecorded": "1952-08-11",
-      "documentDateAsRecorded": "date not established",
+      "reviewStatus": "source-reviewed",
+      "eventDateAsRecorded": "1952-08-11 (Summers); 1952-08-12 as written, uncertain (Whitlow)",
+      "documentDateAsRecorded": "1952-08-13 (IB-23-52); 1952-08-14 (weather sheet); questionnaire completion date uncertain",
       "releaseDate": "2026-12-11",
-      "locator": "1–2,10,14,16–17",
-      "finding": "Hampton seven lights record card and questionnaire; p14 repeats D228 statement from same couple; evaluation/weather sheets pp16–17 include possible balloon interpretation and weather context.",
-      "limitations": "Same event as D228; interpretation not demonstrated; questionnaire and handwritten weather sheet require further reading.",
-      "relatedRecords": "D228",
+      "locator": "1–17",
+      "finding": "PDF pp1–17 inspected (handwritten pp2–10,15–17 visually). Summers couple reported seven lights on 11 August in Hampton; pp11–14 message and IB-23-52 report dated 13 August describe negative interception and estimated speeds/altitudes, not measured. Separate Whitlow questionnaire pp2–10 records 12 August with marginal date uncertainty, one aircraft-like light changing orange to reddish orange, zigzag motion, about 30 seconds, children drew attention; no independent identity or linkage to Summers established. P15 worksheet records no ground radar or airborne observation, scramble without contact; p16 marks possibly balloon, good source/report, notes Norfolk release timing too long and possible irregular Dahlgren launch. P17 weather sheet dated 14 August, inversion 5–6000 ft, sparse winds data.",
+      "limitations": "D228 repeats Summers report, not independent corroboration. Questionnaire date uncertain and differs in number, duration and colour behaviour; retain as separate candidate, not confirmation. P17 date differs from incident; p14 contemporaneous weather report is distinct. Balloon hypothesis not demonstrated; no measured range or speed. No established connection to July Washington events.",
+      "relatedRecords": "D228 (same Summers report); Whitlow attachment separate candidate",
       "source": {
         "id": "DOW-UAP-D261",
         "original_filename": "DOW-UAP-D261-Project_Blue_Book_Case_File_Virginia-1952.pdf",
@@ -950,7 +950,8 @@
         "size": 3080736
       },
       "sourcePageCount": 17,
-      "embeddedTextPagesOver40Chars": 17
+      "embeddedTextPagesOver40Chars": 17,
+      "reviewedOn": "2026-12-19"
     },
     {
       "identifier": "DOW-UAP-D262",
