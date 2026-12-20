@@ -345,7 +345,9 @@
     "date": "2026-12-16T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/anna-paulina-luna.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "baecbb6dc3682c8bb44b",
@@ -367,7 +369,9 @@
     "date": "2026-12-16T18:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/tim-burchett.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "0fafcffd0c08ea816764",
@@ -377,7 +381,9 @@
     "date": "2026-12-16T17:29:03+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1748474/delta-air-lines.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "d37a56d6911dd357918a",
@@ -399,7 +405,9 @@
     "date": "2026-12-16T17:22:13+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://images.timesnownews.com/thumb/msid-156685380,thumbsize-763968,width-1280,height-720,resizemode-75/156685380.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "fb7990ec92809cc4db99",
@@ -409,7 +417,9 @@
     "date": "2026-12-16T17:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://bigthink.com/wp-content/uploads/2026/12/aliens-microscope_lead_2500x1406_e79bac.jpg?resize=1200,630",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "f2c6393e6184b51e33b7",
@@ -419,7 +429,9 @@
     "date": "2026-12-16T16:31:34+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.roscommonherald.ie/cms_media/module_img/7755/3877538_13_articledetail_iStock-501124314.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "21f255b1669d2c2bdb99",
