@@ -1,35 +1,35 @@
 {
-  "checkedAt": "2026-12-20T14:29:53.885944+00:00",
+  "checkedAt": "2026-12-20T18:49:46.241231+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 59,
-      "latestArticleAt": "2026-12-20T12:39:57+00:00"
+      "items": 58,
+      "latestArticleAt": "2026-12-20T12:55:27+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 5,
-      "latestArticleAt": "2026-12-17T07:01:07+00:00"
+      "items": 6,
+      "latestArticleAt": "2026-12-19T14:04:01+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 23,
+      "items": 21,
       "latestArticleAt": "2026-12-20T11:00:00+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 7,
+      "items": 6,
       "latestArticleAt": "2026-12-18T21:30:00+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 9,
-      "latestArticleAt": "2026-12-20T12:00:07+00:00"
+      "items": 11,
+      "latestArticleAt": "2026-12-20T18:45:22+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
@@ -63,8 +63,9 @@
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
-      "status": "failed",
-      "items": 0
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO UAP Ireland UK Canada when:7d",
@@ -97,9 +98,10 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: UFO UAP Mexico OVNI when:7d",
-      "status": "failed",
-      "items": 0
+      "source": "Search: Mexico",
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: Japan",
