@@ -32,7 +32,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/burlison-uap-records-preservation-requests.webp",
+    "imageUrl": "https://curiosmos.com/uap-records-25-year-disclosure-deadline/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -80,6 +80,8 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/05/1200/675/ufo-declassified-flight-01.jpg?ve=1&tl=1",
+    "imageSource": "Publisher Open Graph image",
     "relatedCoverage": [
       {
         "id": "83abf6b3ada9a95bd07d",
@@ -91,9 +93,7 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ],
-    "imageUrl": "https://a57.foxnews.com/static.foxnews.com/foxnews.com/content/uploads/2026/05/1200/675/ufo-declassified-flight-01.jpg?ve=1&tl=1",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "d2284b2ec4c38ad34be0",
@@ -103,7 +103,9 @@
     "date": "2026-12-20T11:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/rayburn-hearing-building.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "59ade385cb1194e98373",
@@ -138,7 +140,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/luis-elizondo/",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/rayburn-elizondo-house-hearing.webp",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -150,7 +152,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2023/03/A-photograph-showing-a-US-fighter-pilot-and-a-Chinese-Spy-Balloon..png",
+    "imageUrl": "https://curiosmos.com/2023-ufo-shootdowns-alaska-yukon-lake-huron/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -244,7 +246,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/robertson-tremonton.webp",
+    "imageUrl": "https://curiosmos.com/robertson-panel-ufo-films/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -266,7 +268,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/condon-boulder.webp",
+    "imageUrl": "https://curiosmos.com/condon-report-ufo-research/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -323,7 +325,9 @@
     "date": "2026-12-17T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/burlison-uap-records-preservation-requests.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "646ecbfcbb2c0e075e98",
@@ -343,7 +347,9 @@
     "date": "2026-12-17T19:22:23+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://i.iheart.com/v3/re/new_assets/63e2d7afe691370b61b932c5?ops=gravity(%22north%22),fit(1200,675),quality(65)",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "62ea3272cc96c2530712",
@@ -365,7 +371,9 @@
     "date": "2026-12-17T14:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/sean-kirkpatrick/",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "04ebae264114ec86bee1",
@@ -387,7 +395,9 @@
     "date": "2026-12-17T11:29:31+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://cdn1.thecomeback.com/wp-content/uploads/2026/12/Joe-Rogan.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "0264d46224eedcd40a9e",
@@ -403,7 +413,7 @@
   },
   {
     "id": "b03e842689c50715134d",
-    "headline": "Unidentified Aerial Phenomena Sighting",
+    "headline": "Declassified U.S. military video of unidentified aerial phenomena (UAP)",
     "source": "Britannica",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOQVBLTTVsTjZqOTBTVWl1cXdnTVJwbDB3NjdEaWJCTDQxZV9JS2lUQW5EZG14OEhYVG5LdnhYb19hU2NMWk51NHpyQlBEdTIzV1k2N0RwWjQwSUZ5VEg0cy1VdTlJSk13VkJiU1J4ZjZpUXQ0eU55ckdyN29TZW8weEU1WEhzbGRCcGY4RHlzN3g0S0kzRnpVRl9qOTgzRkx2UEVOVG5mV2lZUktGTHlLa21n?oc=5",
     "date": "2026-12-17T08:00:00+00:00",
@@ -419,7 +429,9 @@
     "date": "2026-12-17T03:52:50+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://media.pubninja.com/galleries/brand-7/pentagon-ufo-files-reveal-plans-for-a-hidden-underground-vault-meant-to-hold-exotic-tissue-mxqs0tcg/thumbnail/poster.webp?v=1797464616005",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "ee84f05f9bdb930124d2",
@@ -441,7 +453,9 @@
     "date": "2026-12-16T22:35:17+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.rutgers.edu/sites/default/files/lg_ufo_picture_taken_by_paul_trent_in_mcminnville_oregon.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "cc0da49583b3cfd92ebd",
@@ -451,7 +465,9 @@
     "date": "2026-12-16T22:27:09+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.irishtimes.com/resizer/v2/FNFCYKI22RBURKOG5HFB536R54.jpg?smart=true&auth=d2569b03e4680d1f672100e06e60155d202f8140433a4224a199367adfac9a36&width=1200&height=630",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "861f615f0c52746fe481",
