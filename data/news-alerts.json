@@ -1,5 +1,41 @@
 [
   {
+    "id": "c1b9cdb6bcddb0bea431",
+    "headline": "Why Britain Closed Its UFO Desk After 643 Reports in 11 Months",
+    "source": "Curiosmos",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFAxV3NBWGNWMWtYRHBHVkRVbklWeE5XLVhNbWRMWjJ2UkYxdXBXdmo5VnZMbmR0RjcwWldPVVdEZmhFdWIwTjJTVW5qUzVwMzFudlE5czNHOWs4cEZpYV9NbHJn?oc=5",
+    "date": "2026-12-24T14:00:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/uk-ministry-defence-whitehall.webp",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "6213a22dc9f59f88f77d",
+    "headline": "Giant triangular UFO appears over two US cities",
+    "source": "ua-stena.info",
+    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9hd1N5MDBjV0dnZHRxcmlxSy1uOHRPdTRCQzAxSm9EclVsQkNIMGc4LVlxRFgtUnQwZk1UZ0Q1THlILTJVd0llanhKMzhhZ3FwTXYta3J4YS16RmdMZUZkVjJIZkx5dlZHMFMtbnphenMxa3ZjbkFxWTRn?oc=5",
+    "date": "2026-12-24T13:29:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://ua-stena.info/wp-content/uploads/2026/12/triangular-ufo.webp",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "baef84f09fa89b08f096",
+    "headline": "How NORAD Radar Filters Changed the Search for UFOs in 2023",
+    "source": "curiosmos.com",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1kQ2w3TktRUmdBWkRlWDBqOUJDU2JtSVFUdmppZDRMdC1aT3lwZkgxZ3NXV3pFQzZnZWlIekdfVFhramZnUEpKcFZwMWFfaXIxM2RLYVJ3WF9Ka2xpS0ZkOE1SOTdsV180bXB5WXQyRQ?oc=5",
+    "date": "2026-12-24T11:00:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/norad-tin-city-radar.webp",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
     "id": "b8bcade085425ddb2460",
     "headline": "South Idaho UFO Witness Describes Ordeal As ‘Life-Changing’",
     "source": "95.7 KEZJ",
@@ -7,7 +43,9 @@
     "date": "2026-12-24T05:44:36+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://townsquare.media/site/94/files/2026/12/attachment-damien-dufour-bkjeapixeji-unsplash-2-1.jpg?w=1200&q=75&format=natural",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "827703e5546d22350611",
@@ -241,7 +279,9 @@
     "date": "2026-12-21T18:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/pentagon-navy-video-release.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "3141340257f587ac1b58",
@@ -287,9 +327,7 @@
     "date": "2026-12-20T21:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/11/drones-lakenheath-sigonella-us-bases-europe.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "25723944ff260bf89c80",
@@ -299,9 +337,7 @@
     "date": "2026-12-20T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/burlison-uap-records-preservation-requests.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "c5c2536490a26469d7b7",
@@ -407,9 +443,7 @@
     "date": "2026-12-19T11:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2023/03/A-photograph-showing-a-US-fighter-pilot-and-a-Chinese-Spy-Balloon..png",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "d94190895f3fe207f68b",
@@ -6863,36 +6897,6 @@
     "source": "International Business Times UK",
     "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQcVlQdE1pU0lOcThITlh6eENUUzhUYXVvVmtuRkd2eXRuRlV4Zzdkd3RWRHJCUERxVWVPdDI3YWZfcElLbDlUSURlS3VOSkJlMUpROWxYejlKdzdTZ2lYSFBnRl9aZEoxY09YMUJ4MWdPOENUVlh6NGE1TVd5WjBBN3dSeTZVTkhNUG9GMGUxOWRjOC1JcFAxYnN1UE9WZTlhMXQ5V1g5dHBGcnp4YXZWRzdka09FbVBjYkhhN01nZHpXUFc0WDh0QlJ3?oc=5",
     "date": "2026-11-07T13:57:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "d3fd47272309bac960ea",
-    "headline": "\"Like a praying mantis-type insect\": UFO expert breaks down four types of aliens following government disclosure",
-    "source": "شبكة تواصل الإخبارية",
-    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5WRGR4WkdkSVdjbFlfZVF3dlhjSDIxVlZLbjRMdWRsNXU3eVUwMldPM0lwT01rRUZPRHZRc1pOM1dWV21GSDdGM1Y0RTFBVG5Ncm1N?oc=5",
-    "date": "2026-11-07T12:16:52+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "f5beab8ce21cc1163e70",
-    "headline": "Bradley Walsh issues terrifying UFO warning – 'Look up!'",
-    "source": "Daily Express",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNYW9XVHJhSUJuUE43YV9FQnNKRHdid1N6RmJMS05abXZsbmlCMUJ6UmI4bFp4c0oyb0xzMy1oYXUydDZ3RW5lelR5dGxZdjlsNGVDeDNZNEJyY2JMWW5pUzBlaGMtUUpzbW5CZDdYRTFGRTVlLU02NnR1MWNmaldscVh1Z2NJTU9yeG1OM3ptUjl0Tnh4RlHSAZsBQVVfeXFMUFZLS2JkeE4xTTdkeDduNVJWd1h3TXNxWUpuX2pCOVphejdjQ09KQmFsY1JMbVZPMUtpekFZRGU0bWFTRzFBSnc0UXZzVG1kOFdGdWpwVHRzN1M5bERsLWFtSHRnWTVpaGd5cVBlejhTM2lNWUtlWlIxVkw5bGo5eVVSLUhGWlQxT3FldzJ5QlhkaGdIWE5id3RZWEk?oc=5",
-    "date": "2026-11-07T12:00:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "517a7d7691f28ead84de",
-    "headline": "Cheshire pilot claims UFO sightings during night flights over Brussels",
-    "source": "Liverpool Echo",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOMUR0RDc0S21DdmprbkNwNEZ5OUU5am9RQWc4YU9EUFJmZE9VU0cwXzlCcFNvaW5xbjRheldKTzJOb0NXcHRpQ0tVUjYxdlFpSDVfMVItd0JrNUpPT1RlazV1V0prQmdVMFJkcmtVVUhfT01BdXNiSERzMEg3ZTFpRF9MUlZBSG8zSDQ2NXJzVThYem9iYkNnUDE3RdIBoAFBVV95cUxPWml5cXFOc0VRTmNsWW91alVZbHVOVzZ0QlV5eVRranJzTF83SFV1SWtwUXVWMkJWZ0FRUVJHRTN6VnhCUU41cTMwd1c2UGN3ZTg4YXNSYkowS1dkTU1ZS2NBRG1nQTJISGVmLVpLY2swWWI2Z0RNZXljQkhUVF9BOUR0aGQwU0tNQ25TSU9MU2FKS18tRy1GRGlCTWxwcE9l?oc=5",
-    "date": "2026-11-07T10:31:00+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details."
