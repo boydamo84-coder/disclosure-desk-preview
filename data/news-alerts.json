@@ -1,16 +1,41 @@
 [
   {
-    "id": "8155c75521b708aa57a2",
+    "id": "5a64ce9f8aaabe84bf57",
+    "headline": "French Military Told Britain Some UFOs Were Not the Result of Human Technology, Declassified Files Show",
+    "source": "International Business Times UK",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1nNDVoZTlZZnhOODdMTk83WnpSQjJRWlcyS001NE44VUdGa0tLdjFmNC02eWpKNzBOekhKZE80TkJkSzUxaVVnUzlOUlBLcU81c1dBdEZSNC1NTDVPZ2JLU21ONWhYWWZINERnaWx0ZXpEZGJOR1NYRTlUcnFFZw?oc=5",
+    "date": "2026-12-27T19:27:27+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1852849/artistic-illustration-flying-saucers-approaching-city.png",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "1ac068a2121efc4ad823",
     "headline": "‘Unknown physical phenomena’: The chilling warning buried in Britain’s newly opened UFO files",
     "source": "London Business News",
-    "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdzA5ZUlMOERkYXNMeXlzQTFwbjZ0YmZQMXVtZmkxUU5DYk0wNTFNOTh5MlhiVGNBa3JMdndyUWtuR3kyWGNXSjdZTHB4S2k0Ul9pV0lOYldyQ2NvRzZHMHc1X3FlYmtuZWJHU0twRTRjd2RHWmFYSzM2bEdpckxwT0tCM3JidTdkVGxicUFjejBmaXpwRkFwekJIZXdwZzNpNWlzODJwZEVodDhHQV9XY1JhS0VkZHNBZnc2Y3BFUQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1weTFZVG0wc3dFTVhIdjdIX3JZVElsdjBTNnd2bG9iaGtTV1VqYnQyS1kxZHJnRDhxLTRITU1lU01KODdaTE15dk9nMklMa2Y2QlZV?oc=5",
     "date": "2026-12-27T12:43:08+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
     "country": "United Kingdom",
-    "imageUrl": "https://mloyoq1wv9pf.i.optimole.com/cb:6uVl.ffa/w:auto/h:auto/q:mauto/f:best/https://londonlovesbusiness.com/wp-content/uploads/2026/05/UFO-Department-of-War.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "relatedCoverage": [
+      {
+        "id": "8155c75521b708aa57a2",
+        "headline": "‘Unknown physical phenomena’: The chilling warning buried in Britain’s newly opened UFO files",
+        "source": "London Business News",
+        "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOdzA5ZUlMOERkYXNMeXlzQTFwbjZ0YmZQMXVtZmkxUU5DYk0wNTFNOTh5MlhiVGNBa3JMdndyUWtuR3kyWGNXSjdZTHB4S2k0Ul9pV0lOYldyQ2NvRzZHMHc1X3FlYmtuZWJHU0twRTRjd2RHWmFYSzM2bEdpckxwT0tCM3JidTdkVGxicUFjejBmaXpwRkFwekJIZXdwZzNpNWlzODJwZEVodDhHQV9XY1JhS0VkZHNBZnc2Y3BFUQ?oc=5",
+        "date": "2026-12-27T12:43:08+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details.",
+        "country": "United Kingdom",
+        "imageUrl": "https://mloyoq1wv9pf.i.optimole.com/cb:6uVl.ffa/w:auto/h:auto/q:mauto/f:best/https://londonlovesbusiness.com/wp-content/uploads/2026/05/UFO-Department-of-War.jpg",
+        "imageSource": "Publisher Open Graph image"
+      }
+    ]
   },
   {
     "id": "9cfb7b54ca561afadd24",
@@ -32,9 +57,7 @@
     "date": "2026-12-26T21:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/f-16-457th-fighter-squadron-line.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "ffefa851ab29cf728363",
@@ -104,9 +127,7 @@
     "date": "2026-12-26T07:38:09+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://img.sbs.co.kr/newimg/news/20261226/202253625_1280.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "f1b05fdebddbfe8bb2b4",
@@ -116,9 +137,7 @@
     "date": "2026-12-26T07:06:52+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://i2-prod.dailypost.co.uk/article12071946.ece/ALTERNATES/s1200d/nightsky.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "424a272ba9556a2485f6",
@@ -152,9 +171,7 @@
     "date": "2026-12-26T03:04:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://ua-stena.info/wp-content/uploads/2026/12/triangular-ufo.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "8a890a5d485a00998a13",
@@ -236,9 +253,7 @@
     "date": "2026-12-25T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/cbp-dash-8-aircraft-aguadilla.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "16a02806f5885c85534b",
@@ -313,20 +328,20 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
-    "id": "6c19b7ee662b0cfb658e",
+    "id": "b5866a60369bd8e5467d",
     "headline": "Pentagon's biggest 2026 UFO file releases: From silent black triangles to glowing orbs",
     "source": "Fox News",
-    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQTZNQ0VhVmJMQzNzbUF0alRMRktwb0hqYWk0UVlYaXFvc3RheWx1WjY5M21MSXhJTjd4N1FLajlCei15YzVIVUlHSVRFbmNkOVBScVV4eGlIekUtZDc2MnFveDBzd1BxNkhBQVdYT3VUWmRtc3k0RFo1QXkxOGswTXJqWGM0aTVWUjlDTkttZ0s2THlUajhxMkZTTUc4anA3aW0zOVZ3?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQTZNQ0VhVmJMQzNzbUF0alRMRktwb0hqYWk0UVlYaXFvc3RheWx1WjY5M21MSXhJTjd4N1FLajlCei15YzVIVUlHSVRFbmNkOVBScVV4eGlIekUtZDc2MnFveDBzd1BxNkhBQVdYT3VUWmRtc3k0RFo1QXkxOGswTXJqWGM0aTVWUjlDTkttZ0s2THlUajhxMkZTTUc4anA3aW0zOVZ30gGrAUFVX3lxTE9qMFhFdDNUX2VvcVJRdGpIcHZMMGhhamFUNWpRMmZsa19CWW9EZzZkcGNub0hTY2VPUWQtZEtmSUJXbm1YUS1ydlotVURfMUJYT3lFYkJhbVN6bHVrUldocW1icFl2dDdXVXB6TTFsQ3h6Q0NBek5kRkUtWGc3SWdhYkFDSDU5c2dfTUhYNW4wN1lLU0ZSVFJVUmgzMWtzWDNzTzItR2UyVnJmUQ?oc=5",
     "date": "2026-12-25T12:00:18+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
     "relatedCoverage": [
       {
-        "id": "b5866a60369bd8e5467d",
+        "id": "6c19b7ee662b0cfb658e",
         "headline": "Pentagon's biggest 2026 UFO file releases: From silent black triangles to glowing orbs",
         "source": "Fox News",
-        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQTZNQ0VhVmJMQzNzbUF0alRMRktwb0hqYWk0UVlYaXFvc3RheWx1WjY5M21MSXhJTjd4N1FLajlCei15YzVIVUlHSVRFbmNkOVBScVV4eGlIekUtZDc2MnFveDBzd1BxNkhBQVdYT3VUWmRtc3k0RFo1QXkxOGswTXJqWGM0aTVWUjlDTkttZ0s2THlUajhxMkZTTUc4anA3aW0zOVZ30gGrAUFVX3lxTE9qMFhFdDNUX2VvcVJRdGpIcHZMMGhhamFUNWpRMmZsa19CWW9EZzZkcGNub0hTY2VPUWQtZEtmSUJXbm1YUS1ydlotVURfMUJYT3lFYkJhbVN6bHVrUldocW1icFl2dDdXVXB6TTFsQ3h6Q0NBek5kRkUtWGc3SWdhYkFDSDU5c2dfTUhYNW4wN1lLU0ZSVFJVUmgzMWtzWDNzTzItR2UyVnJmUQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOQTZNQ0VhVmJMQzNzbUF0alRMRktwb0hqYWk0UVlYaXFvc3RheWx1WjY5M21MSXhJTjd4N1FLajlCei15YzVIVUlHSVRFbmNkOVBScVV4eGlIekUtZDc2MnFveDBzd1BxNkhBQVdYT3VUWmRtc3k0RFo1QXkxOGswTXJqWGM0aTVWUjlDTkttZ0s2THlUajhxMkZTTUc4anA3aW0zOVZ3?oc=5",
         "date": "2026-12-25T12:00:18+00:00",
         "category": "UAP",
         "priority": "standard",
@@ -334,9 +349,7 @@
         "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/10/AARO-Latest-File-Drop-001.jpg",
         "imageSource": "Publisher Open Graph image"
       }
-    ],
-    "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/10/AARO-Latest-File-Drop-001.jpg",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "9440c690c0fe2d9dfe3e",
@@ -418,7 +431,9 @@
     "date": "2026-12-24T14:17:49+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://townsquare.media/site/689/files/2026/12/attachment-artem-kovalev-jgn7jukzcu0-unsplash.jpg?w=1200&format=natural",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "c1b9cdb6bcddb0bea431",
@@ -428,7 +443,9 @@
     "date": "2026-12-24T14:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/uk-ministry-defence-whitehall.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "59ade385cb1194e98373",
@@ -450,7 +467,9 @@
     "date": "2026-12-24T11:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/norad-tin-city-radar.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "b8bcade085425ddb2460",
@@ -472,7 +491,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://townsquare.media/site/94/files/2026/12/attachment-damien-dufour-bkjeapixeji-unsplash-2-1.jpg?w=1200&q=75&format=natural",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "827703e5546d22350611",
@@ -6607,16 +6628,6 @@
     "source": "El Cronista",
     "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQRlB4WmZBMVZnQ2NMT2lfUXVPYVczOGYtMExvQkNfNlFZenRQSDU1bkFDWC1VZTRPZVJNZVViWjBRTkVlR3RicWFJdFFDbTZabi15YXlwcHJ6bnBJZXhuMzhBNUduTHAyRndGSFJ2eTN6VnN6a3ZYd1FyLWxvWG9uMjk1c2tIWnJjS2o1ZVhOX1NyczV2ZUZJczVtWmZ6SUJYTVMzNVNGUDhJRUFiOHFPWUNnVGV1VU0wS0dtZWRDSDBEOW5JUnRfUW4xS3NoRVA4MzFZOElkblprdnhM?oc=5",
     "date": "2026-11-12T15:56:30+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "4f0c8e39ac42a54781d5",
-    "headline": "From the Loch Ness Monster to UFOs: 'Truth' about supernatural sightings revealed",
-    "source": "Metro.co.uk",
-    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPQzJBYWlCQnZmalFfOEhMcTBMb09fYVFERGJlcWE2a3U5UG1sVE52SXUtWTlqRFUwVU5HTW5oeEZVZlpOQ2cyWjE3M2hubGt0UTd0WUpGQnRzRWJaVzFVOWptMnR1M2VGOGJBR25DdURHMDFXRFpia2t5QkstMlNsZU9LTTRGWjFKaWl1ZlIzNTRyWkY3a0lnYkpnSnl1eEswTjNF0gGoAUFVX3lxTFA4ekJ5Tk50Z2Z5bG85Z1haU3UxRE55cEpsOE1NY3ZkRTNybTl6SEFPS3R2cUdjZlFYaDN0eF9IZHVpX0NMODZBU1dBUEJGSF91cURPS2NHQW0yUERFRXZ2aWE0V0hLd3lHMEhqX1E5eFNyQWU4Qk1uMmNfX2NJLUswRFRNc3JfRThOTi13dkJyTjJoZVdJMEJMZ1M2em1HSWpZd3pPRnpISA?oc=5",
-    "date": "2026-11-12T12:42:00+00:00",
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details."
