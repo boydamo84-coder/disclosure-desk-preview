@@ -476,8 +476,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_07/1783734848308_now_staytuned_pentagon_ufo_files_fourth_batch_260710_S3_1920x1080-881xs3.jpg",
-    "publisherUrl": "https://www.nbcnews.com/video/pentagon-releases-fourth-batch-of-ufo-files-266532933775"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_07/1783734848308_now_staytuned_pentagon_ufo_files_fourth_batch_260710_S3_1920x1080-881xs3.jpg"
   },
   {
     "id": "3866cfa8c254c444e171",
@@ -531,8 +530,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/07/10/61b46137-3047-4055-8327-27ff49d151de/thumbnail/1200x630/0dd2c652c21a1fbe25c6c8c41c43cd26/screenshot-2026-07-10-at-10-18-20-am.png",
-    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-4th-release-pentagon/"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/07/10/61b46137-3047-4055-8327-27ff49d151de/thumbnail/1200x630/0dd2c652c21a1fbe25c6c8c41c43cd26/screenshot-2026-07-10-at-10-18-20-am.png"
   },
   {
     "id": "0cfc9466ccdfc7507344",
@@ -554,8 +552,7 @@
     "date": "2026-07-01T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://i.guim.co.uk/img/media/195770200a4f30593bdfed723c6ed4347f9544ed/485_0_4218_3375/master/4218.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=7ba0553a9b06800586e6db5950ca6698",
-    "publisherUrl": "https://www.theguardian.com/world/2026/jul/01/trump-alien-hunter-avi-loeb"
+    "imageUrl": "https://i.guim.co.uk/img/media/195770200a4f30593bdfed723c6ed4347f9544ed/485_0_4218_3375/master/4218.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=7ba0553a9b06800586e6db5950ca6698"
   },
   {
     "id": "ba98446c3efacb68b8ff",
@@ -1029,7 +1026,8 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-05/260508-uap-ufo-mn-0945-3ba239.jpg"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-05/260508-uap-ufo-mn-0945-3ba239.jpg",
+    "publisherUrl": "https://www.nbcnews.com/science/ufos-and-anomalous-phenomena/ufo-uap-files-pentagon-release-trump-rcna344204"
   },
   {
     "id": "91d80d6f4aeb9eaf02cb",
@@ -1062,7 +1060,8 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/05/afp_69fdf38c18c3-1778250636.jpg?resize=1200%2C630"
+    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/05/afp_69fdf38c18c3-1778250636.jpg?resize=1200%2C630",
+    "publisherUrl": "https://www.aljazeera.com/news/2026/5/8/make-up-their-own-minds-pentagon-releases-first-tranche-of-ufo-files"
   },
   {
     "id": "2e721a2f47861731cf69",
@@ -1105,7 +1104,8 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/1502/live/6f99d190-4b29-11f1-ac78-2112837ce2aa.jpg"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/1502/live/6f99d190-4b29-11f1-ac78-2112837ce2aa.jpg",
+    "publisherUrl": "https://www.bbc.com/news/videos/c9v3e7vgwxeo"
   },
   {
     "id": "755e8be52134d5450212",
