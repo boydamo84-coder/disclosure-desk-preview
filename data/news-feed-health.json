@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-28T06:18:40.840047+00:00",
+  "checkedAt": "2026-12-28T17:16:01.074695+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 14,
+      "items": 15,
       "latestArticleAt": "2026-12-27T21:35:38+00:00"
     },
     {
@@ -16,20 +16,20 @@
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 6,
+      "items": 23,
       "latestArticleAt": "2026-12-27T21:35:38+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 8,
+      "items": 7,
       "latestArticleAt": "2026-12-26T07:38:09+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 7,
-      "latestArticleAt": "2026-12-26T07:06:52+00:00"
+      "items": 19,
+      "latestArticleAt": "2026-12-28T13:22:57+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
@@ -80,10 +80,9 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: France",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP France GEIPAN when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Germany",
@@ -98,10 +97,9 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: Mexico",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP Mexico OVNI when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Japan",
@@ -128,10 +126,9 @@
       "latestArticleAt": "2026-12-27T12:43:08+00:00"
     },
     {
-      "source": "Search: New Zealand",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP New Zealand when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Argentina",
@@ -164,10 +161,9 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: India",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP India when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: South Africa",
