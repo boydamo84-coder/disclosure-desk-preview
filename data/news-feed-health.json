@@ -1,11 +1,11 @@
 {
-  "checkedAt": "2026-12-27T23:48:21.661556+00:00",
+  "checkedAt": "2026-12-28T06:18:40.840047+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 13,
-      "latestArticleAt": "2026-12-27T02:01:38+00:00"
+      "items": 14,
+      "latestArticleAt": "2026-12-27T21:35:38+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
@@ -16,20 +16,20 @@
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 24,
+      "items": 6,
       "latestArticleAt": "2026-12-27T21:35:38+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 2,
+      "items": 8,
       "latestArticleAt": "2026-12-26T07:38:09+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 17,
-      "latestArticleAt": "2026-12-27T19:27:27+00:00"
+      "items": 7,
+      "latestArticleAt": "2026-12-26T07:06:52+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
@@ -63,9 +63,9 @@
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
-      "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-12-24T19:23:59+00:00"
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "Search: UFO UAP Ireland UK Canada when:7d",
@@ -182,8 +182,9 @@
     },
     {
       "source": "NASA",
-      "status": "failed",
-      "items": 0
+      "status": "empty",
+      "items": 0,
+      "latestArticleAt": null
     },
     {
       "source": "BBC Science",

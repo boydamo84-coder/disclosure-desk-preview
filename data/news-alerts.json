@@ -93,7 +93,9 @@
     "date": "2026-12-26T21:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/f-16-457th-fighter-squadron-line.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "ffefa851ab29cf728363",
@@ -319,7 +321,9 @@
     "date": "2026-12-25T18:08:58+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.thetimes.com/imageserver/image/02fd186b-ed76-4c4c-8e29-78618a1bd3ae.jpg?strip=all&format=webp&crop=4953px%2C2786px%2C0px%2C463px&resize=1200",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "01ee7eb0b4e9e0d86cef",
@@ -329,7 +333,9 @@
     "date": "2026-12-25T16:44:01+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1827376/pentagon.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "420fb21ac1b65038ecae",
@@ -366,7 +372,7 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/south-asia-mq9-infrared.webp",
+    "imageUrl": "https://curiosmos.com/south-asia-uap-video-compression-trail/",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -391,7 +397,9 @@
         "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/10/AARO-Latest-File-Drop-001.jpg",
         "imageSource": "Publisher Open Graph image"
       }
-    ]
+    ],
+    "imageUrl": "https://static.foxnews.com/foxnews.com/content/uploads/2026/10/AARO-Latest-File-Drop-001.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "9440c690c0fe2d9dfe3e",
@@ -401,7 +409,9 @@
     "date": "2026-12-25T11:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/pantex-plant-b53-archive.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "807bd162fb8ce9622777",
@@ -421,7 +431,9 @@
     "date": "2026-12-25T00:28:36+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://media.pubninja.com/galleries/brand-7/what-was-that-pentagon-ufo-files-detail-bizarre-2005-encounter-with-smoke-like-object-my28fuav/thumbnail/poster.webp?v=1798157319133",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "1125b991cd646fc445db",
@@ -431,7 +443,9 @@
     "date": "2026-12-24T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/new-mexico-guard-black-hawk-helicopter.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "b112204e576909c93c9f",
@@ -453,7 +467,9 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ]
+    ],
+    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b22a75fcb0e5-1797433183.jpg?resize=1920%2C1440",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "0d9a88ac9c87e7811eef",
@@ -463,7 +479,9 @@
     "date": "2026-12-24T18:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/mantell-ufo-incident-skyhook-balloon.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "fd99e2cacd2bba475257",
