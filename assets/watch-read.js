@@ -152,6 +152,15 @@ function init(){
    const content=node('div');content.className='dd-media-content';card.append(content);
    const rail=node('div');rail.className='dd-media-actions dd-action-rail';rail.setAttribute('role','group');rail.setAttribute('aria-label','Title actions');
    const name=item.url?node('a',item.title):node('strong',item.title);if(item.url){name.href=item.url;name.target='_blank';name.rel=item.source_kind==='member'?'noopener noreferrer nofollow ugc':'noopener noreferrer';name.style.cssText='display:block;font-weight:750;color:#e7c58a;text-decoration:underline;text-underline-offset:3px;margin-bottom:6px'}content.append(name,node('p',[item.year,item.creator].filter(Boolean).join(' · ')),node('p',item.source_kind==='member'?'Community addition · Not independently verified':'Editorial catalogue · Recommendation, not evidence'));
+   if(item.id==='books-unidentified-an-investigation-into-the-2026-uap-releases'){
+    const note=node('p','Submitted by the author · Examines the nine 2026 PURSUE releases case by case, according to the author. This is a catalogue recommendation, not an independent review.');
+    note.className='muted small';const links=node('p');
+    for(const [label,url] of [['Kindle & official reading sample','https://www.amazon.com/dp/B0HVPKZQCS'],['Paperback','https://www.amazon.com/dp/B0HX1GW7H7']]){
+     if(links.childNodes.length)links.append(document.createTextNode(' · '));
+     const a=node('a',label);a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);
+    }
+    content.append(note,links);
+   }
    if(!item.url){const note=node('p','No source link listed for this title.');note.className='muted small';content.append(note);}
    else{const note=node('p','External link · '+new URL(item.url).hostname);note.className='muted small';content.append(note);}
    const save=node('button',saved[item.id]?'✓':'＋');save.type='button';save.className='dd-media-save';
