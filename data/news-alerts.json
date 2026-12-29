@@ -214,7 +214,19 @@
     "priority": "standard",
     "desc": "Read the source article for details.",
     "imageUrl": "https://img.sbs.co.kr/newimg/news/20261226/202253625_1280.jpg",
-    "imageSource": "Publisher Open Graph image"
+    "imageSource": "Publisher Open Graph image",
+    "relatedCoverage": [
+      {
+        "id": "7e4ca1bdb66f4a18082b",
+        "headline": "Star-Shaped UFO Spotted Over Yellow Sea; Pentagon Calls It 'Unexplained Mystery'",
+        "source": "news.sbs.co.kr",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5XRVoteFZSZkc2YnJmTWJiNklnUXVqWEQ0MmFDSFNFalJhUUhjb2g0TU90UjI0RzJjcGs2MjNKeVpvQURwOElUcXdSSFI4bjEzQ19CeWdUMG9TX2JfUy1YRk1uTm1Zdw?oc=5",
+        "date": "2026-12-26T07:38:00+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      }
+    ]
   },
   {
     "id": "f1b05fdebddbfe8bb2b4",
@@ -250,6 +262,18 @@
     "priority": "standard",
     "desc": "Read the source article for details.",
     "imageUrl": "https://images.foxtv.com/static.fox13news.com/www.fox13news.com/content/uploads/2026/12/1200/630/ufo-1.png?ve=1&tl=1",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "582a525d9d6c2f674deb",
+    "headline": "Searching for the truth about UFO sightings",
+    "source": "FOX 13 Tampa Bay",
+    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9xMW4xaWV3aHd3eUNsdUZhRS1BaTVCTVNmN0dvZnExd01xaENURElPSjhreVFkNGZOQ2NOdmZYWVlSTllmc2RldlhXNlhBRFZwLXFPSE9TV3E1VWpxeXc1MjFn0gFnQVVfeXFMTzdRdjJFS2QyT2pfeE9fZVpzaWl4Rko5bWpEZk4tRXc2QS1iNXY1aFpDakc5RU1FYnl2VW1ubi14c1dJbjRpamZkaTJRQUFLM3dNNDBfSjY2MkRFY3NXXzkwMUpxSThtZw?oc=5",
+    "date": "2026-12-26T03:49:26+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://images.foxtv.com/static-media.fox.com/fmcv3/prod/fts/ipyghfg6c5472nn4/1200/630/fssueo352lvb4j94.jpg?ve=1&tl=1",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -344,7 +368,9 @@
     "date": "2026-12-25T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/cbp-dash-8-aircraft-aguadilla.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "16a02806f5885c85534b",
@@ -366,7 +392,9 @@
     "date": "2026-12-25T18:08:58+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.thetimes.com/imageserver/image/02fd186b-ed76-4c4c-8e29-78618a1bd3ae.jpg?strip=all&format=webp&crop=4953px%2C2786px%2C0px%2C463px&resize=1200",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "01ee7eb0b4e9e0d86cef",
@@ -376,7 +404,9 @@
     "date": "2026-12-25T16:44:01+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1827376/pentagon.png",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "420fb21ac1b65038ecae",
@@ -6608,17 +6638,5 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details."
-  },
-  {
-    "id": "6a90228e04892f0d6bdf",
-    "headline": "Could new telescopes solve the UFO mystery? Avi Loeb explains",
-    "source": "NewsNation",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQb2s4ZEttSlVyeGFiSHcxa21oQmNrekt0Ym1uOFVDS1NhTW5MUm1JNC1VSTVOVk1jNzhDd1ZCdXQ3dDVHdS1GNjBmRDEtT1M3N0UyVjVTWTdvNkw1TTVFYUc2Q3VkTmw3d1FWV3RqWU8wRXpad21qNEFDZzFOdnk2Y3lHeEhMcG0xSGtEVDI1TWhxa2F2dUhtSC1mbGZxRXFMMGpaMnFMaDlZdnVKRGsxZjZtazhDT1nSAbwBQVVfeXFMTmt5S2RYYUkzaWFwa3JMS1l0c3ZVYThqVHlXbDFUQ2UtYUxvYkd6ZGJ0ZE1DYTJ6WGpPNzJlU1gtQzl2U0htZHJpSHN4SkVBMjR2OExOLTJnUkNwWWRhU0puMWQxX2lUWUhxcWZSQllGMFk0cnRObExacVZWRHd4b3JoaHlXcHd0eDFXdUQxeU5Pd3hNTUMxdGNtdkpWLVB2RWFCQk5tNDUzaUJpeVU1cENjY204MWM0eGlYR3k?oc=5",
-    "date": "2026-11-13T05:31:04+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://www.newsnationnow.com/wp-content/uploads/sites/108/2026/11/6af66c69245a02.40322849.jpg?w=1280",
-    "imageSource": "Publisher Open Graph image"
   }
 ]
