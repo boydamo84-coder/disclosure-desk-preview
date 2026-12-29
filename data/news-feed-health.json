@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-12-29T08:18:00.577004+00:00",
+  "checkedAt": "2026-12-29T16:47:08.859855+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
-      "items": 16,
-      "latestArticleAt": "2026-12-27T21:35:38+00:00"
+      "items": 40,
+      "latestArticleAt": "2026-12-29T16:01:25+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
-      "items": 8,
-      "latestArticleAt": "2026-12-26T04:22:42+00:00"
+      "items": 9,
+      "latestArticleAt": "2026-12-29T15:32:51+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 21,
-      "latestArticleAt": "2026-12-28T20:00:00+00:00"
+      "items": 18,
+      "latestArticleAt": "2026-12-29T15:32:51+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
       "status": "ok",
-      "items": 4,
+      "items": 3,
       "latestArticleAt": "2026-12-25T20:00:00+00:00"
     },
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 21,
-      "latestArticleAt": "2026-12-28T20:00:00+00:00"
+      "items": 19,
+      "latestArticleAt": "2026-12-29T15:27:00+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
       "status": "ok",
-      "items": 1,
-      "latestArticleAt": "2026-12-23T14:00:00+00:00"
+      "items": 3,
+      "latestArticleAt": "2026-12-29T15:32:51+00:00"
     },
     {
       "source": "Search: UFO UAP Brazil Peru Mexico Argentina when:7d",
@@ -80,16 +80,14 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: France",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP France GEIPAN when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
-      "source": "Search: Germany",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP Germany when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Brazil",
@@ -104,10 +102,9 @@
       "latestArticleAt": null
     },
     {
-      "source": "Search: Japan",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "source": "Search: UFO UAP Japan when:7d",
+      "status": "failed",
+      "items": 0
     },
     {
       "source": "Search: Canada",
