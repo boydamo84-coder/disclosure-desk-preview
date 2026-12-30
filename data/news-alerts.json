@@ -78,6 +78,8 @@
     "category": "UAP",
     "priority": "standard",
     "desc": "Read the source article for details.",
+    "imageUrl": "https://i.iheart.com/v3/re/new_assets/6b3363342a17cce3befe6a25?ops=gravity(%22north%22),fit(1200,675),quality(65)",
+    "imageSource": "Publisher Open Graph image",
     "relatedCoverage": [
       {
         "id": "fa25890a63d09d0955b8",
@@ -89,9 +91,7 @@
         "priority": "standard",
         "desc": "Read the source article for details."
       }
-    ],
-    "imageUrl": "https://i.iheart.com/v3/re/new_assets/6b3363342a17cce3befe6a25?ops=gravity(%22north%22),fit(1200,675),quality(65)",
-    "imageSource": "Publisher Open Graph image"
+    ]
   },
   {
     "id": "f0f5d9066e02591fc3af",
@@ -256,7 +256,9 @@
     "date": "2026-12-26T21:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/f-16-457th-fighter-squadron-line.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "ffefa851ab29cf728363",
@@ -290,7 +292,9 @@
     "date": "2026-12-26T14:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/socorro-peak-new-mexico.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "f0610c9ab631d833f31c",
@@ -420,7 +424,9 @@
     "date": "2026-12-26T02:20:25+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://wimg.heraldcorp.com/news/cms/2026/12/26/news-p.v1.20261226.399b6861909d4c919b12f3b0ea83020d_P1.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "5c96783f026bf86acf16",
@@ -430,7 +436,9 @@
     "date": "2026-12-26T01:21:55+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://www.chosun.com/resizer/v2/JZOYILSOLZHWBBQ2KRIJ24AIKI.png?auth=ce88bb8bf2c20ba96084411f564d3d952e9742912f1b232de4519b0c1746cf6c&width=994&height=521&smart=true",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "8317d78a8d6fbb56e74f",
@@ -452,7 +460,9 @@
     "date": "2026-12-25T23:30:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://tvcnews.tv/wp-content/uploads/2026/12/HaVeIhXWQAEjebg.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "4becf484c9f6d158f513",
@@ -462,7 +472,9 @@
     "date": "2026-12-25T21:32:12+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://image.fnnews.com/resource/media/image/2026/12/26/202612261103490458_l.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "b86a662a613d96b9c0c7",
