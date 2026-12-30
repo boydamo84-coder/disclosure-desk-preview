@@ -17,9 +17,8 @@
     "date": "2026-12-29T17:48:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/ufo-advisor-rep-eric-burlison-b3109704.html",
     "imageUrl": "https://static.independent.co.uk/2026/12/29/17/25/GettyImages-3269508-fbb9383f.jpeg?trim=206,1,18,0&width=1200&height=800&crop=1200:800",
-    "imageSource": "publisher_meta"
+    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/ufo-advisor-rep-eric-burlison-b3109704.html"
   },
   {
     "id": "254bd0987fcab5a42513",
@@ -39,7 +38,8 @@
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmxPd1JjT193S0NrSmh3MWR0WkhXMDN3aHhrLU9fN3FnVmJyYm9yOElLME5xMHhtTXhYc0lscjBCUU50dHhtc3I2a3lLaXZkOWw4b3hNWUJ3MWhFbVNwUlQ4dDQtbDBNbkFUSWV2X0FGZk5Ib1lxQmxtcUM2RDJRQVNtVFljSFJWbTVNRS11c2tPYUNobHpPdnRIcTZlSGhleHhLaFVFLVh2RVpD?oc=5",
     "date": "2026-12-11T08:00:00+00:00",
     "category": "UAP",
-    "priority": "major"
+    "priority": "major",
+    "publisherUrl": "https://www.washingtonpost.com/politics/2026/12/11/ufo-scare-swept-dc-military-quietly-logged-sightings-too/"
   },
   {
     "id": "1bdab9fa73d5e834d284",
@@ -82,7 +82,8 @@
     "date": "2026-11-23T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://i.guim.co.uk/img/media/8b089c6c50a5bd459eb3e00ff7509ac98e0e251c/720_0_4965_3972/master/4965.jpg?width=140&quality=85&auto=format&fit=max&s=a639039bf10af21ac55dd634c94f1db1"
+    "imageUrl": "https://i.guim.co.uk/img/media/8b089c6c50a5bd459eb3e00ff7509ac98e0e251c/720_0_4965_3972/master/4965.jpg?width=140&quality=85&auto=format&fit=max&s=a639039bf10af21ac55dd634c94f1db1",
+    "publisherUrl": "https://www.theguardian.com/us-news/2026/nov/22/bigfoot-sighting-report-released-montana-oregon-forest-service"
   },
   {
     "id": "bdb8d50dbd09a91d63c4",
@@ -370,7 +371,8 @@
     "date": "2026-08-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/1a-2-20260808065629527.jpg?c=16x9&q=w_800,c_fill"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/1a-2-20260808065629527.jpg?c=16x9&q=w_800,c_fill",
+    "publisherUrl": "https://www.cnn.com/2026/08/08/us/video/ufo-files-michaelson-farah-intv-080801aseg2-cnni-us-fast"
   },
   {
     "id": "6441331aeeddceb06668",
@@ -380,7 +382,8 @@
     "date": "2026-08-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/1a-2-20260808065629527.jpg?c=16x9&q=w_800,c_fill"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/1a-2-20260808065629527.jpg?c=16x9&q=w_800,c_fill",
+    "publisherUrl": "https://www.cnn.com/2026/08/08/us/video/ufo-files-pentagon-release-uap-age-of-disclosure-director-producer-dan-farah-tsi"
   },
   {
     "id": "41629f8215b1b2d887cc",
@@ -518,8 +521,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/d3bb/live/51ab41d0-7c72-11f1-9fad-d539485c17c2.png",
-    "publisherUrl": "https://www.bbc.com/news/videos/c8x2zez8qwzo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/d3bb/live/51ab41d0-7c72-11f1-9fad-d539485c17c2.png"
   },
   {
     "id": "c184b657ffce0a850368",
@@ -1344,8 +1346,7 @@
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdEdIcEptdE9FcG4ydk1nSG5HODZNT09ERGFnQUpTVmdLN3BJSGd6S1dWLWgzbEpOcm9pbUlreVFMQVBWRVltNnRMVmZVMDM1X0VfXzN5OUJzRlJOamczay1CRXVNYnoySEVHY2dYdFFyNWRBY0hsdXBKVUNHRnRjWg?oc=5",
     "date": "2026-01-29T12:31:41+00:00",
     "category": "UAP",
-    "priority": "standard",
-    "publisherUrl": "https://www.washingtonpost.com/opinions/interactive/2026/ufo-upa-sightings/"
+    "priority": "standard"
   },
   {
     "id": "bc6bb1a16a7f35f477a4",
