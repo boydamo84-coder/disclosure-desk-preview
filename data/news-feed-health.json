@@ -1,23 +1,23 @@
 {
-  "checkedAt": "2026-12-30T10:39:50.832349+00:00",
+  "checkedAt": "2026-12-30T18:02:56.546889+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
       "status": "ok",
       "items": 16,
-      "latestArticleAt": "2026-12-29T19:00:00+00:00"
+      "latestArticleAt": "2026-12-30T12:31:29+00:00"
     },
     {
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
       "items": 7,
-      "latestArticleAt": "2026-12-29T19:00:00+00:00"
+      "latestArticleAt": "2026-12-30T16:41:35+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 13,
-      "latestArticleAt": "2026-12-29T22:21:00+00:00"
+      "items": 6,
+      "latestArticleAt": "2026-12-29T19:00:00+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
@@ -28,13 +28,13 @@
     {
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
-      "items": 20,
-      "latestArticleAt": "2026-12-30T05:17:00+00:00"
+      "items": 18,
+      "latestArticleAt": "2026-12-30T12:31:29+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
       "status": "ok",
-      "items": 3,
+      "items": 2,
       "latestArticleAt": "2026-12-29T19:00:00+00:00"
     },
     {
@@ -57,9 +57,9 @@
     },
     {
       "source": "Search: UFO UAP Australia New Zealand when:7d",
-      "status": "empty",
-      "items": 0,
-      "latestArticleAt": null
+      "status": "ok",
+      "items": 1,
+      "latestArticleAt": "2026-12-27T11:48:52+00:00"
     },
     {
       "source": "Search: UFO UAP Africa Middle East when:7d",
