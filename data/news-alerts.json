@@ -95,7 +95,8 @@
     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUVZnQm1LbFpSZnpaaFJKYXFIMWZOQ051RTA1cnBSQUdsYldUcVczS2FqMXBLSjRsSkszS3l0NlFVQ24zSThDUy05QjY5bEtEei16Tnc0RzBIYlJuaUlFNEN2U0lqLW5jSmlOSl8wSWp0YTR0Z2pKZ2ZXcm1rRXhPQzd5NFdkRGc?oc=5",
     "date": "2026-11-21T08:00:00+00:00",
     "category": "UAP",
-    "priority": "standard"
+    "priority": "standard",
+    "publisherUrl": "https://www.nytimes.com/2026/11/21/us/bigfoot-government-documents-released.html"
   },
   {
     "id": "46ffb5bd5cf421178b2e",
@@ -105,7 +106,8 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/20/b927b4a4-8fcb-4361-ada8-b28de36e7d97/thumbnail/1200x630/22f9744f657bc1cee5bd7fdb348266cf/screenshot-2026-11-20-at-10-47-10-am.png"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/20/b927b4a4-8fcb-4361-ada8-b28de36e7d97/thumbnail/1200x630/22f9744f657bc1cee5bd7fdb348266cf/screenshot-2026-11-20-at-10-47-10-am.png",
+    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-contractor/"
   },
   {
     "id": "a402a5349cd973bb0a57",
@@ -115,7 +117,8 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static.independent.co.uk/2026/11/20/14/19/GettyImages-2291892820.jpg?trim=0,13,9,0&width=1200&height=800&crop=1200:800"
+    "imageUrl": "https://static.independent.co.uk/2026/11/20/14/19/GettyImages-2291892820.jpg?trim=0,13,9,0&width=1200&height=800&crop=1200:800",
+    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/pentagon-ufo-files-latest-release-b3088756.html"
   },
   {
     "id": "45298f494ce25e01e18d",
@@ -136,7 +139,8 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/029f/live/9fdeb250-e537-11f1-99b6-a35a62fa4264.jpg"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/029f/live/9fdeb250-e537-11f1-99b6-a35a62fa4264.jpg",
+    "publisherUrl": "https://www.bbc.com/news/videos/cqdr1x8mypnko"
   },
   {
     "id": "06727bb4b46082a9ba94",
@@ -167,7 +171,8 @@
     "date": "2026-11-01T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/10/31/92cefc93-e8e5-43f1-bb77-8c7ff3044915/thumbnail/1200x630/1fecf9d18a0a263af523749271a445b1/uaps-top-secret-1280.jpg"
+    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/10/31/92cefc93-e8e5-43f1-bb77-8c7ff3044915/thumbnail/1200x630/1fecf9d18a0a263af523749271a445b1/uaps-top-secret-1280.jpg",
+    "publisherUrl": "https://www.cbsnews.com/news/is-the-truth-really-out-there-studying-uap-sightings/"
   },
   {
     "id": "63f7be4828e9ea82f3c3",
@@ -188,7 +193,8 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/10/24/4b232dc1-0eaa-48c7-b9a5-0e31dbdb485b/thumbnail/1200x630/bdf3eb6e5abef557ec702fa5a11fa07e/04e5a4aa97488fc37c8a47617cf1e3db.png"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/10/24/4b232dc1-0eaa-48c7-b9a5-0e31dbdb485b/thumbnail/1200x630/bdf3eb6e5abef557ec702fa5a11fa07e/04e5a4aa97488fc37c8a47617cf1e3db.png",
+    "publisherUrl": "https://www.cbsnews.com/losangeles/video/new-ufo-files-from-the-pentagon-detail-sightings-over-catalina-island/"
   },
   {
     "id": "49b4639821a22bbed2e8",
@@ -198,7 +204,8 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png"
+    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png",
+    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-triangular-craft/"
   },
   {
     "id": "a43e61ef63ff51e85916",
@@ -208,7 +215,8 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/88c4a85fbc23a00f87395cdc6dff14db1ee7f624/0_0_1379_1104/master/1379.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f32b1954d1997027fc2e2cd0f3ec4ca1"
+    "imageUrl": "https://i.guim.co.uk/img/media/88c4a85fbc23a00f87395cdc6dff14db1ee7f624/0_0_1379_1104/master/1379.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f32b1954d1997027fc2e2cd0f3ec4ca1",
+    "publisherUrl": "https://www.theguardian.com/world/2026/oct/23/ufo-pentagon-files"
   },
   {
     "id": "5945b4c646b3c3b11ddb",
@@ -218,7 +226,8 @@
     "date": "2026-10-16T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/10/16/c4ced0c5-18a0-43b1-bc0d-ee5bb646def6/thumbnail/1200x630/f4ba0230cc9dd0ed24921272fc729391/cbsn-fusion-former-us-intel-official-releases-book-on-uap-government-cover-up-thumbnail.jpg"
+    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/10/16/c4ced0c5-18a0-43b1-bc0d-ee5bb646def6/thumbnail/1200x630/f4ba0230cc9dd0ed24921272fc729391/cbsn-fusion-former-us-intel-official-releases-book-on-uap-government-cover-up-thumbnail.jpg",
+    "publisherUrl": "https://www.cbsnews.com/video/former-us-intel-official-releases-book-on-uap-government-cover-up/"
   },
   {
     "id": "0a9e3834392a1dca9fff",
@@ -228,7 +237,8 @@
     "date": "2026-09-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1790126925617_now_staytuned_flashes_ufo_sightings_study_260922_S3_1920x1080-ecis5i.jpg"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1790126925617_now_staytuned_flashes_ufo_sightings_study_260922_S3_1920x1080-ecis5i.jpg",
+    "publisherUrl": "https://www.nbcnews.com/video/new-study-links-flashes-in-1950-to-ufo-sightings-270339653550"
   },
   {
     "id": "271238815370d3e3dafb",
@@ -238,7 +248,8 @@
     "date": "2026-09-18T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1789780725669_now_staytuned_uap_sixth_drop_260918_S3_1920x1080-sp746b.jpg"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1789780725669_now_staytuned_uap_sixth_drop_260918_S3_1920x1080-sp746b.jpg",
+    "publisherUrl": "https://www.nbcnews.com/video/department-of-defense-drops-sixth-round-of-uap-files-270145605806"
   },
   {
     "id": "e4376835c779bc98edae",
@@ -248,7 +259,8 @@
     "date": "2026-09-18T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/98c5cb83-5775-4393-b16e-cdbb114681ba/thumbnail/1200x630/253c069f1fbd4f0bb76790fb674c0c45/screenshot-2026-09-18-at-10-15-52-am.png"
+    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/98c5cb83-5775-4393-b16e-cdbb114681ba/thumbnail/1200x630/253c069f1fbd4f0bb76790fb674c0c45/screenshot-2026-09-18-at-10-15-52-am.png",
+    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-uap-pentagon-6th-release/"
   },
   {
     "id": "0501a6c949de643566a9",
@@ -269,9 +281,8 @@
     "date": "2026-09-18T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "publisherUrl": "https://www.cnn.com/2026/09/18/politics/video/pentagon-declassified-unidentified-anomalous-phenomena-vrtc",
     "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/pentagon-ufo-footage.JPG?c=16x9&q=w_800,c_fill",
-    "imageSource": "publisher_meta"
+    "publisherUrl": "https://www.cnn.com/2026/09/18/politics/video/pentagon-declassified-unidentified-anomalous-phenomena-vrtc"
   },
   {
     "id": "3825ef36b41eb1c16a2d",
@@ -281,7 +292,8 @@
     "date": "2026-09-18T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/c5c06ef2-a49b-4374-82ed-f2fadc57cdc3/thumbnail/1200x630/ef47a022a8c9afef0911f4c67466dcde/ufo.jpg"
+    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/c5c06ef2-a49b-4374-82ed-f2fadc57cdc3/thumbnail/1200x630/ef47a022a8c9afef0911f4c67466dcde/ufo.jpg",
+    "publisherUrl": "https://www.cbsnews.com/video/watch-pentagon-releases-15-new-ufo-videos/"
   },
   {
     "id": "f6cfda56970f8ba8649a",
@@ -339,7 +351,8 @@
     "date": "2026-08-09T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://images.euronews.com/articles/stories/09/86/33/33/1200x675_cmsv2_fcd1f2dc-2531-56fc-82a6-d544f3679de3-9863333.jpg"
+    "imageUrl": "https://images.euronews.com/articles/stories/09/86/33/33/1200x675_cmsv2_fcd1f2dc-2531-56fc-82a6-d544f3679de3-9863333.jpg",
+    "publisherUrl": "https://www.euronews.com/2026/08/09/14000-ufo-sightings-in-germany-reporting-centre-in-hesse-investigates"
   },
   {
     "id": "0212edeb4f5474c1d415",
@@ -382,7 +395,8 @@
     "date": "2026-08-07T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg",
+    "publisherUrl": "https://www.bbc.com/news/articles/ce8kr7p2pmdo"
   },
   {
     "id": "b2fcbe81b93c328747b6",
@@ -468,8 +482,7 @@
     "date": "2026-07-14T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static01.nyt.com/images/2026/07/06/world/xp-spacedebris/xp-spacedebris-videoSixteenByNineJumbo1600.jpg",
-    "publisherUrl": "https://www.nytimes.com/2026/07/07/world/australia/queensland-australia-space-balls-debris.html"
+    "imageUrl": "https://static01.nyt.com/images/2026/07/06/world/xp-spacedebris/xp-spacedebris-videoSixteenByNineJumbo1600.jpg"
   },
   {
     "id": "b1fb11b777028fca4aba",
@@ -490,8 +503,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_07/1783734848308_now_staytuned_pentagon_ufo_files_fourth_batch_260710_S3_1920x1080-881xs3.jpg",
-    "publisherUrl": "https://www.nbcnews.com/video/pentagon-releases-fourth-batch-of-ufo-files-266532933775"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_07/1783734848308_now_staytuned_pentagon_ufo_files_fourth_batch_260710_S3_1920x1080-881xs3.jpg"
   },
   {
     "id": "3866cfa8c254c444e171",
@@ -501,8 +513,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/d3bb/live/51ab41d0-7c72-11f1-9fad-d539485c17c2.png",
-    "publisherUrl": "https://www.bbc.com/news/videos/c8x2zez8qwzo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/d3bb/live/51ab41d0-7c72-11f1-9fad-d539485c17c2.png"
   },
   {
     "id": "c184b657ffce0a850368",
@@ -602,8 +613,7 @@
     "date": "2026-06-13T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/81bf/live/cc19f4f0-65c2-11f1-b1db-af71d47507d6.png",
-    "publisherUrl": "https://www.bbc.com/news/articles/c3929kk7gdjo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/81bf/live/cc19f4f0-65c2-11f1-b1db-af71d47507d6.png"
   },
   {
     "id": "cf279d727e97d05e75da",
@@ -635,8 +645,7 @@
     "date": "2026-06-12T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/fa2c/live/d7a50d30-666e-11f1-8e1d-bbbb1017d210.jpg",
-    "publisherUrl": "https://www.bbc.com/news/videos/c8e2w83kxryo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/fa2c/live/d7a50d30-666e-11f1-8e1d-bbbb1017d210.jpg"
   },
   {
     "id": "0f50d51e797fdd617f8a",
@@ -645,8 +654,7 @@
     "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQLVFyY1ppSlR5Y1dSeWo2NG5wR3oweXllQmxIM3VPR2FCbXQtMjlEZWxmbHp1ZXo0a0JGelFMdmtaS2J1SWlVVVVhNnZPNUlnWndtN29HdU1oRmZUbzQtdnl5VkNKR3FfM3N3QXRLNVlmN1Q4YnlfVnNIdDZuTUNBRFFXS0hYZzRqaHNENUV1SExDOWZaMjBuT0tNUFBYZmZ4OFgzcHRzNGpVQ0JlbXhwRHU4UHQwRVpjc0Z2aFBXM29teWdmbXZ2aw?oc=5",
     "date": "2026-06-12T07:00:00+00:00",
     "category": "UAP",
-    "priority": "standard",
-    "publisherUrl": "https://news.sky.com/story/classified-ufo-files-from-fbi-cia-and-pentagon-released-including-reports-of-glowing-red-orbs-13553433"
+    "priority": "standard"
   },
   {
     "id": "7248772b88dcb68cba86",
@@ -790,8 +798,7 @@
     "date": "2026-05-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/e06b/live/6ec4a980-56a9-11f1-89a3-d1f559421220.jpg",
-    "publisherUrl": "https://www.bbc.com/news/articles/cn8pzzlyy66o"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/e06b/live/6ec4a980-56a9-11f1-89a3-d1f559421220.jpg"
   },
   {
     "id": "4c065819660f60cbe9b5",
@@ -801,8 +808,7 @@
     "date": "2026-05-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/a747d52d9f3626f44bdedd8110aa60b5e6fb1027/186_0_2146_1718/master/2146.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=6c333389ccc41365bf1ce40796ad11d8",
-    "publisherUrl": "https://www.theguardian.com/world/2026/may/22/pentagon-ufo-videos-testimony-documents"
+    "imageUrl": "https://i.guim.co.uk/img/media/a747d52d9f3626f44bdedd8110aa60b5e6fb1027/186_0_2146_1718/master/2146.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=6c333389ccc41365bf1ce40796ad11d8"
   },
   {
     "id": "68b7897a04a646ef7cd6",
@@ -812,8 +818,7 @@
     "date": "2026-05-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/07b3/live/d34ce420-55fb-11f1-8b8c-6d33e1d5abb6.jpg",
-    "publisherUrl": "https://www.bbc.com/news/videos/cp3p2dkqxd0o"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/07b3/live/d34ce420-55fb-11f1-8b8c-6d33e1d5abb6.jpg"
   },
   {
     "id": "ab9fb402600a826d1736",
@@ -880,8 +885,7 @@
     "date": "2026-05-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://static.independent.co.uk/2026/05/15/14/2274581631..?trim=0,0,0,0&width=1200&height=800&crop=1200:800",
-    "publisherUrl": "https://www.independent.co.uk/bulletin/news/ufo-files-pentagon-orbs-released-b2982021.html"
+    "imageUrl": "https://static.independent.co.uk/2026/05/15/14/2274581631..?trim=0,0,0,0&width=1200&height=800&crop=1200:800"
   },
   {
     "id": "2477dba59e9ce4f0dc04",
@@ -969,8 +973,7 @@
     "date": "2026-05-12T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1f7d/live/57bd4640-4e23-11f1-a6a1-c1a2c5a4cd39.jpg",
-    "publisherUrl": "https://www.bbc.com/news/articles/cjrpl9gl3xxo"
+    "imageUrl": "https://ichef.bbci.co.uk/ace/branded_news/1200/cpsprodpb/1f7d/live/57bd4640-4e23-11f1-a6a1-c1a2c5a4cd39.jpg"
   },
   {
     "id": "2ffc392f469e4ec99cee",
@@ -980,8 +983,7 @@
     "date": "2026-05-09T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/b3a3/live/8674db10-4b53-11f1-b55d-0f258dce1735.jpg",
-    "publisherUrl": "https://www.bbc.com/news/articles/c707zjg3p42o"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/b3a3/live/8674db10-4b53-11f1-b55d-0f258dce1735.jpg"
   },
   {
     "id": "2a0f4e3ccf620d4b6c0e",
@@ -1043,8 +1045,7 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-05/260508-uap-ufo-mn-0945-3ba239.jpg",
-    "publisherUrl": "https://www.nbcnews.com/science/ufos-and-anomalous-phenomena/ufo-uap-files-pentagon-release-trump-rcna344204"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/rockcms/2026-05/260508-uap-ufo-mn-0945-3ba239.jpg"
   },
   {
     "id": "91d80d6f4aeb9eaf02cb",
@@ -1077,8 +1078,7 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/05/afp_69fdf38c18c3-1778250636.jpg?resize=1200%2C630",
-    "publisherUrl": "https://www.aljazeera.com/news/2026/5/8/make-up-their-own-minds-pentagon-releases-first-tranche-of-ufo-files"
+    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/05/afp_69fdf38c18c3-1778250636.jpg?resize=1200%2C630"
   },
   {
     "id": "2e721a2f47861731cf69",
@@ -1121,8 +1121,7 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/1502/live/6f99d190-4b29-11f1-ac78-2112837ce2aa.jpg",
-    "publisherUrl": "https://www.bbc.com/news/videos/c9v3e7vgwxeo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/1502/live/6f99d190-4b29-11f1-ac78-2112837ce2aa.jpg"
   },
   {
     "id": "755e8be52134d5450212",
