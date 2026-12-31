@@ -95,8 +95,7 @@
     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUVZnQm1LbFpSZnpaaFJKYXFIMWZOQ051RTA1cnBSQUdsYldUcVczS2FqMXBLSjRsSkszS3l0NlFVQ24zSThDUy05QjY5bEtEei16Tnc0RzBIYlJuaUlFNEN2U0lqLW5jSmlOSl8wSWp0YTR0Z2pKZ2ZXcm1rRXhPQzd5NFdkRGc?oc=5",
     "date": "2026-11-21T08:00:00+00:00",
     "category": "UAP",
-    "priority": "standard",
-    "publisherUrl": "https://www.nytimes.com/2026/11/21/us/bigfoot-government-documents-released.html"
+    "priority": "standard"
   },
   {
     "id": "46ffb5bd5cf421178b2e",
@@ -393,8 +392,7 @@
     "date": "2026-08-07T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/9a0f/live/8bd5ec80-9549-11f1-870d-5d08c49babb2.jpg",
-    "publisherUrl": "https://www.bbc.com/news/videos/ce34k5ypwygo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/9a0f/live/8bd5ec80-9549-11f1-870d-5d08c49babb2.jpg"
   },
   {
     "id": "cb465369dc516c0cfaae",
@@ -404,8 +402,7 @@
     "date": "2026-08-07T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/08/07/9b3db812-037e-428a-b511-f3a495d1d5f9/thumbnail/1200x630/4bcb692226f6c36109624aaad0aefa15/screenshot-2026-08-07-at-8-54-30-am.png",
-    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-5th-release-documents-videos/"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/08/07/9b3db812-037e-428a-b511-f3a495d1d5f9/thumbnail/1200x630/4bcb692226f6c36109624aaad0aefa15/screenshot-2026-08-07-at-8-54-30-am.png"
   },
   {
     "id": "2dc15181dfcbc27ac5e6",
@@ -1135,8 +1132,7 @@
     "date": "2026-05-08T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/3d2f/live/55b14d10-4b17-11f1-be9e-ad2f8d891a76.png",
-    "publisherUrl": "https://www.bbc.com/news/articles/c1m2epkey44o"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/3d2f/live/55b14d10-4b17-11f1-be9e-ad2f8d891a76.png"
   },
   {
     "id": "329b13d9826d570d5c4e",
@@ -1188,8 +1184,7 @@
     "date": "2026-04-30T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://i.guim.co.uk/img/media/5c865ffdce7393f3d3e05ba1851a8294456c8561/843_0_4542_3634/master/4542.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e9006f484ee7b6c6ddee5d1143cf1560",
-    "publisherUrl": "https://www.theguardian.com/world/2026/apr/30/the-rendlesham-forest-mystery-its-the-perfect-storm-of-a-ufo-case"
+    "imageUrl": "https://i.guim.co.uk/img/media/5c865ffdce7393f3d3e05ba1851a8294456c8561/843_0_4542_3634/master/4542.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e9006f484ee7b6c6ddee5d1143cf1560"
   },
   {
     "id": "5d16f5f34d9c207e6806",
@@ -1199,8 +1194,7 @@
     "date": "2026-04-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/ed98517cae01bcf53ece2c226641a36766ad7e33/444_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8372289603af43003457e608cabe4ae",
-    "publisherUrl": "https://www.theguardian.com/science/2026/apr/22/pentagon-released-ufo-videos-chase-aliens"
+    "imageUrl": "https://i.guim.co.uk/img/media/ed98517cae01bcf53ece2c226641a36766ad7e33/444_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8372289603af43003457e608cabe4ae"
   },
   {
     "id": "ca6e383f5207c9657d2d",
@@ -1343,6 +1337,15 @@
     "category": "UAP",
     "priority": "major",
     "publisherUrl": "https://www.reuters.com/world/us/trump-claims-obama-revealed-classified-information-when-he-said-aliens-are-real-2026-02-19/"
+  },
+  {
+    "id": "98ce84102ff7790af0aa",
+    "headline": "Video: Trump Says He’ll Release Alien and U.F.O. Files",
+    "source": "The New York Times",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTVppUDNaalNxanJ4NlFjV09XVC1sQXQ3WDZYTTlHaU5lNGJ1eEVSb0tBNlFvZnRiWG43YUJZcTJodUFmeHRtbGNic2FPWTIydzdoUkNFelJWUHlFeFpWU1ZmU2RlYzB4aGs5RWNOT1BhelZ2cGU2MmpuR3p5Nm9BZWhGRFBuVktXTjRj?oc=5",
+    "date": "2026-02-19T08:00:00+00:00",
+    "category": "UAP",
+    "priority": "standard"
   },
   {
     "id": "48bf00ea61a7d51d6691",
