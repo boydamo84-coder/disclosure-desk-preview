@@ -1,12 +1,25 @@
 [
   {
+    "id": "9b267cf3853fc4745816",
+    "headline": "GOP congressman hires adviser who claims he recovered alien spaceships",
+    "source": "The Independent",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVzkwVk1nM3plaHhRal9mVjNKdWZyR0VfVDVDRi13Q1FUY3F1alR6U2RzZlR1c2tWUTd4eGtBRWpMQU5YS3hXV1lvWGNFd0lkdUhOeFZ4T0pxQWkyMmt5MHQxTmwzeDVHYWw0T3ZtU1NiUlFXMUNxS3pyd0xvQ2x0U0FDTDFNcjVwWHdET0E4aktDaHNyN0xBUktBMA?oc=5",
+    "date": "2026-12-29T19:13:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "publisherUrl": "https://www.independent.co.uk/bulletin/news/eric-burlison-jake-barber-ufo-adviser-b3109763.html",
+    "imageUrl": "https://static.independent.co.uk/2026/12/29/16/57/Screenshot-2026-12-29-at-11-43-04-AM.png?trim=0,112,0,199&width=1200&height=800&crop=1200:800",
+    "imageSource": "publisher_meta"
+  },
+  {
     "id": "0a7e40ac876d17c67795",
     "headline": "If the truth is out there, can a congressman’s new UFO adviser find it?",
     "source": "The Washington Post",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOQ0N4MHJsSDl1c24zMlVXNDJMV19WRTV4M015ck1vTnozM1ZZTDJma2ZTbjZneTNaMElzTW1WMEF1ZmZ1TmptdmhVMndxVHV3ZEFpaUx1WlFveXdjenpWUkhFMUswSDR3ekEwZy1TeE9YazE5bFh3MVpsdk9IaXUzZEJWOTNGNG5uQjJuckFBbUdwSE5UVmFTRElCX0R3dXIwdXFTTHpQZ1h3clh1dFVMVVQwSmNhOHNE?oc=5",
     "date": "2026-12-29T19:00:00+00:00",
     "category": "UAP",
-    "priority": "standard"
+    "priority": "standard",
+    "publisherUrl": "https://www.washingtonpost.com/style/power/2026/12/29/if-truth-is-out-there-can-congressmans-new-ufo-adviser-find-it/"
   },
   {
     "id": "3d7cc9f091446938617e",
@@ -16,7 +29,8 @@
     "date": "2026-12-29T17:48:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static.independent.co.uk/2026/12/29/17/25/GettyImages-3269508-fbb9383f.jpeg?trim=206,1,18,0&width=1200&height=800&crop=1200:800"
+    "imageUrl": "https://static.independent.co.uk/2026/12/29/17/25/GettyImages-3269508-fbb9383f.jpeg?trim=206,1,18,0&width=1200&height=800&crop=1200:800",
+    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/ufo-advisor-rep-eric-burlison-b3109704.html"
   },
   {
     "id": "254bd0987fcab5a42513",
@@ -26,7 +40,8 @@
     "date": "2026-12-24T19:23:59+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b22a75fcb0e5-1797433183.jpg?resize=1920%2C1440"
+    "imageUrl": "https://www.aljazeera.com/wp-content/uploads/2026/12/ap_6b22a75fcb0e5-1797433183.jpg?resize=1920%2C1440",
+    "publisherUrl": "https://www.aljazeera.com/news/2026/12/24/ufo-transparency-or-political-distraction-critics-doubt-trumps-disclosure"
   },
   {
     "id": "808cd3556bbab0ea9ac2",
@@ -35,7 +50,8 @@
     "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQZmxPd1JjT193S0NrSmh3MWR0WkhXMDN3aHhrLU9fN3FnVmJyYm9yOElLME5xMHhtTXhYc0lscjBCUU50dHhtc3I2a3lLaXZkOWw4b3hNWUJ3MWhFbVNwUlQ4dDQtbDBNbkFUSWV2X0FGZk5Ib1lxQmxtcUM2RDJRQVNtVFljSFJWbTVNRS11c2tPYUNobHpPdnRIcTZlSGhleHhLaFVFLVh2RVpD?oc=5",
     "date": "2026-12-11T08:00:00+00:00",
     "category": "UAP",
-    "priority": "major"
+    "priority": "major",
+    "publisherUrl": "https://www.washingtonpost.com/politics/2026/12/11/ufo-scare-swept-dc-military-quietly-logged-sightings-too/"
   },
   {
     "id": "1bdab9fa73d5e834d284",
@@ -45,7 +61,8 @@
     "date": "2026-12-11T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/11/9adfb2e5-4283-4df1-91ef-37c1cea059aa/thumbnail/1200x630/24973b802a4ed6ce8ab8d3b500530a23/screenshot-2026-12-11-at-10-53-25-am.png"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/11/9adfb2e5-4283-4df1-91ef-37c1cea059aa/thumbnail/1200x630/24973b802a4ed6ce8ab8d3b500530a23/screenshot-2026-12-11-at-10-53-25-am.png",
+    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-9th-release-pentagon/"
   },
   {
     "id": "9e23e28ff749d7023bbb",
@@ -55,7 +72,8 @@
     "date": "2026-11-27T08:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/79a60e0c527c8f0b9c535184583b20c5e2a1e653/327_0_3331_2666/master/3331.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=1f0584c23fa77fb3cbde3962189309b1"
+    "imageUrl": "https://i.guim.co.uk/img/media/79a60e0c527c8f0b9c535184583b20c5e2a1e653/327_0_3331_2666/master/3331.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=1f0584c23fa77fb3cbde3962189309b1",
+    "publisherUrl": "https://www.theguardian.com/us-news/2026/nov/27/bigfoot-enthusiasts-sightings"
   },
   {
     "id": "ea70d32551a8a34ba38b",
@@ -65,7 +83,8 @@
     "date": "2026-11-23T08:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/23188066-cln-bigfoot-00-00-28-00-still003.jpg?c=16x9&q=w_800,c_fill"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/23188066-cln-bigfoot-00-00-28-00-still003.jpg?c=16x9&q=w_800,c_fill",
+    "publisherUrl": "https://www.cnn.com/2026/11/23/us/video/newly-released-bigfoot-files-digvid-vrtc"
   },
   {
     "id": "5ab2621a1062ae700b1e",
@@ -75,7 +94,8 @@
     "date": "2026-11-23T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://i.guim.co.uk/img/media/8b089c6c50a5bd459eb3e00ff7509ac98e0e251c/720_0_4965_3972/master/4965.jpg?width=140&quality=85&auto=format&fit=max&s=a639039bf10af21ac55dd634c94f1db1"
+    "imageUrl": "https://i.guim.co.uk/img/media/8b089c6c50a5bd459eb3e00ff7509ac98e0e251c/720_0_4965_3972/master/4965.jpg?width=140&quality=85&auto=format&fit=max&s=a639039bf10af21ac55dd634c94f1db1",
+    "publisherUrl": "https://www.theguardian.com/us-news/2026/nov/22/bigfoot-sighting-report-released-montana-oregon-forest-service"
   },
   {
     "id": "bdb8d50dbd09a91d63c4",
@@ -95,8 +115,7 @@
     "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPUVZnQm1LbFpSZnpaaFJKYXFIMWZOQ051RTA1cnBSQUdsYldUcVczS2FqMXBLSjRsSkszS3l0NlFVQ24zSThDUy05QjY5bEtEei16Tnc0RzBIYlJuaUlFNEN2U0lqLW5jSmlOSl8wSWp0YTR0Z2pKZ2ZXcm1rRXhPQzd5NFdkRGc?oc=5",
     "date": "2026-11-21T08:00:00+00:00",
     "category": "UAP",
-    "priority": "standard",
-    "publisherUrl": "https://www.nytimes.com/2026/11/21/us/bigfoot-government-documents-released.html"
+    "priority": "standard"
   },
   {
     "id": "46ffb5bd5cf421178b2e",
@@ -106,8 +125,7 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/20/b927b4a4-8fcb-4361-ada8-b28de36e7d97/thumbnail/1200x630/22f9744f657bc1cee5bd7fdb348266cf/screenshot-2026-11-20-at-10-47-10-am.png",
-    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-contractor/"
+    "imageUrl": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/11/20/b927b4a4-8fcb-4361-ada8-b28de36e7d97/thumbnail/1200x630/22f9744f657bc1cee5bd7fdb348266cf/screenshot-2026-11-20-at-10-47-10-am.png"
   },
   {
     "id": "a402a5349cd973bb0a57",
@@ -117,8 +135,7 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://static.independent.co.uk/2026/11/20/14/19/GettyImages-2291892820.jpg?trim=0,13,9,0&width=1200&height=800&crop=1200:800",
-    "publisherUrl": "https://www.independent.co.uk/news/world/americas/us-politics/pentagon-ufo-files-latest-release-b3088756.html"
+    "imageUrl": "https://static.independent.co.uk/2026/11/20/14/19/GettyImages-2291892820.jpg?trim=0,13,9,0&width=1200&height=800&crop=1200:800"
   },
   {
     "id": "45298f494ce25e01e18d",
@@ -139,8 +156,7 @@
     "date": "2026-11-20T08:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/029f/live/9fdeb250-e537-11f1-99b6-a35a62fa4264.jpg",
-    "publisherUrl": "https://www.bbc.com/news/videos/cqdr1x8mypnko"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/029f/live/9fdeb250-e537-11f1-99b6-a35a62fa4264.jpg"
   },
   {
     "id": "06727bb4b46082a9ba94",
@@ -204,8 +220,7 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png",
-    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-pentagon-triangular-craft/"
+    "imageUrl": "https://assets2.cbsnewsstatic.com/hub/i/r/2026/10/23/d30caa55-8792-4014-8998-8471a8e64661/thumbnail/1200x630/bb789382a0429331e0033a2c642d192f/screenshot-2026-10-23-at-4-18-51-pm.png"
   },
   {
     "id": "a43e61ef63ff51e85916",
@@ -215,8 +230,7 @@
     "date": "2026-10-23T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/88c4a85fbc23a00f87395cdc6dff14db1ee7f624/0_0_1379_1104/master/1379.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f32b1954d1997027fc2e2cd0f3ec4ca1",
-    "publisherUrl": "https://www.theguardian.com/world/2026/oct/23/ufo-pentagon-files"
+    "imageUrl": "https://i.guim.co.uk/img/media/88c4a85fbc23a00f87395cdc6dff14db1ee7f624/0_0_1379_1104/master/1379.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=f32b1954d1997027fc2e2cd0f3ec4ca1"
   },
   {
     "id": "5945b4c646b3c3b11ddb",
@@ -237,8 +251,7 @@
     "date": "2026-09-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1790126925617_now_staytuned_flashes_ufo_sightings_study_260922_S3_1920x1080-ecis5i.jpg",
-    "publisherUrl": "https://www.nbcnews.com/video/new-study-links-flashes-in-1950-to-ufo-sightings-270339653550"
+    "imageUrl": "https://media-cldnry.s-nbcnews.com/image/upload/t_nbcnews-fp-1200-630,f_auto,q_auto:best/mpx/2704722219/2026_09/1790126925617_now_staytuned_flashes_ufo_sightings_study_260922_S3_1920x1080-ecis5i.jpg"
   },
   {
     "id": "271238815370d3e3dafb",
@@ -259,8 +272,7 @@
     "date": "2026-09-18T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/98c5cb83-5775-4393-b16e-cdbb114681ba/thumbnail/1200x630/253c069f1fbd4f0bb76790fb674c0c45/screenshot-2026-09-18-at-10-15-52-am.png",
-    "publisherUrl": "https://www.cbsnews.com/news/ufo-files-uap-pentagon-6th-release/"
+    "imageUrl": "https://assets3.cbsnewsstatic.com/hub/i/r/2026/09/18/98c5cb83-5775-4393-b16e-cdbb114681ba/thumbnail/1200x630/253c069f1fbd4f0bb76790fb674c0c45/screenshot-2026-09-18-at-10-15-52-am.png"
   },
   {
     "id": "0501a6c949de643566a9",
@@ -395,8 +407,7 @@
     "date": "2026-08-07T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg",
-    "publisherUrl": "https://www.bbc.com/news/articles/ce8kr7p2pmdo"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/acb6/live/dea89fc0-9283-11f1-870d-5d08c49babb2.jpg"
   },
   {
     "id": "b2fcbe81b93c328747b6",
@@ -492,8 +503,7 @@
     "date": "2026-07-11T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/videoframe-0-2-20260711081026740.png?c=16x9&q=w_800,c_fill",
-    "publisherUrl": "https://www.cnn.com/2026/07/11/world/video/pentagon-ufo-files-michaelson-reader-071101aseg2-cnni-us-fast"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/videoframe-0-2-20260711081026740.png?c=16x9&q=w_800,c_fill"
   },
   {
     "id": "9670db22421ee589ac78",
@@ -523,8 +533,7 @@
     "date": "2026-07-10T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/22795641-cln-pentagon-ufo-thumb.png?c=16x9&q=w_800,c_fill",
-    "publisherUrl": "https://www.cnn.com/2026/07/10/us/video/pentagon-released-ufo-fourth-digvid-vrtc"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/22795641-cln-pentagon-ufo-thumb.png?c=16x9&q=w_800,c_fill"
   },
   {
     "id": "062951f0f67dc251ef70",
@@ -857,13 +866,11 @@
     "id": "4f20b2d28a82845e3800",
     "headline": "Pentagon drops second wave of UFO files, many still unexplained",
     "source": "CNN",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBUSmVGOVNvNGR1QXhMQnVIdjh0ZFdjdkxMUi1XZllDejRXaXJ5SmlyenBJSm9nR3dITTd5cWotS194VjE4UWU4UVFIR1AxX2pzUUJKUjByXzl3NzRIbzg0VW1sem53aTF5b2txUU1PVmJQeDFyYnFpaw?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9QZEhOTDFRUjlqYV9jVU8zY3pQVC1pVDFLRGYwZk9Nbk4zTWFlTER0N2ZJUkZHWDhqR0lIRFNXRkdpaFdJSVQ0d3N2MTNzWW14aGRnWWdIbGxCZmVqTG43YXY5aERIaFItT2tlakZpdFBIdU0?oc=5",
     "date": "2026-05-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "publisherUrl": "https://edition.cnn.com/2026/05/22/us/video/ufo-files-doc-digvid-vrtc",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/119820-ufo-docs-thumb.jpg?c=16x9&q=w_800,c_fill",
-    "imageSource": "publisher_meta"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/119820-ufo-docs-thumb.jpg?c=16x9&q=w_800,c_fill"
   },
   {
     "id": "275bcfe228deaa45898e",
@@ -915,8 +922,7 @@
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPZFE0aHV2ek5KSlJPZlQyUUFDZ3pWenVWWmxKWkFsOGZqY0xJQ0l0MkdHUVBwSHNBS2l1NmNiQ01yaTBGVFlOc3daVW9xZVdzMlZRaGNqdm9mLTN1OTRQNVFLRFBrVlRFSjhFTk5SUVB2eENaZ1ZkQ3ltQ001RVlxdkZnSFpEaGI2LTJSYWx3VEM5LXhZemluZVpkMTVKaE94Xzk5VUFucGdPNnVfbXc?oc=5",
     "date": "2026-05-15T07:00:00+00:00",
     "category": "UAP",
-    "priority": "standard",
-    "publisherUrl": "https://www.washingtonpost.com/opinions/2026/05/15/ufo-files-nod-growing-belief-aliens-mistrust-institutions/"
+    "priority": "standard"
   },
   {
     "id": "40e911e3b6c8dca3bbf6",
@@ -1183,7 +1189,8 @@
     "date": "2026-04-30T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://i.guim.co.uk/img/media/5c865ffdce7393f3d3e05ba1851a8294456c8561/843_0_4542_3634/master/4542.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e9006f484ee7b6c6ddee5d1143cf1560"
+    "imageUrl": "https://i.guim.co.uk/img/media/5c865ffdce7393f3d3e05ba1851a8294456c8561/843_0_4542_3634/master/4542.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=e9006f484ee7b6c6ddee5d1143cf1560",
+    "publisherUrl": "https://www.theguardian.com/world/2026/apr/30/the-rendlesham-forest-mystery-its-the-perfect-storm-of-a-ufo-case"
   },
   {
     "id": "5d16f5f34d9c207e6806",
@@ -1193,7 +1200,8 @@
     "date": "2026-04-22T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/ed98517cae01bcf53ece2c226641a36766ad7e33/444_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8372289603af43003457e608cabe4ae"
+    "imageUrl": "https://i.guim.co.uk/img/media/ed98517cae01bcf53ece2c226641a36766ad7e33/444_0_1350_1080/master/1350.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=a8372289603af43003457e608cabe4ae",
+    "publisherUrl": "https://www.theguardian.com/science/2026/apr/22/pentagon-released-ufo-videos-chase-aliens"
   },
   {
     "id": "ca6e383f5207c9657d2d",
@@ -1258,7 +1266,8 @@
     "date": "2026-04-05T07:00:00+00:00",
     "category": "UAP",
     "priority": "major",
-    "imageUrl": "https://i.guim.co.uk/img/media/6909524548fa99412422973f77f9a4a570e95c41/309_0_3733_2987/master/3733.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=1faa60d6270cf4e127939b558e873df8"
+    "imageUrl": "https://i.guim.co.uk/img/media/6909524548fa99412422973f77f9a4a570e95c41/309_0_3733_2987/master/3733.jpg?width=1200&height=630&quality=85&auto=format&fit=crop&precrop=40:21,offset-x50,offset-y0&overlay-align=bottom%2Cleft&overlay-width=100p&overlay-base64=L2ltZy9zdGF0aWMvb3ZlcmxheXMvdGctZGVmYXVsdC5wbmc&enable=upscale&s=1faa60d6270cf4e127939b558e873df8",
+    "publisherUrl": "https://www.theguardian.com/us-news/2026/apr/05/alien-life-nasa-jared-isaacman-artemis-ii"
   },
   {
     "id": "ef2cf6dd2b9e6f0cd58a",
@@ -1280,7 +1289,8 @@
     "date": "2026-04-03T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/3121/live/413b8b00-2f26-11f1-a425-47721dfc6207.jpg"
+    "imageUrl": "https://ichef.bbci.co.uk/news/1024/branded_news/3121/live/413b8b00-2f26-11f1-a425-47721dfc6207.jpg",
+    "publisherUrl": "https://www.bbc.com/news/articles/cvg58ydn4jpo"
   },
   {
     "id": "8d06dd474e5f2e6f3926",
@@ -1313,7 +1323,8 @@
     "date": "2026-03-15T07:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/c-ap050314020459.jpg?c=16x9&q=w_800,c_fill"
+    "imageUrl": "https://media.cnn.com/api/v1/images/stellar/prod/c-ap050314020459.jpg?c=16x9&q=w_800,c_fill",
+    "publisherUrl": "https://www.cnn.com/2026/03/15/us/wright-patterson-air-force-base"
   },
   {
     "id": "f4d6b279ade08e9082b2",
@@ -1344,7 +1355,8 @@
     "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPTVppUDNaalNxanJ4NlFjV09XVC1sQXQ3WDZYTTlHaU5lNGJ1eEVSb0tBNlFvZnRiWG43YUJZcTJodUFmeHRtbGNic2FPWTIydzdoUkNFelJWUHlFeFpWU1ZmU2RlYzB4aGs5RWNOT1BhelZ2cGU2MmpuR3p5Nm9BZWhGRFBuVktXTjRj?oc=5",
     "date": "2026-02-19T08:00:00+00:00",
     "category": "UAP",
-    "priority": "standard"
+    "priority": "standard",
+    "publisherUrl": "https://www.nytimes.com/video/us/100000010724694/trump-ufos-aliens-files-obama.html"
   },
   {
     "id": "48bf00ea61a7d51d6691",
@@ -1353,7 +1365,8 @@
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPdEdIcEptdE9FcG4ydk1nSG5HODZNT09ERGFnQUpTVmdLN3BJSGd6S1dWLWgzbEpOcm9pbUlreVFMQVBWRVltNnRMVmZVMDM1X0VfXzN5OUJzRlJOamczay1CRXVNYnoySEVHY2dYdFFyNWRBY0hsdXBKVUNHRnRjWg?oc=5",
     "date": "2026-01-29T12:31:41+00:00",
     "category": "UAP",
-    "priority": "standard"
+    "priority": "standard",
+    "publisherUrl": "https://www.washingtonpost.com/opinions/interactive/2026/ufo-upa-sightings/"
   },
   {
     "id": "bc6bb1a16a7f35f477a4",
