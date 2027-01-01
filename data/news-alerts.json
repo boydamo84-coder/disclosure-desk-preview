@@ -2,12 +2,14 @@
   {
     "id": "20e77c8c60af52c234f4",
     "headline": "Minot AFB UFO 1968: A B-52’s Radar Filmed an Echo, and Blue Book Called It Plasma",
-    "source": "curiosmos.com",
+    "source": "Curiosmos",
     "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5LOUdSR0psVWxIOUNxZUZHR2p6Z2paNUFoRENuUkFzSVVPcDlMM0J5QTFJSGRick9uNTlfRF9YMUFFWlpJQzRoa3p2U1Jlalc4djNjZ3dORlJXNGdGN1d0Zw?oc=5",
     "date": "2027-01-01T14:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/minot-afb-b52-snow.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "00a52adb576f91f454e0",
@@ -29,7 +31,53 @@
     "date": "2027-01-01T09:04:39+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://smbtech.au/news/former-us-director-of-national-intelligence-was-not-given-the-full-story-on-aliens-and-ufos-joe-rogan-reveals/",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "89a5d68017454f18e080",
+    "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+    "source": "London Evening Standard",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY1pEX251SkV6VkVIemNGVHV1OGFvWll2YnEtNEVsYkJ2TVN1S1BIYzZsR1MxVGtneVUtM1VWbUQyeXBPWnpacC1QQno1bkNObWV4dGVWNndJY1g2UnJtNkN1aDlNUWxEeEM2UlkzZjVuM3h4SDZIWUMwcGtCd1VwN1J1d1k5ME5ZbS1PT0k5SG1PTTl1cHZkdGNrOTNGYkQzU0xuMg?oc=5",
+    "date": "2027-01-01T05:04:09+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "relatedCoverage": [
+      {
+        "id": "c0e3c81c1294f8b39041",
+        "headline": "'Green and red light, then a flash': PSNI logs seven UFO reports across 2026",
+        "source": "Belfast Live",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVWQ4cERXeDdjdXFBSWJhUy1RREJBd0hxblkzTC04VGl3QTc0YzF2TXdIMlpVZHNvcjRmSldTRFNubDZzcWxCb25qMkQtRzluTENrUFNDQTBsbjVmUHkwekFHankzUUFyQldNU2hxZkNnOGZwMGhpaVN0Rk84TE9mTXV1QlEwYkF1N0hqNXhEczfSAZYBQVVfeXFMUFhHeWprZUU5YUpqOFZrQmltVWlDZV9SNlBFOUdhYUxNcklYMXZGa0ZvOFdpQVpVTUF5SHh3QnZjSFUzRy1ucnVheFJ1azVINWhic3NNNnRwNmJ6U1NId0pUR1ZXVW5GQmdYcHBQNGhoLUY1eS1IUTZhNTZsTERVRkZwMUxpR0laLWxhNWlHdGw5LTBFNzlB?oc=5",
+        "date": "2026-12-31T18:36:00+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      },
+      {
+        "id": "1eb94fc6370bbf1ec7f3",
+        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+        "source": "Belfast Telegraph",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS1c4bXdkalc0M2U5eW1lVnc1d1hXbEdiUkUwNG43dGs0X0xyNEJYenhpOXdrYjdCMVh6RUlRd3VEakk4d1Jrd01XWDVTV0dlRjZxWGE3TFQzekhrRTM1NFd0QllZeC14ZWo5Ty1XV1dYRjExTFVlUlZNYTRJXzM3RWhmUTNGUlZrSm1EUjhfRUdnZ1d5cnFheWFZQW5oZDRmTmNzZnVEOWZodExwRFVKN2JBODc1VDlhSFBYSEc0X1VlUkFmUEdzaWh5T2c2U1ZVNjd4ZVB5MnRQbkZqNUYw?oc=5",
+        "date": "2026-12-31T11:00:03+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      },
+      {
+        "id": "b8b1a81ce33053eda263",
+        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+        "source": "The Independent",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZWFid2ZBei1UOUZQckZqaDFLaENOd2ZfQVVEN25jSkQyMVNZc1B2ZTRLY2p2T3lvczVMTTBIU2E2VlpOZ052UXVXbGNaYlVmZ2JfcU16SlpBQ1N2Sl9IaHM5VWZvTjA0NlAyQ1FpSGstNndWQWFlcE1Uc2FIWXVJX1pSaVg4UFc2N0hmcDFyM3B6cElWSldVSWxZZW4yN3ZpSkMyOVdCUVY4a01XUlNhN1dXTQ?oc=5",
+        "date": "2026-12-31T11:00:00+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      }
+    ],
+    "imageUrl": "https://static.standard.co.uk/2026/12/31/11/6de1c043b2a803072aa8e5e4a55d6e97Y29udGVudHNlYXJjaGFwaSwxNzk4NTc1NTc2-2.78566535.jpg?crop=5:3,smart&auto=webp&quality=75&width=1200",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "341ff9824c98496b01c8",
@@ -93,51 +141,9 @@
     "date": "2026-12-31T20:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
-  },
-  {
-    "id": "c0e3c81c1294f8b39041",
-    "headline": "'Green and red light, then a flash': PSNI logs seven UFO reports across 2026",
-    "source": "Belfast Live",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVWQ4cERXeDdjdXFBSWJhUy1RREJBd0hxblkzTC04VGl3QTc0YzF2TXdIMlpVZHNvcjRmSldTRFNubDZzcWxCb25qMkQtRzluTENrUFNDQTBsbjVmUHkwekFHankzUUFyQldNU2hxZkNnOGZwMGhpaVN0Rk84TE9mTXV1QlEwYkF1N0hqNXhEczfSAZYBQVVfeXFMUFhHeWprZUU5YUpqOFZrQmltVWlDZV9SNlBFOUdhYUxNcklYMXZGa0ZvOFdpQVpVTUF5SHh3QnZjSFUzRy1ucnVheFJ1azVINWhic3NNNnRwNmJ6U1NId0pUR1ZXVW5GQmdYcHBQNGhoLUY1eS1IUTZhNTZsTERVRkZwMUxpR0laLWxhNWlHdGw5LTBFNzlB?oc=5",
-    "date": "2026-12-31T18:36:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
     "desc": "Read the source article for details.",
-    "relatedCoverage": [
-      {
-        "id": "89a5d68017454f18e080",
-        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-        "source": "London Evening Standard",
-        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY1pEX251SkV6VkVIemNGVHV1OGFvWll2YnEtNEVsYkJ2TVN1S1BIYzZsR1MxVGtneVUtM1VWbUQyeXBPWnpacC1QQno1bkNObWV4dGVWNndJY1g2UnJtNkN1aDlNUWxEeEM2UlkzZjVuM3h4SDZIWUMwcGtCd1VwN1J1d1k5ME5ZbS1PT0k5SG1PTTl1cHZkdGNrOTNGYkQzU0xuMg?oc=5",
-        "date": "2026-12-31T11:04:09+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details.",
-        "imageUrl": "https://static.standard.co.uk/2026/12/31/11/6de1c043b2a803072aa8e5e4a55d6e97Y29udGVudHNlYXJjaGFwaSwxNzk4NTc1NTc2-2.78566535.jpg?crop=5:3,smart&auto=webp&quality=75&width=1200",
-        "imageSource": "Publisher Open Graph image"
-      },
-      {
-        "id": "1eb94fc6370bbf1ec7f3",
-        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-        "source": "Belfast Telegraph",
-        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS1c4bXdkalc0M2U5eW1lVnc1d1hXbEdiUkUwNG43dGs0X0xyNEJYenhpOXdrYjdCMVh6RUlRd3VEakk4d1Jrd01XWDVTV0dlRjZxWGE3TFQzekhrRTM1NFd0QllZeC14ZWo5Ty1XV1dYRjExTFVlUlZNYTRJXzM3RWhmUTNGUlZrSm1EUjhfRUdnZ1d5cnFheWFZQW5oZDRmTmNzZnVEOWZodExwRFVKN2JBODc1VDlhSFBYSEc0X1VlUkFmUEdzaWh5T2c2U1ZVNjd4ZVB5MnRQbkZqNUYw?oc=5",
-        "date": "2026-12-31T11:00:03+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details."
-      },
-      {
-        "id": "b8b1a81ce33053eda263",
-        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-        "source": "The Independent",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZWFid2ZBei1UOUZQckZqaDFLaENOd2ZfQVVEN25jSkQyMVNZc1B2ZTRLY2p2T3lvczVMTTBIU2E2VlpOZ052UXVXbGNaYlVmZ2JfcU16SlpBQ1N2Sl9IaHM5VWZvTjA0NlAyQ1FpSGstNndWQWFlcE1Uc2FIWXVJX1pSaVg4UFc2N0hmcDFyM3B6cElWSldVSWxZZW4yN3ZpSkMyOVdCUVY4a01XUlNhN1dXTQ?oc=5",
-        "date": "2026-12-31T11:00:00+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details."
-      }
-    ]
+    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/belgian-ufo-wave-f16-radar-1990.webp",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "0d6141b7428314ce6fd3",
@@ -210,6 +216,16 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
+    "id": "9fdb9e47212ce9137621",
+    "headline": "UFOs: Luis Elizondo calls 2026 findings astonishing; 2027 may be crazier | Elizabeth Vargas Reports",
+    "source": "NewsNation",
+    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQazlLaHktZi1XRzFwMVRHYm44cXRfZUdPVElMbS1fOGZGX09EZVB3QkxsSENwYmgzVFFLMk9CcWV6R1k0bElUZDJGajhxZFdnTF9QZWdZX0tqYTdSbjNOdHp1UXdEZlhDUHFBNXBHbm9ydU1LR2lJaHJldFFhcy05V0pDQkY2MmVIb1F5R3hXMFpGek8tUjVVbzlVUF9sY1RZOXpmMHdnZmFUYXZET3N6a3ViYjBJZlNlMkhxX2tmT3VNOXJWOF9zVjUzd3JHb0Y2czZYdElZVGs?oc=5",
+    "date": "2026-12-31T01:17:38+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details."
+  },
+  {
     "id": "a78246d43c1746d41efa",
     "headline": "UAP Analysis of U.S. Air Force Crew Sighting – What’s the Flap?",
     "source": "Inside Outer Space.",
@@ -229,7 +245,9 @@
     "date": "2026-12-30T19:57:32+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details."
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://d.ibtimes.co.uk/en/full/1853701/pentagon-ufo-video-still.jpg",
+    "imageSource": "Publisher Open Graph image"
   },
   {
     "id": "f2edd170891c57206823",
@@ -6550,15 +6568,5 @@
     "desc": "Read the source article for details.",
     "imageUrl": "https://www.newsnationnow.com/wp-content/uploads/sites/108/2026/11/6af9953d35dcd5.09337503.jpg?w=1280",
     "imageSource": "Publisher Open Graph image"
-  },
-  {
-    "id": "81b994ddbcb53424dd6a",
-    "headline": "Astronaut Charles Duke interprets UFOs as \"demonic\" phenomena: Religious belief, not scientific conclusion",
-    "source": "Gazeta Express",
-    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNbTBkRm8yYUQ5V1VXUmdoZlphdXhudEh3dldzY2tMdWY0TG84d0pMakVBd25LNElvaDNqQWNGZ1ZiUTV6dEZMVE80di0xWFo5VF9VMWc1aFRIRDVWS3Y1bEx4TzN2eWVsc0Vaczg0VXFjcnc5Mk0xYUdURmJQWVRiVE53SF9qb3UwMUFUbDEyOWtBZUZLVnQyX09lQWRrVVVrQ1M2V2hfc2g5SjV4eVhtQ3RmdlBpOEZlbmdreG9xWEtuNXFzbkIzck9obkRoRDBWVnpReWVOTQ?oc=5",
-    "date": "2026-11-16T22:15:00+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details."
   }
 ]
