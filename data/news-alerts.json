@@ -56,7 +56,7 @@
   {
     "id": "801a999b3f8034339818",
     "headline": "Belgian UFO Wave: Two F-16s, Six Radar Lock-Ons and Echoes That Drifted With the Wind",
-    "source": "curiosmos.com",
+    "source": "Curiosmos",
     "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5zdndKaVBhZ01jVGJnUzJYdUhwdTl3N1ZCdDNsVUpEVmY2UTRmOHIxTkJlSkk0eGlJMk5DRzQtZHRLYlVfVjRUX1gwUmFnVlF0SXh4RzE5c0t0dkZJOWZaTGZhRFg?oc=5",
     "date": "2026-12-31T20:00:00+00:00",
     "category": "UAP",
@@ -64,6 +64,50 @@
     "desc": "Read the source article for details.",
     "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/belgian-ufo-wave-f16-radar-1990.webp",
     "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "c0e3c81c1294f8b39041",
+    "headline": "'Green and red light, then a flash': PSNI logs seven UFO reports across 2026",
+    "source": "Belfast Live",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOVWQ4cERXeDdjdXFBSWJhUy1RREJBd0hxblkzTC04VGl3QTc0YzF2TXdIMlpVZHNvcjRmSldTRFNubDZzcWxCb25qMkQtRzluTENrUFNDQTBsbjVmUHkwekFHankzUUFyQldNU2hxZkNnOGZwMGhpaVN0Rk84TE9mTXV1QlEwYkF1N0hqNXhEczfSAZYBQVVfeXFMUFhHeWprZUU5YUpqOFZrQmltVWlDZV9SNlBFOUdhYUxNcklYMXZGa0ZvOFdpQVpVTUF5SHh3QnZjSFUzRy1ucnVheFJ1azVINWhic3NNNnRwNmJ6U1NId0pUR1ZXVW5GQmdYcHBQNGhoLUY1eS1IUTZhNTZsTERVRkZwMUxpR0laLWxhNWlHdGw5LTBFNzlB?oc=5",
+    "date": "2026-12-31T18:36:00+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "relatedCoverage": [
+      {
+        "id": "89a5d68017454f18e080",
+        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+        "source": "London Evening Standard",
+        "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY1pEX251SkV6VkVIemNGVHV1OGFvWll2YnEtNEVsYkJ2TVN1S1BIYzZsR1MxVGtneVUtM1VWbUQyeXBPWnpacC1QQno1bkNObWV4dGVWNndJY1g2UnJtNkN1aDlNUWxEeEM2UlkzZjVuM3h4SDZIWUMwcGtCd1VwN1J1d1k5ME5ZbS1PT0k5SG1PTTl1cHZkdGNrOTNGYkQzU0xuMg?oc=5",
+        "date": "2026-12-31T11:04:09+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details.",
+        "imageUrl": "https://static.standard.co.uk/2026/12/31/11/6de1c043b2a803072aa8e5e4a55d6e97Y29udGVudHNlYXJjaGFwaSwxNzk4NTc1NTc2-2.78566535.jpg?crop=5:3,smart&auto=webp&quality=75&width=1200",
+        "imageSource": "Publisher Open Graph image"
+      },
+      {
+        "id": "1eb94fc6370bbf1ec7f3",
+        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+        "source": "Belfast Telegraph",
+        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS1c4bXdkalc0M2U5eW1lVnc1d1hXbEdiUkUwNG43dGs0X0xyNEJYenhpOXdrYjdCMVh6RUlRd3VEakk4d1Jrd01XWDVTV0dlRjZxWGE3TFQzekhrRTM1NFd0QllZeC14ZWo5Ty1XV1dYRjExTFVlUlZNYTRJXzM3RWhmUTNGUlZrSm1EUjhfRUdnZ1d5cnFheWFZQW5oZDRmTmNzZnVEOWZodExwRFVKN2JBODc1VDlhSFBYSEc0X1VlUkFmUEdzaWh5T2c2U1ZVNjd4ZVB5MnRQbkZqNUYw?oc=5",
+        "date": "2026-12-31T11:00:03+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      },
+      {
+        "id": "b8b1a81ce33053eda263",
+        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
+        "source": "The Independent",
+        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZWFid2ZBei1UOUZQckZqaDFLaENOd2ZfQVVEN25jSkQyMVNZc1B2ZTRLY2p2T3lvczVMTTBIU2E2VlpOZ052UXVXbGNaYlVmZ2JfcU16SlpBQ1N2Sl9IaHM5VWZvTjA0NlAyQ1FpSGstNndWQWFlcE1Uc2FIWXVJX1pSaVg4UFc2N0hmcDFyM3B6cElWSldVSWxZZW4yN3ZpSkMyOVdCUVY4a01XUlNhN1dXTQ?oc=5",
+        "date": "2026-12-31T11:00:00+00:00",
+        "category": "UAP",
+        "priority": "standard",
+        "desc": "Read the source article for details."
+      }
+    ]
   },
   {
     "id": "0d6141b7428314ce6fd3",
@@ -114,40 +158,6 @@
     "imageSource": "Publisher Open Graph image"
   },
   {
-    "id": "89a5d68017454f18e080",
-    "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-    "source": "London Evening Standard",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNY1pEX251SkV6VkVIemNGVHV1OGFvWll2YnEtNEVsYkJ2TVN1S1BIYzZsR1MxVGtneVUtM1VWbUQyeXBPWnpacC1QQno1bkNObWV4dGVWNndJY1g2UnJtNkN1aDlNUWxEeEM2UlkzZjVuM3h4SDZIWUMwcGtCd1VwN1J1d1k5ME5ZbS1PT0k5SG1PTTl1cHZkdGNrOTNGYkQzU0xuMg?oc=5",
-    "date": "2026-12-31T11:04:09+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://static.standard.co.uk/2026/12/31/11/6de1c043b2a803072aa8e5e4a55d6e97Y29udGVudHNlYXJjaGFwaSwxNzk4NTc1NTc2-2.78566535.jpg?crop=5:3,smart&auto=webp&quality=75&width=1200",
-    "imageSource": "Publisher Open Graph image",
-    "relatedCoverage": [
-      {
-        "id": "1eb94fc6370bbf1ec7f3",
-        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-        "source": "Belfast Telegraph",
-        "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS1c4bXdkalc0M2U5eW1lVnc1d1hXbEdiUkUwNG43dGs0X0xyNEJYenhpOXdrYjdCMVh6RUlRd3VEakk4d1Jrd01XWDVTV0dlRjZxWGE3TFQzekhrRTM1NFd0QllZeC14ZWo5Ty1XV1dYRjExTFVlUlZNYTRJXzM3RWhmUTNGUlZrSm1EUjhfRUdnZ1d5cnFheWFZQW5oZDRmTmNzZnVEOWZodExwRFVKN2JBODc1VDlhSFBYSEc0X1VlUkFmUEdzaWh5T2c2U1ZVNjd4ZVB5MnRQbkZqNUYw?oc=5",
-        "date": "2026-12-31T11:00:03+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details."
-      },
-      {
-        "id": "b8b1a81ce33053eda263",
-        "headline": "‘Green and red light, then a flash’ – PSNI logs seven UFO reports across year",
-        "source": "The Independent",
-        "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZWFid2ZBei1UOUZQckZqaDFLaENOd2ZfQVVEN25jSkQyMVNZc1B2ZTRLY2p2T3lvczVMTTBIU2E2VlpOZ052UXVXbGNaYlVmZ2JfcU16SlpBQ1N2Sl9IaHM5VWZvTjA0NlAyQ1FpSGstNndWQWFlcE1Uc2FIWXVJX1pSaVg4UFc2N0hmcDFyM3B6cElWSldVSWxZZW4yN3ZpSkMyOVdCUVY4a01XUlNhN1dXTQ?oc=5",
-        "date": "2026-12-31T11:00:00+00:00",
-        "category": "UAP",
-        "priority": "standard",
-        "desc": "Read the source article for details."
-      }
-    ]
-  },
-  {
     "id": "2a9721d102cc1ac4d23a",
     "headline": "‘Disclosure Day’ Writer David Koepp Had a Favorite Conspiracy Theory About Who Paid for Steven Spielberg’s UFO Movie",
     "source": "Creepy Catalog",
@@ -157,6 +167,18 @@
     "priority": "standard",
     "desc": "Read the source article for details.",
     "imageUrl": "https://creepycatalog.com/wp-content/uploads/sites/2/2026/12/disclosure-day-writer-david-koepp-had-a-favorite-conspiracy-theory-about-who-pai.jpg?w=1200&h=630&crop=1",
+    "imageSource": "Publisher Open Graph image"
+  },
+  {
+    "id": "59ade385cb1194e98373",
+    "headline": "Pentagon releases declassified UFO files from various federal agencies - ABC News - Breaking News, Latest News and Videos",
+    "source": "ABC News - Breaking News, Latest News and Videos",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbHVBS3VqSGpNSmgxTWtIa2c3aDI2WE5vS2pfVXRFNjNZd3BlWUdILWh6b245RDMtOXk3Yk91UXktV3k4ckR1dTh1R1lVbFR4MFpLRnhXVmFMMGNsaWs3SXpaTHdzekxQNmRUQkktTHMwTjU3d3V2Z2R4akdIeEM4VGlnNFFzTVVzTXprS1AyT2l3MWdGaDJxUEFiWjBMc3BwMVHSAacBQVVfeXFMUGJvM2xwYk1mVU9OYW1haDlYZlhfaF83ekszcWZrbXRWTzMtZXNOOXNYR1loRThfWElkd3NiVllpX1ZuOGV1eDQ2NHQ5aDR2M1FKZDJmb0Y5TDYzTE53T0lNQ0FvUXQ3QmtYb09QVlRRRGV2eWFjOVJFcUVCVkF1YUlkSkRGclM0eUJVV0VLSl9UZmtBb1ZKUVRtTFhoUUFXWnFiQ1hqSzQ?oc=5",
+    "date": "2026-12-31T01:39:24+00:00",
+    "category": "UAP",
+    "priority": "standard",
+    "desc": "Read the source article for details.",
+    "imageUrl": "https://i.abcnewsfe.com/a/11b63f52-a6b0-4af7-9434-d1bb04437dec/ufo-gty-jt-260508_1778266575401_hpMain_16x9.jpg?w=1600",
     "imageSource": "Publisher Open Graph image"
   },
   {
@@ -370,18 +392,6 @@
     "desc": "Read the source article for details."
   },
   {
-    "id": "59ade385cb1194e98373",
-    "headline": "Pentagon releases declassified UFO files from various federal agencies - ABC News - Breaking News, Latest News and Videos",
-    "source": "ABC News - Breaking News, Latest News and Videos",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbHVBS3VqSGpNSmgxTWtIa2c3aDI2WE5vS2pfVXRFNjNZd3BlWUdILWh6b245RDMtOXk3Yk91UXktV3k4ckR1dTh1R1lVbFR4MFpLRnhXVmFMMGNsaWs3SXpaTHdzekxQNmRUQkktTHMwTjU3d3V2Z2R4akdIeEM4VGlnNFFzTVVzTXprS1AyT2l3MWdGaDJxUEFiWjBMc3BwMVHSAacBQVVfeXFMUGJvM2xwYk1mVU9OYW1haDlYZlhfaF83ekszcWZrbXRWTzMtZXNOOXNYR1loRThfWElkd3NiVllpX1ZuOGV1eDQ2NHQ5aDR2M1FKZDJmb0Y5TDYzTE53T0lNQ0FvUXQ3QmtYb09QVlRRRGV2eWFjOVJFcUVCVkF1YUlkSkRGclM0eUJVV0VLSl9UZmtBb1ZKUVRtTFhoUUFXWnFiQ1hqSzQ?oc=5",
-    "date": "2026-12-29T00:05:38+00:00",
-    "category": "UAP",
-    "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://i.abcnewsfe.com/a/11b63f52-a6b0-4af7-9434-d1bb04437dec/ufo-gty-jt-260508_1778266575401_hpMain_16x9.jpg?w=1600",
-    "imageSource": "Publisher Open Graph image"
-  },
-  {
     "id": "950d5708ffc5ae50b582",
     "headline": "French Air Force UFO Report Called ‘Secret’ Was a 1976 Magazine Article",
     "source": "Curiosmos",
@@ -485,9 +495,7 @@
     "date": "2026-12-27T11:48:52+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://www.gbnews.com/media-library/ufo.jpg?id=69021893&width=1200&height=600&coordinates=0%2C207%2C0%2C207",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "676991716a61335c4a33",
@@ -509,9 +517,7 @@
     "date": "2026-12-27T02:01:38+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://pimg.mk.co.kr/news/cms/202612/27/news-p.v1.20261227.aa3a7d9a28f241b690a38994b45f81b8_R.png",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "a73e7efa00c046e16996",
@@ -563,9 +569,7 @@
     "date": "2026-12-26T11:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/wp-content/uploads/2026/12/jal-cargo-747-narita-october-1986.webp",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "85289359b4156568b285",
@@ -799,9 +803,7 @@
     "date": "2026-12-25T14:00:00+00:00",
     "category": "UAP",
     "priority": "standard",
-    "desc": "Read the source article for details.",
-    "imageUrl": "https://curiosmos.com/south-asia-uap-video-compression-trail/",
-    "imageSource": "Publisher Open Graph image"
+    "desc": "Read the source article for details."
   },
   {
     "id": "b5866a60369bd8e5467d",
