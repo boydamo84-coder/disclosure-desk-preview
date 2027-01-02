@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2027-01-02T03:26:25.746912+00:00",
+  "checkedAt": "2027-01-02T10:50:13.312084+00:00",
   "sources": [
     {
       "source": "Search: UFO UAP when:7d",
@@ -11,13 +11,13 @@
       "source": "Search: \"unidentified anomalous phenomena\" when:7d",
       "status": "ok",
       "items": 6,
-      "latestArticleAt": "2026-12-31T17:02:14+00:00"
+      "latestArticleAt": "2027-01-02T08:15:00+00:00"
     },
     {
       "source": "Search: UFO disclosure when:7d",
       "status": "ok",
-      "items": 19,
-      "latestArticleAt": "2027-01-01T14:00:00+00:00"
+      "items": 20,
+      "latestArticleAt": "2027-01-02T08:15:00+00:00"
     },
     {
       "source": "Search: AARO Pentagon UFO when:7d",
@@ -29,7 +29,7 @@
       "source": "Search: UFO sightings when:7d",
       "status": "ok",
       "items": 7,
-      "latestArticleAt": "2027-01-01T11:04:09+00:00"
+      "latestArticleAt": "2027-01-02T07:00:40+00:00"
     },
     {
       "source": "Search: UAP congress hearing when:7d",
